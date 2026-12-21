@@ -1,0 +1,31 @@
+_id: zi2Eg3h0p54qGzTY
+name: Chain Helmet
+type: armor
+img: systems/ose-harringtone4/assets/default/armor.png
+system:
+  type: unarmored
+  ac:
+    value: 9
+  aac:
+    value: 10
+  dr: 0
+  critDr: 2
+  noSneak: false
+  noDodge: false
+  description: <p>Reduces the extra damage of a critical hit by 2.</p>
+  tags: []
+  equipped: false
+  cost: 0
+  containerId: ''
+  quantity:
+    value: 0
+    max: 0
+  weight: 0
+  itemslots: 1
+effects: []
+folder: null
+sort: 1600000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!zi2Eg3h0p54qGzTY'

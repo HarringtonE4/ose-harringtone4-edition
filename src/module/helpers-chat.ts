@@ -14,12 +14,18 @@ import { contextMenuEntry } from "./context-menu-entry";
  * @param {1 | -1} multiplier - The multiplier to apply to the damage
  * @param {string} nameOrId - The name or ID of the target actor
  */
-async function applyDamageToTarget(actor: Actor | null, amount: string, multiplier: 1 | -1, nameOrId: string) {
+async function applyDamageToTarget(
+  actor: Actor | null,
+  amount: string,
+  multiplier: 1 | -1,
+  nameOrId: string,
+  details: { critExtra?: number; damageType?: string } = {},
+) {
   if (!game.user?.isGM || !(actor instanceof OseActor)) {
     ui.notifications?.error(game.i18n.format("OSE.error.cantDealDamageTo", { nameOrId }));
     return;
   }
-  await actor.applyDamage(amount, multiplier);
+  await actor.applyDamage(amount, multiplier, details);
 }
 
 /**
@@ -32,22 +38,30 @@ async function applyDamageToTarget(actor: Actor | null, amount: string, multipli
 function applyChatCardDamage(html: HTMLElement, multiplier: 1 | -1) {
   const diceTotalTargets = html.querySelectorAll(".dice-total");
   const lastDiceTotalTarget = diceTotalTargets[diceTotalTargets.length - 1] as HTMLElement;
-  const amount = lastDiceTotalTarget?.textContent || "0";
+  // Homebrew: attack cards say exactly how much damage to apply (after a Graze or a Critical),
+  // how much came from the extra critical dice, and what type of damage it was.
+  const damageInfo = html.querySelector("[data-damage]") as HTMLElement | null;
+  const typeInfo = html.querySelector("[data-damage-type]") as HTMLElement | null;
+  const amount = damageInfo?.dataset.damage || lastDiceTotalTarget?.textContent || "0";
+  const details = {
+    critExtra: Number(damageInfo?.dataset.critExtra) || 0,
+    damageType: typeInfo?.dataset.damageType || "",
+  };
   const dmgTgt = game.settings.get(game.system.id, "applyDamageOption");
   if (dmgTgt === CONFIG.OSE.apply_damage_options.originalTarget) {
     const victimId = (html.querySelector(".chat-target") as HTMLElement)?.dataset.id;
     (async () => {
       const actor = ((await fromUuid(victimId || "")) as TokenDocument)?.actor;
-      await applyDamageToTarget(actor, amount, multiplier, actor?.name || victimId || "original target");
+      await applyDamageToTarget(actor, amount, multiplier, actor?.name || victimId || "original target", details);
     })();
   }
   if (dmgTgt === CONFIG.OSE.apply_damage_options.targeted) {
     // biome-ignore lint/suspicious/useIterableCallbackReturn: async function called for side effects, promises intentionally not awaited
-    game.user?.targets.forEach((t) => applyDamageToTarget(t.actor, amount, multiplier, t.name));
+    game.user?.targets.forEach((t) => applyDamageToTarget(t.actor, amount, multiplier, t.name, details));
   }
   if (dmgTgt === CONFIG.OSE.apply_damage_options.selected) {
     // biome-ignore lint/suspicious/useIterableCallbackReturn: async function called for side effects, promises intentionally not awaited
-    canvas.tokens?.controlled.forEach((t) => applyDamageToTarget(t.actor, amount, multiplier, t.name));
+    canvas.tokens?.controlled.forEach((t) => applyDamageToTarget(t.actor, amount, multiplier, t.name, details));
   }
 }
 

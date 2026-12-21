@@ -40,13 +40,20 @@
       "path": "dist/packs/quickstart",
       "type": "Adventure",
       "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" }
+    },
+    {
+      "name": "homebrew-gear",
+      "label": "Homebrew Weapons & Armor",
+      "path": "dist/packs/homebrew-gear",
+      "type": "Item",
+      "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
     }
   ],
   "packFolders": [
     {
       "name": "Old-School Essentials",
       "sorting": "m",
-      "packs": ["quickstart"]
+      "packs": ["quickstart", "homebrew-gear"]
     }
   ],
   "languages": [

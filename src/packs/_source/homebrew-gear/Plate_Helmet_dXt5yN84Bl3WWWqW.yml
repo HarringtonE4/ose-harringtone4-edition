@@ -1,0 +1,31 @@
+_id: dXt5yN84Bl3WWWqW
+name: Plate Helmet
+type: armor
+img: systems/ose-harringtone4/assets/default/armor.png
+system:
+  type: unarmored
+  ac:
+    value: 9
+  aac:
+    value: 10
+  dr: 0
+  critDr: 3
+  noSneak: false
+  noDodge: false
+  description: <p>Reduces the extra damage of a critical hit by 3.</p>
+  tags: []
+  equipped: false
+  cost: 0
+  containerId: ''
+  quantity:
+    value: 0
+    max: 0
+  weight: 0
+  itemslots: 1
+effects: []
+folder: null
+sort: 1700000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!dXt5yN84Bl3WWWqW'

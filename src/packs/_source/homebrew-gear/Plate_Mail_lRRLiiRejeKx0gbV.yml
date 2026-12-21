@@ -1,0 +1,31 @@
+_id: lRRLiiRejeKx0gbV
+name: Plate Mail
+type: armor
+img: systems/ose-harringtone4/assets/default/armor.png
+system:
+  type: heavy
+  ac:
+    value: 3
+  aac:
+    value: 16
+  dr: 3
+  critDr: 0
+  noSneak: true
+  noDodge: true
+  description: <p>Damage Reduction 3.</p><p>Can't sneak or dodge while wearing it.</p>
+  tags: []
+  equipped: false
+  cost: 0
+  containerId: ''
+  quantity:
+    value: 0
+    max: 0
+  weight: 0
+  itemslots: 1
+effects: []
+folder: null
+sort: 1400000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!lRRLiiRejeKx0gbV'

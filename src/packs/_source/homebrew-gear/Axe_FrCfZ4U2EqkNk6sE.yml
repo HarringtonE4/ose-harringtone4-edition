@@ -1,0 +1,39 @@
+_id: FrCfZ4U2EqkNk6sE
+name: Axe
+type: weapon
+img: systems/ose-harringtone4/assets/default/weapon.png
+system:
+  damage: 1d8
+  damageType: slashing
+  description: '<p>Damage 1d8, Slashing. Traits: Chop.</p>'
+  tags:
+  - title: Chop (trait rules coming later)
+    value: Chop
+  equipped: false
+  save: ''
+  range:
+    short: 0
+    medium: 0
+    long: 0
+  bonus: 0
+  pattern: transparent
+  missile: false
+  melee: true
+  slow: false
+  counter:
+    value: 0
+    max: 0
+  cost: 0
+  containerId: ''
+  quantity:
+    value: null
+    max: null
+  weight: 0
+  itemslots: 1
+effects: []
+folder: null
+sort: 500000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!FrCfZ4U2EqkNk6sE'

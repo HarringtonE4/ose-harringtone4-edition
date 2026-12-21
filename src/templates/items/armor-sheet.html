@@ -51,6 +51,30 @@
           </div>
         </label>
         <label class="form-group">
+          <span class="form-label" data-tooltip="OSE.homebrew.armor.drHint">{{localize 'OSE.homebrew.armor.dr'}}</span>
+          <div class="form-fields">
+            <input type="text" name="system.dr" value="{{system.dr}}" data-dtype="Number" placeholder="0" />
+          </div>
+        </label>
+        <label class="form-group">
+          <span class="form-label" data-tooltip="OSE.homebrew.armor.critDrHint">{{localize 'OSE.homebrew.armor.critDr'}}</span>
+          <div class="form-fields">
+            <input type="text" name="system.critDr" value="{{system.critDr}}" data-dtype="Number" placeholder="0" />
+          </div>
+        </label>
+        <label class="form-group">
+          <span class="form-label">{{localize 'OSE.homebrew.armor.noSneak'}}</span>
+          <div class="form-fields">
+            <input type="checkbox" name="system.noSneak" {{checked system.noSneak}} />
+          </div>
+        </label>
+        <label class="form-group">
+          <span class="form-label">{{localize 'OSE.homebrew.armor.noDodge'}}</span>
+          <div class="form-fields">
+            <input type="checkbox" name="system.noDodge" {{checked system.noDodge}} />
+          </div>
+        </label>
+        <label class="form-group">
           <span class="form-label">{{localize 'OSE.armor.type'}}</span>
           <div class="form-fields">
             <select name="system.type">

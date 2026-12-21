@@ -1,0 +1,43 @@
+_id: Z01BZGaG7yOh3FZ9
+name: Maul
+type: weapon
+img: systems/ose-harringtone4/assets/default/weapon.png
+system:
+  damage: 1d12
+  damageType: bludgeoning
+  description: '<p>Two-handed. Damage 1d12, Bludgeoning. Traits: Crush.</p>'
+  tags:
+  - title: Two-handed
+    value: Two-handed
+  - title: Blunt
+    value: Blunt
+  - title: Crush (trait rules coming later)
+    value: Crush
+  equipped: false
+  save: ''
+  range:
+    short: 0
+    medium: 0
+    long: 0
+  bonus: 0
+  pattern: transparent
+  missile: false
+  melee: true
+  slow: false
+  counter:
+    value: 0
+    max: 0
+  cost: 0
+  containerId: ''
+  quantity:
+    value: null
+    max: null
+  weight: 0
+  itemslots: 1
+effects: []
+folder: null
+sort: 1000000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!Z01BZGaG7yOh3FZ9'

@@ -81,22 +81,14 @@
                 <div class="health-empty" style="height:{{counter false system.hp.value system.hp.max}}%"></div>
                 <div class="health-full" style="height:{{counter true system.hp.value system.hp.max}}%"></div>
             </div>
+            {{!-- Homebrew: armor gives Damage Reduction (top) and Critical Damage Reduction (bottom) --}}
             <div class="health armor-class">
-                {{#if @root.system.usesAscendingAC}}
-                <div class="health-value health-top" data-tooltip="OSE.ArmorClass">{{system.aac.value}}</div>
-                <div class="health-value health-bottom" data-tooltip="OSE.ArmorClassNaked">
-                    {{system.aac.naked}}</div>
-                {{#if system.aac.shield}}<div class="shield"
-                    data-tooltip="{{localize 'OSE.items.hasShield'}} ({{system.aac.shield}})"><i class="fas fa-shield-alt"></i>
+                <div class="health-value health-top" data-tooltip="OSE.homebrew.armor.drHint">{{system.dr.value}}</div>
+                <div class="health-value health-bottom" data-tooltip="OSE.homebrew.armor.critDrHint">{{system.dr.crit}}</div>
+                {{#if (or system.dr.noSneak system.dr.noDodge)}}<div class="shield">
+                    {{#if system.dr.noSneak}}<i class="fas fa-shoe-prints" data-tooltip="OSE.homebrew.armor.noSneak"></i>{{/if}}
+                    {{#if system.dr.noDodge}}<i class="fas fa-running" data-tooltip="OSE.homebrew.armor.noDodge"></i>{{/if}}
                 </div>{{/if}}
-                {{else}}
-                <div class="health-value health-top" data-tooltip="OSE.ArmorClass">{{system.ac.value}}</div>
-                <div class="health-value health-bottom" data-tooltip="OSE.ArmorClassNaked">
-                    {{system.ac.naked}}</div>
-                {{#if system.ac.shield}}<div class="shield"
-                    data-tooltip="{{localize 'OSE.items.hasShield'}} ({{system.ac.shield}})"><i class="fas fa-shield-alt"></i>
-                </div>{{/if}}
-                {{/if}}
             </div>
         </div>
         <div class="flexrow">
@@ -115,6 +107,15 @@
                             data-dtype="String" {{#if derivedFromClasses}}disabled data-tooltip="{{breakdown.hd}}"{{/if}} />
                     </div>
                     {{/if}}
+                </li>
+                {{!-- Homebrew: a night's rest --}}
+                <li class="attribute ose-rest">
+                    <h4 class="attribute-name box-title" data-tooltip="OSE.homebrew.rest.hint">
+                        <a data-action="rest">{{localize "OSE.homebrew.rest.button"}}</a>
+                    </h4>
+                    <div class="attribute-value">
+                        <a data-action="rest" data-tooltip="OSE.homebrew.rest.hint"><i class="fas fa-bed"></i></a>
+                    </div>
                 </li>
                 {{#if config.initiative}}
                 <li class="attribute">

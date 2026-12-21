@@ -84,6 +84,14 @@ export interface ArmorItemData extends PhysicalItemData {
   type: ArmorType;
   ac: { value: number };
   aac: { value: number };
+  /** Homebrew: damage taken is reduced by this much. */
+  dr: number;
+  /** Homebrew: extra critical damage is reduced by this much (helmets). */
+  critDr: number;
+  /** Homebrew: wearing this means you can't sneak. */
+  noSneak: boolean;
+  /** Homebrew: wearing this means you can't dodge. */
+  noDodge: boolean;
 }
 
 export interface WeaponItemData extends PhysicalItemData {
@@ -96,6 +104,8 @@ export interface WeaponItemData extends PhysicalItemData {
   melee: boolean;
   slow: boolean;
   counter: { value: number; max: number };
+  /** Homebrew: slashing, piercing, bludgeoning... (a key of CONFIG.OSE.damage_types) */
+  damageType: string;
 
   /** Auto-tags carrying an image, plus manual tags — the inventory grid's "Qualities" column. */
   readonly qualities: DisplayTag[];
@@ -160,6 +170,8 @@ export interface SpellItemData extends NonPhysicalItemData {
   range: string;
   memorized: number | null;
   cast: number | null;
+  /** Homebrew: magic, holy, necrotic... (a key of CONFIG.OSE.damage_types) */
+  damageType: string;
 }
 
 /** A class: rule tables plus the character's progress in it. */

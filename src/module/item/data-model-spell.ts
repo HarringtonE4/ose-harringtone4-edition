@@ -18,6 +18,7 @@ export default class OseDataModelSpell extends foundry.abstract.TypeDataModel<an
   declare roll: string;
   declare memorized: number | null;
   declare cast: number | null;
+  declare damageType: string;
   declare description: string;
   declare tags: ItemTag[];
 
@@ -33,6 +34,8 @@ export default class OseDataModelSpell extends foundry.abstract.TypeDataModel<an
       roll: new StringField(),
       memorized: new NumberField({ min: 0 }),
       cast: new NumberField({ min: 0 }),
+      // Homebrew: magic, holy, necrotic... decides armor and wound charts
+      damageType: new StringField({ initial: "" }),
       description: new StringField(),
       tags: new ArrayField(new ObjectField()),
     };
@@ -73,6 +76,9 @@ export default class OseDataModelSpell extends foundry.abstract.TypeDataModel<an
       { label: this.range ?? "" },
       { label: this.duration ?? "" },
       this.#rollTag,
+      this.damageType && CONFIG.OSE.damage_types?.[this.damageType]
+        ? { label: game.i18n.localize(CONFIG.OSE.damage_types[this.damageType] ?? "") }
+        : null,
       this.#saveTag,
     ].filter((t) => !!t);
   }

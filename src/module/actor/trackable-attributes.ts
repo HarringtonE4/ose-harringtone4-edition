@@ -57,9 +57,11 @@ const exploration = [
 
 const trackableAttributes: Record<"character" | "monster", TrackableAttributes> = {
   character: {
-    bar: ["hp", "encumbrance"],
+    bar: ["hp", "encumbrance", "mana"],
     value: [
       ...armorClass,
+      "dr.value",
+      "dr.crit",
       ...thac0,
       ...scores,
       ...movement,
@@ -76,6 +78,8 @@ const trackableAttributes: Record<"character" | "monster", TrackableAttributes> 
     bar: ["hp", "encumbrance"],
     value: [
       ...armorClass,
+      "dr.value",
+      "dr.crit",
       ...thac0,
       ...movement,
       ...initiative,

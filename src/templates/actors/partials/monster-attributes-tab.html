@@ -20,22 +20,22 @@
                     <input name="system.hp.hd" type="text" value="{{system.hp.hd}}" data-dtype="String" />
                 </div>
             </li>
+            {{!-- Homebrew: Damage Reduction and Critical Damage Reduction instead of Armor Class --}}
             <li class="attribute">
-                {{#if config.ascendingAC}}
-                <h4 class="attribute-name box-title" data-tooltip="OSE.ArmorClass">
-                    {{ localize "OSE.AscArmorClassShort" }}</h4>
+                <h4 class="attribute-name box-title" data-tooltip="OSE.homebrew.armor.drHint">
+                    {{ localize "OSE.homebrew.armor.drShort" }}</h4>
                 <div class="attribute-value">
-                    <input name="system.aac.value" type="text" value="{{system.aac.value}}" data-dtype="Number"
-                        placeholder="10" data-dtype="Number" />
+                    <input name="system.dr.value" type="text" value="{{system.dr.value}}" placeholder="0"
+                        data-dtype="Number" />
                 </div>
-                {{else}}
-                <h4 class="attribute-name box-title" data-tooltip="OSE.ArmorClass">
-                    {{ localize "OSE.ArmorClassShort" }}</h4>
+            </li>
+            <li class="attribute">
+                <h4 class="attribute-name box-title" data-tooltip="OSE.homebrew.armor.critDrHint">
+                    {{ localize "OSE.homebrew.armor.critDrShort" }}</h4>
                 <div class="attribute-value">
-                    <input name="system.ac.value" type="text" value="{{system.ac.value}}" data-dtype="Number"
-                        placeholder="9" data-dtype="Number" />
+                    <input name="system.dr.crit" type="text" value="{{system.dr.crit}}" placeholder="0"
+                        data-dtype="Number" />
                 </div>
-                {{/if}}
             </li>
             <li class="attribute attack">
                 {{#if config.ascendingAC}}

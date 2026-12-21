@@ -1,0 +1,31 @@
+_id: 42ldGDinouxZjugn
+name: Leather Armor
+type: armor
+img: systems/ose-harringtone4/assets/default/armor.png
+system:
+  type: light
+  ac:
+    value: 7
+  aac:
+    value: 12
+  dr: 1
+  critDr: 0
+  noSneak: false
+  noDodge: false
+  description: <p>Damage Reduction 1.</p>
+  tags: []
+  equipped: false
+  cost: 0
+  containerId: ''
+  quantity:
+    value: 0
+    max: 0
+  weight: 0
+  itemslots: 1
+effects: []
+folder: null
+sort: 1200000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!42ldGDinouxZjugn'

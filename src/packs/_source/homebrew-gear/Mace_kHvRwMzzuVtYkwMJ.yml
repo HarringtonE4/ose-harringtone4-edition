@@ -1,0 +1,41 @@
+_id: kHvRwMzzuVtYkwMJ
+name: Mace
+type: weapon
+img: systems/ose-harringtone4/assets/default/weapon.png
+system:
+  damage: 1d8
+  damageType: bludgeoning
+  description: '<p>Damage 1d8, Bludgeoning. Traits: Crush.</p>'
+  tags:
+  - title: Blunt
+    value: Blunt
+  - title: Crush (trait rules coming later)
+    value: Crush
+  equipped: false
+  save: ''
+  range:
+    short: 0
+    medium: 0
+    long: 0
+  bonus: 0
+  pattern: transparent
+  missile: false
+  melee: true
+  slow: false
+  counter:
+    value: 0
+    max: 0
+  cost: 0
+  containerId: ''
+  quantity:
+    value: null
+    max: null
+  weight: 0
+  itemslots: 1
+effects: []
+folder: null
+sort: 400000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!kHvRwMzzuVtYkwMJ'

@@ -17,6 +17,7 @@ export default class OseDataModelWeapon extends foundry.abstract.TypeDataModel<a
   declare melee: boolean;
   declare slow: boolean;
   declare counter: { value: number; max: number };
+  declare damageType: string;
   declare description: string;
   declare tags: ItemTag[];
   declare equipped: boolean;
@@ -30,6 +31,8 @@ export default class OseDataModelWeapon extends foundry.abstract.TypeDataModel<a
     const { SchemaField, StringField, NumberField, BooleanField, ArrayField, ObjectField } = foundry.data.fields;
     return {
       damage: new StringField(),
+      // Homebrew: slashing, piercing, bludgeoning... decides armor and wound charts
+      damageType: new StringField({ initial: "" }),
       description: new StringField(),
       tags: new ArrayField(new ObjectField()),
       equipped: new BooleanField(),
@@ -120,6 +123,9 @@ export default class OseDataModelWeapon extends foundry.abstract.TypeDataModel<a
 
     return [
       { label: this.damage ?? "", icon: "fa-tint" },
+      this.damageType && CONFIG.OSE.damage_types?.[this.damageType]
+        ? { label: game.i18n.localize(CONFIG.OSE.damage_types[this.damageType] ?? ""), icon: "fa-burst" }
+        : null,
       this.#meleeTag,
       this.#missileTag,
       this.#slowTag,

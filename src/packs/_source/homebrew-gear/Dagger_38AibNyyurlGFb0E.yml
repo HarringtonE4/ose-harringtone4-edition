@@ -1,0 +1,41 @@
+_id: 38AibNyyurlGFb0E
+name: Dagger
+type: weapon
+img: systems/ose-harringtone4/assets/default/weapon.png
+system:
+  damage: 1d4
+  damageType: piercing
+  description: '<p>Damage 1d4, Piercing. Traits: Puncture, Light.</p>'
+  tags:
+  - title: Puncture (trait rules coming later)
+    value: Puncture
+  - title: Light (trait rules coming later)
+    value: Light
+  equipped: false
+  save: ''
+  range:
+    short: 0
+    medium: 0
+    long: 0
+  bonus: 0
+  pattern: transparent
+  missile: false
+  melee: true
+  slow: false
+  counter:
+    value: 0
+    max: 0
+  cost: 0
+  containerId: ''
+  quantity:
+    value: null
+    max: null
+  weight: 0
+  itemslots: 1
+effects: []
+folder: null
+sort: 100000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!38AibNyyurlGFb0E'

@@ -11,6 +11,10 @@ export default class OseDataModelArmor extends foundry.abstract.TypeDataModel<an
   declare type: ArmorType;
   declare ac: { value: number };
   declare aac: { value: number };
+  declare dr: number;
+  declare critDr: number;
+  declare noSneak: boolean;
+  declare noDodge: boolean;
   declare description: string;
   declare tags: ItemTag[];
   declare equipped: boolean;
@@ -37,6 +41,11 @@ export default class OseDataModelArmor extends foundry.abstract.TypeDataModel<an
           initial: 10,
         }),
       }),
+      // Homebrew: armor reduces damage instead of making you harder to hit
+      dr: new NumberField({ integer: true, min: 0, initial: 0 }),
+      critDr: new NumberField({ integer: true, min: 0, initial: 0 }),
+      noSneak: new BooleanField(),
+      noDodge: new BooleanField(),
       description: new StringField(),
       tags: new ArrayField(new ObjectField()),
       equipped: new BooleanField(),
@@ -65,8 +74,16 @@ export default class OseDataModelArmor extends foundry.abstract.TypeDataModel<an
 
     const autoTags = this.tags.map(({ value }) => tagNames.find(({ label }) => value === label));
 
+    const i18n = (key: string, data?: Record<string, string>) =>
+      data ? game.i18n.format(key, data) : game.i18n.localize(key);
     return [
       { label: OseDataModelArmor.ArmorTypes[this.type], icon: "fa-tshirt" },
+      this.dr ? { label: i18n("OSE.homebrew.armor.drTag", { dr: String(this.dr) }), icon: "fa-shield-alt" } : null,
+      this.critDr
+        ? { label: i18n("OSE.homebrew.armor.critDrTag", { dr: String(this.critDr) }), icon: "fa-hard-hat" }
+        : null,
+      this.noSneak ? { label: i18n("OSE.homebrew.armor.noSneak"), icon: "fa-shoe-prints" } : null,
+      this.noDodge ? { label: i18n("OSE.homebrew.armor.noDodge"), icon: "fa-running" } : null,
       ...autoTags,
       ...(this.manualTags ?? []),
     ]

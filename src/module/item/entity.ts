@@ -5,6 +5,7 @@ import OSE from "../config";
 import OseDice from "../helpers-dice";
 import { getRollMode } from "../helpers-message-mode";
 import OseTags from "../helpers-tags";
+import { spellManaCost } from "../homebrew/rules";
 import type OseDataModelClass from "./data-model-class";
 import type OseDataModelRace from "./data-model-race";
 import type { ITEM_DATA_MODELS } from "./data-models";
@@ -248,7 +249,29 @@ export default class OseItem extends Item {
     // Modules can cancel the cast, or keep the spell memorised with consume: false.
     const config = { consume: true };
     if (Hooks.call("ose.preSpendSpell", this, config) === false) return;
-    if (config.consume) await this.update({ system: { cast: (itemData.cast ?? 0) - 1 } });
+
+    // Homebrew: characters cast any spell they know by paying mana equal to its level.
+    // Level 0 spells (cantrips) are free. Monsters still use OSE's memorised spells.
+    // biome-ignore lint/suspicious/noExplicitAny: the actor's system data isn't typed here
+    const caster = this.actor as any;
+    if (caster?.type === "character") {
+      const cost = spellManaCost(itemData.lvl);
+      const mana = caster.system.mana?.value ?? 0;
+      if (config.consume && cost > mana) {
+        ui.notifications.warn(
+          game.i18n.format("OSE.homebrew.mana.notEnough", {
+            name: caster.name,
+            spell: this.name,
+            cost: String(cost),
+            mana: String(mana),
+          }),
+        );
+        return;
+      }
+      if (config.consume && cost > 0) await caster.update({ "system.mana.value": mana - cost });
+    } else if (config.consume) {
+      await this.update({ system: { cast: (itemData.cast ?? 0) - 1 } });
+    }
 
     if (itemData.roll) {
       await this.rollFormula();

@@ -1,0 +1,46 @@
+_id: QKnY8qS0BFn7Bwpk
+name: Crossbow
+type: weapon
+img: systems/ose-harringtone4/assets/default/weapon.png
+system:
+  damage: 1d10
+  damageType: piercing
+  description: '<p>Two-handed. Damage 1d10, Piercing. Traits: Puncture, Penetrate.</p><p>Range
+    copied from the OSE crossbow.</p>'
+  tags:
+  - title: Two-handed
+    value: Two-handed
+  - title: Reload
+    value: Reload
+  - title: Puncture (trait rules coming later)
+    value: Puncture
+  - title: Penetrate (trait rules coming later)
+    value: Penetrate
+  equipped: false
+  save: ''
+  range:
+    short: 80
+    medium: 160
+    long: 240
+  bonus: 0
+  pattern: transparent
+  missile: true
+  melee: false
+  slow: false
+  counter:
+    value: 0
+    max: 0
+  cost: 0
+  containerId: ''
+  quantity:
+    value: null
+    max: null
+  weight: 0
+  itemslots: 1
+effects: []
+folder: null
+sort: 900000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!QKnY8qS0BFn7Bwpk'

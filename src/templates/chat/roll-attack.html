@@ -22,7 +22,20 @@
             <div class="chat-details">
                 <div class="roll-result"><b>{{localize 'OSE.messages.InflictsDamage'}}</b></div>
             </div>
-            <div class="damage-roll">{{{rollDamage}}}</div>
+            {{!-- Homebrew: the numbers used when the GM applies this damage --}}
+            <div class="damage-roll" data-damage="{{damage.total}}" data-crit-extra="{{damage.critExtra}}"
+                data-damage-type="{{damage.type}}">
+                {{{rollDamage}}}
+                {{#if rollCritExtra}}
+                <div class="roll-result"><b>{{localize 'OSE.homebrew.attack.critExtra'}}</b></div>
+                {{{rollCritExtra}}}
+                {{/if}}
+                <div class="roll-result ose-damage-total">
+                    <b>{{localize 'OSE.homebrew.attack.totalDamage' total=damage.total}}</b>
+                    {{#if result.isGraze}}({{localize 'OSE.homebrew.attack.halfOf' rolled=damage.rolled}}){{/if}}
+                    {{#if damage.typeLabel}}· {{damage.typeLabel}}{{/if}}
+                </div>
+            </div>
             {{#if data.roll.save}}
             <div class="card-buttons">
                 <button data-action="save" data-save="{{data.roll.save}}">

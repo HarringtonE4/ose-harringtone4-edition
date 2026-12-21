@@ -137,6 +137,16 @@ export const OSE = {
     breath: "OSE.saves.breath.long",
     spell: "OSE.saves.spell.long",
   },
+  /** Homebrew: damage types for weapons and spells, as localization keys. */
+  damage_types: {
+    slashing: "OSE.homebrew.damage.slashing",
+    piercing: "OSE.homebrew.damage.piercing",
+    bludgeoning: "OSE.homebrew.damage.bludgeoning",
+    slashingPiercing: "OSE.homebrew.damage.slashingPiercing",
+    magic: "OSE.homebrew.damage.magic",
+    holy: "OSE.homebrew.damage.holy",
+    necrotic: "OSE.homebrew.damage.necrotic",
+  } as Record<string, string>,
   /** Armour category names, as localization keys, keyed by category. */
   armor: {
     unarmored: "OSE.armor.unarmored",

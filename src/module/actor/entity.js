@@ -19,6 +19,7 @@ import { tableRowValues } from "../classes/tables";
 import OSE from "../config";
 import skipRollDialogCheck from "../helpers-behaviour";
 import OseDice from "../helpers-dice";
+import { reduceDamage } from "../homebrew/rules";
 import OseItem from "../item/entity";
 
 /**
@@ -926,7 +927,10 @@ export default class OseActor extends Actor {
     const rollParts = ["1d20"];
     const ascending = game.settings.get(game.system.id, "ascendingAC");
 
-    if (ascending && data.thac0.bba) rollParts.push(data.thac0.bba);
+    // Homebrew: armor no longer makes targets harder to hit, so every attack adds the
+    // attacker's attack bonus to the d20 (taken from THAC0 when THAC0 is in use).
+    const attackBonus = ascending ? Number(data.thac0?.bba) : 19 - Number(data.thac0?.value);
+    if (Number.isFinite(attackBonus) && attackBonus) rollParts.push(attackBonus);
 
     // for each type of attack, add the Tweaks bonus
     // and str/dex modifier only if it's non-zero
@@ -957,6 +961,7 @@ export default class OseActor extends Actor {
         dmg: dmgParts,
         save: attData.roll.save,
         target: attData.roll.target,
+        damageType: attData.item?.system?.damageType ?? "",
       },
     };
     // Roll and return
@@ -973,18 +978,45 @@ export default class OseActor extends Actor {
   }
 
   /**
-   * @param {number | string} amount
-   * @param {1 | -1} multiplier
-   * @returns
+   * Apply damage (or healing) to this actor.
+   * Homebrew: armor Damage Reduction comes off physical damage first, and a
+   * helmet's Critical Damage Reduction comes off the extra dice of a critical hit.
+   *
+   * @param {number | string} amount - Damage rolled
+   * @param {1 | -1} multiplier - 1 for damage, -1 for healing
+   * @param {object} [options]
+   * @param {number} [options.critExtra] - How much of the damage came from extra critical dice
+   * @param {string} [options.damageType] - Slashing, piercing, magic... ("" if unknown)
+   * @returns {Promise<OseActor>}
    */
-  async applyDamage(amount = 0, multiplier = 1) {
-    const damage = Math.floor(Number.parseInt(amount, 10) * multiplier);
-
+  async applyDamage(amount = 0, multiplier = 1, { critExtra = 0, damageType = "" } = {}) {
+    const rolled = Math.floor(Number.parseInt(amount, 10) * multiplier) || 0;
     const { value, max } = this.system.hp;
 
-    // Update the Actor
-    return this.update({
-      "system.hp.value": Math.clamp(value - damage, 0, max),
+    // Healing (or nothing to apply): armor doesn't get involved
+    if (rolled <= 0) {
+      return this.update({ "system.hp.value": Math.clamp(value - rolled, 0, max) });
+    }
+
+    const { final, blocked } = reduceDamage({
+      amount: rolled,
+      critExtra,
+      damageType,
+      dr: this.system.dr?.value ?? 0,
+      critDr: this.system.dr?.crit ?? 0,
     });
+    if (blocked > 0) {
+      ui.notifications?.info(
+        game.i18n.format("OSE.homebrew.armor.blocked", {
+          name: this.name,
+          final: String(final),
+          rolled: String(rolled),
+          blocked: String(blocked),
+        }),
+      );
+    }
+
+    // Update the Actor. The damage type is passed along so the 0 HP check knows which wound chart to use.
+    return this.update({ "system.hp.value": Math.clamp(value - final, 0, max) }, { oseDamageType: damageType });
   }
 }

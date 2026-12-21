@@ -21,6 +21,7 @@ import handlebarsHelpers from "./module/helpers-handlebars";
 import * as macros from "./module/helpers-macros";
 import * as party from "./module/helpers-party";
 import * as treasure from "./module/helpers-treasure";
+import { activateDeathSaveButtons, checkZeroHp, rememberHp } from "./module/homebrew/zero-hp";
 import { ITEM_DATA_MODELS } from "./module/item/data-models";
 import OseItem from "./module/item/entity";
 import OseItemSheet from "./module/item/item-sheet";
@@ -125,7 +126,7 @@ Hooks.once("init", async () => {
  */
 Hooks.once("setup", () => {
   // Localize CONFIG objects once up-front
-  ["saves_short", "saves_long", "scores", "armor", "colors", "tags"].forEach((o) => {
+  ["saves_short", "saves_long", "scores", "armor", "colors", "tags", "damage_types"].forEach((o) => {
     CONFIG.OSE[o] = Object.entries(CONFIG.OSE[o]).reduce((obj, e) => {
       obj[e[0]] = game.i18n.localize(e[1]);
       return obj;
@@ -185,6 +186,11 @@ Hooks.on("renderChatMessageHTML", chat.addChatMessageButtons);
 Hooks.on("renderRollTableSheet", treasure.augmentTable);
 Hooks.on("renderActiveEffectConfig", augmentEffectConfig);
 Hooks.on("updateActor", party.update);
+
+// Homebrew: Save vs Death and wound charts when a character drops to 0 HP
+Hooks.on("preUpdateActor", rememberHp);
+Hooks.on("updateActor", checkZeroHp);
+Hooks.on("renderChatMessageHTML", activateDeathSaveButtons);
 /**
  * @param {OSECombatTracker} app - The combat tracker application
  * @param {HTMLElement} html - The HTML element of the combat tracker

@@ -10,6 +10,7 @@ import OseCharacterCreator from "../dialog/character-creation";
 import OseCharacterGpCost from "../dialog/character-gp-cost";
 import OseCharacterModifiers from "../dialog/character-modifiers";
 import skipRollDialogCheck from "../helpers-behaviour";
+import { restCharacter } from "../homebrew/rest";
 import { convertSingleActor } from "../migration/convert-actor";
 import { toggleItemEquipped } from "../sheet/inventory-actions";
 import OseActorSheet from "./actor-sheet";
@@ -38,6 +39,7 @@ export default class OseActorSheetCharacter extends OseActorSheet {
       dismissWarning: OseActorSheetCharacter._onDismissWarning,
       clearTitle: OseActorSheetCharacter._onClearTitle,
       resetTitle: OseActorSheetCharacter._onResetTitle,
+      rest: OseActorSheetCharacter._onRest,
     },
   };
 
@@ -428,6 +430,11 @@ export default class OseActorSheetCharacter extends OseActorSheet {
   static _onClearTitle() {
     if (!this.isEditable) return;
     return this.actor.update({ "system.details.title": "", [`flags.${game.system.id}.classTitles`]: false });
+  }
+
+  // Homebrew: a night's rest (eat to heal and get mana back)
+  static _onRest() {
+    if (this.isEditable) return restCharacter(this.actor);
   }
 
   static _onResetTitle() {

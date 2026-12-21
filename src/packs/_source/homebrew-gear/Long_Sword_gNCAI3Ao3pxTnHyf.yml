@@ -1,0 +1,41 @@
+_id: gNCAI3Ao3pxTnHyf
+name: Long Sword
+type: weapon
+img: systems/ose-harringtone4/assets/default/weapon.png
+system:
+  damage: 1d6
+  damageType: slashingPiercing
+  description: '<p>Damage 1d6, Slashing or Piercing. Traits: Versatile.</p><p>Versatile:
+    1d6 in one hand, 1d8 in two hands. For a two-handed attack, change the damage
+    to 1d8 for now.</p>'
+  tags:
+  - title: Versatile (trait rules coming later)
+    value: Versatile
+  equipped: false
+  save: ''
+  range:
+    short: 0
+    medium: 0
+    long: 0
+  bonus: 0
+  pattern: transparent
+  missile: false
+  melee: true
+  slow: false
+  counter:
+    value: 0
+    max: 0
+  cost: 0
+  containerId: ''
+  quantity:
+    value: null
+    max: null
+  weight: 0
+  itemslots: 1
+effects: []
+folder: null
+sort: 700000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!gNCAI3Ao3pxTnHyf'

@@ -9,6 +9,7 @@ import { primeReqBonus, SAVE_KEYS, scoreValues } from "../classes/progression";
 import { totalRaceSaveBonus } from "../classes/race-saves";
 import { buildSpellPools, classSpellLevels, spellLevels } from "../classes/spells";
 import { computeWarnings, contextKey } from "../classes/warnings";
+import { manaFromSlots } from "../homebrew/rules";
 import OseDataModelCharacterAC from "./data-model-classes/data-model-character-ac";
 import OseDataModelCharacterMove from "./data-model-classes/data-model-character-move";
 import OseDataModelCharacterScores from "./data-model-classes/data-model-character-scores";
@@ -125,6 +126,18 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
     );
 
     this.spells = new OseDataModelCharacterSpells(this.spells, this.#spellList);
+
+    // Homebrew: armor gives Damage Reduction, helmets give Critical Damage Reduction
+    const equippedArmor = getItemsOfActorOfType(this.parent, "armor", (a) => a.system.equipped);
+    this.dr = {
+      value: equippedArmor.reduce((sum, a) => sum + (a.system.dr || 0), 0),
+      crit: equippedArmor.reduce((sum, a) => sum + (a.system.critDr || 0), 0),
+      noSneak: equippedArmor.some((a) => a.system.noSneak),
+      noDodge: equippedArmor.some((a) => a.system.noDodge),
+    };
+
+    // Homebrew: mana replaces spell slots. Maximum = total of every slot's level.
+    this.mana.max = manaFromSlots(this.spells.slots);
 
     this.#prepareSpellPools();
     this.#prepareWarnings();
@@ -294,6 +307,10 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
         fraction: new NumberField({ initial: 0 }),
       }),
       thac0: new ObjectField(),
+      // Homebrew: current mana (the maximum is worked out from spell slots)
+      mana: new SchemaField({
+        value: new NumberField({ integer: true, min: 0, initial: 0 }),
+      }),
       damage: new SchemaField({
         mod: new SchemaField({
           melee: new NumberField({ integer: false, initial: 0 }),

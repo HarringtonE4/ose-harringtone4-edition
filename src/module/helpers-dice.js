@@ -3,6 +3,7 @@
  */
 import OSE from "./config";
 import { getRollMode, getRollModes } from "./helpers-message-mode";
+import { attackOutcome, grazeDamage } from "./homebrew/rules";
 
 const OseDice = {
   async sendRoll({
@@ -200,48 +201,21 @@ const OseDice = {
    * @returns {object} - DigestResult
    */
   digestAttackResult(data, roll) {
-    // @todo: Extract this to a DigestResult type/interface
-    const result = {
-      isSuccess: false,
-      isFailure: false,
+    // Homebrew: the d20 total (with bonuses) decides the result.
+    // 1-6 Miss, 7-12 Graze (half damage), 13-19 Hit, 20+ Critical (damage dice rolled twice).
+    // Armor doesn't change the chance to hit; it reduces damage when it's applied.
+    const outcome = attackOutcome(roll.total);
+    return {
+      outcome,
+      isSuccess: outcome !== "miss",
+      isFailure: outcome === "miss",
+      isGraze: outcome === "graze",
+      isCrit: outcome === "crit",
       target: "",
       total: roll.total,
+      victim: data.roll.target || null,
+      details: `<b>${game.i18n.localize(`OSE.homebrew.attack.${outcome}`)}</b> (${roll.total})`,
     };
-    result.target = data.roll.thac0;
-    const targetActorData = data.roll.target?.actor?.system || null;
-
-    const targetAc = data.roll.target ? targetActorData?.ac?.value : 9;
-    const targetAac = data.roll.target ? targetActorData?.aac?.value : 10;
-    result.victim = data.roll.target || null;
-
-    if (game.settings.get(game.system.id, "ascendingAC")) {
-      const attackBonus = 0; // Attack bonus is already included in the roll
-      if (this.attackIsSuccess(roll, targetAac, attackBonus) || result.victim == null) {
-        result.details = game.i18n.format("OSE.messages.AttackAscendingSuccess", {
-          result: roll.total,
-        });
-        result.isSuccess = true;
-      } else {
-        result.details = game.i18n.format("OSE.messages.AttackAscendingFailure", {
-          bonus: result.target,
-        });
-        result.isFailure = true;
-      }
-    } else if (this.attackIsSuccess(roll, result.target, targetAc) || result.victim == null) {
-      // Show result in chat card
-      const value = result.target - roll.total;
-      result.details = game.i18n.format("OSE.messages.AttackSuccess", {
-        result: value,
-        bonus: result.target,
-      });
-      result.isSuccess = true;
-    } else {
-      result.details = game.i18n.format("OSE.messages.AttackFailure", {
-        bonus: result.target,
-      });
-      result.isFailure = true;
-    }
-    return result;
   },
 
   /**
@@ -317,37 +291,46 @@ const OseDice = {
     }
 
     templateData.result = OseDice.digestAttackResult(data, roll);
+    const { result } = templateData;
 
-    return new Promise((resolve) => {
-      roll.render().then((r) => {
-        templateData.rollOSE = r;
-        dmgRoll.render().then((dr) => {
-          templateData.rollDamage = dr;
-          foundry.applications.handlebars.renderTemplate(template, templateData).then((content) => {
-            chatData.content = content;
-            // 2 Step Dice So Nice
-            if (game.dice3d) {
-              game.dice3d.showForRoll(roll, game.user, true, chatData.whisper, chatData.blind).then(() => {
-                if (templateData.result.isSuccess) {
-                  templateData.result.dmg = dmgRoll.total;
-                  game.dice3d.showForRoll(dmgRoll, game.user, true, chatData.whisper, chatData.blind).then(() => {
-                    ChatMessage.create(chatData);
-                    resolve(roll);
-                  });
-                } else {
-                  ChatMessage.create(chatData);
-                  resolve(roll);
-                }
-              });
-            } else {
-              chatData.sound = CONFIG.sounds.dice;
-              ChatMessage.create(chatData);
-              resolve(roll);
-            }
-          });
-        });
-      });
-    });
+    // Homebrew: a critical rolls the weapon's damage dice a second time
+    let critRoll = null;
+    if (result.isCrit) {
+      const critFormula = dmgRoll.dice.map((d) => `${d.number}d${d.faces}`).join(" + ");
+      if (critFormula) {
+        critRoll = new Roll(critFormula);
+        await critRoll.evaluate();
+      }
+    }
+
+    // Homebrew: a graze does half damage (rounded down, at least 1)
+    const rolled = dmgRoll.total + (critRoll?.total ?? 0);
+    const damageType = data.roll.damageType ?? "";
+    templateData.damage = {
+      rolled,
+      total: result.isGraze ? grazeDamage(dmgRoll.total) : rolled,
+      critExtra: critRoll?.total ?? 0,
+      type: damageType,
+      typeLabel: CONFIG.OSE.damage_types?.[damageType] ? game.i18n.localize(CONFIG.OSE.damage_types[damageType]) : "",
+    };
+
+    templateData.rollOSE = await roll.render();
+    templateData.rollDamage = await dmgRoll.render();
+    templateData.rollCritExtra = critRoll ? await critRoll.render() : "";
+    chatData.content = await foundry.applications.handlebars.renderTemplate(template, templateData);
+
+    // Dice So Nice: show the attack, then the damage dice if it landed
+    if (game.dice3d) {
+      await game.dice3d.showForRoll(roll, game.user, true, chatData.whisper, chatData.blind);
+      if (result.isSuccess) {
+        await game.dice3d.showForRoll(dmgRoll, game.user, true, chatData.whisper, chatData.blind);
+        if (critRoll) await game.dice3d.showForRoll(critRoll, game.user, true, chatData.whisper, chatData.blind);
+      }
+    } else {
+      chatData.sound = CONFIG.sounds.dice;
+    }
+    await ChatMessage.create(chatData);
+    return roll;
   },
 
   async RollSave({

@@ -1,0 +1,39 @@
+_id: kjKWREhbiGjlvhkT
+name: Short Sword
+type: weapon
+img: systems/ose-harringtone4/assets/default/weapon.png
+system:
+  damage: 1d6
+  damageType: slashingPiercing
+  description: '<p>Damage 1d6, Slashing or Piercing. Traits: Light.</p>'
+  tags:
+  - title: Light (trait rules coming later)
+    value: Light
+  equipped: false
+  save: ''
+  range:
+    short: 0
+    medium: 0
+    long: 0
+  bonus: 0
+  pattern: transparent
+  missile: false
+  melee: true
+  slow: false
+  counter:
+    value: 0
+    max: 0
+  cost: 0
+  containerId: ''
+  quantity:
+    value: null
+    max: null
+  weight: 0
+  itemslots: 1
+effects: []
+folder: null
+sort: 200000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!kjKWREhbiGjlvhkT'

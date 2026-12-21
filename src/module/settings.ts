@@ -38,7 +38,8 @@ const registerSettings = () => {
   game.settings.register(game.system.id, "ascendingAC", {
     name: game.i18n.localize("OSE.Setting.AscendingAC"),
     hint: game.i18n.localize("OSE.Setting.AscendingACHint"),
-    default: false,
+    // Homebrew: on by default, so sheets show the Attack Bonus instead of THAC0
+    default: true,
     scope: "world",
     type: Boolean,
     config: true,

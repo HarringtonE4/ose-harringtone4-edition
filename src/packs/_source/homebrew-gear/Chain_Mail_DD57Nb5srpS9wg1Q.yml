@@ -1,0 +1,31 @@
+_id: DD57Nb5srpS9wg1Q
+name: Chain Mail
+type: armor
+img: systems/ose-harringtone4/assets/default/armor.png
+system:
+  type: heavy
+  ac:
+    value: 5
+  aac:
+    value: 14
+  dr: 2
+  critDr: 0
+  noSneak: true
+  noDodge: false
+  description: <p>Damage Reduction 2.</p><p>Can't sneak while wearing it.</p>
+  tags: []
+  equipped: false
+  cost: 0
+  containerId: ''
+  quantity:
+    value: 0
+    max: 0
+  weight: 0
+  itemslots: 1
+effects: []
+folder: null
+sort: 1300000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!DD57Nb5srpS9wg1Q'
