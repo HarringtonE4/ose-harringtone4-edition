@@ -268,7 +268,7 @@ export default ({ describe, it, expect, after, beforeEach, assert }: QuenchMetho
       // eslint-disable-next-line no-underscore-dangle
       const tag = item._getSaveTag({ save: "death" });
       expect(tag).not.to.be.undefined;
-      expect(tag?.label).equal("Death Poison");
+      expect(tag?.label).equal("Death");
       expect(tag?.icon).equal("fa-skull");
     });
   });
@@ -493,7 +493,7 @@ export default ({ describe, it, expect, after, beforeEach, assert }: QuenchMetho
       await item.update({ system: { save: "death" } });
       const tagList = item.getAutoTagList();
       expect(tagList.length).equal(4);
-      expect(tagList[3].label).equal("Death Poison");
+      expect(tagList[3].label).equal("Death");
       expect(tagList[3].icon).equal("fa-skull");
       item.delete();
     });

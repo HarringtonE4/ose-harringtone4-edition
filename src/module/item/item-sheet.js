@@ -306,7 +306,11 @@ export default class OseItemSheet extends HandlebarsApplicationMixin(ItemSheetV2
         saveBonusRows: system.saveBonuses.map((entry, index) => ({
           ...entry,
           index,
-          saveOptions: SAVE_KEYS.map((k) => ({ value: k, label: saveLabel(k), selected: entry.saves.includes(k) })),
+          saveOptions: SAVE_KEYS.filter((k) => k !== "wand").map((k) => ({
+            value: k,
+            label: saveLabel(k),
+            selected: entry.saves.includes(k),
+          })),
           savesText: entry.saves.length ? list(entry.saves.map(saveLabel)) : game.i18n.localize("OSE.race.AllSaves"),
           bonusText: entry.bonus === null ? game.i18n.localize("OSE.race.SaveBonusByCon") : signed(entry.bonus),
         })),
@@ -321,7 +325,7 @@ export default class OseItemSheet extends HandlebarsApplicationMixin(ItemSheetV2
     const titleCount = system.levels.length;
     return {
       ...context,
-      saveKeys: SAVE_KEYS,
+      saveKeys: SAVE_KEYS.filter((k) => k !== "wand"),
       // Viewing shows only spell levels the class ever gets slots for.
       spellLevels: classSpellLevels(system).filter(
         (lvl) => this.editing || system.levels.some((row) => row.spellSlots?.[lvl] > 0),

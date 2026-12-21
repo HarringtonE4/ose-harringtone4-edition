@@ -86,7 +86,7 @@
           <div class="flexrow field-row">
             <div class="field-longer flexrow">
               {{#each e.system.saves as |s i|}}
-              <span title="{{lookup @root.config.saves_long i}}">{{lookup @root.config.saves_short i}} {{s.value}}</span>
+              {{#if (lookup @root.config.saves_short i)}}<span title="{{lookup @root.config.saves_long i}}">{{lookup @root.config.saves_short i}} {{s.value}}</span>{{/if}}
               {{/each}}
               {{#if (eq e.type 'character')}}<span><i class="fas fa-magic" title="{{localize 'OSE.saves.magic.long'}}"></i>{{mod e.system.scores.wis.mod}}</span>{{/if}}
             </div>

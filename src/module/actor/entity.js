@@ -700,12 +700,14 @@ export default class OseActor extends Actor {
     const label = game.i18n.localize(`OSE.scores.${score}.long`);
     const rollParts = ["1d20"];
     const bonus = Number(options.bonus) || 0;
+    if (bonus) rollParts.push(String(bonus));
 
+    // Stat checks only roll the die. There is no target number, so no
+    // success or failure is shown. The Dungeon Master sets the target out loud.
     const data = {
       actor: this,
       roll: {
-        type: "check",
-        target: actorData.scores[score].value + bonus,
+        type: "plain",
       },
 
       details: game.i18n.format("OSE.roll.details.attribute", {

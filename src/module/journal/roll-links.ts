@@ -204,7 +204,11 @@ const addEditorMenu = (menu: Menu, config: DropDowns) => {
       {
         action: "ose-saves",
         title: loc("OSE.category.saves"),
-        children: links("save", OSE.saves_long, (save) => game.i18n.format("OSE.roll.save", { save })),
+        children: links(
+          "save",
+          Object.fromEntries(Object.entries(OSE.saves_long).filter(([s]) => s !== "wand")),
+          (save) => game.i18n.format("OSE.roll.save", { save }),
+        ),
       },
       {
         action: "ose-checks",

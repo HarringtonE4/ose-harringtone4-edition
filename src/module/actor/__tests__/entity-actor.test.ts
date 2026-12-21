@@ -750,13 +750,13 @@ export default ({ describe, it, expect, after, afterEach, before, assert }: e2e.
       });
     });
 
-    it("applies an explicit bonus to the target without changing the score", async () => {
+    it("rolls without a target number, so no success or failure is shown", async () => {
       const actor = (await createMockActor("character")) as OseActor;
-      const target = actor.system.scores.wis.value;
+      const score = actor.system.scores.wis.value;
       await actor.rollCheck("wis", { fastForward: true, bonus: 1 });
       await waitUntil(() => game.messages?.size === 1);
-      expect(game.messages?.contents[0]?.content).contain(`(${target + 1} or lower)`);
-      expect(actor.system.scores.wis.value).equal(target);
+      expect(game.messages?.contents[0]?.content).not.contain("or lower");
+      expect(actor.system.scores.wis.value).equal(score);
       await actor.delete();
     });
   });
