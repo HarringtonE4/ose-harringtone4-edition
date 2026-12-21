@@ -1,0 +1,184 @@
+# Changes from Core OSE
+
+Everything in Eric's homebrew Old-School Essentials system (Foundry VTT 14) that works differently from the official game. Claude updates this list whenever a change is made. Things agreed but not built yet are in [THINGS-TO-FIX-LATER.md](THINGS-TO-FIX-LATER.md).
+
+- **System name in Foundry:** Old-School Essentials: HarringtonE4 Edition (ID `ose-harringtone4`)
+- **Based on:** official OSE system 3.7.0 (NecroticGnome/ose-foundry-core)
+- **Repository:** https://github.com/HarringtonE4/ose-harringtone4-edition
+- **Last updated:** December 21, 2026
+
+---
+
+## Removed from core
+
+- **Quick-Start adventure** (compendium, its images, and the character sheet tour that used it). Not used in this version; don't design around it.
+- **Welcome screen** that advertised Necrotic Gnome's paid modules, with its cover pictures and product list.
+- **Translations** into 11 other languages. English only.
+- **"Recommended modules"** (the official paid content modules, which only work with the official system).
+- **Files for the official project's own team:** contributor lists, changelog, bug-report forms, translation service settings, developer setup files, the documentation website, and the separate "types" package.
+
+## Hit points
+
+- Characters' **maximum HP = CON score + CON modifier** (a negative modifier lowers it; never below 1). Example: CON 16 (+2) = 18 HP.
+- Characters have **no Hit Dice**: the HD box is gone from the character sheet, and adding a class or levelling up never rolls HP.
+- Monsters still use Hit Dice as in core.
+
+## Saving throws
+
+| Core OSE | Homebrew | How it's rolled (characters) |
+|---|---|---|
+| Death / Poison | **Death** | 1d20, no modifiers. **10 or higher succeeds** (the DM may call a different number) |
+| Wands | **Removed** | — |
+| Paralysis / Petrify | **Fort** | 1d20 + STR + CON modifiers. No target shown; the DM says the number |
+| Breath Attacks | **Reflex** | 1d20 + DEX + WIS modifiers. No target shown; the DM says the number |
+| Spells / Rods / Staves | **Will** | 1d20 + INT + CHA modifiers. No target shown; the DM says the number |
+
+- The character sheet shows "10+" for Death and each save's bonus (e.g. +3) for Fort, Reflex and Will.
+- Class save tables no longer matter for characters.
+- The "vs Magic" (adds WIS) and "vs Poison" buttons are gone from characters' save window, and the "Bonus vs Magic" box is gone from the sheet.
+- Monsters keep core OSE saves: roll 1d20, equal or higher than their save number succeeds.
+- **Generate Saves (monsters):** the Hit Dice box in the window is filled in from the monster's sheet automatically (e.g. "3d8" becomes "3").
+
+## Ability score checks
+
+- Clicking a stat rolls 1d20 and shows only the number. No pass/fail is shown; the DM sets the target number out loud.
+- Core OSE: roll 1d20 equal or under the score.
+
+## Other rolls — unchanged for now
+
+- Exploration rolls (e.g. finding secret doors) and Morale still roll low, as in core.
+
+## Attacks
+
+- Attack roll = d20 + class attack bonus + STR modifier (melee) or DEX modifier (missile) + any weapon bonus.
+- **The target's DEF is subtracted** from the attack total (see Defense below). DEF only counts when the target token is targeted before rolling; otherwise the chat card says DEF wasn't used.
+- The target's Armor Class no longer matters. Armor reduces damage instead (see below).
+- Results by total (after DEF):
+
+| Total | Result | Damage |
+|---|---|---|
+| 1–6 | Miss | None |
+| 7–12 | Graze | Half damage, rounded down, at least 1 |
+| 13–19 | Hit | Normal damage |
+| 20+ | Critical | Damage dice rolled twice |
+
+- The "Ascending AC" setting is on by default, so sheets show Attack Bonus instead of THAC0.
+
+## Armor and helmets
+
+- Armor gives **Damage Reduction (DR)**, which is taken off each physical hit (Slashing, Piercing, Bludgeoning, or damage with no type).
+
+| Armor | DR | Restrictions |
+|---|---|---|
+| Leather | 1 | — |
+| Chain / Mail | 2 | Can't sneak |
+| Plate | 3 | Can't sneak or dodge |
+
+- Helmets give **Critical DR**, taken off only the extra dice of a critical hit.
+
+| Helmet | Critical DR |
+|---|---|
+| Leather | 1 |
+| Chain | 2 |
+| Plate | 3 |
+
+- Character sheet: the shield shows DR on top and Critical DR underneath, plus icons for "can't sneak" / "can't dodge".
+- Monsters: DR and Crit DR are typed into boxes on the monster sheet (replacing AC).
+- Damage is applied automatically minus DR when the GM clicks to apply damage; a pop-up says how much armor stopped.
+- Shields give no DR.
+
+## Defense (DEF)
+
+- **Characters:** DEF = DEX modifier (can be negative, making them easier to hit). Shown in a box next to the DR shield.
+- **Monsters:** DEF is typed into a box on the monster sheet (starts at 0).
+- DEF is subtracted from attack rolls made against them.
+
+## Damage types
+
+- Weapons and spells have a Damage Type: Slashing, Piercing, Bludgeoning, Slashing or Piercing, Magic, Holy, Necrotic.
+- Armor does **not** reduce Magic, Holy or Necrotic damage.
+
+## 0 HP and wound charts (charts not written yet)
+
+- When a character drops to 0 HP, a chat card asks for a **Save vs Death** (1d20, no modifiers, 10+).
+- If the save succeeds, the character rolls on a wound chart based on the damage type:
+
+| Damage type | Wound chart |
+|---|---|
+| Slashing | Slashing Wound Chart |
+| Piercing | Piercing Wound Chart |
+| Bludgeoning | Bludgeoning Wound Chart |
+| Magic | Corruption Wound Chart |
+| Holy | Madness Wound Chart |
+| Necrotic | Disease Wound Chart |
+
+- The card's buttons look for Foundry Roll Tables with exactly those names.
+- Monsters at 0 HP don't get the save.
+
+## Magic: mana instead of spell slots
+
+- Characters have **mana** instead of spell slots. Maximum mana = the levels of all their spell slots added together (e.g. two 1st-level slots and one 2nd-level slot = 4 mana).
+- Casters can cast **any spell they know**, paying mana equal to the spell's level. No daily preparing/memorizing.
+- **Cantrips (level 0 spells) are free.**
+- Monsters still use core OSE memorized spells.
+- Design goal: spellcasters rely more on magic items (scrolls, wands, staves).
+
+## Rest, food and healing
+
+- A **Rest** button on the character sheet asks whether the character ate before sleeping.
+- **Ate and slept:** heal **1 + CON modifier** HP and regain **1 + INT modifier** mana (each at least 1, never above maximum).
+- **No food:** no healing and no mana back.
+- Core OSE: 1d3 HP per full day of rest.
+
+## Equipment compendium
+
+"Homebrew Weapons & Armor" compendium. Cost and weight are 0 for now; traits are labels only.
+
+| Weapon | Damage | Type | Traits |
+|---|---|---|---|
+| Dagger | 1d4 | Piercing | Puncture, Light |
+| Short Sword | 1d6 | Slashing or Piercing | Light |
+| Spear | 1d6 | Piercing | Reach |
+| Mace | 1d8 | Bludgeoning | Crush (also Blunt) |
+| Axe | 1d8 | Slashing | Chop |
+| Bow | 1d6, two-handed | Piercing | — |
+| Long Sword | 1d6 (two hands: 1d8) | Slashing or Piercing | Versatile |
+| Great Sword | 1d10, two-handed | Slashing (assumed) | Cleave |
+| Crossbow | 1d10, two-handed | Piercing | Puncture, Reload, Penetrate |
+| Maul | 1d12, two-handed | Bludgeoning | Crush (also Blunt) |
+| Battle Axe | 1d12, two-handed | Slashing | Chop |
+
+Also includes Leather Armor, Chain Mail, Plate Mail, and Leather / Chain / Plate Helmets.
+
+## Choices Claude made that Eric may want to revisit
+
+- Damage can be reduced all the way to 0 by armor.
+- A Graze always does at least 1 damage.
+- Great Sword damage type set to Slashing.
+- Shields give no DR.
+- Rest healing and mana are at least 1 each, even with a negative modifier.
+- Maximum HP is at least 1, even with a very low CON.
+- Race save bonuses from core OSE no longer affect characters' saves (new racial bonuses are on the fix-later list).
+- The "vs Poison" save button was removed along with "vs Magic", since Death has no modifiers.
+
+---
+
+## For Claude: where things live in the code
+
+- Rule numbers (attack bands, graze, DR maths, mana, rest, max HP, save modifiers, Death target, monster HD count): `src/module/homebrew/rules.js` (tests in `src/module/homebrew/__tests__/rules.unit.test.ts`)
+- Character saves: `rollHomebrewSave` in `src/module/actor/entity.js` (tests in `src/module/actor/__tests__/roll-save-options.unit.test.ts`); sheet boxes in `character-attributes-tab.html`
+- Max HP, DEF, save bonuses for characters: `prepareDerivedData` in `src/module/actor/data-model-character.js`; monster DEF in `data-model-monster.js`
+- DEF in attacks: `digestAttackResult` in `src/module/helpers-dice.js`
+- No HP rolling: `levelUp` and `addClass` in `entity.js`; roll-HP checkbox removed from `templates/actors/dialogs/class-start.html`
+- Generate Saves prefill: `monster-sheet.js` (`generateSave`) and `templates/actors/dialogs/monster-saves.html`
+- Rest button: `src/module/homebrew/rest.js`; sheet action in `src/module/actor/character-sheet.js`
+- 0 HP card and wound chart buttons: `src/module/homebrew/zero-hp.js`; hooks registered in `src/ose.js`
+- Attack roll and chat card: `src/module/actor/entity.js` (`rollAttack`, `applyDamage`), `src/module/helpers-dice.js` (`digestAttackResult`, `sendAttackRoll`), `src/templates/chat/roll-attack.html`, `src/module/helpers-chat.ts`
+- DR and mana on actors: `src/module/actor/data-model-character.js`, `data-model-monster.js`; sheets in `src/templates/actors/partials/`
+- Mana spending: `src/module/item/entity.ts` (`spendSpell`)
+- Saves: `src/module/config.ts` (`saves_long` keeps a hidden `wand` entry so class tables line up), `src/lang/en.json`
+- Compendium source: `src/packs/_source/homebrew-gear/` (compile with `npm run packs:pack homebrew-gear`)
+- Release recipe: `.github/workflows/release.yml` (renames to `ose-harringtone4`; must not run sed on `dist/packs`). The updated version is only in Claude's copy; Eric uploads through the website, so dot-files (`.github`, `.gitignore`, `.gitattributes`) need pasting in by hand when the time comes.
+- Eric uploads through the GitHub website only (no GitHub Desktop). Deletions go through FILES-TO-DELETE.md.
+- All user-facing text: `src/lang/en.json`, keys starting `OSE.homebrew.`
+- These two lists live in the repository root and as docs in the "VTT Game" Claude project; keep both copies the same.

@@ -75,9 +75,9 @@
             <div class="health">
                 <input class="health-value health-top" name="system.hp.value" type="text" value="{{system.hp.value}}"
                     data-dtype="Number" placeholder="0" data-tooltip="OSE.Health" />
-                <input class="health-value health-bottom" name="system.hp.max" type="text" value="{{system.hp.max}}"
-                    data-dtype="Number" placeholder="0" data-tooltip="OSE.HealthMax" />
-                {{#if system.hp.fraction}}<span class="hp-fraction" data-tooltip="OSE.classes.HpFraction">+{{fraction system.hp.fraction}}</span>{{/if}}
+                {{!-- Homebrew: maximum HP is worked out from CON, so it can't be typed in --}}
+                <input class="health-value health-bottom" type="text" value="{{system.hp.max}}"
+                    disabled data-tooltip="OSE.homebrew.hp.maxHint" />
                 <div class="health-empty" style="height:{{counter false system.hp.value system.hp.max}}%"></div>
                 <div class="health-full" style="height:{{counter true system.hp.value system.hp.max}}%"></div>
             </div>
@@ -90,24 +90,14 @@
                     {{#if system.dr.noDodge}}<i class="fas fa-running" data-tooltip="OSE.homebrew.armor.noDodge"></i>{{/if}}
                 </div>{{/if}}
             </div>
+            {{!-- Homebrew: DEF (DEX modifier), subtracted from attacks against this character --}}
+            <div class="health armor-class ose-def" data-tooltip="OSE.homebrew.def.hint">
+                <div class="health-value health-top">{{mod system.def.value}}</div>
+                <div class="health-value health-bottom">{{localize "OSE.homebrew.def.short"}}</div>
+            </div>
         </div>
         <div class="flexrow">
             <ul class="attributes flexrow">
-                <li class="attribute hit-dice">
-                    <h4 class="attribute-name box-title" data-tooltip="OSE.HitDice" data-action="rollHitDice">
-                        <a>{{ localize "OSE.HitDiceShort" }}</a>
-                    </h4>
-                    {{#if hdParts}}
-                    <div class="attribute-value hd-parts">
-                        {{#each hdParts as |p|}}<span data-tooltip="{{p.name}}">{{p.hd}}</span>{{/each}}
-                    </div>
-                    {{else}}
-                    <div class="attribute-value">
-                        <input name="system.hp.hd" type="text" value="{{system.hp.hd}}" placeholder=""
-                            data-dtype="String" {{#if derivedFromClasses}}disabled data-tooltip="{{breakdown.hd}}"{{/if}} />
-                    </div>
-                    {{/if}}
-                </li>
                 {{!-- Homebrew: a night's rest --}}
                 <li class="attribute ose-rest">
                     <h4 class="attribute-name box-title" data-tooltip="OSE.homebrew.rest.hint">
@@ -212,44 +202,31 @@
     {{!-- Saving throws --}}
     <div class="attribute-group">
         <ul class="attributes">
+            {{!-- Homebrew: Death is a plain d20 needing 10+. Fort, Reflex and Will add two ability modifiers
+                  and the DM says what number is needed. --}}
             <li class="attribute saving-throw" data-save="death">
                 <h4 class="attribute-name box-title">
                     <a data-action="rollSave">{{ localize "OSE.saves.death.long" }}</a>
                 </h4>
-                <div class="attribute-value">
-                    <input name="system.saves.death.value" type="text" value="{{system.saves.death.value}}" placeholder="0"
-                        data-dtype="Number" {{#if derivedFromClasses}}disabled data-tooltip="{{breakdown.saves.death}}"{{/if}} />
+                <div class="attribute-value flat" data-tooltip="OSE.homebrew.saves.deathHint">10+</div>
             </li>
             <li class="attribute saving-throw" data-save="paralysis">
                 <h4 class="attribute-name box-title">
                     <a data-action="rollSave">{{ localize "OSE.saves.paralysis.long" }}</a>
                 </h4>
-                <div class="attribute-value">
-                    <input name="system.saves.paralysis.value" type="text" value="{{system.saves.paralysis.value}}"
-                        placeholder="0" data-dtype="Number" {{#if derivedFromClasses}}disabled data-tooltip="{{breakdown.saves.paralysis}}"{{/if}} />
+                <div class="attribute-value flat" data-tooltip="OSE.homebrew.saves.fortHint">{{mod system.saveMods.paralysis}}</div>
             </li>
             <li class="attribute saving-throw" data-save="breath">
                 <h4 class="attribute-name box-title">
                     <a data-action="rollSave">{{ localize "OSE.saves.breath.long" }}</a>
                 </h4>
-                <div class="attribute-value">
-                    <input name="system.saves.breath.value" type="text" value="{{system.saves.breath.value}}"
-                        placeholder="0" data-dtype="Number" {{#if derivedFromClasses}}disabled data-tooltip="{{breakdown.saves.breath}}"{{/if}} />
+                <div class="attribute-value flat" data-tooltip="OSE.homebrew.saves.reflexHint">{{mod system.saveMods.breath}}</div>
             </li>
             <li class="attribute saving-throw" data-save="spell">
                 <h4 class="attribute-name box-title">
                     <a data-action="rollSave">{{ localize "OSE.saves.spell.long" }}</a>
                 </h4>
-                <div class="attribute-value">
-                    <input name="system.saves.spell.value" type="text" value="{{system.saves.spell.value}}"
-                        placeholder="0" {{#if derivedFromClasses}}disabled data-tooltip="{{breakdown.saves.spell}}"{{/if}} />
-            </li>
-            <li class="attribute saving-throw">
-                <h4 class="attribute-name box-title" data-tooltip="OSE.saves.magic.long">
-                    {{ localize "OSE.saves.magic.long"}}</h4>
-                <div class="attribute-value flat" data-tooltip="{{localize 'OSE.scores.wis.long'}}({{system.scores.wis.mod}})+{{system.details.magic.bonus}}">
-                    {{add system.scores.wis.mod system.details.magic.bonus}}
-                </div>
+                <div class="attribute-value flat" data-tooltip="OSE.homebrew.saves.willHint">{{mod system.saveMods.spell}}</div>
             </li>
         </ul>
     </div>

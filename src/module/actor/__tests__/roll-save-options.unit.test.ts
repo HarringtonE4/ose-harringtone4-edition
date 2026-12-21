@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-type SaveResult = { target: number; total: number; isSuccess: boolean };
+type SaveResult = { target: number; total: number; isSuccess: boolean; isFailure: boolean };
 
 const globals = globalThis as unknown as Record<string, unknown>;
 
@@ -103,129 +103,98 @@ gameGlobal.i18n = {
 
 const { default: OseActor } = await import("../entity");
 
-const baseSave = 12;
-const baseTitle = "Save OSE.saves.death.long";
+// Homebrew saves: Death is a plain d20 needing 10+, Fort/Reflex/Will add two modifiers and have no target.
 const makeActor = () => ({
   type: "character",
   system: {
-    saves: { death: { value: baseSave } },
-    scores: { wis: { mod: 2 } },
+    saves: { death: { value: 12 }, paralysis: { value: 14 } },
+    scores: {
+      str: { mod: 1 },
+      con: { mod: 2 },
+      dex: { mod: -1 },
+      wis: { mod: 0 },
+      int: { mod: 3 },
+      cha: { mod: -2 },
+    },
     details: { magic: { bonus: 1 } },
   },
 });
 
-const rollSave = async (actor: object, options: Record<string, unknown>) =>
-  OseActor.prototype.rollSave.call(actor, "death", { fastForward: true, ...options });
+const rollSave = async (actor: object, save: string, options: Record<string, unknown> = {}) =>
+  OseActor.prototype.rollSave.call(actor, save, { fastForward: true, ...options });
 
 const result = () => captures.at(-1)?.result as SaveResult;
-const title = () => captures.at(-1)?.title as string;
 
-describe("rollSave programmatic options", () => {
-  beforeEach(() => {
-    captures.length = 0;
-    forcedDie = 10;
-  });
-
-  it("lowers the target by a positive bonus and keeps the stored save unchanged", async () => {
-    const actor = makeActor();
-    await rollSave(actor, { bonus: 2 });
-    expect(result().target).toBe(baseSave - 2);
-    expect(result().total).toBe(10);
-    expect(result().isSuccess).toBe(true);
-    expect(actor.system.saves.death.value).toBe(baseSave);
-  });
-
-  it("adds the magic modifier to the roll and title", async () => {
-    const actor = makeActor();
-    await rollSave(actor, { magic: true });
-    expect(result().total).toBe(10 + 2 + 1);
-    expect(title()).toBe(`${baseTitle} vs Magic (3)`);
-    expect(actor.system.saves.death.value).toBe(baseSave);
-  });
-
-  it("adds the poison modifier to the roll and title", async () => {
-    const actor = makeActor();
-    await rollSave(actor, { poison: true });
-    expect(result().total).toBe(10 + 1);
-    expect(title()).toBe(`${baseTitle} vs Poison (1)`);
-    expect(actor.system.saves.death.value).toBe(baseSave);
-  });
-
-  it("adds both modifiers in the same order as the dialog", async () => {
-    const actor = makeActor();
-    await rollSave(actor, { magic: true, poison: true });
-    expect(result().total).toBe(10 + 3 + 1);
-    expect(title()).toBe(`${baseTitle} vs Magic (3) vs Poison (1)`);
-    expect(actor.system.saves.death.value).toBe(baseSave);
-  });
-
-  it("keeps the plain roll when no options are supplied", async () => {
-    const actor = makeActor();
-    await rollSave(actor, {});
-    expect(result().target).toBe(baseSave);
-    expect(result().total).toBe(10);
-    expect(result().isSuccess).toBe(false);
-    expect(title()).toBe(baseTitle);
-    expect(actor.system.saves.death.value).toBe(baseSave);
-  });
-});
-
-describe("rollSave dialog selection with magic and poison", () => {
-  const currentDialog = () => {
-    const dialog = FakeDialog.open.at(-1);
-    if (!dialog) throw new Error("rollSave did not open a dialog");
-    return dialog;
-  };
-
-  // Waits for the async template render that precedes the dialog construction.
-  const rollSaveThroughDialog = async (actor: object, options: Record<string, unknown>, action = "ok") => {
-    const known = FakeDialog.open.length;
-    const pending = OseActor.prototype.rollSave.call(actor, "death", options);
-    for (let tick = 0; tick < 20 && FakeDialog.open.length === known; tick++) {
-      await Promise.resolve();
-    }
-    await currentDialog().press(action);
-    return pending;
-  };
-
+describe("homebrew Death save", () => {
   beforeEach(() => {
     captures.length = 0;
     formulas.length = 0;
-    FakeDialog.open.length = 0;
+  });
+
+  it("is a plain d20 that succeeds on 10, ignoring the class save number", async () => {
+    forcedDie = 10;
+    await rollSave(makeActor(), "death");
+    expect(formulas.at(-1)).toBe("1d20");
+    expect(result().target).toBe(10);
+    expect(result().isSuccess).toBe(true);
+  });
+
+  it("fails on 9", async () => {
+    forcedDie = 9;
+    await rollSave(makeActor(), "death");
+    expect(result().isSuccess).toBe(false);
+  });
+
+  it("adds no ability modifiers, even when asked for magic or poison", async () => {
+    forcedDie = 9;
+    await rollSave(makeActor(), "death", { magic: true, poison: true });
+    expect(formulas.at(-1)).toBe("1d20");
+    expect(result().isSuccess).toBe(false);
+  });
+});
+
+describe("homebrew Fort, Reflex and Will saves", () => {
+  beforeEach(() => {
+    captures.length = 0;
+    formulas.length = 0;
     forcedDie = 10;
   });
 
-  it("still offers the magic and poison buttons when neither is in the roll value", async () => {
-    const actor = makeActor();
-    await rollSaveThroughDialog(actor, {});
-    expect(currentDialog().actions()).toEqual(["ok", "magic", "Poison", "cancel"]);
-    expect(formulas.at(-1)).toBe("1d20");
-  });
-
-  it("opens the plain roll dialog when magic is already applied, so the modifier is not doubled", async () => {
-    const actor = makeActor();
-    await rollSaveThroughDialog(actor, { magic: true });
-    expect(currentDialog().actions()).toEqual(["ok", "cancel"]);
+  it("Fort adds STR + CON and shows no pass or fail", async () => {
+    await rollSave(makeActor(), "paralysis");
     expect(formulas.at(-1)).toBe("1d20+3");
-    expect(result().total).toBe(10 + 3);
-    expect(title()).toBe(`${baseTitle} vs Magic (3)`);
+    expect(result().total).toBe(13);
+    expect(result().isSuccess).toBe(false);
+    expect(result().isFailure).toBe(false);
   });
 
-  it("opens the plain roll dialog when poison is already applied, so the modifier is not doubled", async () => {
-    const actor = makeActor();
-    await rollSaveThroughDialog(actor, { poison: true });
-    expect(currentDialog().actions()).toEqual(["ok", "cancel"]);
+  it("Reflex adds DEX + WIS", async () => {
+    await rollSave(makeActor(), "breath");
+    expect(formulas.at(-1)).toBe("1d20+-1");
+    expect(result().total).toBe(9);
+  });
+
+  it("Will adds INT + CHA", async () => {
+    await rollSave(makeActor(), "spell");
     expect(formulas.at(-1)).toBe("1d20+1");
-    expect(result().total).toBe(10 + 1);
-    expect(title()).toBe(`${baseTitle} vs Poison (1)`);
+    expect(result().total).toBe(11);
   });
 
-  it("opens the plain roll dialog when both modifiers are already applied", async () => {
-    const actor = makeActor();
-    await rollSaveThroughDialog(actor, { magic: true, poison: true });
-    expect(currentDialog().actions()).toEqual(["ok", "cancel"]);
-    expect(formulas.at(-1)).toBe("1d20+3+1");
-    expect(result().total).toBe(10 + 3 + 1);
-    expect(title()).toBe(`${baseTitle} vs Magic (3) vs Poison (1)`);
+  it("adds a situational bonus to the roll", async () => {
+    await rollSave(makeActor(), "spell", { bonus: 2 });
+    expect(formulas.at(-1)).toBe("1d20+1+2");
+  });
+});
+
+describe("homebrew save window", () => {
+  it("offers only Roll and Cancel (no vs Magic or vs Poison buttons)", async () => {
+    FakeDialog.open.length = 0;
+    const pending = OseActor.prototype.rollSave.call(makeActor(), "paralysis", {});
+    for (let tick = 0; tick < 20 && FakeDialog.open.length === 0; tick++) await Promise.resolve();
+    const dialog = FakeDialog.open.at(-1);
+    if (!dialog) throw new Error("rollSave did not open a dialog");
+    expect(dialog.actions()).toEqual(["ok", "cancel"]);
+    await dialog.press("ok");
+    await pending;
   });
 });

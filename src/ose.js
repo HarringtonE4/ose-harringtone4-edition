@@ -26,15 +26,13 @@ import { ITEM_DATA_MODELS } from "./module/item/data-models";
 import OseItem from "./module/item/entity";
 import OseItemSheet from "./module/item/item-sheet";
 import { registerRollLinks } from "./module/journal/roll-links";
-import { registerSheetTour } from "./module/journal/sheet-tour";
-import { migrateQuickStartPregens, promptClassMigration, repairSpellSlotAdjustments } from "./module/migration";
+import { promptClassMigration, repairSpellSlotAdjustments } from "./module/migration";
 import { convertSingleActor } from "./module/migration/convert-actor";
 import OsePartySheet from "./module/party/party-sheet";
 import templates from "./module/preloadTemplates";
 import * as renderList from "./module/renderList";
 import { initializeTokenRing, promptTokenRingSelection } from "./module/rings";
 import registerSettings from "./module/settings";
-import OseWelcomeScreen from "./module/welcome/welcome-screen";
 
 import "./e2e";
 import { augmentEffectConfig } from "./module/effects/effect-config";
@@ -47,7 +45,7 @@ import { migrateTweaks } from "./module/effects/tweak-effects";
 Hooks.once("init", async () => {
   CONFIG.OSE = OSE;
   registerRollLinks();
-  registerSheetTour();
+  // Homebrew: the Quick-Start adventure was removed, so its character sheet tour isn't registered
   // Give modules a chance to add encumbrance schemes
   // They can do so by adding their encumbrance schemes
   // to CONFIG.OSE.encumbranceOptions
@@ -152,13 +150,12 @@ Hooks.once("ready", async () => {
     return true;
   });
 
-  if (!(await OseWelcomeScreen.presentOnce())) await promptTokenRingSelection();
+  // Homebrew: no welcome screen (it advertised the official paid modules)
+  await promptTokenRingSelection();
   await migrateTweaks();
   await repairSpellSlotAdjustments();
   await promptClassMigration();
 });
-
-Hooks.on("importAdventure", migrateQuickStartPregens);
 
 // Party sheet control
 Hooks.on("activateActorDirectory", party.addControl);
@@ -172,11 +169,6 @@ Hooks.on("renderSettings", async (_app, html) => {
   const template = `${OSE.systemPath()}/templates/chat/license.html`;
   const rendered = await foundry.applications.handlebars.renderTemplate(template);
   gamesystem.insertAdjacentHTML("afterend", rendered);
-  const welcome = document.createElement("button");
-  welcome.type = "button";
-  welcome.innerHTML = `<i class="fa-solid fa-dungeon"></i> ${game.i18n.localize("OSE.welcome.Button")}`;
-  welcome.addEventListener("click", () => new OseWelcomeScreen().render({ force: true }));
-  html.querySelector("section.ose.game-license")?.append(welcome);
 });
 
 Hooks.on("renderChatLog", (_app, html) => OseItem.chatListeners(html));

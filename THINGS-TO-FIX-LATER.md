@@ -1,0 +1,39 @@
+# Things to Fix Later
+
+Ideas and fixes Eric has decided to save for later. Claude adds to this list as they come up and moves an item to [CHANGES-FROM-CORE-OSE.md](CHANGES-FROM-CORE-OSE.md) once it's built.
+
+**Last updated:** December 21, 2026
+
+---
+
+## Game rules
+
+- **Racial bonuses.** Races should be able to change different parts of a character. Examples: dwarves give a bonus to Fort saves, elves a bonus to DEX. (Right now, core OSE's race save bonuses do nothing for characters.)
+- **Actions per turn.**
+  - 2 offensive actions: Move (up to encounter speed), Attack, Charge (move at least 10 feet in a straight line, then attack), Reload, Brace (set a weapon against a charge), Cast Spell, Search (find and grab an item in the world or backpack), Raise Shield (deflect extra attacks), Interact (grab an item from the backpack, drink a potion, open or close a door, etc.).
+  - 1 defensive action (more with levels): Raise Shield (also deflects ranged), Dodge (must move 5 feet), Parry (no movement).
+  - The rules for each still need writing.
+- **Weapon traits.** Decide what Puncture, Light, Reach, Crush, Chop, Versatile, Cleave, Reload and Penetrate do. They're labels only for now.
+- **Wound charts.** Eric has the contents for the six charts (Slashing, Piercing, Bludgeoning, Corruption, Madness, Disease). They'll become Foundry Roll Tables.
+- **Cantrip spells** (free to cast):
+  - Arcane: Read/Write Arcane Magic, Read Languages, Light, Detect Magic
+  - Divine: Read/Write Divine Magic, Turn Undead, Remove Fear, Detect Evil
+  - Primal: Read/Write Primal Magic, Animal Friendship, Talk to Animals, Fog Cloud
+  - Occult: Read/Write Occult Magic, Hypnotism, Illusion, Detect Illusion
+- **Maximum mana** might change from "total spell slot levels" to "level + INT modifier".
+- **Exploration and Morale rolls** might switch to roll high like everything else.
+
+## Equipment
+
+- Fill in **cost and weight** for the homebrew weapons and armor (all 0 right now).
+- **Long Sword (Versatile):** an easy way to switch between 1d6 one-handed and 1d8 two-handed.
+
+## Tidying up
+
+- The armor sheet still shows the old AC boxes, and the party sheet still lists AC. Neither does anything now.
+- Old OSE settings that no longer matter for characters (e.g. Advanced Hit Dice, re-rolling low hit dice) could be hidden.
+
+## Setup
+
+- Work through **FILES-TO-DELETE.md** (the one-time clean-up of files from the official project).
+- Create a **release** on GitHub, so Foundry can install and update the system from a link instead of copying folders. First, the release recipe (`.github/workflows/release.yml`) needs updating with the new system name; Claude has the new version ready.

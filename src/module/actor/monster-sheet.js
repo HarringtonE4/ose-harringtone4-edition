@@ -4,6 +4,7 @@
 
 import { monsterCasterLevel } from "../classes/spells";
 import OSE from "../config";
+import { monsterHitDiceCount } from "../homebrew/rules";
 import OseActorSheet from "./actor-sheet";
 import { addTreasureTable, removeTreasureTable, treasureSummary } from "./treasure-links";
 
@@ -109,7 +110,8 @@ export default class OseActorSheetMonster extends OseActorSheet {
   async generateSave() {
     const choices = CONFIG.OSE.monster_saves;
 
-    const templateData = { choices };
+    // Homebrew: start with the number of hit dice from the monster's sheet (e.g. "3d8" becomes "3")
+    const templateData = { choices, hd: monsterHitDiceCount(this.actor.system.hp?.hd) };
     const dlg = await foundry.applications.handlebars.renderTemplate(
       `${OSE.systemPath()}/templates/actors/dialogs/monster-saves.html`,
       templateData,

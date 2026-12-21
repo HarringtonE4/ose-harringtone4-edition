@@ -93,6 +93,10 @@ export default class OseDataModelMonster extends foundry.abstract.TypeDataModel 
         value: new NumberField({ integer: true, min: 0, initial: 0 }),
         crit: new NumberField({ integer: true, min: 0, initial: 0 }),
       }),
+      // Homebrew: DEF is subtracted from attacks against this monster
+      def: new SchemaField({
+        value: new NumberField({ integer: true, initial: 0 }),
+      }),
       damage: new SchemaField({
         mod: new SchemaField({
           melee: new NumberField({ integer: false, initial: 0 }),

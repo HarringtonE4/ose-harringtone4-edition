@@ -204,7 +204,14 @@ const OseDice = {
     // Homebrew: the d20 total (with bonuses) decides the result.
     // 1-6 Miss, 7-12 Graze (half damage), 13-19 Hit, 20+ Critical (damage dice rolled twice).
     // Armor doesn't change the chance to hit; it reduces damage when it's applied.
-    const outcome = attackOutcome(roll.total);
+    // The target's DEF (a character's DEX modifier) is subtracted from the attack total.
+    const victim = data.roll.target || null;
+    const def = Number(victim?.actor?.system?.def?.value) || 0;
+    const total = roll.total - def;
+    const outcome = attackOutcome(total);
+    let maths = `${total}`;
+    if (def) maths = `${roll.total} ${def > 0 ? "−" : "+"} ${Math.abs(def)} DEF = ${total}`;
+    if (!victim) maths += `, ${game.i18n.localize("OSE.homebrew.attack.noTarget")}`;
     return {
       outcome,
       isSuccess: outcome !== "miss",
@@ -212,9 +219,9 @@ const OseDice = {
       isGraze: outcome === "graze",
       isCrit: outcome === "crit",
       target: "",
-      total: roll.total,
-      victim: data.roll.target || null,
-      details: `<b>${game.i18n.localize(`OSE.homebrew.attack.${outcome}`)}</b> (${roll.total})`,
+      total,
+      victim,
+      details: `<b>${game.i18n.localize(`OSE.homebrew.attack.${outcome}`)}</b> (${maths})`,
     };
   },
 

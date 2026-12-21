@@ -128,6 +128,11 @@
           font-size: var(--font-size-18);
         }
       }
+      // Homebrew: DEF box next to the DR shield
+      &.ose-def .health-bottom {
+        font-size: var(--font-size-12);
+        letter-spacing: 1px;
+      }
       height: 70px;
       position: relative;
       .health-value {

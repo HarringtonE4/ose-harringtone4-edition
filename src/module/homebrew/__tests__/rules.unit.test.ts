@@ -2,10 +2,15 @@ import { describe, expect, it } from "vitest";
 import {
   armorReduces,
   attackOutcome,
+  characterMaxHp,
+  DEATH_SAVE_TARGET,
   grazeDamage,
   manaFromSlots,
+  monsterHitDiceCount,
   reduceDamage,
   restHealing,
+  restMana,
+  saveModifier,
   spellManaCost,
   woundChartsFor,
 } from "../rules";
@@ -94,7 +99,56 @@ describe("spellManaCost", () => {
 });
 
 describe("restHealing", () => {
-  it("heals the CON modifier, at least 1", () => {
-    expect([-2, 0, 1, 3].map(restHealing)).toEqual([1, 1, 1, 3]);
+  it("heals 1 + the CON modifier, at least 1", () => {
+    expect([-2, -1, 0, 1, 3].map(restHealing)).toEqual([1, 1, 1, 2, 4]);
+  });
+});
+
+describe("restMana", () => {
+  it("gives back 1 + the INT modifier, at least 1", () => {
+    expect([-2, 0, 2].map(restMana)).toEqual([1, 1, 3]);
+  });
+});
+
+describe("characterMaxHp", () => {
+  it("is CON score plus CON modifier, at least 1", () => {
+    expect(characterMaxHp({ value: 16, mod: 2 })).toBe(18);
+    expect(characterMaxHp({ value: 5, mod: -2 })).toBe(3);
+    expect(characterMaxHp({ value: 10, mod: 0 })).toBe(10);
+    expect(characterMaxHp({ value: 0, mod: -3 })).toBe(1);
+  });
+});
+
+describe("saves", () => {
+  const scores = {
+    str: { mod: 1 },
+    con: { mod: 2 },
+    dex: { mod: -1 },
+    wis: { mod: 0 },
+    int: { mod: 3 },
+    cha: { mod: -2 },
+  };
+  it("adds STR+CON to Fort, DEX+WIS to Reflex, INT+CHA to Will, nothing to Death", () => {
+    expect(saveModifier(scores, "paralysis")).toBe(3);
+    expect(saveModifier(scores, "breath")).toBe(-1);
+    expect(saveModifier(scores, "spell")).toBe(1);
+    expect(saveModifier(scores, "death")).toBe(0);
+  });
+  it("needs 10 or higher on Death", () => {
+    expect(DEATH_SAVE_TARGET).toBe(10);
+  });
+});
+
+describe("monsterHitDiceCount", () => {
+  it("turns the HD field into a number of hit dice", () => {
+    expect(["3d8", "3d8+1", "1d8 - 1", "4+1", "2", "", undefined].map((h) => monsterHitDiceCount(h as never))).toEqual([
+      "3",
+      "3+1",
+      "1-1",
+      "4+1",
+      "2",
+      "",
+      "",
+    ]);
   });
 });

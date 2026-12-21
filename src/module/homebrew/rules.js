@@ -120,9 +120,70 @@ export const manaFromSlots = (slots) =>
 export const spellManaCost = (level) => Math.max(0, Number(level) || 0);
 
 /**
- * A night's rest after eating heals the CON modifier, but always at least 1.
+ * A night's rest after eating heals 1 + the CON modifier, but always at least 1.
+ * Example: CON modifier +2 heals 3 HP. CON modifier -1 still heals 1.
  *
  * @param {number} conMod - The character's CON modifier
  * @returns {number}
  */
-export const restHealing = (conMod) => Math.max(1, Number(conMod) || 0);
+export const restHealing = (conMod) => Math.max(1, 1 + (Number(conMod) || 0));
+
+/**
+ * A night's rest after eating gives back 1 + the INT modifier in mana, but always at least 1.
+ * (Mana never goes above the character's maximum.)
+ *
+ * @param {number} intMod - The character's INT modifier
+ * @returns {number}
+ */
+export const restMana = (intMod) => Math.max(1, 1 + (Number(intMod) || 0));
+
+/**
+ * A character's maximum HP is their CON score plus their CON modifier
+ * (a negative modifier lowers it). Hit dice aren't used for characters.
+ * Example: CON 16 (+2) = 18 HP. CON 5 (-2) = 3 HP. Never below 1.
+ *
+ * @param {{ value?: number, mod?: number }} con - The character's CON score
+ * @returns {number}
+ */
+export const characterMaxHp = (con) => Math.max(1, (Number(con?.value) || 0) + (Number(con?.mod) || 0));
+
+/**
+ * Save vs Death: a plain d20 with no modifiers. This number or higher succeeds.
+ * (The DM can call out a different number at the table.)
+ */
+export const DEATH_SAVE_TARGET = 10;
+
+/**
+ * Which two ability modifiers are added to each save.
+ * The keys are the system's internal save names: paralysis = Fort, breath = Reflex, spell = Will.
+ * Fort, Reflex and Will have no target number; the DM says what's needed.
+ */
+export const SAVE_MODIFIERS = {
+  paralysis: ["str", "con"],
+  breath: ["dex", "wis"],
+  spell: ["int", "cha"],
+};
+
+/**
+ * The bonus a character adds to a save (0 for Death).
+ *
+ * @param {Record<string, { mod?: number }>} scores - The character's ability scores
+ * @param {string} save - "death", "paralysis", "breath" or "spell"
+ * @returns {number}
+ */
+export const saveModifier = (scores, save) =>
+  (SAVE_MODIFIERS[save] ?? []).reduce((sum, key) => sum + (Number(scores?.[key]?.mod) || 0), 0);
+
+/**
+ * Turns a monster's Hit Dice field into the number the "Generate Saves" window wants.
+ * Examples: "3d8" becomes "3", "3d8+1" becomes "3+1", "4+1" and "2" stay as they are.
+ *
+ * @param {string} hd - The monster's Hit Dice field
+ * @returns {string}
+ */
+export const monsterHitDiceCount = (hd) => {
+  const text = String(hd ?? "").replace(/\s+/g, "");
+  const dice = /^(\d+)d\d+([+-]\d+)?/i.exec(text);
+  if (dice) return `${dice[1]}${dice[2] ?? ""}`;
+  return text;
+};

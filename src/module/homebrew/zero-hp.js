@@ -9,7 +9,7 @@
  * The wound charts are ordinary Foundry Roll Tables. Name them exactly like
  * "Slashing Wound Chart" and the buttons on the card will find them.
  */
-import { DAMAGE_TYPES, woundChartName, woundChartsFor } from "./rules";
+import { DAMAGE_TYPES, DEATH_SAVE_TARGET, woundChartName, woundChartsFor } from "./rules";
 
 /**
  * Before an update: remember the HP so we can tell when it crosses 0.
@@ -60,7 +60,7 @@ export async function postDeathSaveCard(actor, damageType = "") {
         </div>
         <div class="card-content">
           ${typeLabel ? `<p>${i18n.format("OSE.homebrew.death.cause", { type: typeLabel })}</p>` : ""}
-          <p>${i18n.format("OSE.homebrew.death.save", { target: String(actor.system.saves.death.value ?? "?") })}</p>
+          <p>${i18n.format("OSE.homebrew.death.save", { target: String(DEATH_SAVE_TARGET) })}</p>
           <p>${i18n.format("OSE.homebrew.death.ifSuccess", { charts: chartList })}</p>
         </div>
         <div class="card-buttons ose-homebrew-buttons">

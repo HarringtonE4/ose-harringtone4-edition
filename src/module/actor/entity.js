@@ -5,7 +5,6 @@ import { advancedHitDiceOn, applyAdvancedHd, rerollLowHd, rerollLowHdOn } from "
 import { mergeLanguages } from "../classes/languages";
 import {
   applyXpBonus,
-  divideHp,
   formatHp,
   hdFlatBonus,
   rollableHd,
@@ -19,7 +18,7 @@ import { tableRowValues } from "../classes/tables";
 import OSE from "../config";
 import skipRollDialogCheck from "../helpers-behaviour";
 import OseDice from "../helpers-dice";
-import { reduceDamage } from "../homebrew/rules";
+import { DEATH_SAVE_TARGET, reduceDamage, SAVE_MODIFIERS, saveModifier } from "../homebrew/rules";
 import OseItem from "../item/entity";
 
 /**
@@ -29,6 +28,54 @@ import OseItem from "../item/entity";
  * @returns {[]} - an array
  */
 const removeFalsyElements = (arr) => arr.filter((b) => b);
+
+/**
+ * Homebrew saves for characters.
+ * Death: a plain d20, 10 or higher succeeds.
+ * Fort (STR+CON), Reflex (DEX+WIS), Will (INT+CHA): the modifiers are added to the roll and
+ * only the total is shown; the DM says what number is needed.
+ *
+ * @param {Actor} actor - The character making the save
+ * @param {string} save - "death", "paralysis" (Fort), "breath" (Reflex) or "spell" (Will)
+ * @param {object} options - Roll options (event, bonus, fastForward, chatMessage)
+ */
+function rollHomebrewSave(actor, save, options = {}) {
+  const i18n = game.i18n;
+  const label = i18n.localize(`OSE.saves.${save}.long`);
+  const bonus = Number(options.bonus) || 0;
+  const rollParts = ["1d20"];
+  let data;
+
+  if (save === "death") {
+    data = {
+      actor,
+      roll: { type: "above", target: DEATH_SAVE_TARGET - bonus },
+      details: i18n.format("OSE.homebrew.saves.deathDetails", { target: String(DEATH_SAVE_TARGET) }),
+    };
+  } else {
+    const mod = saveModifier(actor.system.scores, save);
+    if (mod) rollParts.push(mod);
+    if (bonus) rollParts.push(bonus);
+    const stats = (SAVE_MODIFIERS[save] ?? []).map((k) => i18n.localize(`OSE.scores.${k}.short`)).join(" + ");
+    data = {
+      actor,
+      roll: { type: "plain" },
+      details: i18n.format("OSE.homebrew.saves.modDetails", { stats }),
+    };
+  }
+
+  const title = i18n.format("OSE.roll.save", { save: label });
+  return OseDice.Roll({
+    event: options.event,
+    parts: rollParts,
+    data,
+    skipDialog: options.fastForward || skipRollDialogCheck(options.event),
+    speaker: ChatMessage.getSpeaker({ actor }),
+    flavor: title,
+    title,
+    chatMessage: options.chatMessage,
+  });
+}
 
 export default class OseActor extends Actor {
   static migrateData(source) {
@@ -160,21 +207,9 @@ export default class OseActor extends Actor {
     const { system } = classItem;
     if (!system.nextRow) return;
     const before = this.classStats();
-    const { gain, formula, fixed, roll } = await this.#rollLevelHp(classItem, system.level + 1);
-    const count = this.system.classes.length || 1;
-    const { whole, fraction } = divideHp(gain, count, this.system.hp.fraction ?? 0);
+    // Homebrew: characters' HP comes from CON, so levelling up doesn't roll hit points
     await classItem.update({ "system.level": system.level + 1 });
-    await this.update({
-      "system.hp.max": (this.system.hp.max || 0) + whole,
-      "system.hp.value": (this.system.hp.value || 0) + whole,
-      "system.hp.fraction": fraction,
-    });
-    await this.postClassChanges(
-      classItem,
-      before,
-      { rolls: [formula], gain, count, fixed, dice: roll ? [roll] : [] },
-      { levelUp: true },
-    );
+    await this.postClassChanges(classItem, before, null, { levelUp: true });
     await this.offerAbilities(classItem, classItem.system.level);
   }
 
@@ -236,7 +271,7 @@ export default class OseActor extends Actor {
    * @throws {Error} If the actor is not a character
    * @returns {Promise<Item|undefined>} The embedded class
    */
-  async addClass(data, { level, rollHp = false, replace } = {}) {
+  async addClass(data, { level, rollHp: _rollHp = false, replace } = {}) {
     this.#requireCharacter();
     const item = foundry.utils.deepClone(data);
     const progress =
@@ -248,8 +283,8 @@ export default class OseActor extends Actor {
     if (replace) await replace.delete();
     const [cls] = await this.createEmbeddedDocuments("Item", [item]);
     if (!cls) return;
-    const hp = rollHp ? await this.rollStartingHp(cls, cls.system.level) : null;
-    await this.postClassChanges(cls, before, hp);
+    // Homebrew: characters' HP comes from CON, so adding a class never rolls hit points
+    await this.postClassChanges(cls, before, null);
     await this.addLanguages(cls.system.languages);
     return cls;
   }
@@ -554,6 +589,7 @@ export default class OseActor extends Actor {
   }
 
   rollSave(save, options = {}) {
+    if (this.type === "character") return rollHomebrewSave(this, save, options);
     const label = game.i18n.localize(`OSE.saves.${save}.long`);
     const rollParts = ["1d20"];
     const actorData = this.system;
@@ -695,8 +731,6 @@ export default class OseActor extends Actor {
     const actorType = this.type;
 
     if (actorType !== "character") return;
-
-    const actorData = this.system;
 
     const label = game.i18n.localize(`OSE.scores.${score}.long`);
     const rollParts = ["1d20"];

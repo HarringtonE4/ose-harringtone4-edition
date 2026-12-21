@@ -9,7 +9,7 @@ import { primeReqBonus, SAVE_KEYS, scoreValues } from "../classes/progression";
 import { totalRaceSaveBonus } from "../classes/race-saves";
 import { buildSpellPools, classSpellLevels, spellLevels } from "../classes/spells";
 import { computeWarnings, contextKey } from "../classes/warnings";
-import { manaFromSlots } from "../homebrew/rules";
+import { characterMaxHp, manaFromSlots, saveModifier } from "../homebrew/rules";
 import OseDataModelCharacterAC from "./data-model-classes/data-model-character-ac";
 import OseDataModelCharacterMove from "./data-model-classes/data-model-character-move";
 import OseDataModelCharacterScores from "./data-model-classes/data-model-character-scores";
@@ -91,6 +91,17 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
     this.#clampRaceModifiers();
     this.scores = new OseDataModelCharacterScores(this.scores);
     this.#applyRaceSaveBonuses();
+
+    // Homebrew: maximum HP = CON score + CON modifier (no hit dice for characters)
+    this.hp.max = characterMaxHp(this.scores.con);
+    // Homebrew: DEF = DEX modifier, subtracted from attacks against this character
+    this.def = { value: this.scores.dex.mod || 0 };
+    // Homebrew: Fort = STR + CON, Reflex = DEX + WIS, Will = INT + CHA (added to the roll)
+    this.saveMods = {
+      paralysis: saveModifier(this.scores, "paralysis"),
+      breath: saveModifier(this.scores, "breath"),
+      spell: saveModifier(this.scores, "spell"),
+    };
 
     // eslint-disable-next-line new-cap
     this.encumbrance = new CONFIG.OSE.encumbrance(

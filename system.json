@@ -1,7 +1,7 @@
 {
   "id": "ose-dev",
   "title": "Old-School Essentials Development Build",
-  "description": "Simple, robust rules compatible with decades of Basic/Expert material",
+  "description": "Eric's homebrew of Old-School Essentials: d20 hit/graze/crit combat, armor damage reduction, DEF, mana, and wound charts. Based on the Old-School Essentials system by Necrotic Gnome and VTT Red.",
   "version": "AUTOMATICALLY REPLACED BY GITHUB WORKFLOW ACTION",
   "compatibility": {
     "minimum": "13",
@@ -9,11 +9,23 @@
   },
   "documentTypes": {
     "Item": {
-      "class": { "htmlFields": ["description"] },
-      "race": { "htmlFields": ["description"] }
+      "class": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "race": {
+        "htmlFields": [
+          "description"
+        ]
+      }
     }
   },
   "authors": [
+    {
+      "name": "HarringtonE4 (homebrew changes)",
+      "url": "https://github.com/HarringtonE4/ose-harringtone4-edition"
+    },
     {
       "name": "Necrotic Gnome",
       "url": "https://necroticgnome.com/"
@@ -31,29 +43,31 @@
       "url": "https://github.com/NecroticGnome/ose-foundry-core#contributors-"
     }
   ],
-  "esmodules": ["dist/ose.js"],
-  "styles": ["dist/ose.css"],
+  "esmodules": [
+    "dist/ose.js"
+  ],
+  "styles": [
+    "dist/ose.css"
+  ],
   "packs": [
-    {
-      "name": "quickstart",
-      "label": "Old-School Essentials Quick-Start",
-      "path": "dist/packs/quickstart",
-      "type": "Adventure",
-      "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" }
-    },
     {
       "name": "homebrew-gear",
       "label": "Homebrew Weapons & Armor",
       "path": "dist/packs/homebrew-gear",
       "type": "Item",
-      "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" }
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
     }
   ],
   "packFolders": [
     {
       "name": "Old-School Essentials",
       "sorting": "m",
-      "packs": ["quickstart", "homebrew-gear"]
+      "packs": [
+        "homebrew-gear"
+      ]
     }
   ],
   "languages": [
@@ -61,61 +75,6 @@
       "lang": "en",
       "name": "English (UK)",
       "path": "dist/lang/en.json"
-    },
-    {
-      "lang": "it",
-      "name": "Italiano (Italia)",
-      "path": "dist/lang/it.json"
-    },
-    {
-      "lang": "fr",
-      "name": "Français (France)",
-      "path": "dist/lang/fr.json"
-    },
-    {
-      "lang": "pt-BR",
-      "name": "Português (Brasil)",
-      "path": "dist/lang/pt-BR.json"
-    },
-    {
-      "lang": "es",
-      "name": "Español (España)",
-      "path": "dist/lang/es.json"
-    },
-    {
-      "lang": "de",
-      "name": "Deutsch (Deutschland)",
-      "path": "dist/lang/de.json"
-    },
-    {
-      "lang": "ca",
-      "name": "Català (Andorra)",
-      "path": "dist/lang/ca.json"
-    },
-    {
-      "lang": "cn",
-      "name": "简体中文 (中国)",
-      "path": "dist/lang/zh-CN.json"
-    },
-    {
-      "lang": "sv",
-      "name": "Svenska (Sverige)",
-      "path": "dist/lang/sv.json"
-    },
-    {
-      "lang": "pl",
-      "name": "Polski (Polska)",
-      "path": "dist/lang/pl.json"
-    },
-    {
-      "lang": "ko",
-      "name": "한국어 (한국)",
-      "path": "dist/lang/ko.json"
-    },
-    {
-      "lang": "ru",
-      "name": "Русский (Россия)",
-      "path": "dist/lang/ru.json"
     }
   ],
   "grid": {
@@ -125,7 +84,7 @@
   "url": "AUTOMATICALLY REPLACED BY GITHUB WORKFLOW ACTION",
   "manifest": "AUTOMATICALLY REPLACED BY GITHUB WORKFLOW ACTION",
   "download": "AUTOMATICALLY REPLACED BY GITHUB WORKFLOW ACTION",
-  "bugs": "https://github.com/NecroticGnome/ose-foundry-core/issues",
+  "bugs": "https://github.com/HarringtonE4/ose-harringtone4-edition/issues",
   "media": [
     {
       "type": "cover",
@@ -140,30 +99,13 @@
   ],
   "background": "systems/ose/assets/ose-system.webp",
   "flags": {
-    "allowBugReporter": true,
     "hotReload": {
-      "extensions": ["css"],
-      "paths": ["dist/"]
+      "extensions": [
+        "css"
+      ],
+      "paths": [
+        "dist/"
+      ]
     }
-  },
-  "relationships": {
-    "recommends": [
-      {
-        "id": "ose-advancedfantasytome",
-        "type": "module",
-        "compatibility": {
-          "minimum": "25.07.01",
-          "verified": "25.07.03"
-        }
-      },
-      {
-        "id": "classicfantasycompendium",
-        "type": "module",
-        "compatibility": {
-          "minimum": "1.0.0",
-          "verified": "1.0.99"
-        }
-      }
-    ]
   }
 }

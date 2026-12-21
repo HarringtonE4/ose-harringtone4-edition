@@ -2,11 +2,11 @@
  * @file Homebrew: a night's rest.
  *
  * A character only gets something back from sleeping if they ate first:
- *   - heal HP equal to their CON modifier (at least 1)
- *   - mana refills to full
+ *   - heal 1 + their CON modifier in HP (at least 1)
+ *   - regain 1 + their INT modifier in mana (at least 1), up to their maximum
  * No food means no healing and no mana.
  */
-import { restHealing } from "./rules";
+import { restHealing, restMana } from "./rules";
 
 /**
  * Ask whether the character ate, then apply the rest and post it in chat.
@@ -34,13 +34,17 @@ export async function restCharacter(actor) {
     const { value, max } = actor.system.hp;
     const healed = Math.max(0, Math.min(max, value + restHealing(actor.system.scores.con.mod)) - value);
     const manaMax = actor.system.mana?.max ?? 0;
-    await actor.update({ "system.hp.value": value + healed, "system.mana.value": manaMax });
-    message = game.i18n.format("OSE.homebrew.rest.resultAte", {
+    const manaNow = Math.min(actor.system.mana?.value ?? 0, manaMax);
+    const manaGained = Math.max(0, Math.min(manaMax, manaNow + restMana(actor.system.scores.int.mod)) - manaNow);
+    await actor.update({ "system.hp.value": value + healed, "system.mana.value": manaNow + manaGained });
+    message = game.i18n.format(manaMax > 0 ? "OSE.homebrew.rest.resultAte" : "OSE.homebrew.rest.resultAteNoMana", {
       name: actor.name,
       healed: String(healed),
       hp: String(value + healed),
       max: String(max),
-      mana: String(manaMax),
+      gained: String(manaGained),
+      mana: String(manaNow + manaGained),
+      manaMax: String(manaMax),
     });
   } else {
     message = game.i18n.format("OSE.homebrew.rest.resultNoFood", { name: actor.name });
