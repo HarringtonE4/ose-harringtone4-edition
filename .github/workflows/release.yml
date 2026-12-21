@@ -37,22 +37,25 @@ jobs:
           jq '.id = env.id | .title = env.title | .version = env.version | .url = env.url | .manifest = env.manifest | .download = env.download' system.json > system.tmp
           mv system.tmp system.json
         env:
-          id: ose
-          title: "Old-School Essentials"
+          id: ose-harringtone4
+          title: "Old-School Essentials: HarringtonE4 Edition"
           version: ${{github.event.release.tag_name}}
           url: https://github.com/${{github.repository}}
-          manifest: https://github.com/${{github.repository}}/releases/download/${{github.event.release.tag_name}}/system.json
+          manifest: https://github.com/${{github.repository}}/releases/latest/download/system.json
           download: https://github.com/${{github.repository}}/releases/download/${{github.event.release.tag_name}}/system.zip
 
-      # Replace "ose-dev" with "ose" in all files inside the dist folder
-      - name: Replace 'ose-dev' with 'ose' in dist folder
+      # Swap the official system names for our own name, so this game never
+      # clashes with the official Old-School Essentials if both are installed
+      - name: Rename system to ose-harringtone4
         run: |
-          find dist/ -type f -exec sed -i 's/ose-dev/ose/g' {} +
+          # Compendium files (dist/packs) are binary databases and must never be edited this way
+          find dist/ -type f -not -path 'dist/packs/*' -exec sed -i -e 's/ose-dev/ose-harringtone4/g' -e 's#systems/ose/#systems/ose-harringtone4/#g' {} +
+          sed -i 's#systems/ose/#systems/ose-harringtone4/#g' system.json
 
       # Create a zip file with all files required by the module to add to the release
       - name: Create zip file
         # Remember to update the below line when there's a change in repository files/directories
-        run: zip -r ./system.zip system.json template.json dist/ assets/ LICENSE.OGL LICENSE.GPL LICENSE.OTHER.OSE_THIRD_PARTY_V1_5 LICENSE.QUICKSTART AUTHORS
+        run: zip -r ./system.zip system.json template.json dist/ assets/ LICENSE.OGL LICENSE.GPL LICENSE.OTHER.OSE_THIRD_PARTY_V1_5 NOTICE AUTHORS
 
       # Create a release for this specific version
       - name: Update Release with Files
