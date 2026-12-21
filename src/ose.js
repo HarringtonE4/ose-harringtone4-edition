@@ -15,6 +15,8 @@ import { OSECombat } from "./module/combat/combat";
 import OSECombatTracker from "./module/combat/combat-tracker";
 import { OSECombatant } from "./module/combat/combatant";
 import { OSE } from "./module/config";
+import { augmentEffectConfig } from "./module/effects/effect-config";
+import { migrateTweaks } from "./module/effects/tweak-effects";
 import registerFVTTModuleAPIs from "./module/fvttModuleAPIs";
 import * as chat from "./module/helpers-chat";
 import handlebarsHelpers from "./module/helpers-handlebars";
@@ -33,10 +35,6 @@ import templates from "./module/preloadTemplates";
 import * as renderList from "./module/renderList";
 import { initializeTokenRing, promptTokenRingSelection } from "./module/rings";
 import registerSettings from "./module/settings";
-
-import "./e2e";
-import { augmentEffectConfig } from "./module/effects/effect-config";
-import { migrateTweaks } from "./module/effects/tweak-effects";
 
 /* -------------------------------------------- */
 /*  Foundry VTT Initialization                  */

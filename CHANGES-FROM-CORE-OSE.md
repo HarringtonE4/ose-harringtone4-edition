@@ -16,6 +16,8 @@ Everything in Eric's homebrew Old-School Essentials system (Foundry VTT 14) that
 - **Translations** into 11 other languages. English only.
 - **"Recommended modules"** (the official paid content modules, which only work with the official system).
 - **Files for the official project's own team:** contributor lists, changelog, bug-report forms, translation service settings, developer setup files, the documentation website, and the separate "types" package.
+- **In-Foundry tests** (they needed the Quench developer add-on and tested the official rules). The game's main file is now about half the size.
+- **Unused pictures** (a dragon icon and the token ring's source artwork).
 
 ## Hit points
 
@@ -182,3 +184,4 @@ Also includes Leather Armor, Chain Mail, Plate Mail, and Leather / Chain / Plate
 - Eric uploads through the GitHub website only (no GitHub Desktop). Deletions go through FILES-TO-DELETE.md.
 - All user-facing text: `src/lang/en.json`, keys starting `OSE.homebrew.`
 - These two lists live in the repository root and as docs in the "VTT Game" Claude project; keep both copies the same.
+- Automatic checks: only `*.unit.test.ts` files remain (run with `npm test`); the in-Foundry Quench tests and `src/e2e` were removed.
