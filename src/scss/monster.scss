@@ -165,10 +165,19 @@
           margin: 5px;
         }
       }
+      // Homebrew: the row of boxes always stays on one line. Boxes shrink if there are too many.
+      .monster-stats {
+        flex-wrap: nowrap;
+        gap: 3px;
+        .attribute {
+          min-width: 0;
+          flex-shrink: 1;
+        }
+      }
       .attributes .attribute {
-        flex: 0 0 60px;
+        flex: 0 1 60px;
         &.health {
-          flex: 0 0 85px;
+          flex: 0 1 85px;
         }
         &.saving-throw {
           flex: 0 0 40px;

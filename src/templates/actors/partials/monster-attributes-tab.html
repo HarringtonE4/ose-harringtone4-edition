@@ -1,6 +1,6 @@
 <section class="attributes-tab">
     <section class="flexrow">
-        <ul class="attributes flexrow">
+        <ul class="attributes flexrow monster-stats">
             <li class="attribute health">
                 <h4 class="attribute-name box-title" data-tooltip="OSE.Health">{{ localize "OSE.HealthShort" }}
                     <a class="hp-roll" data-action="rollHP" data-tooltip="OSE.roll.hd"><i class="fas fa-dice"></i></a>
@@ -20,20 +20,12 @@
                     <input name="system.hp.hd" type="text" value="{{system.hp.hd}}" data-dtype="String" />
                 </div>
             </li>
-            {{!-- Homebrew: Damage Reduction and Critical Damage Reduction instead of Armor Class --}}
+            {{!-- Homebrew: Damage Reduction instead of Armor Class --}}
             <li class="attribute">
                 <h4 class="attribute-name box-title" data-tooltip="OSE.homebrew.armor.drHint">
                     {{ localize "OSE.homebrew.armor.drShort" }}</h4>
                 <div class="attribute-value">
                     <input name="system.dr.value" type="text" value="{{system.dr.value}}" placeholder="0"
-                        data-dtype="Number" />
-                </div>
-            </li>
-            <li class="attribute">
-                <h4 class="attribute-name box-title" data-tooltip="OSE.homebrew.armor.critDrHint">
-                    {{ localize "OSE.homebrew.armor.critDrShort" }}</h4>
-                <div class="attribute-value">
-                    <input name="system.dr.crit" type="text" value="{{system.dr.crit}}" placeholder="0"
                         data-dtype="Number" />
                 </div>
             </li>

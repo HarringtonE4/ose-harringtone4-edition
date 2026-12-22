@@ -88,10 +88,9 @@ export default class OseDataModelMonster extends foundry.abstract.TypeDataModel 
         max: new NumberField({ integer: true }),
       }),
       thac0: new ObjectField(),
-      // Homebrew: Damage Reduction and Critical Damage Reduction, typed in on the sheet
+      // Homebrew: Damage Reduction, typed in on the sheet
       dr: new SchemaField({
         value: new NumberField({ integer: true, min: 0, initial: 0 }),
-        crit: new NumberField({ integer: true, min: 0, initial: 0 }),
       }),
       // Homebrew: DEF is subtracted from attacks against this monster
       def: new SchemaField({

@@ -46,9 +46,20 @@ Everything in Eric's homebrew Old-School Essentials system (Foundry VTT 14) that
 - Clicking a stat rolls 1d20 and shows only the number. No pass/fail is shown; the DM sets the target number out loud.
 - Core OSE: roll 1d20 equal or under the score.
 
+## Exploration skills and movement
+
+- The six OSE exploration skills (Listen, Open Doors, Find Secret Doors, Find Traps, Forage, Hunt) are **removed from the character sheet's Abilities tab** for now.
+- The three movement boxes (Ex, En, Ov) are replaced by **one "Movement" box** showing the **encounter movement rate** (e.g. 40). Hovering over it shows the **exploration rate** (3 × movement, e.g. 120').
+- If automatic movement is turned off in the sheet's Tweaks, the Movement box can be typed in (the encounter rate); the exploration rate updates to match.
+- **Overland movement** is no longer shown; it will use separate, party-based rules.
+
+## Monster sheet
+
+- The row of boxes at the top (HP, HD, DR, DEF, AB, MV) always stays on one line. The boxes shrink a little if there are more of them (e.g. Loyalty for retainers).
+
 ## Other rolls — unchanged for now
 
-- Exploration rolls (e.g. finding secret doors) and Morale still roll low, as in core.
+- Morale still rolls low, as in core.
 
 ## Attacks
 
@@ -85,7 +96,7 @@ Everything in Eric's homebrew Old-School Essentials system (Foundry VTT 14) that
 | Plate | 3 |
 
 - Character sheet: the shield shows DR on top and Critical DR underneath, plus icons for "can't sneak" / "can't dodge".
-- Monsters: DR and Crit DR are typed into boxes on the monster sheet (replacing AC).
+- Monsters: DR is typed into a box on the monster sheet (replacing AC). Monsters have no Critical DR.
 - Damage is applied automatically minus DR when the GM clicks to apply damage; a pop-up says how much armor stopped.
 - Shields give no DR.
 
@@ -175,7 +186,9 @@ Also includes Leather Armor, Chain Mail, Plate Mail, and Leather / Chain / Plate
 
 - Rule numbers (attack bands, graze, DR maths, mana, rest, max HP, save modifiers, Death target, monster HD count): `src/module/homebrew/rules.js` (tests in `src/module/homebrew/__tests__/rules.unit.test.ts`)
 - Character saves: `rollHomebrewSave` in `src/module/actor/entity.js` (tests in `src/module/actor/__tests__/roll-save-options.unit.test.ts`); sheet boxes in `character-attributes-tab.html`
-- Max HP, DEF, save bonuses for characters: `prepareDerivedData` in `src/module/actor/data-model-character.js`; monster DEF in `data-model-monster.js`
+- Max HP, DEF, save bonuses for characters: `prepareDerivedData` in `src/module/actor/data-model-character.js`; monster DR/DEF in `data-model-monster.js`
+- Movement box: `character-attributes-tab.html` (`ose-movement`); typed-in encounter rate converted to `movement.base` (×3) in `_processFormData` of `character-sheet.js`. Exploration skills row removed from `character-abilities-tab.html` (data still exists).
+- Monster box row: `monster-stats` in `monster-attributes-tab.html` and `monster.scss`
 - DEF in attacks: `digestAttackResult` in `src/module/helpers-dice.js`
 - No HP rolling: `levelUp` and `addClass` in `entity.js`; roll-HP checkbox removed from `templates/actors/dialogs/class-start.html`
 - Generate Saves prefill: `monster-sheet.js` (`generateSave`) and `templates/actors/dialogs/monster-saves.html`
@@ -187,8 +200,8 @@ Also includes Leather Armor, Chain Mail, Plate Mail, and Leather / Chain / Plate
 - Saves: `src/module/config.ts` (`saves_long` keeps a hidden `wand` entry so class tables line up), `src/lang/en.json`
 - Compendium source: `src/packs/_source/homebrew-gear/` (compiled automatically by `npm run build` since the icons update, so the files in `src/packs/homebrew-gear/` don't need uploading)
 - Item icons: `assets/icons/*.png`; starter pictures: `assets/default/*.png`, chosen in `defaultIcons` in `src/module/item/entity.ts`
-- Release recipe: `.github/workflows/release.yml` (renames to `ose-harringtone4`; must not run sed on `dist/packs`). The updated version is only in Claude's copy; Eric uploads through the website, so dot-files (`.github`, `.gitignore`, `.gitattributes`) need pasting in by hand when the time comes.
-- Eric uploads through the GitHub website only (no GitHub Desktop). Deletions go through FILES-TO-DELETE.md.
+- Release recipe: `.github/workflows/release.yml` (renames to `ose-harringtone4`; must not run sed on `dist/packs`). On GitHub since 0.4.0.
+- Eric uploads through the GitHub website only (no GitHub Desktop) and installs in Foundry from the manifest link `https://github.com/HarringtonE4/ose-harringtone4-edition/releases/latest/download/system.json`. Updates = upload, then publish a new release with a higher plain version number (first release: 0.4.0). Before making changes, compare the repository with these notes: an upload can get missed.
 - All user-facing text: `src/lang/en.json`, keys starting `OSE.homebrew.`
 - These lists (changes, fix later, item icons) live in the repository root and as docs in the "VTT Game" Claude project; keep each pair of copies the same.
 - Automatic checks: only `*.unit.test.ts` files remain (run with `npm test`); the in-Foundry Quench tests and `src/e2e` were removed.

@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   armorReduces,
   attackOutcome,
+  baseRateFromEncounter,
   characterMaxHp,
   DEATH_SAVE_TARGET,
+  encounterRate,
   grazeDamage,
   manaFromSlots,
   monsterHitDiceCount,
@@ -150,5 +152,16 @@ describe("monsterHitDiceCount", () => {
       "",
       "",
     ]);
+  });
+});
+
+describe("the Movement box", () => {
+  it("shows a third of the base rate", () => {
+    expect([120, 90, 60, 100, 0].map(encounterRate)).toEqual([40, 30, 20, 33, 0]);
+  });
+
+  it("turns a typed number back into the base rate, and leaves an unchanged one alone", () => {
+    expect(baseRateFromEncounter(30, 120)).toBe(90);
+    expect(baseRateFromEncounter(33, 100)).toBe(100);
   });
 });

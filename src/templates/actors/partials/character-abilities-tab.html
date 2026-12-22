@@ -1,22 +1,4 @@
-<ul class="attributes exploration flexrow">
-  {{#each explorationSkills}}
-  <li class="attribute flexrow" data-exploration="{{key}}">
-    <h4 class="attribute-name box-title" data-tooltip="({{abbreviation}}) {{long}}">
-      <a data-action="rollExploration">{{short}}</a>
-    </h4>
-    <div class="attribute-value">
-      <input
-        name="system.exploration.{{key}}"
-        type="text"
-        value="{{value}}"
-        placeholder="0"
-        data-dtype="Number"
-        {{#if from}}data-tooltip="{{from}}"{{/if}}
-      />
-    </div>
-  </li>
-  {{/each}}
-</ul>
+{{!-- Homebrew: the six exploration skills are not shown --}}
 <div class="inventory abilities"{{#if groupAbilities}} data-ability-group="none"{{/if}}>
   <div data-action="toggleCategory" class="item-category-title flexrow">
     <div class="category-name">{{localize 'OSE.category.abilities'}}</div>

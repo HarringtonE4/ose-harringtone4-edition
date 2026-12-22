@@ -80,7 +80,6 @@ const trackableAttributes: Record<"character" | "monster", TrackableAttributes> 
     value: [
       ...armorClass,
       "dr.value",
-      "dr.crit",
       "def.value",
       ...thac0,
       ...movement,

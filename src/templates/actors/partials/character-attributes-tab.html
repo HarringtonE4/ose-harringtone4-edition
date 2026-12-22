@@ -170,30 +170,14 @@
         </div>
         <div class="flexrow">
             <ul class="attributes flexrow">
-                <li class="attribute attribute-secondaries">
-                    <h4 class="attribute-name box-title" data-tooltip="OSE.movement.overland.long">
-                        {{localize 'OSE.movement.overland.short'}}</h4>
-                    <div class="flexrow">
-                        <div class="attribute-value">
-                            {{@root.system.movement.overland}}
-                        </div>
-                    </div>
-                </li>
-                <li class="attribute">
-                    <h4 class="attribute-name box-title" data-tooltip="OSE.movement.exploration.long">
-                        {{ localize "OSE.movement.exploration.short" }}</h4>
+                {{!-- Homebrew: one box with the encounter rate. Hovering shows the exploration rate. Typed-in
+                      numbers are turned into the base rate in character-sheet.js --}}
+                <li class="attribute ose-movement"
+                    data-tooltip="{{localize 'OSE.homebrew.movement.hint' rate=system.movement.base}}">
+                    <h4 class="attribute-name box-title">{{localize "OSE.homebrew.movement.label"}}</h4>
                     <div class="attribute-value flexrow">
-                        <input name="system.movement.base" type="text" value="{{@root.system.movement.base}}" placeholder="0"
+                        <input name="system.movement.base" type="text" value="{{encounterMovement}}" placeholder="0"
                             data-dtype="Number" {{#if system.config.movementAuto}}disabled{{/if}} />
-                    </div>
-                </li>
-                <li class="attribute attribute-secondaries">
-                    <h4 class="attribute-name box-title" data-tooltip="OSE.movement.encounter.long">
-                        {{localize 'OSE.movement.encounter.short'}}</h4>
-                    <div class="flexrow">
-                        <div class="attribute-value">
-                            {{system.movement.encounter}}
-                        </div>
                     </div>
                 </li>
             </ul>

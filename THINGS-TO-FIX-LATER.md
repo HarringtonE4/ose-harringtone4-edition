@@ -2,7 +2,7 @@
 
 Ideas and fixes Eric has decided to save for later. Claude adds to this list as they come up and moves an item to [CHANGES-FROM-CORE-OSE.md](CHANGES-FROM-CORE-OSE.md) once it's built.
 
-**Last updated:** December 21, 2026
+**Last updated:** December 22, 2026
 
 ---
 
@@ -21,7 +21,9 @@ Ideas and fixes Eric has decided to save for later. Claude adds to this list as 
   - Primal: Read/Write Primal Magic, Animal Friendship, Talk to Animals, Fog Cloud
   - Occult: Read/Write Occult Magic, Hypnotism, Illusion, Detect Illusion
 - **Maximum mana** might change from "total spell slot levels" to "level + INT modifier".
-- **Exploration and Morale rolls** might switch to roll high like everything else.
+- **Morale rolls** might switch to roll high like everything else.
+- **Abilities tab:** maybe add new abilities back in place of the six OSE exploration skills.
+- **Overland movement:** new party-based travel rules.
 
 ## Equipment
 
@@ -32,8 +34,3 @@ Ideas and fixes Eric has decided to save for later. Claude adds to this list as 
 
 - The armor sheet still shows the old AC boxes, and the party sheet still lists AC. Neither does anything now.
 - Old OSE settings that no longer matter for characters (e.g. Advanced Hit Dice, re-rolling low hit dice) could be hidden.
-
-## Setup
-
-- Work through **FILES-TO-DELETE.md** (the one-time clean-up of files from the official project).
-- Create a **release** on GitHub, so Foundry can install and update the system from a link instead of copying folders. First, the release recipe (`.github/workflows/release.yml`) needs updating with the new system name; Claude has the new version ready.

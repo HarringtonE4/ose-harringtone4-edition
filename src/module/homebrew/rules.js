@@ -148,6 +148,26 @@ export const restMana = (intMod) => Math.max(1, 1 + (Number(intMod) || 0));
 export const characterMaxHp = (con) => Math.max(1, (Number(con?.value) || 0) + (Number(con?.mod) || 0));
 
 /**
+ * The Movement box shows the encounter rate, which is a third of the base (exploration) rate.
+ * Example: 120 shows as 40.
+ *
+ * @param {number} base - The base movement rate
+ * @returns {number}
+ */
+export const encounterRate = (base) => Math.round((Number(base) || 0) / 3);
+
+/**
+ * Turns the number in the Movement box back into a base rate.
+ * If the box wasn't changed, the base stays exactly as it was (so 100 doesn't slowly become 99).
+ *
+ * @param {number} typed - The number in the Movement box
+ * @param {number} base - The current base movement rate
+ * @returns {number}
+ */
+export const baseRateFromEncounter = (typed, base) =>
+  (Number(typed) || 0) === encounterRate(base) ? base : (Number(typed) || 0) * 3;
+
+/**
  * Save vs Death: a plain d20 with no modifiers. This number or higher succeeds.
  * (The DM can call out a different number at the table.)
  */

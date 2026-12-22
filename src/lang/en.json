@@ -698,6 +698,8 @@
   "OSE.homebrew.death.notYours": "Only this character's player or the GM can roll this save.",
   "OSE.homebrew.death.noTable": "There's no Roll Table named \"{name}\" yet. Create one in the Roll Tables tab with exactly that name.",
   "OSE.homebrew.hp.maxHint": "Maximum HP = CON score + CON modifier",
+  "OSE.homebrew.movement.label": "Movement",
+  "OSE.homebrew.movement.hint": "Encounter movement per round. Exploration rate: {rate}' per turn",
   "OSE.homebrew.def.short": "DEF",
   "OSE.homebrew.def.hint": "Defense: your DEX modifier, taken off the attack rolls of enemies targeting you",
   "OSE.homebrew.def.monsterHint": "Defense: taken off the attack rolls of anyone targeting this monster",
