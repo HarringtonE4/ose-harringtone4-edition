@@ -6,6 +6,7 @@ A private homebrew of the Old-School Essentials game system for Foundry VTT 14, 
 
 - **What's different from the official game:** [CHANGES-FROM-CORE-OSE.md](CHANGES-FROM-CORE-OSE.md)
 - **What's planned for later:** [THINGS-TO-FIX-LATER.md](THINGS-TO-FIX-LATER.md)
+- **Which items have icons:** [ITEM-ICONS-LIST.md](ITEM-ICONS-LIST.md)
 
 ## Credits
 

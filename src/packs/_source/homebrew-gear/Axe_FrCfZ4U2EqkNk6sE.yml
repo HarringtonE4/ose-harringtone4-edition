@@ -1,7 +1,7 @@
 _id: FrCfZ4U2EqkNk6sE
 name: Axe
 type: weapon
-img: systems/ose-harringtone4/assets/default/weapon.png
+img: systems/ose-harringtone4/assets/icons/axe.png
 system:
   damage: 1d8
   damageType: slashing

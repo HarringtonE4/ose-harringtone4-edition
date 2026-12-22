@@ -1,7 +1,7 @@
 _id: QKnY8qS0BFn7Bwpk
 name: Crossbow
 type: weapon
-img: systems/ose-harringtone4/assets/default/weapon.png
+img: systems/ose-harringtone4/assets/icons/crossbow.png
 system:
   damage: 1d10
   damageType: piercing

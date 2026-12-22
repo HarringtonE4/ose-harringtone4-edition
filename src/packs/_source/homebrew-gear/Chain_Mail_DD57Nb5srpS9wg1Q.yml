@@ -1,7 +1,7 @@
 _id: DD57Nb5srpS9wg1Q
 name: Chain Mail
 type: armor
-img: systems/ose-harringtone4/assets/default/armor.png
+img: systems/ose-harringtone4/assets/icons/chain-mail.png
 system:
   type: heavy
   ac:

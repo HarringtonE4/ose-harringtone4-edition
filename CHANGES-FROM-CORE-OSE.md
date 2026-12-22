@@ -5,7 +5,7 @@ Everything in Eric's homebrew Old-School Essentials system (Foundry VTT 14) that
 - **System name in Foundry:** Old-School Essentials: HarringtonE4 Edition (ID `ose-harringtone4`)
 - **Based on:** official OSE system 3.7.0 (NecroticGnome/ose-foundry-core)
 - **Repository:** https://github.com/HarringtonE4/ose-harringtone4-edition
-- **Last updated:** December 21, 2026
+- **Last updated:** December 22, 2026
 
 ---
 
@@ -152,6 +152,12 @@ Everything in Eric's homebrew Old-School Essentials system (Foundry VTT 14) that
 
 Also includes Leather Armor, Chain Mail, Plate Mail, and Leather / Chain / Plate Helmets.
 
+## Icons
+
+- All homebrew weapons, armor and helmets have their own **black and white icon** (white drawing on a black square) from https://game-icons.net.
+- Brand-new items start with a matching black and white picture for their kind: weapon, armor, spell, item, container, ability, class, race.
+- The full list, including what still needs an icon, is in [ITEM-ICONS-LIST.md](ITEM-ICONS-LIST.md). The artists are credited in `assets/icons/CREDITS.md`.
+
 ## Choices Claude made that Eric may want to revisit
 
 - Damage can be reduced all the way to 0 by armor.
@@ -179,9 +185,10 @@ Also includes Leather Armor, Chain Mail, Plate Mail, and Leather / Chain / Plate
 - DR and mana on actors: `src/module/actor/data-model-character.js`, `data-model-monster.js`; sheets in `src/templates/actors/partials/`
 - Mana spending: `src/module/item/entity.ts` (`spendSpell`)
 - Saves: `src/module/config.ts` (`saves_long` keeps a hidden `wand` entry so class tables line up), `src/lang/en.json`
-- Compendium source: `src/packs/_source/homebrew-gear/` (compile with `npm run packs:pack homebrew-gear`)
+- Compendium source: `src/packs/_source/homebrew-gear/` (compiled automatically by `npm run build` since the icons update, so the files in `src/packs/homebrew-gear/` don't need uploading)
+- Item icons: `assets/icons/*.png`; starter pictures: `assets/default/*.png`, chosen in `defaultIcons` in `src/module/item/entity.ts`
 - Release recipe: `.github/workflows/release.yml` (renames to `ose-harringtone4`; must not run sed on `dist/packs`). The updated version is only in Claude's copy; Eric uploads through the website, so dot-files (`.github`, `.gitignore`, `.gitattributes`) need pasting in by hand when the time comes.
 - Eric uploads through the GitHub website only (no GitHub Desktop). Deletions go through FILES-TO-DELETE.md.
 - All user-facing text: `src/lang/en.json`, keys starting `OSE.homebrew.`
-- These two lists live in the repository root and as docs in the "VTT Game" Claude project; keep both copies the same.
+- These lists (changes, fix later, item icons) live in the repository root and as docs in the "VTT Game" Claude project; keep each pair of copies the same.
 - Automatic checks: only `*.unit.test.ts` files remain (run with `npm test`); the in-Foundry Quench tests and `src/e2e` were removed.

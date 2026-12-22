@@ -1,7 +1,7 @@
 _id: 6t5YdIngBaVbVJBM
 name: Great Sword
 type: weapon
-img: systems/ose-harringtone4/assets/default/weapon.png
+img: systems/ose-harringtone4/assets/icons/great-sword.png
 system:
   damage: 1d10
   damageType: slashing

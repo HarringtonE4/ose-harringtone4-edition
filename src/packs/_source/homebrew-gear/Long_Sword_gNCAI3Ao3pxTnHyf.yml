@@ -1,7 +1,7 @@
 _id: gNCAI3Ao3pxTnHyf
 name: Long Sword
 type: weapon
-img: systems/ose-harringtone4/assets/default/weapon.png
+img: systems/ose-harringtone4/assets/icons/long-sword.png
 system:
   damage: 1d6
   damageType: slashingPiercing

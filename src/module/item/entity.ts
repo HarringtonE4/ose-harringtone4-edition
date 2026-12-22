@@ -46,8 +46,8 @@ export default class OseItem extends Item {
       weapon: `${OSE.assetsPath}/default/weapon.png`,
       item: `${OSE.assetsPath}/default/item.png`,
       container: `${OSE.assetsPath}/default/bag.png`,
-      class: "icons/sundries/books/book-red-exclamation.webp",
-      race: "icons/environment/people/group.webp",
+      class: `${OSE.assetsPath}/default/class.png`,
+      race: `${OSE.assetsPath}/default/race.png`,
     };
   }
 
