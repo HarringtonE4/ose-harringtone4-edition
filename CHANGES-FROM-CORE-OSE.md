@@ -40,7 +40,60 @@ Everything in Eric's homebrew Old-School Essentials system (Foundry VTT 14) that
 - Class save tables no longer matter for characters.
 - The "vs Magic" (adds WIS) and "vs Poison" buttons are gone from characters' save window, and the "Bonus vs Magic" box is gone from the sheet.
 - Monsters keep core OSE saves: roll 1d20, equal or higher than their save number succeeds.
-- **Generate Saves (monsters):** the Hit Dice box in the window is filled in from the monster's sheet automatically (e.g. "3d8" becomes "3").
+- **Generate Saves (monsters):** the button is on every monster's sheet. The Hit Dice box is filled in from the sheet automatically (e.g. "3d8" becomes "3"), and an **Archetype menu** can fill in the ability scores too (see Monster archetypes below).
+- **Races add to saves:** Dwarf +4 Fort, Elf +4 Reflex, Human +4 Will.
+
+## Monster archetypes
+
+Picked from a menu in the Generate Saves window. Saves and attack bonus still come from Hit Dice; the archetype sets all six ability scores. "None" leaves the scores alone.
+
+| Archetype | STR | INT | WIS | DEX | CON | CHA |
+|---|---|---|---|---|---|---|
+| Soldier | 15 | 8 | 10 | 8 | 15 | 10 |
+| Caster | 8 | 16 | 10 | 10 | 8 | 14 |
+
+- Scores that aren't listed for an archetype are 10.
+- To add more, copy a block in `src/module/homebrew/archetypes.js`.
+
+## Races
+
+In the "Homebrew Races & Classes" compendium. Drag one onto a character. Each part can be changed in the race's own window.
+
+| Race | Base speed | Encumbrance | Save bonus | Ability | Extra language |
+|---|---|---|---|---|---|
+| Human | 40 | Normal | +4 Will | Sense Magic: know if an item you hold has a magical effect (doesn't identify it) | — |
+| Dwarf | 30 | Never slows them down | +4 Fort | Locate Secret Doors: spend 10 minutes to locate a secret door in line of sight | Dwarvish |
+| Elf | 50 | Slowed sooner (see below) | +4 Reflex | Light Step: at half speed, never sets off floor traps and leaves no tracks | Elvish |
+
+- **Encumbrance tiers** (each one takes 10 off speed; the last one stops you). An elf's tiers come 50 coins sooner each time, adding up. The bar on the Gear tab shows the race's own marks and maximum.
+
+| Carrying (coins) | Tier 1 | Tier 2 | Tier 3 | Maximum |
+|---|---|---|---|---|
+| Human: over | 400 (speed 30) | 600 (20) | 800 (10) | 1,600 (0) |
+| Elf: over | 350 (speed 40) | 500 (30) | 650 (20) | 1,400 (0) |
+| Dwarf | 30 | 30 | 30 | 30 |
+
+- **Light Step** has no armor or weight limit. The only condition is moving at half speed.
+- Every race can be any class, with no level limit, ability score change or infravision.
+- Items and effects can still change speed on top of race, and can change encumbrance: "Never slowed by gear" (`system.speed.neverSlowed`) and "Slowed sooner by" (`system.speed.tierSooner`; a negative number means later).
+
+## Classes
+
+Cleric, Fighter, Magic-User and Thief are in the same compendium, copied from the basic OSE rules as a starting point to modify. (OSE's Dwarf, Elf and Halfling classes are left out because races are separate here.)
+
+| Class | Armor | Weapons | Abilities |
+|---|---|---|---|
+| Cleric | Any | Blunt | Divine Magic, Turn Undead; Stronghold at level 9 |
+| Fighter | Any | Any | Stronghold |
+| Magic-User | None | Dagger or staff | Arcane Magic, Magical Research; Stronghold at level 11 |
+| Thief | Leather, no shield | Any | Back-Stab and the seven thief skills; Read Languages at level 4, Scroll Use at level 10 |
+
+- **Clerics cast from level 1** (core OSE: level 2).
+- **Thief skills roll 1d20, and rolling the number or higher succeeds** (core OSE: a low roll on 1d100, or 1d6 for Hear Noise). OSE's chances are rounded to the nearest 1 in 20, and a 1 always fails. Example: a 20% chance is 17 or higher.
+  - Pick Pockets: the "NT" column in the skills table shows which failed rolls get the thief noticed.
+  - Read Languages works on 5 or higher, Scroll Use on 3 or higher.
+- XP needed, attack bonus and the Turn Undead table are OSE's. Armor and weapon limits show a warning but never block.
+- The Hit Dice, save numbers and spell slots inside the class windows don't affect characters in this version, except that having spell slots is what makes a class a spellcaster.
 
 ## Ability score checks
 
@@ -51,7 +104,8 @@ Everything in Eric's homebrew Old-School Essentials system (Foundry VTT 14) that
 
 - The six OSE exploration skills (Listen, Open Doors, Find Secret Doors, Find Traps, Forage, Hunt) are **removed from the character sheet's Abilities tab** for now.
 - The three movement boxes (Ex, En, Ov) are replaced by **one "Move" number** at the bottom of the black panel, the **distance per movement action** (40 to start with).
-- **Every character's base speed is 40.** It isn't typed in: encumbrance slows it down automatically, and the sheet shows the result.
+- **Each encumbrance tier takes 10 off speed**, whatever the base speed is. Someone slow still moves at least 5 until they pass their maximum.
+- **Every character's base speed is 40, unless their race changes it.** It isn't typed in: encumbrance slows it down automatically, and the sheet shows the result.
 - With the "Detailed" encumbrance setting (the default), weight in coins gives: up to 400 = 40, over 400 = 30, over 600 = 20, over 800 = 10, over 1,600 = 0.
 - **Items and effects can change a character's base speed** through an effect called "Move (before encumbrance)" (`system.speed.base`).
 - **Monsters' Move is typed in**, and encumbrance doesn't affect it.
@@ -60,6 +114,7 @@ Everything in Eric's homebrew Old-School Essentials system (Foundry VTT 14) that
 ## Character and monster sheets: the "Bold ink" look
 
 - Both sheets are **black and white and wider**: a black panel on the left that always shows, and tabs on the right. (Characters open at 880 × 720, monsters at 820 × 720.)
+- **Worn look:** the black and white areas have the speckled, worn texture of the old sheets.
 - **Shapes:** HP is a heart, mana a drop, DR a shield, DEF a pennant, a monster's Hit Dice a die, and ability scores are diamonds. The mana drop only shows for spellcasters.
 - **Clicking:** click a diamond or a save to roll it. Click the number inside a diamond to change it.
 - **Combat tab (characters):** shows every weapon with its attack, damage and type, and every spell with its mana cost. Click a row to attack or cast; right-click it for more choices.
@@ -181,7 +236,7 @@ Also includes Leather Armor, Chain Mail, Plate Mail, and Leather / Chain / Plate
 
 ## Icons
 
-- All homebrew weapons, armor and helmets have their own **black and white icon** (white drawing on a black square) from https://game-icons.net.
+- All homebrew weapons, armor, helmets, races, classes and their abilities have their own **black and white icon** (white drawing on a black square) from https://game-icons.net.
 - Brand-new items start with a matching black and white picture for their kind: weapon, armor, spell, item, container, ability, class, race.
 - The full list, including what still needs an icon, is in [ITEM-ICONS-LIST.md](ITEM-ICONS-LIST.md). The artists are credited in `assets/icons/CREDITS.md`.
 
@@ -193,7 +248,10 @@ Also includes Leather Armor, Chain Mail, Plate Mail, and Leather / Chain / Plate
 - Shields give no DR.
 - A negative CON or INT modifier doesn't make a rest with food worse.
 - Maximum HP is at least 1, even with a very low CON.
-- Race save bonuses from core OSE no longer affect characters' saves (new racial bonuses are on the fix-later list).
+- A 1 always fails a thief skill, even at chances OSE lists as 96% or more.
+- A dwarf is never slowed, even when carrying more than the maximum.
+- Every race can be any class.
+- Race save bonuses that name a condition ("Against") aren't added automatically.
 - The "vs Poison" save button was removed along with "vs Magic", since Death has no modifiers.
 
 ---
@@ -205,6 +263,10 @@ Also includes Leather Armor, Chain Mail, Plate Mail, and Leather / Chain / Plate
 - Max HP, DEF, save bonuses for characters: `prepareDerivedData` in `src/module/actor/data-model-character.js`; monster DR/DEF/scores in `data-model-monster.js`
 - Sheets: shared look in `src/scss/actor-base.scss` (colours are `--ink` and `--paper` at the top), extras in `character.scss` and `monster.scss`, fonts in `fonts.scss`. Black panels: `character-side-panel.html`, `monster-side-panel.html`. Combat tabs: `character-attributes-tab.html`, `monster-attributes-tab.html` (tab id is still `attributes`). Numbers shown: `src/module/homebrew/sheet-view.js`, `#inkContext` in `character-sheet.js`, `_weaponView` in `actor-sheet.js`. Never put two boxes with the same `name` on one sheet. Design mockup: https://claude.ai/artifact/CXHAVaecmVDSVjaeyiGatC
 - Movement number: `ink-move` in the side panels. Characters: `CHARACTER_MOVE` in `rules.js`, `speed.base` and `prepareDerivedData` in `data-model-character.js`. Monsters: typed-in rate converted to `movement.base` (×3) in `_processFormData` of `actor-sheet.js`. Exploration skills row removed from `character-abilities-tab.html` (data still exists).
+- Worn look: `--worn-ink` (`assets/back.png`) and `--worn-paper` (`assets/paper.png`) at the top of `actor-base.scss`
+- Archetypes: `src/module/homebrew/archetypes.js`; window in `monster-sheet.js` `generateSave`; scores saved by `generateSave` in `entity.js`
+- Races: fields `move`, `neverSlowed`, `tierSooner`, `saveBonuses` in `src/module/item/data-model-race.ts`; applied in `prepareBaseData` (speed) and `prepareDerivedData` (load, saves) of `data-model-character.js`; tier maths `encumbranceTiers`, `encumbranceTier`, `moveAtTier` in `rules.js`
+- Races, classes and abilities compendium: `src/packs/_source/homebrew-characters/*.yml`. Ability links look like `Compendium.ose-harringtone4.homebrew-characters.Item.<_id>`, so never change an `_id`.
 - DEF in attacks: `digestAttackResult` in `src/module/helpers-dice.js`
 - No HP rolling: `levelUp` and `addClass` in `entity.js`; roll-HP checkbox removed from `templates/actors/dialogs/class-start.html`
 - Generate Saves prefill: `monster-sheet.js` (`generateSave`) and `templates/actors/dialogs/monster-saves.html`

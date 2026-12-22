@@ -9,7 +9,16 @@ import { primeReqBonus, SAVE_KEYS, scoreValues } from "../classes/progression";
 import { totalRaceSaveBonus } from "../classes/race-saves";
 import { buildSpellPools, classSpellLevels, spellLevels } from "../classes/spells";
 import { computeWarnings, contextKey } from "../classes/warnings";
-import { baseRateFromMove, CHARACTER_MOVE, characterMaxHp, characterMaxMana, saveModifier } from "../homebrew/rules";
+import {
+  baseRateFromMove,
+  CHARACTER_MOVE,
+  characterMaxHp,
+  characterMaxMana,
+  encumbranceTier,
+  encumbranceTiers,
+  moveAtTier,
+  saveModifier,
+} from "../homebrew/rules";
 import OseDataModelCharacterAC from "./data-model-classes/data-model-character-ac";
 import OseDataModelCharacterMove from "./data-model-classes/data-model-character-move";
 import OseDataModelCharacterScores from "./data-model-classes/data-model-character-scores";
@@ -25,6 +34,15 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
     if ("packedMax" in this.encumbrance) {
       this.encumbrance.packedMax ??= CONFIG.OSE.encumbrance.caps?.(this.encumbrance.max).packed;
     }
+    // Homebrew: a race sets base speed and how much a load slows the character. Effects are added after this.
+    const { race } = this;
+    if (race)
+      Object.assign(this.speed, {
+        base: race.system.move,
+        neverSlowed: race.system.neverSlowed,
+        tierSooner: race.system.tierSooner,
+      });
+
     this.derivedFromClasses = false;
     this.classSpellSlots = {};
     const { classes } = this;
@@ -97,11 +115,13 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
     // Homebrew: DEF = DEX modifier, subtracted from attacks against this character
     this.def = { value: this.scores.dex.mod || 0 };
     // Homebrew: Fort = STR + CON, Reflex = DEX + WIS, Will = INT + CHA (added to the roll)
-    // Items and effects can add to any save through its bonus. Death has only the bonus.
+    // Items, effects and the character's race can add to any save. Death has only those bonuses.
     this.saveMods = Object.fromEntries(
       ["death", "paralysis", "breath", "spell"].map((key) => [
         key,
-        saveModifier(this.scores, key) + (this.saveBonus[key] || 0),
+        saveModifier(this.scores, key) +
+          (this.saveBonus[key] || 0) +
+          totalRaceSaveBonus(this.race?.system.saveBonuses ?? [], key, this.scores.con.value),
       ]),
     );
 
@@ -117,9 +137,24 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
       this.scores.str.mod,
     );
 
-    // Homebrew: everyone moves 40 per movement action unless an item or effect changes it.
-    // Encumbrance then slows them down.
-    this.movement = new OseDataModelCharacterMove(this.encumbrance, true, baseRateFromMove(this.speed.base));
+    // Homebrew: everyone moves 40 per movement action unless their race, an item or an effect changes it.
+    // Each encumbrance tier then takes 10 away. A race can reach the tiers sooner, or never be slowed.
+    const { neverSlowed, tierSooner } = this.speed;
+    const tier = neverSlowed ? 0 : encumbranceTier(this.encumbrance, tierSooner);
+    this.movement = new OseDataModelCharacterMove(
+      this.encumbrance,
+      false,
+      baseRateFromMove(moveAtTier(this.speed.base, tier)),
+    );
+    // What the encumbrance bar shows
+    const limits = encumbranceTiers(this.encumbrance, neverSlowed ? 0 : tierSooner);
+    const loadMax = limits.pop();
+    this.load = {
+      max: loadMax,
+      pct: loadMax > 0 ? Math.clamp((this.encumbrance.value / loadMax) * 100, 0, 100) : 100,
+      steps: neverSlowed || !loadMax ? [] : limits.map((limit) => (100 * limit) / loadMax),
+      over: tier === 4,
+    };
 
     const sourceMod = this.parent._source.system.ac?.mod ?? 0;
     const acMod = (this.ac.mod ?? 0) + ((this.aac.mod ?? 0) - (this.parent._source.system.aac?.mod ?? sourceMod));
@@ -325,6 +360,8 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
       // Homebrew: distance per movement action before encumbrance. Items and effects can change it.
       speed: new SchemaField({
         base: new NumberField({ initial: CHARACTER_MOVE }),
+        neverSlowed: new BooleanField(),
+        tierSooner: new NumberField({ initial: 0 }),
       }),
       // Homebrew: bonuses to saves that items and effects can change
       saveBonus: new SchemaField({

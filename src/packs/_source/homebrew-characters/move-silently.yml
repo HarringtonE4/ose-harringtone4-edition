@@ -1,0 +1,24 @@
+_id: YVmLSGRNYHqFJ8Cm
+name: Move Silently
+type: ability
+img: systems/ose-harringtone4/assets/icons/move-silently.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Thief
+  roll: 1d20
+  rollType: above
+  rollTarget: null
+  targetFrom: skills.ms
+  noTableLink: false
+  exploration: ''
+  blindroll: true
+  description: <p>Move without being heard.</p>
+  tags: []
+effects: []
+folder: a10RbF27JLTjcjb8
+sort: 1400000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!YVmLSGRNYHqFJ8Cm'

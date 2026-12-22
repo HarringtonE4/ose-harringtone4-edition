@@ -1,0 +1,24 @@
+_id: TxQs1CpfztimG2yM
+name: Arcane Magic
+type: ability
+img: systems/ose-harringtone4/assets/icons/arcane-magic.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Magic-User
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>You cast arcane spells from your spell book. Each spell costs mana equal to its level.</p>
+  tags: []
+effects: []
+folder: a10RbF27JLTjcjb8
+sort: 600000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!TxQs1CpfztimG2yM'

@@ -1,0 +1,24 @@
+_id: ywNX6zcP4sDwV27m
+name: Climb Sheer Surfaces
+type: ability
+img: systems/ose-harringtone4/assets/icons/climb-sheer-surfaces.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Thief
+  roll: 1d20
+  rollType: above
+  rollTarget: null
+  targetFrom: skills.cs
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>Climb walls and cliffs that others can't. Roll once for each 100 feet. If you fail, you fall from halfway up.</p>
+  tags: []
+effects: []
+folder: a10RbF27JLTjcjb8
+sort: 1000000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!ywNX6zcP4sDwV27m'

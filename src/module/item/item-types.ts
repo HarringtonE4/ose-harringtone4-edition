@@ -222,6 +222,9 @@ export interface RaceItemData {
   requirements: ScoreRequirements;
   languages: string[];
   classLimits: ClassLimit[];
+  move: number;
+  neverSlowed: boolean;
+  tierSooner: number;
   infravision: number | null;
   saveBonuses: RaceSaveBonus[];
   abilities: { uuid: string; level: number }[];

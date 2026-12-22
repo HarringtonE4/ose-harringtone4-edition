@@ -1,0 +1,24 @@
+_id: 2T9D6ER1NWGL7xm3
+name: Sense Magic
+type: ability
+img: systems/ose-harringtone4/assets/icons/sense-magic.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Human
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>When you hold an item, you can tell whether there is a magical effect on it.</p><p>This does not identify the item or say what the magic does.</p>
+  tags: []
+effects: []
+folder: a10RbF27JLTjcjb8
+sort: 100000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!2T9D6ER1NWGL7xm3'

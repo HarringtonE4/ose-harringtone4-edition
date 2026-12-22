@@ -62,7 +62,7 @@
     <input name="system.retainer.loyalty" type="text" value="{{system.retainer.loyalty}}" placeholder="0" data-dtype="Number" aria-label="{{localize 'OSE.Loyalty'}}" />
   </div>
   {{/if}}
-  {{#if isNew}}<a class="ink-button ink-wide" data-action="generateSaves">{{localize "OSE.dialog.generateSaves"}}</a>{{/if}}
+  {{#if owner}}<a class="ink-button ink-wide" data-action="generateSaves" data-tooltip="OSE.homebrew.archetype.hint">{{localize "OSE.dialog.generateSaves"}}</a>{{/if}}
 </div>
 
 <div class="ink-foot">

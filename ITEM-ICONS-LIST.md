@@ -14,7 +14,7 @@ Every item that needs a picture, and which one it has. Claude updates this list 
 - **Done:** the icon is in the game files.
 - **Needs an icon:** nothing picked yet.
 
-**Progress:** 25 done, 17 waiting for the item to be made
+**Progress:** 50 done, 17 waiting for the item to be made
 
 ---
 
@@ -45,6 +45,36 @@ Every item that needs a picture, and which one it has. Claude updates this list 
 | Chain Helmet | light-helm | Delapouite | Done |
 | Plate Helmet | visored-helm | Lorc | Done |
 
+## Races, classes and abilities
+
+| Name | Kind | Icon name | Artist | Status |
+|---|---|---|---|---|
+| Human | Race | person | Delapouite | Done |
+| Dwarf | Race | dwarf-face | Delapouite | Done |
+| Elf | Race | woman-elf-face | Delapouite | Done |
+| Cleric | Class | holy-symbol | Lorc | Done |
+| Fighter | Class | swords-emblem | Lorc | Done |
+| Magic-User | Class | wizard-face | Delapouite | Done |
+| Thief | Class | cloak-dagger | Lorc | Done |
+| Light Step | Ability | wingfoot | Lorc | Done |
+| Sense Magic | Ability | magic-palm | Lorc | Done |
+| Locate Secret Doors | Ability | secret-door | Delapouite | Done |
+| Turn Undead | Ability | raise-zombie | Skoll | Done |
+| Divine Magic | Ability | prayer | Lorc | Done |
+| Arcane Magic | Ability | wizard-staff | Lorc | Done |
+| Magical Research | Ability | scroll-quill | Delapouite | Done |
+| Stronghold | Ability | castle | Delapouite | Done |
+| Back-Stab | Ability | backstab | Lorc | Done |
+| Climb Sheer Surfaces | Ability | mountain-climbing | Caro Asercion | Done |
+| Find or Remove Treasure Traps | Ability | box-trap | Skoll | Done |
+| Hear Noise | Ability | human-ear | Delapouite | Done |
+| Hide in Shadows | Ability | shadow-follower | Lorc | Done |
+| Move Silently | Ability | footsteps | Skoll | Done |
+| Open Locks | Ability | lockpicks | Delapouite | Done |
+| Pick Pockets | Ability | snatch | Lorc | Done |
+| Read Languages | Ability | read | Skoll | Done |
+| Scroll Use | Ability | tied-scroll | Lorc | Done |
+
 ## Starter pictures
 
 The picture Foundry gives a brand-new item before you choose one for it.
@@ -66,7 +96,7 @@ The picture Foundry gives a brand-new item before you choose one for it.
 |---|---|
 | Shield | Needs an icon (there is no shield in the equipment compendium yet) |
 | Arcane cantrips: Read/Write Arcane Magic, Read Languages, Light, Detect Magic | Need icons |
-| Divine cantrips: Read/Write Divine Magic, Turn Undead, Remove Fear, Detect Evil | Need icons |
+| Divine cantrips: Read/Write Divine Magic, Turn Undead (can use the class ability's icon), Remove Fear, Detect Evil | Need icons |
 | Primal cantrips: Read/Write Primal Magic, Animal Friendship, Talk to Animals, Fog Cloud | Need icons |
 | Occult cantrips: Read/Write Occult Magic, Hypnotism, Illusion, Detect Illusion | Need icons |
 
@@ -78,7 +108,7 @@ The picture Foundry gives a brand-new item before you choose one for it.
 ## For Claude
 
 - Get icons by cloning https://github.com/game-icons/icons (path: `artist/icon-name.svg`). Convert to 512×512 PNG, white on black.
-- Item icons: `assets/icons/<item-name>.png`, set by the `img:` line in each `src/packs/_source/homebrew-gear/*.yml`.
+- Item icons: `assets/icons/<item-name>.png`, set by the `img:` line in each `src/packs/_source/homebrew-gear/*.yml` and `src/packs/_source/homebrew-characters/*.yml`.
 - Starter pictures: `assets/default/*.png`, chosen in `defaultIcons` in `src/module/item/entity.ts`.
 - Add every new icon to `assets/icons/CREDITS.md`.
 - This list lives in the repository root as `ITEM-ICONS-LIST.md` and in the "VTT Game" Claude project; keep both copies the same.

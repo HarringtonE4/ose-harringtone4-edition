@@ -1,0 +1,24 @@
+_id: 4D5B70xWJoVEhZBt
+name: Hide in Shadows
+type: ability
+img: systems/ose-harringtone4/assets/icons/hide-in-shadows.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Thief
+  roll: 1d20
+  rollType: above
+  rollTarget: null
+  targetFrom: skills.hs
+  noTableLink: false
+  exploration: ''
+  blindroll: true
+  description: <p>Stay hidden in shadows, as long as you don't move.</p>
+  tags: []
+effects: []
+folder: a10RbF27JLTjcjb8
+sort: 1300000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!4D5B70xWJoVEhZBt'

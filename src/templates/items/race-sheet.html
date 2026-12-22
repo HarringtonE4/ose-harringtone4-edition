@@ -25,11 +25,19 @@
         {{> (path "/templates/items/partials/tag-list.html") field="languages" values=system.languages choices=languageChoices placeholder="OSE.classes.AddLanguage" }}
         <label data-tooltip="OSE.race.InfravisionHint">{{localize 'OSE.race.Infravision'}}</label>
         <input type="number" name="system.infravision" value="{{system.infravision}}" min="0" step="10" />
+        <label data-tooltip="OSE.homebrew.race.moveHint">{{localize 'OSE.homebrew.race.move'}}</label>
+        <input type="number" name="system.move" value="{{system.move}}" min="0" step="5" />
+        <label data-tooltip="OSE.homebrew.race.neverHint">{{localize 'OSE.homebrew.race.neverLabel'}}</label>
+        <input type="checkbox" name="system.neverSlowed" {{checked system.neverSlowed}} />
+        <label data-tooltip="OSE.homebrew.race.soonerHint">{{localize 'OSE.homebrew.race.soonerLabel'}}</label>
+        <input type="number" name="system.tierSooner" value="{{system.tierSooner}}" step="10" />
       </div>
       {{else}}
       <dl class="class-summary stat-block">
         {{#if requirementsText}}<dt>{{localize 'OSE.abilities.Requirements'}}</dt><dd>{{requirementsText}}</dd>{{/if}}
         <dt>{{localize 'OSE.race.AbilityModifiers'}}</dt><dd>{{modifiersText}}</dd>
+        <dt>{{localize 'OSE.homebrew.race.move'}}</dt><dd>{{system.move}}</dd>
+        <dt>{{localize 'OSE.homebrew.race.load'}}</dt><dd>{{loadText}}</dd>
         {{#if infravisionText}}<dt>{{localize 'OSE.race.Infravision'}}</dt><dd>{{infravisionText}}</dd>{{/if}}
         {{#if languagesText}}<dt>{{localize 'OSE.category.languages'}}</dt><dd>{{languagesText}}</dd>{{/if}}
       </dl>

@@ -1,0 +1,24 @@
+_id: DLjYMTJN7wb3o2P4
+name: Hear Noise
+type: ability
+img: systems/ose-harringtone4/assets/icons/hear-noise.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Thief
+  roll: 1d20
+  rollType: above
+  rollTarget: null
+  targetFrom: skills.hn
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>Listen at a door or for quiet sounds in a peaceful place.</p>
+  tags: []
+effects: []
+folder: a10RbF27JLTjcjb8
+sort: 1200000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!DLjYMTJN7wb3o2P4'

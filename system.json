@@ -10,14 +10,10 @@
   "documentTypes": {
     "Item": {
       "class": {
-        "htmlFields": [
-          "description"
-        ]
+        "htmlFields": ["description"]
       },
       "race": {
-        "htmlFields": [
-          "description"
-        ]
+        "htmlFields": ["description"]
       }
     }
   },
@@ -43,17 +39,23 @@
       "url": "https://github.com/NecroticGnome/ose-foundry-core#contributors-"
     }
   ],
-  "esmodules": [
-    "dist/ose.js"
-  ],
-  "styles": [
-    "dist/ose.css"
-  ],
+  "esmodules": ["dist/ose.js"],
+  "styles": ["dist/ose.css"],
   "packs": [
     {
       "name": "homebrew-gear",
       "label": "Homebrew Weapons & Armor",
       "path": "dist/packs/homebrew-gear",
+      "type": "Item",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "homebrew-characters",
+      "label": "Homebrew Races & Classes",
+      "path": "dist/packs/homebrew-characters",
       "type": "Item",
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -65,9 +67,7 @@
     {
       "name": "Old-School Essentials",
       "sorting": "m",
-      "packs": [
-        "homebrew-gear"
-      ]
+      "packs": ["homebrew-gear", "homebrew-characters"]
     }
   ],
   "languages": [
@@ -100,12 +100,8 @@
   "background": "systems/ose/assets/ose-system.webp",
   "flags": {
     "hotReload": {
-      "extensions": [
-        "css"
-      ],
-      "paths": [
-        "dist/"
-      ]
+      "extensions": ["css"],
+      "paths": ["dist/"]
     }
   }
 }

@@ -8,10 +8,10 @@ Ideas and fixes Eric has decided to save for later. Claude adds to this list as 
 
 ## Game rules
 
-- **Racial bonuses.** Races should be able to change different parts of a character. Examples: dwarves give a bonus to Fort saves, elves a bonus to DEX. (Right now, core OSE's race save bonuses do nothing for characters.)
-- **Racial movement.** (Other characters: base speed 40, slowed by encumbrance.)
-  - Dwarves: base speed 30, and encumbrance doesn't slow them down.
-  - Elves: base speed 50, but encumbrance slows them down twice as much. (To decide: doubling the slowdown gives an elf 25 when carrying over 400, and 0 when carrying over 600. Counting everything an elf carries as twice as heavy would be another way.)
+- **Racial ability score bonuses.** An earlier idea: elves get a bonus to DEX. Not added yet. The race window has a Modifiers tab for this.
+- **Classes.** Cleric, Fighter, Magic-User and Thief are OSE copies for Eric to modify. (Changed so far: Clerics cast from level 1, and thief skills roll 1d20.)
+- **More monster archetypes** besides Soldier and Caster.
+- **Turn Undead** is a Cleric class ability now, and is also on the divine cantrip list below. Decide which one to keep.
 - **Actions per turn.**
   - 2 offensive actions: Move (up to encounter speed), Attack, Charge (move at least 10 feet in a straight line, then attack), Reload, Brace (set a weapon against a charge), Cast Spell, Search (find and grab an item in the world or backpack), Raise Shield (deflect extra attacks), Interact (grab an item from the backpack, drink a potion, open or close a door, etc.).
   - 1 defensive action (more with levels): Raise Shield (also deflects ranged), Dodge (must move 5 feet), Parry (no movement).

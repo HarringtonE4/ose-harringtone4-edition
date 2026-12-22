@@ -1,0 +1,24 @@
+_id: SuyKdz8pVuqU8Vto
+name: Find or Remove Treasure Traps
+type: ability
+img: systems/ose-harringtone4/assets/icons/find-or-remove-treasure-traps.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Thief
+  roll: 1d20
+  rollType: above
+  rollTarget: null
+  targetFrom: skills.tr
+  noTableLink: false
+  exploration: ''
+  blindroll: true
+  description: <p>Find a trap on a treasure, or remove one you have found. You can try once for each trap.</p>
+  tags: []
+effects: []
+folder: a10RbF27JLTjcjb8
+sort: 1100000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!SuyKdz8pVuqU8Vto'

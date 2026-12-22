@@ -1,8 +1,15 @@
-<form class="ose dialog">
+<div class="ose dialog">
     <div class="form-group">
         <label>{{localize 'OSE.HitDice'}}</label>
         <div class="form-fields">
             <input type="text" name="hd" value="{{hd}}"/>
         </div>
     </div>
+    <div class="form-group">
+        <label>{{localize 'OSE.homebrew.archetype.label'}}</label>
+        <div class="form-fields">
+            <select name="archetype">{{selectOptions archetypes blank=(localize 'OSE.homebrew.archetype.none')}}</select>
+        </div>
+    </div>
+    <p class="hint">{{localize 'OSE.homebrew.archetype.hint'}}</p>
 </div>

@@ -1,0 +1,51 @@
+_id: sHcwL547LYfVnFey
+name: Elf
+type: race
+img: systems/ose-harringtone4/assets/icons/elf.png
+system:
+  key: elf
+  description: <p>Swift and graceful. Elves are the fastest of all, but the weight they carry slows them down sooner.</p>
+  requirements:
+    str:
+      min: null
+      max: null
+    int:
+      min: null
+      max: null
+    wis:
+      min: null
+      max: null
+    dex:
+      min: null
+      max: null
+    con:
+      min: null
+      max: null
+    cha:
+      min: null
+      max: null
+  requirementsText: ''
+  languages:
+  - Alignment
+  - Common
+  - Elvish
+  classLimits: []
+  infravision: null
+  move: 50
+  neverSlowed: false
+  tierSooner: 50
+  saveBonuses:
+  - saves:
+    - breath
+    bonus: 4
+    against: ''
+  abilities:
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.Y8WkodFBe2Wfw9qy
+    level: 1
+effects: []
+folder: VYg380H7i8fghoj9
+sort: 300000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!sHcwL547LYfVnFey'

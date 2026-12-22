@@ -303,6 +303,12 @@ export default class OseItemSheet extends HandlebarsApplicationMixin(ItemSheetV2
         infravisionText: system.infravision
           ? game.i18n.format("OSE.race.InfravisionText", { range: system.infravision })
           : "",
+        // Homebrew: how gear slows the race down
+        loadText: system.neverSlowed
+          ? game.i18n.localize("OSE.homebrew.race.never")
+          : system.tierSooner
+            ? game.i18n.format("OSE.homebrew.race.sooner", { n: system.tierSooner })
+            : game.i18n.localize("OSE.homebrew.race.normal"),
         saveBonusRows: system.saveBonuses.map((entry, index) => ({
           ...entry,
           index,

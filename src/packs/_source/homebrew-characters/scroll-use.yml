@@ -1,0 +1,24 @@
+_id: ZYA6MoDeTsy2fis8
+name: Scroll Use
+type: ability
+img: systems/ose-harringtone4/assets/icons/scroll-use.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Thief
+  roll: 1d20
+  rollType: above
+  rollTarget: 3
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: '<p>Cast arcane spells from scrolls. Roll 1d20: it works on 3 or higher, and goes wrong on a 1 or 2.</p>'
+  tags: []
+effects: []
+folder: a10RbF27JLTjcjb8
+sort: 1800000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!ZYA6MoDeTsy2fis8'

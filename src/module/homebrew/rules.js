@@ -157,6 +157,58 @@ export const CHARACTER_MOVE = 40;
  */
 export const baseRateFromMove = (move) => Math.max(0, Number(move) || 0) * 3;
 
+/** How much movement each encumbrance tier takes away. */
+export const MOVE_LOST_PER_TIER = 10;
+
+/**
+ * Distance per movement action at an encumbrance tier.
+ * Example: a base of 40 gives 40, 30, 20, 10, then 0 when carrying more than the maximum.
+ * A slow character still moves at least 5 until they pass their maximum.
+ *
+ * @param {number} base - Distance per movement action with no load
+ * @param {number} tier - 0 (not slowed) to 4 (over the maximum)
+ * @returns {number}
+ */
+export const moveAtTier = (base, tier) => {
+  const move = Math.max(0, Number(base) || 0);
+  if (tier >= 4) return 0;
+  return tier > 0 ? Math.max(Math.min(5, move), move - MOVE_LOST_PER_TIER * tier) : move;
+};
+
+/**
+ * The weights a character must go over to reach each encumbrance tier. A race can reach every tier sooner,
+ * and the difference adds up: with 50 sooner, 400 / 600 / 800 / 1600 becomes 350 / 500 / 650 / 1400.
+ *
+ * @param {object} encumbrance - The character's encumbrance
+ * @param {number} sooner - Coins of weight sooner per tier (negative means later)
+ * @returns {number[]}
+ */
+export const encumbranceTiers = ({ steps, max, variant }, sooner) => {
+  // Slot-based encumbrance counts items instead of coins, so shrink the difference to match
+  const each = (Number(sooner) || 0) * (variant === "itembased" ? max / 1600 : 1);
+  return [...steps.map((step) => (step * max) / 100), max].map((limit, i) => Math.max(0, limit - each * (i + 1)));
+};
+
+/**
+ * Which encumbrance tier a character is in, from 0 (not slowed) to 4 (over the maximum).
+ *
+ * @param {object} encumbrance - The character's encumbrance
+ * @param {number} sooner - Coins of weight sooner per tier
+ * @returns {number}
+ */
+export const encumbranceTier = (encumbrance, sooner) => {
+  if (encumbrance.variant === "disabled") return 0;
+  // "Basic" encumbrance goes by armor worn, so it has no weights to move
+  if (sooner && encumbrance.steps.length === 3) {
+    const spare = encumbrance.usingEquippedEncumbrance === false ? (encumbrance.weightMod ?? 0) : 0;
+    return encumbranceTiers(encumbrance, sooner).filter((limit) => encumbrance.value - spare > limit).length;
+  }
+  if (encumbrance.encumbered) return 4;
+  if (encumbrance.atThirdBreakpoint) return 3;
+  if (encumbrance.atSecondBreakpoint) return 2;
+  return encumbrance.atFirstBreakpoint ? 1 : 0;
+};
+
 /**
  * The Movement box shows the encounter rate, which is a third of the base (exploration) rate.
  * Example: 120 shows as 40.

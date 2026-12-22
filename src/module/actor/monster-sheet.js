@@ -4,6 +4,7 @@
 
 import { monsterCasterLevel } from "../classes/spells";
 import OSE from "../config";
+import { archetypeOptions } from "../homebrew/archetypes";
 import { monsterHitDiceCount } from "../homebrew/rules";
 import { sizeFor } from "../homebrew/sheet-view";
 import OseActorSheet from "./actor-sheet";
@@ -123,7 +124,11 @@ export default class OseActorSheetMonster extends OseActorSheet {
     const choices = CONFIG.OSE.monster_saves;
 
     // Homebrew: start with the number of hit dice from the monster's sheet (e.g. "3d8" becomes "3")
-    const templateData = { choices, hd: monsterHitDiceCount(this.actor.system.hp?.hd) };
+    const templateData = {
+      choices,
+      hd: monsterHitDiceCount(this.actor.system.hp?.hd),
+      archetypes: archetypeOptions(),
+    };
     const dlg = await foundry.applications.handlebars.renderTemplate(
       `${OSE.systemPath()}/templates/actors/dialogs/monster-saves.html`,
       templateData,
@@ -132,7 +137,7 @@ export default class OseActorSheetMonster extends OseActorSheet {
     return new foundry.applications.api.DialogV2({
       window: { title: game.i18n.localize("OSE.dialog.generateSaves") },
       position: {
-        width: 250,
+        width: 400,
       },
       content: dlg,
       buttons: [
@@ -142,8 +147,8 @@ export default class OseActorSheetMonster extends OseActorSheet {
           icon: "fas fa-check",
           default: true,
           callback: (_event, button) => {
-            const { hd } = new foundry.applications.ux.FormDataExtended(button.form).object;
-            this.actor.generateSave(hd.replace(/[^\d+.-]/g, ""));
+            const { hd, archetype } = new foundry.applications.ux.FormDataExtended(button.form).object;
+            this.actor.generateSave(hd.replace(/[^\d+.-]/g, ""), archetype);
           },
         },
         {

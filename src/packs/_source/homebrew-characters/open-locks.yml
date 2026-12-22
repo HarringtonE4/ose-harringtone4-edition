@@ -1,0 +1,24 @@
+_id: xWpAw0HW3YuRVy2H
+name: Open Locks
+type: ability
+img: systems/ose-harringtone4/assets/icons/open-locks.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Thief
+  roll: 1d20
+  rollType: above
+  rollTarget: null
+  targetFrom: skills.ol
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>Open a lock using thieves' tools. If you fail, you can't try that lock again until you gain a level.</p>
+  tags: []
+effects: []
+folder: a10RbF27JLTjcjb8
+sort: 1500000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!xWpAw0HW3YuRVy2H'

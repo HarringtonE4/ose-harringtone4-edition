@@ -1,0 +1,24 @@
+_id: v2SWPsVBMbwQxhQQ
+name: Divine Magic
+type: ability
+img: systems/ose-harringtone4/assets/icons/divine-magic.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Cleric
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>You cast cleric spells through your faith, and must carry a holy symbol. Each spell costs mana equal to its level.</p><p>If you fall out of favor with your deity, you may be penalized until you make amends.</p>
+  tags: []
+effects: []
+folder: a10RbF27JLTjcjb8
+sort: 400000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!v2SWPsVBMbwQxhQQ'

@@ -1,0 +1,440 @@
+_id: oYFFxBhXj84GWKLo
+name: Cleric
+type: class
+img: systems/ose-harringtone4/assets/icons/cleric.png
+system:
+  key: cleric
+  requirements:
+    str:
+      min: null
+      max: null
+    int:
+      min: null
+      max: null
+    wis:
+      min: null
+      max: null
+    dex:
+      min: null
+      max: null
+    con:
+      min: null
+      max: null
+    cha:
+      min: null
+      max: null
+  demihuman: false
+  primeReqs:
+  - ability: wis
+    minScore: 3
+    percentage: -20
+    concatLogic: and
+  - ability: wis
+    minScore: 6
+    percentage: -10
+    concatLogic: and
+  - ability: wis
+    minScore: 9
+    percentage: 0
+    concatLogic: and
+  - ability: wis
+    minScore: 13
+    percentage: 5
+    concatLogic: and
+  - ability: wis
+    minScore: 16
+    percentage: 10
+    concatLogic: and
+  maxLevel: 14
+  spellList: ''
+  tables:
+  - key: turn
+    label: Turning Undead
+    columns:
+    - key: '1'
+      name: 1 Hit Die
+    - key: '2'
+      name: 2 Hit Dice
+    - key: 2s
+      name: 2* Hit Dice
+    - key: '3'
+      name: 3 Hit Dice
+    - key: '4'
+      name: 4 Hit Dice
+    - key: '5'
+      name: 5 Hit Dice
+    - key: '6'
+      name: 6 Hit Dice
+    - key: 7-9
+      name: 7-9 Hit Dice
+    legend:
+    - value: '#'
+      text: Roll this or higher on 2d6
+    - value: T
+      text: Turned automatically
+    - value: D
+      text: Destroyed
+    - value: –
+      text: Can't be turned
+    rows:
+    - '1': 7
+      '2': 9
+      2s: 11
+      '3': –
+      '4': –
+      '5': –
+      '6': –
+      7-9: –
+    - '1': T
+      '2': 7
+      2s: 9
+      '3': 11
+      '4': –
+      '5': –
+      '6': –
+      7-9: –
+    - '1': T
+      '2': T
+      2s: 7
+      '3': 9
+      '4': 11
+      '5': –
+      '6': –
+      7-9: –
+    - '1': D
+      '2': T
+      2s: T
+      '3': 7
+      '4': 9
+      '5': 11
+      '6': –
+      7-9: –
+    - '1': D
+      '2': D
+      2s: T
+      '3': T
+      '4': 7
+      '5': 9
+      '6': 11
+      7-9: –
+    - '1': D
+      '2': D
+      2s: D
+      '3': T
+      '4': T
+      '5': 7
+      '6': 9
+      7-9: 11
+    - '1': D
+      '2': D
+      2s: D
+      '3': D
+      '4': T
+      '5': T
+      '6': 7
+      7-9: 9
+    - '1': D
+      '2': D
+      2s: D
+      '3': D
+      '4': D
+      '5': T
+      '6': T
+      7-9: 7
+    - '1': D
+      '2': D
+      2s: D
+      '3': D
+      '4': D
+      '5': D
+      '6': T
+      7-9: T
+    - '1': D
+      '2': D
+      2s: D
+      '3': D
+      '4': D
+      '5': D
+      '6': D
+      7-9: T
+    - '1': D
+      '2': D
+      2s: D
+      '3': D
+      '4': D
+      '5': D
+      '6': D
+      7-9: D
+    - '1': D
+      '2': D
+      2s: D
+      '3': D
+      '4': D
+      '5': D
+      '6': D
+      7-9: D
+    - '1': D
+      '2': D
+      2s: D
+      '3': D
+      '4': D
+      '5': D
+      '6': D
+      7-9: D
+    - '1': D
+      '2': D
+      2s: D
+      '3': D
+      '4': D
+      '5': D
+      '6': D
+      7-9: D
+  hitDie: 1d6
+  levels:
+  - xp: 0
+    hd: 1d6
+    hdcon: true
+    thac0: 19
+    bba: 0
+    saves:
+      death: 11
+      wand: 12
+      paralysis: 14
+      breath: 16
+      spell: 15
+    spellSlots:
+      '1': 1
+  - xp: 1500
+    hd: 2d6
+    hdcon: true
+    thac0: 19
+    bba: 0
+    saves:
+      death: 11
+      wand: 12
+      paralysis: 14
+      breath: 16
+      spell: 15
+    spellSlots:
+      '1': 1
+  - xp: 3000
+    hd: 3d6
+    hdcon: true
+    thac0: 19
+    bba: 0
+    saves:
+      death: 11
+      wand: 12
+      paralysis: 14
+      breath: 16
+      spell: 15
+    spellSlots:
+      '1': 2
+  - xp: 6000
+    hd: 4d6
+    hdcon: true
+    thac0: 19
+    bba: 0
+    saves:
+      death: 11
+      wand: 12
+      paralysis: 14
+      breath: 16
+      spell: 15
+    spellSlots:
+      '1': 2
+      '2': 1
+  - xp: 12000
+    hd: 5d6
+    hdcon: true
+    thac0: 17
+    bba: 2
+    saves:
+      death: 9
+      wand: 10
+      paralysis: 12
+      breath: 14
+      spell: 12
+    spellSlots:
+      '1': 2
+      '2': 2
+  - xp: 25000
+    hd: 6d6
+    hdcon: true
+    thac0: 17
+    bba: 2
+    saves:
+      death: 9
+      wand: 10
+      paralysis: 12
+      breath: 14
+      spell: 12
+    spellSlots:
+      '1': 2
+      '2': 2
+      '3': 1
+      '4': 1
+  - xp: 50000
+    hd: 7d6
+    hdcon: true
+    thac0: 17
+    bba: 2
+    saves:
+      death: 9
+      wand: 10
+      paralysis: 12
+      breath: 14
+      spell: 12
+    spellSlots:
+      '1': 2
+      '2': 2
+      '3': 2
+      '4': 1
+      '5': 1
+  - xp: 100000
+    hd: 8d6
+    hdcon: true
+    thac0: 17
+    bba: 2
+    saves:
+      death: 9
+      wand: 10
+      paralysis: 12
+      breath: 14
+      spell: 12
+    spellSlots:
+      '1': 3
+      '2': 3
+      '3': 2
+      '4': 2
+      '5': 1
+  - xp: 200000
+    hd: 9d6
+    hdcon: true
+    thac0: 14
+    bba: 5
+    saves:
+      death: 6
+      wand: 7
+      paralysis: 9
+      breath: 11
+      spell: 9
+    spellSlots:
+      '1': 3
+      '2': 3
+      '3': 3
+      '4': 2
+      '5': 2
+  - xp: 300000
+    hd: 9d6+1
+    hdcon: false
+    thac0: 14
+    bba: 5
+    saves:
+      death: 6
+      wand: 7
+      paralysis: 9
+      breath: 11
+      spell: 9
+    spellSlots:
+      '1': 4
+      '2': 4
+      '3': 3
+      '4': 3
+      '5': 2
+  - xp: 400000
+    hd: 9d6+2
+    hdcon: false
+    thac0: 14
+    bba: 5
+    saves:
+      death: 6
+      wand: 7
+      paralysis: 9
+      breath: 11
+      spell: 9
+    spellSlots:
+      '1': 4
+      '2': 4
+      '3': 4
+      '4': 3
+      '5': 3
+  - xp: 500000
+    hd: 9d6+3
+    hdcon: false
+    thac0: 14
+    bba: 5
+    saves:
+      death: 6
+      wand: 7
+      paralysis: 9
+      breath: 11
+      spell: 9
+    spellSlots:
+      '1': 5
+      '2': 5
+      '3': 4
+      '4': 4
+      '5': 3
+  - xp: 600000
+    hd: 9d6+4
+    hdcon: false
+    thac0: 12
+    bba: 7
+    saves:
+      death: 3
+      wand: 5
+      paralysis: 7
+      breath: 8
+      spell: 7
+    spellSlots:
+      '1': 5
+      '2': 5
+      '3': 5
+      '4': 4
+      '5': 4
+  - xp: 700000
+    hd: 9d6+5
+    hdcon: false
+    thac0: 12
+    bba: 7
+    saves:
+      death: 3
+      wand: 5
+      paralysis: 7
+      breath: 8
+      spell: 7
+    spellSlots:
+      '1': 6
+      '2': 5
+      '3': 5
+      '4': 5
+      '5': 4
+  description: <p>A warrior of the faith who turns away the undead and casts divine spells.</p>
+  requirementsText: ''
+  languages:
+  - Alignment
+  - Common
+  titles: []
+  abilities:
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.v2SWPsVBMbwQxhQQ
+    level: 1
+    target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.sTZjh2MU4a8YXrhj
+    level: 1
+    target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.4d9LXqkR97ivgs2q
+    level: 9
+    target: ''
+  maxSpellLevel: 5
+  weapons:
+  - Blunt
+  weaponsText: Blunt weapons only
+  armourText: Any, including shields
+effects: []
+folder: hybi2fT43oZsvq0u
+sort: 100000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!oYFFxBhXj84GWKLo'

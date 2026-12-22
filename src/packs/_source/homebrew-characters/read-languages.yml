@@ -1,0 +1,24 @@
+_id: kdw6UUCJyJ2Gr89N
+name: Read Languages
+type: ability
+img: systems/ose-harringtone4/assets/icons/read-languages.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Thief
+  roll: 1d20
+  rollType: above
+  rollTarget: 5
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>Read non-magical writing in any language, including codes, on a roll of 5 or higher on 1d20. If you fail, you can't try that text again until you gain a level.</p>
+  tags: []
+effects: []
+folder: a10RbF27JLTjcjb8
+sort: 1700000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!kdw6UUCJyJ2Gr89N'

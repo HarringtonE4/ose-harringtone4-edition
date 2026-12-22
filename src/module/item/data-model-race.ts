@@ -5,6 +5,7 @@ import { SAVE_KEYS } from "../classes/progression";
 import type { RaceSaveBonus } from "../classes/race-saves";
 import type { ScoreRequirements } from "../classes/requirements";
 import OSE from "../config";
+import { CHARACTER_MOVE } from "../homebrew/rules";
 import type { ClassAccess, ClassLimit, RaceItemData } from "./item-types";
 
 const SCORES = Object.keys(OSE.scores);
@@ -18,6 +19,9 @@ export default class OseDataModelRace extends foundry.abstract.TypeDataModel<any
   declare languages: string[];
   declare classLimits: ClassLimit[];
   declare infravision: number | null;
+  declare move: number;
+  declare neverSlowed: boolean;
+  declare tierSooner: number;
   declare saveBonuses: RaceSaveBonus[];
   declare abilities: { uuid: string; level: number }[];
 
@@ -47,6 +51,10 @@ export default class OseDataModelRace extends foundry.abstract.TypeDataModel<any
         new SchemaField({ classKey: new StringField(), maxLevel: int(1), npcOnly: new BooleanField() }),
       ),
       infravision: new NumberField({ integer: true, nullable: true, initial: null, min: 0 }),
+      // Homebrew: distance per movement action, whether gear never slows them, and how many coins sooner each tier comes
+      move: new NumberField({ initial: CHARACTER_MOVE, min: 0 }),
+      neverSlowed: new BooleanField(),
+      tierSooner: new NumberField({ initial: 0 }),
       saveBonuses: new ArrayField(
         new SchemaField({
           saves: new ArrayField(new StringField({ choices: SAVE_KEYS })),

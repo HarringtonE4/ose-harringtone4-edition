@@ -1,0 +1,24 @@
+_id: Y8WkodFBe2Wfw9qy
+name: Light Step
+type: ability
+img: systems/ose-harringtone4/assets/icons/light-step.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Elf
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>While moving at half speed, you never set off floor traps such as pressure plates and tripwires, and you leave no tracks.</p>
+  tags: []
+effects: []
+folder: a10RbF27JLTjcjb8
+sort: 300000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!Y8WkodFBe2Wfw9qy'

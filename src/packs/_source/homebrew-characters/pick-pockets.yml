@@ -1,0 +1,24 @@
+_id: UNEVpgzYX9kY5vae
+name: Pick Pockets
+type: ability
+img: systems/ose-harringtone4/assets/icons/pick-pockets.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Thief
+  roll: 1d20
+  rollType: above
+  rollTarget: null
+  targetFrom: skills.pp
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>Steal from someone without them noticing. Add 1 to the number you need for each level the victim has above 5th (from thief level 12, the first 2 of those levels don't count; from level 13, the first 4; at level 14, the first 6). If you fail with a roll in the NT (noticed) column of the Thief Skills table, the victim notices.</p>
+  tags: []
+effects: []
+folder: a10RbF27JLTjcjb8
+sort: 1600000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!UNEVpgzYX9kY5vae'

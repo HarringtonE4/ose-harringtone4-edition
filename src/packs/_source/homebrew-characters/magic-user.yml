@@ -1,0 +1,305 @@
+_id: 2ika4tTCitpG6XL1
+name: Magic-User
+type: class
+img: systems/ose-harringtone4/assets/icons/magic-user.png
+system:
+  key: magic-user
+  requirements:
+    str:
+      min: null
+      max: null
+    int:
+      min: null
+      max: null
+    wis:
+      min: null
+      max: null
+    dex:
+      min: null
+      max: null
+    con:
+      min: null
+      max: null
+    cha:
+      min: null
+      max: null
+  demihuman: false
+  primeReqs:
+  - ability: int
+    minScore: 3
+    percentage: -20
+    concatLogic: and
+  - ability: int
+    minScore: 6
+    percentage: -10
+    concatLogic: and
+  - ability: int
+    minScore: 9
+    percentage: 0
+    concatLogic: and
+  - ability: int
+    minScore: 13
+    percentage: 5
+    concatLogic: and
+  - ability: int
+    minScore: 16
+    percentage: 10
+    concatLogic: and
+  maxLevel: 14
+  spellList: ''
+  tables: []
+  hitDie: 1d4
+  levels:
+  - xp: 0
+    hd: 1d4
+    hdcon: true
+    thac0: 19
+    bba: 0
+    saves:
+      death: 13
+      wand: 14
+      paralysis: 13
+      breath: 16
+      spell: 15
+    spellSlots:
+      '1': 1
+  - xp: 2500
+    hd: 2d4
+    hdcon: true
+    thac0: 19
+    bba: 0
+    saves:
+      death: 13
+      wand: 14
+      paralysis: 13
+      breath: 16
+      spell: 15
+    spellSlots:
+      '1': 2
+  - xp: 5000
+    hd: 3d4
+    hdcon: true
+    thac0: 19
+    bba: 0
+    saves:
+      death: 13
+      wand: 14
+      paralysis: 13
+      breath: 16
+      spell: 15
+    spellSlots:
+      '1': 2
+      '2': 1
+  - xp: 10000
+    hd: 4d4
+    hdcon: true
+    thac0: 19
+    bba: 0
+    saves:
+      death: 13
+      wand: 14
+      paralysis: 13
+      breath: 16
+      spell: 15
+    spellSlots:
+      '1': 2
+      '2': 2
+  - xp: 20000
+    hd: 5d4
+    hdcon: true
+    thac0: 19
+    bba: 0
+    saves:
+      death: 13
+      wand: 14
+      paralysis: 13
+      breath: 16
+      spell: 15
+    spellSlots:
+      '1': 2
+      '2': 2
+      '3': 1
+  - xp: 40000
+    hd: 6d4
+    hdcon: true
+    thac0: 17
+    bba: 2
+    saves:
+      death: 11
+      wand: 12
+      paralysis: 11
+      breath: 14
+      spell: 12
+    spellSlots:
+      '1': 2
+      '2': 2
+      '3': 2
+  - xp: 80000
+    hd: 7d4
+    hdcon: true
+    thac0: 17
+    bba: 2
+    saves:
+      death: 11
+      wand: 12
+      paralysis: 11
+      breath: 14
+      spell: 12
+    spellSlots:
+      '1': 3
+      '2': 2
+      '3': 2
+      '4': 1
+  - xp: 150000
+    hd: 8d4
+    hdcon: true
+    thac0: 17
+    bba: 2
+    saves:
+      death: 11
+      wand: 12
+      paralysis: 11
+      breath: 14
+      spell: 12
+    spellSlots:
+      '1': 3
+      '2': 3
+      '3': 2
+      '4': 2
+  - xp: 300000
+    hd: 9d4
+    hdcon: true
+    thac0: 17
+    bba: 2
+    saves:
+      death: 11
+      wand: 12
+      paralysis: 11
+      breath: 14
+      spell: 12
+    spellSlots:
+      '1': 3
+      '2': 3
+      '3': 3
+      '4': 2
+      '5': 1
+  - xp: 450000
+    hd: 9d4+1
+    hdcon: false
+    thac0: 17
+    bba: 2
+    saves:
+      death: 11
+      wand: 12
+      paralysis: 11
+      breath: 14
+      spell: 12
+    spellSlots:
+      '1': 3
+      '2': 3
+      '3': 3
+      '4': 3
+      '5': 2
+  - xp: 600000
+    hd: 9d4+2
+    hdcon: false
+    thac0: 14
+    bba: 5
+    saves:
+      death: 8
+      wand: 9
+      paralysis: 8
+      breath: 11
+      spell: 8
+    spellSlots:
+      '1': 4
+      '2': 3
+      '3': 3
+      '4': 3
+      '5': 2
+      '6': 1
+  - xp: 750000
+    hd: 9d4+3
+    hdcon: false
+    thac0: 14
+    bba: 5
+    saves:
+      death: 8
+      wand: 9
+      paralysis: 8
+      breath: 11
+      spell: 8
+    spellSlots:
+      '1': 4
+      '2': 4
+      '3': 3
+      '4': 3
+      '5': 3
+      '6': 2
+  - xp: 900000
+    hd: 9d4+4
+    hdcon: false
+    thac0: 14
+    bba: 5
+    saves:
+      death: 8
+      wand: 9
+      paralysis: 8
+      breath: 11
+      spell: 8
+    spellSlots:
+      '1': 4
+      '2': 4
+      '3': 4
+      '4': 3
+      '5': 3
+      '6': 3
+  - xp: 1050000
+    hd: 9d4+5
+    hdcon: false
+    thac0: 14
+    bba: 5
+    saves:
+      death: 8
+      wand: 9
+      paralysis: 8
+      breath: 11
+      spell: 8
+    spellSlots:
+      '1': 4
+      '2': 4
+      '3': 4
+      '4': 4
+      '5': 3
+      '6': 3
+  description: <p>A student of arcane secrets, weak in a brawl but powerful with spells.</p>
+  requirementsText: ''
+  languages:
+  - Alignment
+  - Common
+  titles: []
+  abilities:
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.TxQs1CpfztimG2yM
+    level: 1
+    target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.Nhng4MM7NLG0ad9g
+    level: 1
+    target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.4d9LXqkR97ivgs2q
+    level: 11
+    target: ''
+  maxSpellLevel: 6
+  armour:
+  - none
+  armourText: None
+  weapons:
+  - Dagger
+  - Staff
+  weaponsText: Dagger or staff
+effects: []
+folder: hybi2fT43oZsvq0u
+sort: 300000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!2ika4tTCitpG6XL1'

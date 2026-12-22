@@ -2,7 +2,7 @@
 
 These icons come from https://game-icons.net and are used under the Creative Commons Attribution 3.0 license (CC BY 3.0): https://creativecommons.org/licenses/by/3.0/
 
-Icons made by Lorc, Delapouite, Skoll, Carl Olsen and Willdabeast. The only changes made were converting them to PNG pictures and renaming the files.
+Icons made by Lorc, Delapouite, Skoll, Carl Olsen, Willdabeast and Caro Asercion. The only changes made were converting them to PNG pictures and renaming the files.
 
 | Picture (in the assets folder) | Original icon | Artist | Link |
 |---|---|---|---|
@@ -49,3 +49,28 @@ These are in `assets/ui`. The only change was removing the black background.
 | ui/quill-ink.svg | Lorc | https://game-icons.net/1x1/lorc/quill-ink.html |
 | ui/sleeping-bag.svg | Delapouite | https://game-icons.net/1x1/delapouite/sleeping-bag.html |
 | ui/boots.svg | Lorc | https://game-icons.net/1x1/lorc/boots.html |
+| icons/human.png | person | Delapouite | https://game-icons.net/1x1/delapouite/person.html |
+| icons/dwarf.png | dwarf-face | Delapouite | https://game-icons.net/1x1/delapouite/dwarf-face.html |
+| icons/elf.png | woman-elf-face | Delapouite | https://game-icons.net/1x1/delapouite/woman-elf-face.html |
+| icons/cleric.png | holy-symbol | Lorc | https://game-icons.net/1x1/lorc/holy-symbol.html |
+| icons/fighter.png | swords-emblem | Lorc | https://game-icons.net/1x1/lorc/swords-emblem.html |
+| icons/magic-user.png | wizard-face | Delapouite | https://game-icons.net/1x1/delapouite/wizard-face.html |
+| icons/thief.png | cloak-dagger | Lorc | https://game-icons.net/1x1/lorc/cloak-dagger.html |
+| icons/sense-magic.png | magic-palm | Lorc | https://game-icons.net/1x1/lorc/magic-palm.html |
+| icons/locate-secret-doors.png | secret-door | Delapouite | https://game-icons.net/1x1/delapouite/secret-door.html |
+| icons/turn-undead.png | raise-zombie | Skoll | https://game-icons.net/1x1/skoll/raise-zombie.html |
+| icons/divine-magic.png | prayer | Lorc | https://game-icons.net/1x1/lorc/prayer.html |
+| icons/arcane-magic.png | wizard-staff | Lorc | https://game-icons.net/1x1/lorc/wizard-staff.html |
+| icons/magical-research.png | scroll-quill | Delapouite | https://game-icons.net/1x1/delapouite/scroll-quill.html |
+| icons/stronghold.png | castle | Delapouite | https://game-icons.net/1x1/delapouite/castle.html |
+| icons/back-stab.png | backstab | Lorc | https://game-icons.net/1x1/lorc/backstab.html |
+| icons/climb-sheer-surfaces.png | mountain-climbing | Caro Asercion | https://game-icons.net/1x1/caro-asercion/mountain-climbing.html |
+| icons/find-or-remove-treasure-traps.png | box-trap | Skoll | https://game-icons.net/1x1/skoll/box-trap.html |
+| icons/hear-noise.png | human-ear | Delapouite | https://game-icons.net/1x1/delapouite/human-ear.html |
+| icons/hide-in-shadows.png | shadow-follower | Lorc | https://game-icons.net/1x1/lorc/shadow-follower.html |
+| icons/move-silently.png | footsteps | Skoll | https://game-icons.net/1x1/skoll/footsteps.html |
+| icons/open-locks.png | lockpicks | Delapouite | https://game-icons.net/1x1/delapouite/lockpicks.html |
+| icons/pick-pockets.png | snatch | Lorc | https://game-icons.net/1x1/lorc/snatch.html |
+| icons/read-languages.png | read | Skoll | https://game-icons.net/1x1/skoll/read.html |
+| icons/scroll-use.png | tied-scroll | Lorc | https://game-icons.net/1x1/lorc/tied-scroll.html |
+| icons/light-step.png | wingfoot | Lorc | https://game-icons.net/1x1/lorc/wingfoot.html |

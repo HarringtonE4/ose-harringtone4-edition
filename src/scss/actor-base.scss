@@ -11,6 +11,9 @@
   --ink: #0d0d0d;
   --paper: #fff;
   --ink-soft: #444;
+  // The worn, speckled look from the old sheets: light specks on black, faint grey specks on white
+  --worn-ink: url("../assets/back.png");
+  --worn-paper: url("../assets/paper.png");
   --ink-heavy: "OSE Big Shoulders", "Arial Narrow", Impact, sans-serif;
 
   .window-content {
@@ -19,7 +22,7 @@
     gap: 0;
     padding: 0;
     overflow: hidden;
-    background: var(--paper);
+    background: var(--paper) var(--worn-paper);
     color: var(--ink);
     font-family: "OSE Barlow", Arial, sans-serif;
     font-size: 15px;
@@ -114,7 +117,7 @@
     overflow: hidden auto;
     scrollbar-width: thin;
     scrollbar-color: #777 transparent;
-    background: var(--ink);
+    background: var(--ink) var(--worn-ink);
     color: var(--paper);
 
     a:hover {
@@ -494,7 +497,7 @@
     margin: 0;
     padding: 6px 24px 0;
     border: 0;
-    background: var(--ink);
+    background: var(--ink) var(--worn-ink);
 
     .item {
       flex: 1;
@@ -512,7 +515,7 @@
         background: #3a3a3a;
       }
       &.active {
-        background: var(--paper);
+        background: var(--paper) var(--worn-paper);
         color: var(--ink);
       }
     }

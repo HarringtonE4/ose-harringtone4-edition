@@ -1,0 +1,50 @@
+_id: zEauYPoeC5NNNquN
+name: Human
+type: race
+img: systems/ose-harringtone4/assets/icons/human.png
+system:
+  key: human
+  description: <p>Determined and quick to adapt. Humans can feel the magic in an item they hold.</p>
+  requirements:
+    str:
+      min: null
+      max: null
+    int:
+      min: null
+      max: null
+    wis:
+      min: null
+      max: null
+    dex:
+      min: null
+      max: null
+    con:
+      min: null
+      max: null
+    cha:
+      min: null
+      max: null
+  requirementsText: ''
+  languages:
+  - Alignment
+  - Common
+  classLimits: []
+  infravision: null
+  move: 40
+  neverSlowed: false
+  tierSooner: 0
+  saveBonuses:
+  - saves:
+    - spell
+    bonus: 4
+    against: ''
+  abilities:
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.2T9D6ER1NWGL7xm3
+    level: 1
+effects: []
+folder: VYg380H7i8fghoj9
+sort: 100000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!zEauYPoeC5NNNquN'

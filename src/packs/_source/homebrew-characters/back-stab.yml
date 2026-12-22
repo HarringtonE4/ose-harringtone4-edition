@@ -1,0 +1,24 @@
+_id: ZfhFeSWSKrtMf2e8
+name: Back-Stab
+type: ability
+img: systems/ose-harringtone4/assets/icons/back-stab.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Thief
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>When you attack someone from behind who doesn't know you're there, you get +4 to the attack roll and deal double damage.</p>
+  tags: []
+effects: []
+folder: a10RbF27JLTjcjb8
+sort: 900000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!ZfhFeSWSKrtMf2e8'

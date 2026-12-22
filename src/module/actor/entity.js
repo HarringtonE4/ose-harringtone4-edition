@@ -18,6 +18,7 @@ import { tableRowValues } from "../classes/tables";
 import OSE from "../config";
 import skipRollDialogCheck from "../helpers-behaviour";
 import OseDice from "../helpers-dice";
+import { archetypeScores } from "../homebrew/archetypes";
 import { DEATH_SAVE_TARGET, reduceDamage, SAVE_MODIFIERS, saveModifier } from "../homebrew/rules";
 import OseItem from "../item/entity";
 
@@ -542,7 +543,10 @@ export default class OseActor extends Actor {
     return this.isOwner || this.testUserPermission(game.user, CONST.DOCUMENT_OWNERSHIP_LEVELS.OBSERVER);
   }
 
-  generateSave(hd) {
+  generateSave(hd, archetype = "") {
+    // Homebrew: an archetype also sets all six ability scores
+    const scores = archetypeScores(archetype);
+
     const parsedHd = hd.includes("+") ? Number.parseInt(hd, 10) + 1 : Number.parseInt(hd, 10);
 
     // Compute saves
@@ -562,6 +566,7 @@ export default class OseActor extends Actor {
     });
 
     this.update({
+      ...(scores ? { "system.scores": scores } : {}),
       "system.thac0.value": thac0,
       "system.thac0.bba": 19 - thac0,
       "system.saves": {
