@@ -1,8 +1,12 @@
 import { describe, expect, it } from "vitest";
+import OseDataModelCharacterEncumbranceDetailed from "../../actor/data-model-classes/data-model-character-encumbrance-detailed";
+import OseDataModelCharacterMove from "../../actor/data-model-classes/data-model-character-move";
 import {
   armorReduces,
   attackOutcome,
   baseRateFromEncounter,
+  baseRateFromMove,
+  CHARACTER_MOVE,
   characterMaxHp,
   characterMaxMana,
   DEATH_SAVE_TARGET,
@@ -10,8 +14,7 @@ import {
   grazeDamage,
   monsterHitDiceCount,
   reduceDamage,
-  restHealing,
-  restMana,
+  restRecovery,
   saveModifier,
   spellManaCost,
   woundChartsFor,
@@ -101,15 +104,15 @@ describe("spellManaCost", () => {
   });
 });
 
-describe("restHealing", () => {
-  it("heals 1 + the CON modifier, at least 1", () => {
-    expect([-2, -1, 0, 1, 3].map(restHealing)).toEqual([1, 1, 1, 2, 4]);
+describe("restRecovery", () => {
+  it("gives 1 per level, plus the modifier when they ate and drank", () => {
+    expect(restRecovery(3, 2, false)).toBe(3);
+    expect(restRecovery(3, 2, true)).toBe(5);
   });
-});
 
-describe("restMana", () => {
-  it("gives back 1 + the INT modifier, at least 1", () => {
-    expect([-2, 0, 2].map(restMana)).toEqual([1, 1, 3]);
+  it("never gets worse from eating, and always gives at least 1", () => {
+    expect(restRecovery(3, -2, true)).toBe(3);
+    expect(restRecovery(0, 0, false)).toBe(1);
   });
 });
 
@@ -164,5 +167,21 @@ describe("the Movement box", () => {
   it("turns a typed number back into the base rate, and leaves an unchanged one alone", () => {
     expect(baseRateFromEncounter(30, 120)).toBe(90);
     expect(baseRateFromEncounter(33, 100)).toBe(100);
+  });
+});
+
+describe("character movement", () => {
+  const moveWith = (weight: number, speed = CHARACTER_MOVE) => {
+    const items = [{ type: "armor", system: { weight } }] as never[];
+    const load = new OseDataModelCharacterEncumbranceDetailed(1600, items);
+    return encounterRate(new OseDataModelCharacterMove(load, true, baseRateFromMove(speed)).base);
+  };
+
+  it("starts at 40 and drops as the load gets heavier", () => {
+    expect([0, 400, 401, 601, 801, 1601].map((w) => moveWith(w))).toEqual([40, 40, 30, 20, 10, 0]);
+  });
+
+  it("slows down from a changed base speed too", () => {
+    expect([moveWith(0, 50), moveWith(601, 50)]).toEqual([50, 25]);
   });
 });

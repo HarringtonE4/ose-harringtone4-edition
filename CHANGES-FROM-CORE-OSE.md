@@ -29,13 +29,14 @@ Everything in Eric's homebrew Old-School Essentials system (Foundry VTT 14) that
 
 | Core OSE | Homebrew | How it's rolled (characters) |
 |---|---|---|
-| Death / Poison | **Death** | 1d20, no modifiers. **10 or higher succeeds** (the DM may call a different number) |
+| Death / Poison | **Death** | 1d20 + 0 (only items or effects can add to it). **10 or higher succeeds** (the DM may call a different number) |
 | Wands | **Removed** | — |
 | Paralysis / Petrify | **Fort** | 1d20 + STR + CON modifiers. No target shown; the DM says the number |
 | Breath Attacks | **Reflex** | 1d20 + DEX + WIS modifiers. No target shown; the DM says the number |
 | Spells / Rods / Staves | **Will** | 1d20 + INT + CHA modifiers. No target shown; the DM says the number |
 
-- The character sheet shows "10+" for Death and each save's bonus (e.g. +3) for Fort, Reflex and Will.
+- The character sheet shows each save's bonus (e.g. +3). Death starts at +0 for everyone.
+- **Items and effects can add to any save** through effects called "Death save bonus", "Fort save bonus" and so on (`system.saveBonus`).
 - Class save tables no longer matter for characters.
 - The "vs Magic" (adds WIS) and "vs Poison" buttons are gone from characters' save window, and the "Bonus vs Magic" box is gone from the sheet.
 - Monsters keep core OSE saves: roll 1d20, equal or higher than their save number succeeds.
@@ -49,19 +50,23 @@ Everything in Eric's homebrew Old-School Essentials system (Foundry VTT 14) that
 ## Exploration skills and movement
 
 - The six OSE exploration skills (Listen, Open Doors, Find Secret Doors, Find Traps, Forage, Hunt) are **removed from the character sheet's Abilities tab** for now.
-- The three movement boxes (Ex, En, Ov) are replaced by **one "Move" number** at the bottom of the black panel, showing the **encounter movement rate** (e.g. 40). Hovering over it shows the **exploration rate** (3 × movement, e.g. 120').
-- If automatic movement is turned off in the sheet's Tweaks, the Move number can be typed in (the encounter rate); the exploration rate updates to match.
+- The three movement boxes (Ex, En, Ov) are replaced by **one "Move" number** at the bottom of the black panel, the **distance per movement action** (40 to start with).
+- **Every character's base speed is 40.** It isn't typed in: encumbrance slows it down automatically, and the sheet shows the result.
+- With the "Detailed" encumbrance setting (the default), weight in coins gives: up to 400 = 40, over 400 = 30, over 600 = 20, over 800 = 10, over 1,600 = 0.
+- **Items and effects can change a character's base speed** through an effect called "Move (before encumbrance)" (`system.speed.base`).
+- **Monsters' Move is typed in**, and encumbrance doesn't affect it.
 - **Overland movement** is no longer shown; it will use separate, party-based rules.
 
 ## Character and monster sheets: the "Bold ink" look
 
-- Both sheets are **black and white and wider**: a black panel on the left that always shows, and tabs on the right. (Characters open at 880 × 720, monsters at 820 × 660.)
+- Both sheets are **black and white and wider**: a black panel on the left that always shows, and tabs on the right. (Characters open at 880 × 720, monsters at 820 × 720.)
 - **Shapes:** HP is a heart, mana a drop, DR a shield, DEF a pennant, a monster's Hit Dice a die, and ability scores are diamonds. The mana drop only shows for spellcasters.
 - **Clicking:** click a diamond or a save to roll it. Click the number inside a diamond to change it.
 - **Combat tab (characters):** shows every weapon with its attack, damage and type, and every spell with its mana cost. Click a row to attack or cast; right-click it for more choices.
 - **Combat tab (monsters):** click the picture, attack or damage to roll; click the name to read the description. The coloured strips (which attacks go together) are the only colour on the sheet.
 - **Gear tab (monsters):** every monster has one. Weapons added to a monster show up on its Combat tab by themselves. Armor is put on as soon as it's added; the shirt symbol takes it off or puts it back on.
-- **Monster movement** shows the encounter rate (40 by default), like characters. Hovering shows the exploration rate.
+- **Monsters have all six ability scores**, starting at 10. Clicking one rolls 1d20, like characters. The scores don't change a monster's attacks, saves or HP.
+- **Morale** is a button above Reaction, with its number beside it. A monster's **attack bonus** is at the top of its Combat tab.
 - A weapon that works both ways shows two numbers: melee first, then thrown/missile.
 - The Gear tab shows **DR and Crit DR** for armor instead of Armor Class.
 - **Lettering:** Barlow and Big Shoulders Display, two free fonts (licences in `assets/fonts`).
@@ -148,9 +153,10 @@ Everything in Eric's homebrew Old-School Essentials system (Foundry VTT 14) that
 
 ## Rest, food and healing
 
-- A **Rest** button on the character sheet asks whether the character ate before sleeping.
-- **Ate and slept:** heal **1 + CON modifier** HP and regain **1 + INT modifier** mana (each at least 1, never above maximum).
-- **No food:** no healing and no mana back.
+- A **Rest** button on the character sheet asks whether the character ate food and drank water.
+- **Every rest:** regain **1 HP and 1 mana per character level**.
+- **With food and water:** also regain the **CON modifier in HP** and the **INT modifier in mana**.
+- Nothing goes above the character's maximum.
 - Core OSE: 1d3 HP per full day of rest.
 
 ## Equipment compendium
@@ -185,7 +191,7 @@ Also includes Leather Armor, Chain Mail, Plate Mail, and Leather / Chain / Plate
 - A Graze always does at least 1 damage.
 - Great Sword damage type set to Slashing.
 - Shields give no DR.
-- Rest healing and mana are at least 1 each, even with a negative modifier.
+- A negative CON or INT modifier doesn't make a rest with food worse.
 - Maximum HP is at least 1, even with a very low CON.
 - Race save bonuses from core OSE no longer affect characters' saves (new racial bonuses are on the fix-later list).
 - The "vs Poison" save button was removed along with "vs Magic", since Death has no modifiers.
@@ -196,13 +202,13 @@ Also includes Leather Armor, Chain Mail, Plate Mail, and Leather / Chain / Plate
 
 - Rule numbers (attack bands, graze, DR maths, mana, rest, max HP, save modifiers, Death target, monster HD count): `src/module/homebrew/rules.js` (tests in `src/module/homebrew/__tests__/rules.unit.test.ts`)
 - Character saves: `rollHomebrewSave` in `src/module/actor/entity.js` (tests in `src/module/actor/__tests__/roll-save-options.unit.test.ts`); sheet boxes in `character-side-panel.html`
-- Max HP, DEF, save bonuses for characters: `prepareDerivedData` in `src/module/actor/data-model-character.js`; monster DR/DEF in `data-model-monster.js`
+- Max HP, DEF, save bonuses for characters: `prepareDerivedData` in `src/module/actor/data-model-character.js`; monster DR/DEF/scores in `data-model-monster.js`
 - Sheets: shared look in `src/scss/actor-base.scss` (colours are `--ink` and `--paper` at the top), extras in `character.scss` and `monster.scss`, fonts in `fonts.scss`. Black panels: `character-side-panel.html`, `monster-side-panel.html`. Combat tabs: `character-attributes-tab.html`, `monster-attributes-tab.html` (tab id is still `attributes`). Numbers shown: `src/module/homebrew/sheet-view.js`, `#inkContext` in `character-sheet.js`, `_weaponView` in `actor-sheet.js`. Never put two boxes with the same `name` on one sheet. Design mockup: https://claude.ai/artifact/CXHAVaecmVDSVjaeyiGatC
-- Movement number: `character-side-panel.html` (`ink-move`); typed-in encounter rate converted to `movement.base` (×3) in `_processFormData` of `actor-sheet.js` (characters and monsters). Exploration skills row removed from `character-abilities-tab.html` (data still exists).
+- Movement number: `ink-move` in the side panels. Characters: `CHARACTER_MOVE` in `rules.js`, `speed.base` and `prepareDerivedData` in `data-model-character.js`. Monsters: typed-in rate converted to `movement.base` (×3) in `_processFormData` of `actor-sheet.js`. Exploration skills row removed from `character-abilities-tab.html` (data still exists).
 - DEF in attacks: `digestAttackResult` in `src/module/helpers-dice.js`
 - No HP rolling: `levelUp` and `addClass` in `entity.js`; roll-HP checkbox removed from `templates/actors/dialogs/class-start.html`
 - Generate Saves prefill: `monster-sheet.js` (`generateSave`) and `templates/actors/dialogs/monster-saves.html`
-- Rest button: `src/module/homebrew/rest.js`; sheet action in `src/module/actor/character-sheet.js`
+- Rest button: `src/module/homebrew/rest.js` (amounts: `restRecovery` in `rules.js`); sheet action in `src/module/actor/character-sheet.js`
 - 0 HP card and wound chart buttons: `src/module/homebrew/zero-hp.js`; hooks registered in `src/ose.js`
 - Attack roll and chat card: `src/module/actor/entity.js` (`rollAttack`, `applyDamage`), `src/module/helpers-dice.js` (`digestAttackResult`, `sendAttackRoll`), `src/templates/chat/roll-attack.html`, `src/module/helpers-chat.ts`
 - DR and mana on actors: `src/module/actor/data-model-character.js`, `data-model-monster.js`; sheets in `src/templates/actors/partials/`

@@ -9,7 +9,7 @@ import { primeReqBonus, SAVE_KEYS, scoreValues } from "../classes/progression";
 import { totalRaceSaveBonus } from "../classes/race-saves";
 import { buildSpellPools, classSpellLevels, spellLevels } from "../classes/spells";
 import { computeWarnings, contextKey } from "../classes/warnings";
-import { characterMaxHp, characterMaxMana, saveModifier } from "../homebrew/rules";
+import { baseRateFromMove, CHARACTER_MOVE, characterMaxHp, characterMaxMana, saveModifier } from "../homebrew/rules";
 import OseDataModelCharacterAC from "./data-model-classes/data-model-character-ac";
 import OseDataModelCharacterMove from "./data-model-classes/data-model-character-move";
 import OseDataModelCharacterScores from "./data-model-classes/data-model-character-scores";
@@ -97,11 +97,13 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
     // Homebrew: DEF = DEX modifier, subtracted from attacks against this character
     this.def = { value: this.scores.dex.mod || 0 };
     // Homebrew: Fort = STR + CON, Reflex = DEX + WIS, Will = INT + CHA (added to the roll)
-    this.saveMods = {
-      paralysis: saveModifier(this.scores, "paralysis"),
-      breath: saveModifier(this.scores, "breath"),
-      spell: saveModifier(this.scores, "spell"),
-    };
+    // Items and effects can add to any save through its bonus. Death has only the bonus.
+    this.saveMods = Object.fromEntries(
+      ["death", "paralysis", "breath", "spell"].map((key) => [
+        key,
+        saveModifier(this.scores, key) + (this.saveBonus[key] || 0),
+      ]),
+    );
 
     // eslint-disable-next-line new-cap
     this.encumbrance = new CONFIG.OSE.encumbrance(
@@ -115,7 +117,9 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
       this.scores.str.mod,
     );
 
-    this.movement = new OseDataModelCharacterMove(this.encumbrance, this.config.movementAuto, this.movement.base);
+    // Homebrew: everyone moves 40 per movement action unless an item or effect changes it.
+    // Encumbrance then slows them down.
+    this.movement = new OseDataModelCharacterMove(this.encumbrance, true, baseRateFromMove(this.speed.base));
 
     const sourceMod = this.parent._source.system.ac?.mod ?? 0;
     const acMod = (this.ac.mod ?? 0) + ((this.aac.mod ?? 0) - (this.parent._source.system.aac?.mod ?? sourceMod));
@@ -318,6 +322,17 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
         fraction: new NumberField({ initial: 0 }),
       }),
       thac0: new ObjectField(),
+      // Homebrew: distance per movement action before encumbrance. Items and effects can change it.
+      speed: new SchemaField({
+        base: new NumberField({ initial: CHARACTER_MOVE }),
+      }),
+      // Homebrew: bonuses to saves that items and effects can change
+      saveBonus: new SchemaField({
+        death: new NumberField({ integer: true, initial: 0 }),
+        paralysis: new NumberField({ integer: true, initial: 0 }),
+        breath: new NumberField({ integer: true, initial: 0 }),
+        spell: new NumberField({ integer: true, initial: 0 }),
+      }),
       // Homebrew: current mana, and a bonus to the maximum that items and effects can change
       mana: new SchemaField({
         value: new NumberField({ integer: true, min: 0, initial: 0 }),

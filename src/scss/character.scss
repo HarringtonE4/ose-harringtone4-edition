@@ -36,9 +36,6 @@
       animation: ink-pulse 1.6s ease-in-out infinite;
     }
   }
-  .window-content .ink-move input:not([type="checkbox"]) {
-    width: 28px;
-  }
   .window-content .ink-xp input {
     font-weight: 600;
     text-align: right;
@@ -51,15 +48,6 @@
     > div {
       height: 100%;
       background: var(--ink);
-    }
-  }
-
-  .ink-attack-line {
-    display: flex;
-    gap: 14px;
-    font-size: 14px;
-    a:hover {
-      text-decoration: underline;
     }
   }
 

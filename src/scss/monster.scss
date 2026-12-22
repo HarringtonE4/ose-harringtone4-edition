@@ -5,6 +5,13 @@
     min-height: 480px;
   }
 
+  .ink-side {
+    gap: 11px;
+  }
+  .ink-saves .ink-button {
+    height: 32px;
+  }
+
   // Alignment, XP and the other small boxes under the name
   .ink-fields {
     display: grid;

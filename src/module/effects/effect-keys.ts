@@ -20,11 +20,7 @@ const shared = (maxSpellLevel: number): EffectKey[] => [
   { key: "system.thac0.mod.missile", label: "OSE.MissileBonus" },
   { key: "system.damage.mod.melee", label: "OSE.MeleeDamageBonus" },
   { key: "system.damage.mod.missile", label: "OSE.MissileDamageBonus" },
-  ...Object.entries(OSE.saves_long)
-    .filter(([s]) => s !== "wand")
-    .map(([s, label]) => ({ key: `system.saves.${s}.value`, label })),
   { key: "system.initiative.mod", label: "OSE.InitiativeBonus" },
-  { key: "system.movement.base", label: "OSE.movement.base" },
   ...spellLevels(maxSpellLevel).map((level) => ({
     key: `system.spells.${level}.max`,
     label: "OSE.classes.changes.SpellSlots",
@@ -32,19 +28,32 @@ const shared = (maxSpellLevel: number): EffectKey[] => [
   })),
 ];
 
+const scores = (): EffectKey[] =>
+  Object.entries(OSE.scores).map(([s, label]) => ({ key: `system.scores.${s}.value`, label }));
+
+const saves = (): string[] => Object.keys(OSE.saves_long).filter((s) => s !== "wand");
+
 /** `maxSpellLevel` is the highest spell slot level to offer. */
 export const effectKeys = (type: "character" | "monster", maxSpellLevel = 6): EffectKey[] =>
   type === "monster"
     ? [
+        ...scores(),
         ...shared(maxSpellLevel),
+        ...saves().map((s) => ({ key: `system.saves.${s}.value`, label: `OSE.saves.${s}.long` })),
+        { key: "system.movement.base", label: "OSE.homebrew.movement.monsterKey" },
+        { key: "system.dr.value", label: "OSE.homebrew.armor.dr" },
+        { key: "system.def.value", label: "OSE.homebrew.def.short" },
         { key: "system.ac.value", label: "OSE.ArmorClass" },
         { key: "system.aac.value", label: "OSE.effects.keys.aac" },
         { key: "system.details.morale", label: "OSE.details.morale" },
         { key: "system.details.xp", label: "OSE.details.experience.award" },
       ]
     : [
-        ...Object.entries(OSE.scores).map(([s, label]) => ({ key: `system.scores.${s}.value`, label })),
+        ...scores(),
         ...shared(maxSpellLevel),
+        // Homebrew: characters' saves are bonuses to the roll, not target numbers
+        ...saves().map((s) => ({ key: `system.saveBonus.${s}`, label: `OSE.homebrew.saves.bonus.${s}` })),
+        { key: "system.speed.base", label: "OSE.homebrew.movement.speedKey" },
         { key: "system.mana.bonus", label: "OSE.homebrew.mana.bonus" },
         { key: "system.ac.mod", label: "OSE.ArmorClassBonus" },
         ...Object.entries(OSE.exploration_skills).map(([e, label]) => ({ key: `system.exploration.${e}`, label })),

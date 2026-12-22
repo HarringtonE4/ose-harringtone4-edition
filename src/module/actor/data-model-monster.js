@@ -4,6 +4,7 @@
 // Encumbrance schemes
 import OseDataModelCharacterEncumbranceDisabled from "./data-model-classes/data-model-character-encumbrance-disabled";
 import OseDataModelCharacterMove from "./data-model-classes/data-model-character-move";
+import OseDataModelCharacterScores from "./data-model-classes/data-model-character-scores";
 import OseDataModelCharacterSpells from "./data-model-classes/data-model-character-spells";
 
 const getItemsOfActorOfType = (actor, filterType, filterFn = null) =>
@@ -19,14 +20,15 @@ export default class OseDataModelMonster extends foundry.abstract.TypeDataModel 
     );
     Object.assign(this.dr, { natural, armor, value: natural + armor });
 
+    // Homebrew: monsters have the six ability scores too
+    this.scores = new OseDataModelCharacterScores(this.scores);
+
     this.encumbrance = new OseDataModelCharacterEncumbranceDisabled();
     this.spells = new OseDataModelCharacterSpells(this.spells, this.#spellList);
     this.config.movementAuto = false;
     this.movement = new OseDataModelCharacterMove(this.encumbrance, false, this.movement.base);
-    this.config.movementDetailsAuto = !this.details.movement;
-    if (this.config.movementDetailsAuto) {
-      this.details.movement = `${this.movement.base}′ (${Math.floor(this.movement.encounter)}′)`;
-    }
+    // Homebrew: the Move number on the sheet is the only movement rate, so the written one always matches it
+    this.details.movement = `${this.movement.base}′ (${Math.floor(this.movement.encounter)}′)`;
     const source = this.parent._source.system;
     if (this.ac.value !== source.ac?.value) this.aac.value = 19 - this.ac.value;
     else if (this.aac.value !== source.aac?.value) this.ac.value = 19 - this.aac.value;
@@ -100,6 +102,18 @@ export default class OseDataModelMonster extends foundry.abstract.TypeDataModel 
       dr: new SchemaField({
         value: new NumberField({ integer: true, min: 0, initial: 0 }),
       }),
+      // Homebrew: the six ability scores. New and existing monsters start at 10.
+      scores: new SchemaField(
+        Object.fromEntries(
+          ["str", "int", "wis", "dex", "con", "cha"].map((key) => [
+            key,
+            new SchemaField({
+              value: new NumberField({ integer: true, initial: 10 }),
+              bonus: new NumberField({ integer: true, initial: 0 }),
+            }),
+          ]),
+        ),
+      ),
       // Homebrew: DEF is subtracted from attacks against this monster
       def: new SchemaField({
         value: new NumberField({ integer: true, initial: 0 }),

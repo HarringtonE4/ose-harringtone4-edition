@@ -123,22 +123,18 @@ export const characterMaxMana = (level, intMod, bonus = 0) =>
 export const spellManaCost = (level) => Math.max(0, Number(level) || 0);
 
 /**
- * A night's rest after eating heals 1 + the CON modifier, but always at least 1.
- * Example: CON modifier +2 heals 3 HP. CON modifier -1 still heals 1.
+ * What a rest gives back, in HP or in mana: 1 per character level.
+ * Eating food and drinking water adds the ability modifier (CON for HP, INT for mana).
+ * A negative modifier is ignored, so eating never makes a rest worse.
+ * Example: level 3 with CON +2 heals 3 HP, or 5 HP with food and water.
  *
- * @param {number} conMod - The character's CON modifier
+ * @param {number} level - The character's level
+ * @param {number} mod - The CON modifier (for HP) or INT modifier (for mana)
+ * @param {boolean} ate - Did they eat and drink during the rest?
  * @returns {number}
  */
-export const restHealing = (conMod) => Math.max(1, 1 + (Number(conMod) || 0));
-
-/**
- * A night's rest after eating gives back 1 + the INT modifier in mana, but always at least 1.
- * (Mana never goes above the character's maximum.)
- *
- * @param {number} intMod - The character's INT modifier
- * @returns {number}
- */
-export const restMana = (intMod) => Math.max(1, 1 + (Number(intMod) || 0));
+export const restRecovery = (level, mod, ate) =>
+  Math.max(1, Number(level) || 0) + (ate ? Math.max(0, Number(mod) || 0) : 0);
 
 /**
  * A character's maximum HP is their CON score plus their CON modifier
@@ -149,6 +145,17 @@ export const restMana = (intMod) => Math.max(1, 1 + (Number(intMod) || 0));
  * @returns {number}
  */
 export const characterMaxHp = (con) => Math.max(1, (Number(con?.value) || 0) + (Number(con?.mod) || 0));
+
+/** How far every character moves with one movement action, before encumbrance slows them down. */
+export const CHARACTER_MOVE = 40;
+
+/**
+ * Turns a distance per movement action into the base (exploration) rate Foundry keeps, which is 3 times as much.
+ *
+ * @param {number} move - Distance per movement action
+ * @returns {number}
+ */
+export const baseRateFromMove = (move) => Math.max(0, Number(move) || 0) * 3;
 
 /**
  * The Movement box shows the encounter rate, which is a third of the base (exploration) rate.

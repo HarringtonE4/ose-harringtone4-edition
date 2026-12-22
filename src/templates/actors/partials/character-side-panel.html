@@ -65,12 +65,11 @@
 </div>
 
 <div class="ink-foot">
-  <label class="ink-move" data-tooltip="{{localize 'OSE.homebrew.movement.hint' rate=system.movement.base}}">
+  <div class="ink-move" data-tooltip="OSE.homebrew.movement.hint">
     <img src="{{asset '/ui/boots.svg'}}" alt="" />
     <span>{{localize "OSE.homebrew.sheet.move"}}</span>
-    {{#if system.config.movementAuto}}<b>{{encounterMovement}}</b>{{else}}
-    <input name="system.movement.base" type="text" value="{{encounterMovement}}" placeholder="0" data-dtype="Number" />{{/if}}
-  </label>
+    <b>{{encounterMovement}}</b>
+  </div>
   {{#if config.initiative}}
   <span data-tooltip="{{localize 'OSE.scores.dex.long'}} ({{system.scores.dex.init}}) + {{localize 'OSE.Modifier'}} ({{system.initiative.mod}})">{{localize "OSE.homebrew.sheet.init"}} <b>{{ink.init}}</b></span>
   {{/if}}

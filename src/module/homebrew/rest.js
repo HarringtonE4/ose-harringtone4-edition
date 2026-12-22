@@ -1,15 +1,14 @@
 /**
  * @file Homebrew: a night's rest.
  *
- * A character only gets something back from sleeping if they ate first:
- *   - heal 1 + their CON modifier in HP (at least 1)
- *   - regain 1 + their INT modifier in mana (at least 1), up to their maximum
- * No food means no healing and no mana.
+ * Every rest gives back 1 HP and 1 mana per character level.
+ * Eating food and drinking water also gives back the CON modifier in HP and the INT modifier in mana.
+ * Nothing goes above the character's maximum.
  */
-import { restHealing, restMana } from "./rules";
+import { restRecovery } from "./rules";
 
 /**
- * Ask whether the character ate, then apply the rest and post it in chat.
+ * Ask whether the character ate and drank, then apply the rest and post it in chat.
  *
  * @param {Actor} actor - The character resting
  * @returns {Promise<void>}
@@ -29,29 +28,28 @@ export async function restCharacter(actor) {
   // The window was closed without choosing
   if (ate === null || ate === undefined) return;
 
-  let message;
-  if (ate) {
-    const { value, max } = actor.system.hp;
-    const healed = Math.max(0, Math.min(max, value + restHealing(actor.system.scores.con.mod)) - value);
-    // Only spellcasters have mana to regain
-    const manaMax = actor.system.spells?.enabled ? (actor.system.mana?.max ?? 0) : 0;
-    const manaNow = Math.min(actor.system.mana?.value ?? 0, manaMax);
-    const manaGained = Math.max(0, Math.min(manaMax, manaNow + restMana(actor.system.scores.int.mod)) - manaNow);
-    const changes = { "system.hp.value": value + healed };
-    if (manaMax > 0) changes["system.mana.value"] = manaNow + manaGained;
-    await actor.update(changes);
-    message = game.i18n.format(manaMax > 0 ? "OSE.homebrew.rest.resultAte" : "OSE.homebrew.rest.resultAteNoMana", {
-      name: actor.name,
-      healed: String(healed),
-      hp: String(value + healed),
-      max: String(max),
-      gained: String(manaGained),
-      mana: String(manaNow + manaGained),
-      manaMax: String(manaMax),
-    });
-  } else {
-    message = game.i18n.format("OSE.homebrew.rest.resultNoFood", { name: actor.name });
-  }
+  const { hp, mana, scores, details, spells } = actor.system;
+  const healed = Math.max(0, Math.min(hp.max - hp.value, restRecovery(details.level, scores.con.mod, ate)));
+  const newHp = hp.value + healed;
+  const changes = { "system.hp.value": newHp };
+
+  // Only spellcasters have mana to regain
+  const manaMax = spells?.enabled ? (mana?.max ?? 0) : 0;
+  const manaNow = Math.min(mana?.value ?? 0, manaMax);
+  const gained = Math.min(manaMax - manaNow, restRecovery(details.level, scores.int.mod, ate));
+  if (manaMax > 0) changes["system.mana.value"] = manaNow + gained;
+  await actor.update(changes);
+
+  const key = `OSE.homebrew.rest.result${ate ? "Ate" : "NoFood"}${manaMax > 0 ? "" : "NoMana"}`;
+  const message = game.i18n.format(key, {
+    name: actor.name,
+    healed: String(healed),
+    hp: String(newHp),
+    max: String(hp.max),
+    gained: String(gained),
+    mana: String(manaNow + gained),
+    manaMax: String(manaMax),
+  });
 
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),

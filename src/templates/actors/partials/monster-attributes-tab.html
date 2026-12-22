@@ -3,6 +3,15 @@
   <div class="ink-heading">
     <img class="ink-icon" src="{{asset '/ui/crossed-swords.svg'}}" alt="" />
     <h2>{{localize "OSE.homebrew.sheet.attacks"}}</h2>
+    <div class="ink-attack-line attack">
+      {{#if config.ascendingAC}}
+      <a data-action="rollAttack" data-tooltip="OSE.AB">{{localize "OSE.homebrew.sheet.attackBonus"}}</a>
+      <input class="ink-fit ink-number" name="system.thac0.bba" type="text" value="{{system.thac0.bba}}" placeholder="0" data-dtype="Number" aria-label="{{localize 'OSE.AB'}}" />
+      {{else}}
+      <a data-action="rollAttack" data-tooltip="OSE.Thac0Long">{{localize "OSE.Thac0"}}</a>
+      <input class="ink-fit ink-number" name="system.thac0.value" type="text" value="{{system.thac0.value}}" placeholder="0" data-dtype="Number" aria-label="{{localize 'OSE.Thac0Long'}}" />
+      {{/if}}
+    </div>
     {{#if owner}}
     <div class="ink-tools">
       <a data-action="resetAttacks" data-tooltip="OSE.items.resetAttacks"><i class="fas fa-sync"></i></a>

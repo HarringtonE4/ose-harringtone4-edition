@@ -17,7 +17,7 @@ const TextEditor = foundry.applications.ux.TextEditor.implementation;
 export default class OseActorSheetMonster extends OseActorSheet {
   static DEFAULT_OPTIONS = {
     classes: ["monster"],
-    position: { width: 820, height: 660 },
+    position: { width: 820, height: 720 },
     actions: {
       rollMorale: OseActorSheetMonster._onRollMorale,
       rollReaction: OseActorSheetMonster._onRollReaction,
@@ -82,7 +82,11 @@ export default class OseActorSheetMonster extends OseActorSheet {
       pattern,
       rows: items.map((item) => ({ item, ...(item.type === "weapon" ? this._weaponView(item) : {}) })),
     }));
-    data.ink = { nameSize: sizeFor(this.actor.name, 16, 24), hdSize: sizeFor(this.actor.system.hp?.hd, 3, 5) };
+    data.ink = {
+      scores: this._scoreView(),
+      nameSize: sizeFor(this.actor.name, 16, 24),
+      hdSize: sizeFor(this.actor.system.hp?.hd, 3, 5),
+    };
     data.spells = this.actor.system.spells.spellList;
   }
 

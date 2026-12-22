@@ -31,7 +31,7 @@ const removeFalsyElements = (arr) => arr.filter((b) => b);
 
 /**
  * Homebrew saves for characters.
- * Death: a plain d20, 10 or higher succeeds.
+ * Death: a plain d20 (plus any bonus from items or effects), 10 or higher succeeds.
  * Fort (STR+CON), Reflex (DEX+WIS), Will (INT+CHA): the modifiers are added to the roll and
  * only the total is shown; the DM says what number is needed.
  *
@@ -46,15 +46,20 @@ function rollHomebrewSave(actor, save, options = {}) {
   const rollParts = ["1d20"];
   let data;
 
+  // The sheet's save numbers already include bonuses from items and effects
+  const mod = actor.system.saveMods?.[save] ?? saveModifier(actor.system.scores, save);
+  if (mod) rollParts.push(mod);
+
   if (save === "death") {
     data = {
       actor,
       roll: { type: "above", target: DEATH_SAVE_TARGET - bonus },
-      details: i18n.format("OSE.homebrew.saves.deathDetails", { target: String(DEATH_SAVE_TARGET) }),
+      details: i18n.format(mod ? "OSE.homebrew.saves.deathModDetails" : "OSE.homebrew.saves.deathDetails", {
+        target: String(DEATH_SAVE_TARGET),
+        mod: `${mod < 0 ? "-" : "+"} ${Math.abs(mod)}`,
+      }),
     };
   } else {
-    const mod = saveModifier(actor.system.scores, save);
-    if (mod) rollParts.push(mod);
     if (bonus) rollParts.push(bonus);
     const stats = (SAVE_MODIFIERS[save] ?? []).map((k) => i18n.localize(`OSE.scores.${k}.short`)).join(" + ");
     data = {
@@ -728,10 +733,6 @@ export default class OseActor extends Actor {
   }
 
   rollCheck(score, options = {}) {
-    const actorType = this.type;
-
-    if (actorType !== "character") return;
-
     const label = game.i18n.localize(`OSE.scores.${score}.long`);
     const rollParts = ["1d20"];
     const bonus = Number(options.bonus) || 0;

@@ -82,6 +82,7 @@ const trackableAttributes: Record<"character" | "monster", TrackableAttributes> 
       "dr.value",
       "def.value",
       ...thac0,
+      ...scores,
       ...movement,
       ...initiative,
       ...saves,

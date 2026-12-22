@@ -5,7 +5,7 @@ import { readChanges } from "../classes/effects";
 import { withoutOverrides } from "../effects/form-overrides";
 import skipRollDialogCheck from "../helpers-behaviour";
 import { baseRateFromEncounter, encounterRate } from "../homebrew/rules";
-import { weaponNumbers } from "../homebrew/sheet-view";
+import { signed, weaponNumbers } from "../homebrew/sheet-view";
 import { displayItemInChat } from "../sheet/chat-helpers";
 import { bindInventoryContextMenu } from "../sheet/context-menu";
 import { prepareActorContext } from "../sheet/data-context";
@@ -55,6 +55,7 @@ export default class OseActorSheet extends HandlebarsApplicationMixin(ActorSheet
     },
     actions: {
       configureActor: OseActorSheet._onConfigureActor,
+      rollAbilityScore: OseActorSheet._onRollAbilityScore,
       rollSave: OseActorSheet._onRollSave,
       rollAttack: OseActorSheet._onRollAttack,
       rollHitDice: OseActorSheet._onRollHitDice,
@@ -152,6 +153,18 @@ export default class OseActorSheet extends HandlebarsApplicationMixin(ActorSheet
       ...(await prepareActorContext(this.actor, this._expanded)),
       effectGroups: this._effectsTabEnabled() ? this.#effectGroups() : null,
     });
+  }
+
+  // Homebrew: the six ability score diamonds.
+  _scoreView() {
+    const { scores } = this.actor.system;
+    return ["str", "int", "wis", "dex", "con", "cha"].map((key) => ({
+      key,
+      label: `OSE.scores.${key}.short`,
+      long: `OSE.scores.${key}.long`,
+      value: scores[key].value,
+      mod: signed(scores[key].mod),
+    }));
   }
 
   // Homebrew: the attack, damage and traits shown beside a weapon.
@@ -277,6 +290,12 @@ export default class OseActorSheet extends HandlebarsApplicationMixin(ActorSheet
 
   static _onConfigureActor() {
     return openEntityTweaksFor(this);
+  }
+
+  static _onRollAbilityScore(event, target) {
+    const { score, stat } = target.closest(".ability-score").dataset;
+    if (score) return this.actor.rollCheck(score, { event });
+    if (stat === "lr") return this.actor.rollLoyalty({ event });
   }
 
   static _onRollSave(event, target) {

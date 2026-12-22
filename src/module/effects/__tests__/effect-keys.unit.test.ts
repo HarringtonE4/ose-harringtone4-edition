@@ -25,6 +25,8 @@ describe("effectKeys", () => {
         "system.exploration.od",
         "system.details.xp.bonus",
         "system.encumbrance.max",
+        "system.saveBonus.death",
+        "system.speed.base",
         "system.spells.1.max",
       ]),
     );
@@ -32,8 +34,8 @@ describe("effectKeys", () => {
 
   it("offers monsters their stored AC and none of the character-only inputs", () => {
     const monster = keys("monster");
-    expect(monster).toEqual(expect.arrayContaining(["system.ac.value", "system.details.morale", "system.hp.max"]));
-    expect(monster.some((k) => /scores|exploration|ac\.mod|details\.xp\.bonus/.test(k))).toBe(false);
+    expect(monster).toEqual(expect.arrayContaining(["system.ac.value", "system.scores.str.value", "system.hp.max"]));
+    expect(monster.some((k) => /saveBonus|exploration|ac\.mod|details\.xp\.bonus/.test(k))).toBe(false);
   });
 
   it("offers spell slots up to the given spell level, 6 by default", () => {
@@ -47,6 +49,11 @@ describe("effectKeys", () => {
       expect(keys(type).some((k) => /\.mod$/.test(k) && k.includes("scores"))).toBe(false);
       expect(keys(type)).not.toContain("system.movement.encounter");
     }
+  });
+
+  it("offers characters the Move number itself, not the rate behind it", () => {
+    expect(keys("character")).not.toContain("system.movement.base");
+    expect(keys("monster")).toContain("system.movement.base");
   });
 
   it("lists each key once, with a label in en.json", () => {

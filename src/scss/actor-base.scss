@@ -361,8 +361,8 @@
     }
   }
   .window-content .ink-move input:not([type="checkbox"]) {
-    width: 100%;
-    max-width: 110px;
+    width: 30px;
+    border-bottom: 1px solid #777;
     font-weight: 700;
   }
   .ink-button {
@@ -389,6 +389,28 @@
         filter: none;
       }
     }
+  }
+  // Morale above Reaction on the monster sheet
+  .ink-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 128px;
+    .ink-button {
+      height: 32px;
+    }
+  }
+  .ink-morale {
+    justify-content: space-between;
+    a {
+      flex: 1;
+      line-height: 28px;
+    }
+  }
+  .window-content .ink-morale input:not([type="checkbox"]) {
+    width: 24px;
+    border-bottom: 1px solid currentColor;
+    text-align: center;
   }
   .window-content a.ink-button:hover {
     color: var(--ink);
@@ -530,6 +552,14 @@
       flex: 1;
       font: 900 27px/30px var(--ink-heavy);
       white-space: nowrap;
+    }
+  }
+  .ink-attack-line {
+    display: flex;
+    gap: 14px;
+    font-size: 14px;
+    a:hover {
+      text-decoration: underline;
     }
   }
   .ink-tools {

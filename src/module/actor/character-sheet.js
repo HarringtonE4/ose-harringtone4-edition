@@ -11,7 +11,6 @@ import OseCharacterGpCost from "../dialog/character-gp-cost";
 import OseCharacterModifiers from "../dialog/character-modifiers";
 import skipRollDialogCheck from "../helpers-behaviour";
 import { restCharacter } from "../homebrew/rest";
-import { DEATH_SAVE_TARGET } from "../homebrew/rules";
 import { barPercent, signed, sizeFor, sortSpells } from "../homebrew/sheet-view";
 import { convertSingleActor } from "../migration/convert-actor";
 import { toggleItemEquipped } from "../sheet/inventory-actions";
@@ -25,7 +24,6 @@ export default class OseActorSheetCharacter extends OseActorSheet {
     classes: ["character"],
     position: { width: 880, height: 720 },
     actions: {
-      rollAbilityScore: OseActorSheetCharacter._onRollAbilityScore,
       rollExploration: OseActorSheetCharacter._onRollExploration,
       modifiers: OseActorSheetCharacter._onShowModifiers,
       gpCost: OseActorSheetCharacter._onShowGpCost,
@@ -142,18 +140,12 @@ export default class OseActorSheetCharacter extends OseActorSheet {
     const { xp } = system.details;
     return {
       nameSize: sizeFor(this.actor.name, 19, 28),
-      scores: ["str", "int", "wis", "dex", "con", "cha"].map((key) => ({
-        key,
-        label: `OSE.scores.${key}.short`,
-        long: `OSE.scores.${key}.long`,
-        value: system.scores[key].value,
-        mod: signed(system.scores[key].mod),
-      })),
+      scores: this._scoreView(),
       saves: ["death", "paralysis", "breath", "spell"].map((key) => ({
         key,
         label: `OSE.saves.${key}.long`,
         hint: `OSE.homebrew.saves.${{ death: "death", paralysis: "fort", breath: "reflex", spell: "will" }[key]}Hint`,
-        value: key === "death" ? `${DEATH_SAVE_TARGET}+` : signed(system.saveMods[key]),
+        value: signed(system.saveMods[key]),
       })),
       def: signed(system.def.value),
       init: signed(system.init),
@@ -381,12 +373,6 @@ export default class OseActorSheetCharacter extends OseActorSheet {
         left: this.position.left + (this.position.width - 400) / 2,
       },
     });
-  }
-
-  static _onRollAbilityScore(event, target) {
-    const { score, stat } = target.closest(".ability-score").dataset;
-    if (score) return this.actor.rollCheck(score, { event });
-    if (stat === "lr") return this.actor.rollLoyalty({ event });
   }
 
   static _onRollExploration(event, target) {
