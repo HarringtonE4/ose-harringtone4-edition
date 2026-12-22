@@ -60,6 +60,8 @@ Everything in Eric's homebrew Old-School Essentials system (Foundry VTT 14) that
 - **Clicking:** click a diamond or a save to roll it. Click the number inside a diamond to change it.
 - **Combat tab (characters):** shows every weapon with its attack, damage and type, and every spell with its mana cost. Click a row to attack or cast; right-click it for more choices.
 - **Combat tab (monsters):** click the picture, attack or damage to roll; click the name to read the description. The coloured strips (which attacks go together) are the only colour on the sheet.
+- **Gear tab (monsters):** every monster has one. Weapons added to a monster show up on its Combat tab by themselves. Armor is put on as soon as it's added; the shirt symbol takes it off or puts it back on.
+- **Monster movement** shows the encounter rate (40 by default), like characters. Hovering shows the exploration rate.
 - A weapon that works both ways shows two numbers: melee first, then thrown/missile.
 - The Gear tab shows **DR and Crit DR** for armor instead of Armor Class.
 - **Lettering:** Barlow and Big Shoulders Display, two free fonts (licences in `assets/fonts`).
@@ -103,7 +105,7 @@ Everything in Eric's homebrew Old-School Essentials system (Foundry VTT 14) that
 | Plate | 3 |
 
 - Character sheet: the shield shows DR with Critical DR underneath, plus icons for "can't sneak" / "can't dodge".
-- Monsters: DR is typed into a box on the monster sheet (replacing AC). Monsters have no Critical DR.
+- Monsters: they have their own **natural DR**, typed into the shield on the monster sheet (replacing AC). **Armor they wear adds to it.** Monsters have no Critical DR, so helmets do nothing for them.
 - Damage is applied automatically minus DR when the GM clicks to apply damage; a pop-up says how much armor stopped.
 - Shields give no DR.
 
@@ -137,7 +139,8 @@ Everything in Eric's homebrew Old-School Essentials system (Foundry VTT 14) that
 
 ## Magic: mana instead of spell slots
 
-- Characters have **mana** instead of spell slots. Maximum mana = the levels of all their spell slots added together (e.g. two 1st-level slots and one 2nd-level slot = 4 mana).
+- Characters have **mana** instead of spell slots. **Maximum mana = level + INT modifier** (never below 0). Example: level 3 with INT 15 (+1) = 4 mana. With more than one class, the highest level counts.
+- **Items and effects can change maximum mana** through an effect called "Maximum mana bonus" (`system.mana.bonus`).
 - Casters can cast **any spell they know**, paying mana equal to the spell's level. No daily preparing/memorizing.
 - **Cantrips (level 0 spells) are free.**
 - Monsters still use core OSE memorized spells.
@@ -195,7 +198,7 @@ Also includes Leather Armor, Chain Mail, Plate Mail, and Leather / Chain / Plate
 - Character saves: `rollHomebrewSave` in `src/module/actor/entity.js` (tests in `src/module/actor/__tests__/roll-save-options.unit.test.ts`); sheet boxes in `character-side-panel.html`
 - Max HP, DEF, save bonuses for characters: `prepareDerivedData` in `src/module/actor/data-model-character.js`; monster DR/DEF in `data-model-monster.js`
 - Sheets: shared look in `src/scss/actor-base.scss` (colours are `--ink` and `--paper` at the top), extras in `character.scss` and `monster.scss`, fonts in `fonts.scss`. Black panels: `character-side-panel.html`, `monster-side-panel.html`. Combat tabs: `character-attributes-tab.html`, `monster-attributes-tab.html` (tab id is still `attributes`). Numbers shown: `src/module/homebrew/sheet-view.js`, `#inkContext` in `character-sheet.js`, `_weaponView` in `actor-sheet.js`. Never put two boxes with the same `name` on one sheet. Design mockup: https://claude.ai/artifact/CXHAVaecmVDSVjaeyiGatC
-- Movement number: `character-side-panel.html` (`ink-move`); typed-in encounter rate converted to `movement.base` (×3) in `_processFormData` of `character-sheet.js`. Exploration skills row removed from `character-abilities-tab.html` (data still exists).
+- Movement number: `character-side-panel.html` (`ink-move`); typed-in encounter rate converted to `movement.base` (×3) in `_processFormData` of `actor-sheet.js` (characters and monsters). Exploration skills row removed from `character-abilities-tab.html` (data still exists).
 - DEF in attacks: `digestAttackResult` in `src/module/helpers-dice.js`
 - No HP rolling: `levelUp` and `addClass` in `entity.js`; roll-HP checkbox removed from `templates/actors/dialogs/class-start.html`
 - Generate Saves prefill: `monster-sheet.js` (`generateSave`) and `templates/actors/dialogs/monster-saves.html`
@@ -203,7 +206,8 @@ Also includes Leather Armor, Chain Mail, Plate Mail, and Leather / Chain / Plate
 - 0 HP card and wound chart buttons: `src/module/homebrew/zero-hp.js`; hooks registered in `src/ose.js`
 - Attack roll and chat card: `src/module/actor/entity.js` (`rollAttack`, `applyDamage`), `src/module/helpers-dice.js` (`digestAttackResult`, `sendAttackRoll`), `src/templates/chat/roll-attack.html`, `src/module/helpers-chat.ts`
 - DR and mana on actors: `src/module/actor/data-model-character.js`, `data-model-monster.js`; sheets in `src/templates/actors/partials/`
-- Mana spending: `src/module/item/entity.ts` (`spendSpell`)
+- Mana spending: `src/module/item/entity.ts` (`spendSpell`). Maximum: `characterMaxMana` in `rules.js`. Effect list: `src/module/effects/effect-keys.ts`
+- Monster armor: total DR in `prepareDerivedData` of `data-model-monster.js` (`dr.natural`, `dr.armor`, `dr.value`); put on automatically by `_preCreate` in `src/module/item/entity.ts`
 - Saves: `src/module/config.ts` (`saves_long` keeps a hidden `wand` entry so class tables line up), `src/lang/en.json`
 - Compendium source: `src/packs/_source/homebrew-gear/` (compiled automatically by `npm run build` since the icons update, so the files in `src/packs/homebrew-gear/` don't need uploading)
 - Item icons: `assets/icons/*.png`; starter pictures: `assets/default/*.png`, chosen in `defaultIcons` in `src/module/item/entity.ts`

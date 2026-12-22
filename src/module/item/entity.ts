@@ -66,6 +66,18 @@ export default class OseItem extends Item {
     return Item.create(data, context);
   }
 
+  // Homebrew: a monster puts armor on as soon as it's given some, so its DR changes right away.
+  // biome-ignore lint/suspicious/noExplicitAny: fvtt-types can't resolve this system's items
+  protected async _preCreate(data: any, options: any, user: any): Promise<boolean | undefined> {
+    const allowed = await super._preCreate(data, options, user);
+    if (allowed === false) return false;
+    if (this.type === "armor" && (this.actor?.type as string) === "monster") {
+      // biome-ignore lint/suspicious/noExplicitAny: see above
+      this.updateSource({ system: { equipped: true } } as any);
+    }
+    return undefined;
+  }
+
   static migrateData(source: {
     img?: string;
     type?: string;

@@ -33,10 +33,13 @@ export async function restCharacter(actor) {
   if (ate) {
     const { value, max } = actor.system.hp;
     const healed = Math.max(0, Math.min(max, value + restHealing(actor.system.scores.con.mod)) - value);
-    const manaMax = actor.system.mana?.max ?? 0;
+    // Only spellcasters have mana to regain
+    const manaMax = actor.system.spells?.enabled ? (actor.system.mana?.max ?? 0) : 0;
     const manaNow = Math.min(actor.system.mana?.value ?? 0, manaMax);
     const manaGained = Math.max(0, Math.min(manaMax, manaNow + restMana(actor.system.scores.int.mod)) - manaNow);
-    await actor.update({ "system.hp.value": value + healed, "system.mana.value": manaNow + manaGained });
+    const changes = { "system.hp.value": value + healed };
+    if (manaMax > 0) changes["system.mana.value"] = manaNow + manaGained;
+    await actor.update(changes);
     message = game.i18n.format(manaMax > 0 ? "OSE.homebrew.rest.resultAte" : "OSE.homebrew.rest.resultAteNoMana", {
       name: actor.name,
       healed: String(healed),

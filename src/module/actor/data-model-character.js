@@ -9,7 +9,7 @@ import { primeReqBonus, SAVE_KEYS, scoreValues } from "../classes/progression";
 import { totalRaceSaveBonus } from "../classes/race-saves";
 import { buildSpellPools, classSpellLevels, spellLevels } from "../classes/spells";
 import { computeWarnings, contextKey } from "../classes/warnings";
-import { characterMaxHp, manaFromSlots, saveModifier } from "../homebrew/rules";
+import { characterMaxHp, characterMaxMana, saveModifier } from "../homebrew/rules";
 import OseDataModelCharacterAC from "./data-model-classes/data-model-character-ac";
 import OseDataModelCharacterMove from "./data-model-classes/data-model-character-move";
 import OseDataModelCharacterScores from "./data-model-classes/data-model-character-scores";
@@ -147,8 +147,8 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
       noDodge: equippedArmor.some((a) => a.system.noDodge),
     };
 
-    // Homebrew: mana replaces spell slots. Maximum = total of every slot's level.
-    this.mana.max = manaFromSlots(this.spells.slots);
+    // Homebrew: mana replaces spell slots. Maximum = level + INT modifier + bonuses from items and effects.
+    this.mana.max = characterMaxMana(this.details.level, this.scores.int.mod, this.mana.bonus);
 
     this.#prepareSpellPools();
     this.#prepareWarnings();
@@ -318,9 +318,10 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
         fraction: new NumberField({ initial: 0 }),
       }),
       thac0: new ObjectField(),
-      // Homebrew: current mana (the maximum is worked out from spell slots)
+      // Homebrew: current mana, and a bonus to the maximum that items and effects can change
       mana: new SchemaField({
         value: new NumberField({ integer: true, min: 0, initial: 0 }),
+        bonus: new NumberField({ integer: true, initial: 0 }),
       }),
       damage: new SchemaField({
         mod: new SchemaField({

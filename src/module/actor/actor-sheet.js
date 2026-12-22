@@ -4,6 +4,7 @@
 import { readChanges } from "../classes/effects";
 import { withoutOverrides } from "../effects/form-overrides";
 import skipRollDialogCheck from "../helpers-behaviour";
+import { baseRateFromEncounter, encounterRate } from "../homebrew/rules";
 import { weaponNumbers } from "../homebrew/sheet-view";
 import { displayItemInChat } from "../sheet/chat-helpers";
 import { bindInventoryContextMenu } from "../sheet/context-menu";
@@ -145,6 +146,8 @@ export default class OseActorSheet extends HandlebarsApplicationMixin(ActorSheet
     return Object.assign(context, {
       ...this.actor.toObject(false),
       system: this.actor.system,
+      // Homebrew: the Movement box shows the encounter rate
+      encounterMovement: encounterRate(this.actor.system.movement.base),
       cssClass: this.options.classes.join(" "),
       ...(await prepareActorContext(this.actor, this._expanded)),
       effectGroups: this._effectsTabEnabled() ? this.#effectGroups() : null,
@@ -218,7 +221,13 @@ export default class OseActorSheet extends HandlebarsApplicationMixin(ActorSheet
   _processFormData(event, form, formData) {
     const { flattenObject, expandObject } = foundry.utils;
     const data = flattenObject(super._processFormData(event, form, formData));
-    return expandObject(withoutOverrides(data, this.#overriddenPaths()));
+    const result = expandObject(withoutOverrides(data, this.#overriddenPaths()));
+    // Homebrew: the Movement box holds the encounter rate, but the base rate is what gets saved.
+    const movement = result.system?.movement;
+    if (movement && "base" in movement) {
+      movement.base = baseRateFromEncounter(movement.base, this.actor.system.movement.base);
+    }
+    return result;
   }
 
   #overriddenPaths() {

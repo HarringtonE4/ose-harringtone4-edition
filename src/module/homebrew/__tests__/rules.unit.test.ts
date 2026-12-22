@@ -4,10 +4,10 @@ import {
   attackOutcome,
   baseRateFromEncounter,
   characterMaxHp,
+  characterMaxMana,
   DEATH_SAVE_TARGET,
   encounterRate,
   grazeDamage,
-  manaFromSlots,
   monsterHitDiceCount,
   reduceDamage,
   restHealing,
@@ -86,11 +86,12 @@ describe("woundChartsFor", () => {
   });
 });
 
-describe("manaFromSlots", () => {
-  it("adds up the level of every slot", () => {
-    expect(manaFromSlots({ 0: { max: 4 }, 1: { max: 2 }, 2: { max: 1 } })).toBe(4);
-    expect(manaFromSlots({ 1: { max: 4 }, 2: { max: 3 }, 3: { max: 2 } })).toBe(16);
-    expect(manaFromSlots(undefined as never)).toBe(0);
+describe("characterMaxMana", () => {
+  it("is level + INT modifier + any bonus, never below 0", () => {
+    expect(characterMaxMana(3, 1)).toBe(4);
+    expect(characterMaxMana(3, 1, 2)).toBe(6);
+    expect(characterMaxMana(1, -2)).toBe(0);
+    expect(characterMaxMana(undefined as never, undefined as never)).toBe(0);
   });
 });
 

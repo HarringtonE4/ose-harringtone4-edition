@@ -6,7 +6,7 @@
       <input class="ink-big" name="system.hp.value" type="text" value="{{system.hp.value}}" data-dtype="Number" placeholder="0" aria-label="{{localize 'OSE.Health'}}" />
       <label>{{localize "OSE.homebrew.sheet.hpOfShort"}} <input class="ink-fit" name="system.hp.max" type="text" value="{{system.hp.max}}" data-dtype="Number" placeholder="0" /></label>
     </div>
-    <a class="hp-roll" data-action="rollHP" data-tooltip="OSE.roll.hd"><i class="fas fa-dice"></i></a>
+    <a class="hp-roll" data-action="rollHP" data-tooltip="OSE.homebrew.hp.rollHint" aria-label="{{localize 'OSE.homebrew.hp.rollHint'}}"><i class="fas fa-dice"></i></a>
   </div>
   <div class="ink-shape ink-solid ink-die">
     <svg viewBox="0 0 100 110" aria-hidden="true"><path d="M50 4L95 29V81L50 106L5 81V29Z"></path></svg>
@@ -18,8 +18,15 @@
   <div class="ink-shape ink-shield" data-tooltip="OSE.homebrew.armor.drHint">
     <svg viewBox="0 0 100 110" aria-hidden="true"><path d="M50 4C64 12 80 15 94 14V52C94 78 76 96 50 107C24 96 6 78 6 52V14C20 15 36 12 50 4Z"></path></svg>
     <div class="ink-shape-text">
+      {{#if system.dr.armor}}
+      {{! Wearing armor: the big number is the total, and the monster's own DR can still be typed in below }}
+      <span class="ink-big">{{system.dr.value}}</span>
+      <span>{{localize "OSE.homebrew.armor.drShort"}}</span>
+      <label class="ink-minor" data-tooltip="{{localize 'OSE.homebrew.armor.naturalHint' natural=system.dr.natural armor=system.dr.armor}}">{{localize "OSE.homebrew.armor.natural"}} <input class="ink-fit" name="system.dr.value" type="text" value="{{system.dr.natural}}" data-dtype="Number" placeholder="0" /></label>
+      {{else}}
       <input class="ink-big" name="system.dr.value" type="text" value="{{system.dr.value}}" data-dtype="Number" placeholder="0" aria-label="{{localize 'OSE.homebrew.armor.dr'}}" />
       <span>{{localize "OSE.homebrew.armor.drShort"}}</span>
+      {{/if}}
     </div>
   </div>
   <div class="ink-shape ink-pennant" data-tooltip="OSE.homebrew.def.monsterHint">
@@ -45,10 +52,10 @@
     <input name="system.thac0.value" type="text" value="{{system.thac0.value}}" placeholder="0" data-dtype="Number" aria-label="{{localize 'OSE.Thac0Long'}}" />
     {{/if}}
   </div>
-  <div class="ink-diamond" data-tooltip="OSE.movement.base">
+  <div class="ink-diamond" data-tooltip="{{localize 'OSE.homebrew.movement.hint' rate=system.movement.base}}">
     <svg viewBox="0 0 88 88" aria-hidden="true"><path d="M44 3L85 44L44 85L3 44Z"></path></svg>
     <span class="ink-diamond-name">{{localize "OSE.movement.short"}}</span>
-    <input name="system.movement.base" type="text" value="{{system.movement.base}}" placeholder="0" data-dtype="Number" aria-label="{{localize 'OSE.movement.base'}}" />
+    <input name="system.movement.base" type="text" value="{{encounterMovement}}" placeholder="0" data-dtype="Number" aria-label="{{localize 'OSE.movement.base'}}" />
   </div>
   {{#if config.morale}}
   <div class="ink-diamond">
@@ -76,9 +83,9 @@
 </div>
 
 <div class="ink-foot ink-stack">
-  <label class="ink-move" data-tooltip="OSE.movement.details">
+  <label class="ink-move" data-tooltip="OSE.homebrew.movement.detailsHint">
     <img src="{{asset '/ui/boots.svg'}}" alt="" />
-    <input name="system.details.movement" type="text" placeholder="{{system.details.movement}}" value="{{#unless system.config.movementDetailsAuto}}{{system.details.movement}}{{/unless}}" data-dtype="String" aria-label="{{localize 'OSE.movement.details'}}" />
+    <input name="system.details.movement" type="text" placeholder="{{encounterMovement}}'" value="{{#unless system.config.movementDetailsAuto}}{{system.details.movement}}{{/unless}}" data-dtype="String" aria-label="{{localize 'OSE.movement.details'}}" />
   </label>
   <a class="ink-button" data-action="rollReaction" data-tooltip="OSE.roll.reaction">{{localize "OSE.homebrew.sheet.reaction"}}</a>
 </div>

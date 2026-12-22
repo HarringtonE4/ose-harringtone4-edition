@@ -35,8 +35,10 @@ const inventoryEntries = (sheet) => {
       label: "OSE.items.Equip",
       icon: "<i class='fas fa-hand'></i>",
       visible: (element) => {
-        if (sheet.actor?.type !== "character" || !isEditable()) return false;
-        return EQUIPPABLE_TYPES.includes(itemFromRow(sheet, element)?.type);
+        if (!isEditable()) return false;
+        const type = itemFromRow(sheet, element)?.type;
+        // Homebrew: monsters only put on armor, since they can use any weapon they carry.
+        return sheet.actor?.type === "character" ? EQUIPPABLE_TYPES.includes(type) : type === "armor";
       },
       onClick: async (element) => {
         const item = itemFromRow(sheet, element);

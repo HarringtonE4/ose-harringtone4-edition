@@ -22,8 +22,15 @@
       line-height: 16px;
       white-space: nowrap;
     }
-    .ink-field-name {
-      margin-top: auto;
+    // The dice sit under the words Dungeon and Wild
+    .check-field a {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      i {
+        font-size: 13px;
+        line-height: 15px;
+      }
     }
   }
   .window-content .ink-fields input:not([type="checkbox"]) {

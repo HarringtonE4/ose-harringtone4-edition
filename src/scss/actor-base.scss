@@ -180,6 +180,10 @@
       font-size: 12px;
       font-weight: 400;
     }
+    label.ink-minor input {
+      min-width: 10px;
+      font-weight: 700;
+    }
     .ink-limits {
       display: flex;
       gap: 6px;
@@ -193,7 +197,7 @@
       height: 108px;
     }
     .ink-shape-text {
-      top: 20px;
+      top: 25px;
     }
   }
   .ink-drop {
@@ -211,7 +215,7 @@
   .ink-heart .hp-roll {
     position: absolute;
     left: calc(50% - 7px);
-    top: 75px;
+    top: 78px;
     font-size: 13px;
     line-height: 14px;
   }

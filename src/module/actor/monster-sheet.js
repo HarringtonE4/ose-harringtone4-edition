@@ -56,7 +56,6 @@ export default class OseActorSheetMonster extends OseActorSheet {
   _isTabVisible(tabId) {
     if (tabId === "notes") return true;
     if (!this.actor.isOwnerOrObserver) return false;
-    if (tabId === "inventory") return this.actor.system.config.enableInventory;
     if (tabId === "spells") return this.actor.system.spells.enabled;
     if (tabId === "effects") return this._effectsTabEnabled();
     return true;

@@ -20,7 +20,7 @@ Ideas and fixes Eric has decided to save for later. Claude adds to this list as 
   - Divine: Read/Write Divine Magic, Turn Undead, Remove Fear, Detect Evil
   - Primal: Read/Write Primal Magic, Animal Friendship, Talk to Animals, Fog Cloud
   - Occult: Read/Write Occult Magic, Hypnotism, Illusion, Detect Illusion
-- **Maximum mana** might change from "total spell slot levels" to "level + INT modifier".
+- **Magic items that change maximum mana.** The mana side is ready. Item windows still need a place to add an effect like "+2 maximum mana".
 - **Morale rolls** might switch to roll high like everything else.
 - **Abilities tab:** maybe add new abilities back in place of the six OSE exploration skills.
 - **Overland movement:** new party-based travel rules.

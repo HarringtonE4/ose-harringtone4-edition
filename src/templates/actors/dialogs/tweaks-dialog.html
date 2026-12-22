@@ -82,12 +82,6 @@
     <input type="checkbox" name="system.config.movementAuto" id="movementAuto" {{checked system.config.movementAuto}}
       data-dtype="Boolean" {{#unless user.isGM}}disabled{{/unless}} />
   </div>
-  {{else}}
-  <div class="form-group">
-    <label for="enableInventory">{{localize "OSE.Setting.EnableInventory"}}</label>
-    <input type="checkbox" name="system.config.enableInventory" id="enableInventory" {{checked system.config.enableInventory}}
-      data-dtype="Boolean" {{#unless user.isGM}}disabled{{/unless}} />
-  </div>
   {{/if}}
   <footer class="sheet-footer">
     <button type="submit">

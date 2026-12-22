@@ -102,14 +102,17 @@ export const reduceDamage = ({ amount, critExtra = 0, damageType = "", dr = 0, c
 };
 
 /**
- * Mana is the total of every spell slot's level.
- * Example: two 1st-level slots and one 2nd-level slot = 1 + 1 + 2 = 4 mana.
+ * A character's maximum mana is their level plus their INT modifier, plus any bonus
+ * from items or effects. Never below 0.
+ * Example: level 3 with INT 15 (+1) = 4 mana. With a +2 ring = 6 mana.
  *
- * @param {Record<string, { max?: number }>} slots - Spell slots by level
+ * @param {number} level - The character's level (the highest, if they have several classes)
+ * @param {number} intMod - The character's INT modifier
+ * @param {number} [bonus] - Extra mana from items or effects
  * @returns {number}
  */
-export const manaFromSlots = (slots) =>
-  Object.entries(slots ?? {}).reduce((sum, [lvl, slot]) => sum + (Number(lvl) || 0) * (Number(slot?.max) || 0), 0);
+export const characterMaxMana = (level, intMod, bonus = 0) =>
+  Math.max(0, (Number(level) || 0) + (Number(intMod) || 0) + (Number(bonus) || 0));
 
 /**
  * A spell costs mana equal to its level. Level 0 spells (cantrips) are free.

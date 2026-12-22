@@ -116,14 +116,13 @@
           <a class="item-control item-show" data-action="showItem" data-tooltip="OSE.Show"
           ><i class="fas fa-eye"></i
           ></a>
-          {{#if (eq @root.type "character")}}
+          {{! Homebrew: monsters can put armor on and take it off too }}
             <a
               data-action="toggleEquipped" class="item-control item-toggle {{#unless item.system.equipped}}item-unequipped{{/unless}}"
               data-tooltip="OSE.items.Equip"
             >
               <i class="fas fa-tshirt"></i>
             </a>
-          {{/if}}
           <a class="item-control item-edit" data-action="editItem" data-tooltip="OSE.Edit"
             ><i class="fas fa-edit"></i
           ></a>

@@ -11,6 +11,14 @@ const getItemsOfActorOfType = (actor, filterType, filterFn = null) =>
 
 export default class OseDataModelMonster extends foundry.abstract.TypeDataModel {
   prepareDerivedData() {
+    // Homebrew: worn armor adds to the monster's own (typed-in) DR
+    const natural = this.dr.natural ?? this.dr.value ?? 0;
+    const armor = getItemsOfActorOfType(this.parent, "armor", (a) => a.system.equipped).reduce(
+      (sum, a) => sum + (a.system.dr || 0),
+      0,
+    );
+    Object.assign(this.dr, { natural, armor, value: natural + armor });
+
     this.encumbrance = new OseDataModelCharacterEncumbranceDisabled();
     this.spells = new OseDataModelCharacterSpells(this.spells, this.#spellList);
     this.config.movementAuto = false;

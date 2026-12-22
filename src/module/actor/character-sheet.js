@@ -11,7 +11,7 @@ import OseCharacterGpCost from "../dialog/character-gp-cost";
 import OseCharacterModifiers from "../dialog/character-modifiers";
 import skipRollDialogCheck from "../helpers-behaviour";
 import { restCharacter } from "../homebrew/rest";
-import { baseRateFromEncounter, DEATH_SAVE_TARGET, encounterRate } from "../homebrew/rules";
+import { DEATH_SAVE_TARGET } from "../homebrew/rules";
 import { barPercent, signed, sizeFor, sortSpells } from "../homebrew/sheet-view";
 import { convertSingleActor } from "../migration/convert-actor";
 import { toggleItemEquipped } from "../sheet/inventory-actions";
@@ -121,9 +121,6 @@ export default class OseActorSheetCharacter extends OseActorSheet {
 
     // Prepare owned items
     this._prepareItems(data);
-
-    // Homebrew: the Movement box shows the encounter rate
-    data.encounterMovement = encounterRate(this.actor.system.movement.base);
 
     data.explorationSkills = prepareExplorationSkills(this.actor.system.exploration, this.actor.system.explorationFrom);
 
@@ -263,11 +260,6 @@ export default class OseActorSheetCharacter extends OseActorSheet {
       );
       if (!edit.store) delete details.title;
       if (edit.classTitles === false) foundry.utils.setProperty(data, `flags.${game.system.id}.classTitles`, false);
-    }
-    // Homebrew: the Movement box holds the encounter rate, but the base rate is what gets saved.
-    const movement = data.system?.movement;
-    if (movement && "base" in movement) {
-      movement.base = baseRateFromEncounter(movement.base, this.actor.system.movement.base);
     }
     // Likewise skills raised by abilities.
     const exploration = data.system?.exploration ?? {};
