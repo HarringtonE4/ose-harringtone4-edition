@@ -1,0 +1,78 @@
+{{! HP heart, mana drop, DR shield and DEF pennant }}
+<div class="ink-vitals{{#unless system.spells.enabled}} no-mana{{/unless}}">
+  <div class="ink-shape ink-solid ink-heart" data-tooltip="OSE.Health">
+    <svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 88C20 62 4 46 4 27C4 12 15 3 27 3C37 3 45 8 50 17C55 8 63 3 73 3C85 3 96 12 96 27C96 46 80 62 50 88Z"></path></svg>
+    <div class="ink-shape-text">
+      <input class="ink-big" name="system.hp.value" type="text" value="{{system.hp.value}}" data-dtype="Number" placeholder="0" aria-label="{{localize 'OSE.Health'}}" />
+      <span data-tooltip="OSE.homebrew.hp.maxHint">{{localize "OSE.homebrew.sheet.hpOf" max=system.hp.max}}</span>
+    </div>
+  </div>
+  {{#if system.spells.enabled}}
+  <div class="ink-shape ink-solid ink-drop" data-tooltip="OSE.homebrew.mana.hint">
+    <svg viewBox="0 0 100 120" aria-hidden="true"><path d="M50 4C60 28 90 52 90 78A40 38 0 0 1 10 78C10 52 40 28 50 4Z"></path></svg>
+    <div class="ink-shape-text">
+      <input class="ink-big" name="system.mana.value" type="text" value="{{system.mana.value}}" data-dtype="Number" placeholder="0" aria-label="{{localize 'OSE.homebrew.mana.current'}}" />
+      <span>{{localize "OSE.homebrew.sheet.manaOf" max=system.mana.max}}</span>
+    </div>
+  </div>
+  {{/if}}
+  <div class="ink-shape ink-shield">
+    <svg viewBox="0 0 100 110" aria-hidden="true"><path d="M50 4C64 12 80 15 94 14V52C94 78 76 96 50 107C24 96 6 78 6 52V14C20 15 36 12 50 4Z"></path></svg>
+    <div class="ink-shape-text">
+      <span class="ink-big" data-tooltip="OSE.homebrew.armor.drHint">{{system.dr.value}}</span>
+      <span>{{localize "OSE.homebrew.armor.drShort"}}</span>
+      <span class="ink-minor" data-tooltip="OSE.homebrew.armor.critDrHint">{{localize "OSE.homebrew.sheet.crit" dr=system.dr.crit}}</span>
+      {{#if (or system.dr.noSneak system.dr.noDodge)}}
+      <span class="ink-limits">
+        {{#if system.dr.noSneak}}<i class="fas fa-shoe-prints" data-tooltip="OSE.homebrew.armor.noSneak"></i>{{/if}}
+        {{#if system.dr.noDodge}}<i class="fas fa-running" data-tooltip="OSE.homebrew.armor.noDodge"></i>{{/if}}
+      </span>
+      {{/if}}
+    </div>
+  </div>
+  <div class="ink-shape ink-pennant" data-tooltip="OSE.homebrew.def.hint">
+    <svg viewBox="0 0 100 110" aria-hidden="true"><path d="M10 8H90V74L50 104L10 74Z"></path></svg>
+    <div class="ink-shape-text">
+      <span class="ink-big">{{ink.def}}</span>
+      <span>{{localize "OSE.homebrew.def.short"}}</span>
+    </div>
+  </div>
+</div>
+
+{{! Ability scores: click a diamond to roll, click the number to change it }}
+<div class="ink-diamonds">
+  {{#each ink.scores as |s|}}
+  <div class="ink-diamond ability-score" data-score="{{s.key}}">
+    <svg viewBox="0 0 88 88" aria-hidden="true"><path d="M44 3L85 44L44 85L3 44Z"></path></svg>
+    <a class="ink-diamond-roll" data-action="rollAbilityScore" data-tooltip="{{s.long}}" aria-label="{{localize s.long}}"></a>
+    <span class="ink-diamond-name">{{localize s.label}}</span>
+    <input name="system.scores.{{s.key}}.value" type="text" value="{{s.value}}" placeholder="0" data-dtype="Number" aria-label="{{localize s.long}}" />
+    <span class="ink-diamond-mod">{{s.mod}}</span>
+  </div>
+  {{/each}}
+</div>
+
+<div class="ink-saves">
+  {{#each ink.saves as |s|}}
+  <a class="ink-save" data-save="{{s.key}}" data-action="rollSave" data-tooltip="{{s.hint}}"><span>{{localize s.label}}</span><b>{{s.value}}</b></a>
+  {{/each}}
+  {{#if system.retainer.enabled}}
+  <div class="ink-save ink-wide ability-score" data-stat="lr" data-tooltip="OSE.Loyalty">
+    <a data-action="rollAbilityScore">{{localize "OSE.homebrew.sheet.loyalty"}}</a>
+    <input name="system.retainer.loyalty" type="text" value="{{system.retainer.loyalty}}" placeholder="0" data-dtype="Number" aria-label="{{localize 'OSE.Loyalty'}}" />
+  </div>
+  {{/if}}
+</div>
+
+<div class="ink-foot">
+  <label class="ink-move" data-tooltip="{{localize 'OSE.homebrew.movement.hint' rate=system.movement.base}}">
+    <img src="{{asset '/ui/boots.svg'}}" alt="" />
+    <span>{{localize "OSE.homebrew.sheet.move"}}</span>
+    {{#if system.config.movementAuto}}<b>{{encounterMovement}}</b>{{else}}
+    <input name="system.movement.base" type="text" value="{{encounterMovement}}" placeholder="0" data-dtype="Number" />{{/if}}
+  </label>
+  {{#if config.initiative}}
+  <span data-tooltip="{{localize 'OSE.scores.dex.long'}} ({{system.scores.dex.init}}) + {{localize 'OSE.Modifier'}} ({{system.initiative.mod}})">{{localize "OSE.homebrew.sheet.init"}} <b>{{ink.init}}</b></span>
+  {{/if}}
+  <a class="ink-button" data-action="rest" data-tooltip="OSE.homebrew.rest.hint"><img src="{{asset '/ui/sleeping-bag.svg'}}" alt="" />{{localize "OSE.homebrew.rest.button"}}</a>
+</div>

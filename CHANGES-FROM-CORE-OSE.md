@@ -49,13 +49,20 @@ Everything in Eric's homebrew Old-School Essentials system (Foundry VTT 14) that
 ## Exploration skills and movement
 
 - The six OSE exploration skills (Listen, Open Doors, Find Secret Doors, Find Traps, Forage, Hunt) are **removed from the character sheet's Abilities tab** for now.
-- The three movement boxes (Ex, En, Ov) are replaced by **one "Movement" box** showing the **encounter movement rate** (e.g. 40). Hovering over it shows the **exploration rate** (3 × movement, e.g. 120').
-- If automatic movement is turned off in the sheet's Tweaks, the Movement box can be typed in (the encounter rate); the exploration rate updates to match.
+- The three movement boxes (Ex, En, Ov) are replaced by **one "Move" number** at the bottom of the black panel, showing the **encounter movement rate** (e.g. 40). Hovering over it shows the **exploration rate** (3 × movement, e.g. 120').
+- If automatic movement is turned off in the sheet's Tweaks, the Move number can be typed in (the encounter rate); the exploration rate updates to match.
 - **Overland movement** is no longer shown; it will use separate, party-based rules.
 
-## Monster sheet
+## Character and monster sheets: the "Bold ink" look
 
-- The row of boxes at the top (HP, HD, DR, DEF, AB, MV) always stays on one line. The boxes shrink a little if there are more of them (e.g. Loyalty for retainers).
+- Both sheets are **black and white and wider**: a black panel on the left that always shows, and tabs on the right. (Characters open at 880 × 720, monsters at 820 × 660.)
+- **Shapes:** HP is a heart, mana a drop, DR a shield, DEF a pennant, a monster's Hit Dice a die, and ability scores are diamonds. The mana drop only shows for spellcasters.
+- **Clicking:** click a diamond or a save to roll it. Click the number inside a diamond to change it.
+- **Combat tab (characters):** shows every weapon with its attack, damage and type, and every spell with its mana cost. Click a row to attack or cast; right-click it for more choices.
+- **Combat tab (monsters):** click the picture, attack or damage to roll; click the name to read the description. The coloured strips (which attacks go together) are the only colour on the sheet.
+- A weapon that works both ways shows two numbers: melee first, then thrown/missile.
+- The Gear tab shows **DR and Crit DR** for armor instead of Armor Class.
+- **Lettering:** Barlow and Big Shoulders Display, two free fonts (licences in `assets/fonts`).
 
 ## Other rolls — unchanged for now
 
@@ -95,7 +102,7 @@ Everything in Eric's homebrew Old-School Essentials system (Foundry VTT 14) that
 | Chain | 2 |
 | Plate | 3 |
 
-- Character sheet: the shield shows DR on top and Critical DR underneath, plus icons for "can't sneak" / "can't dodge".
+- Character sheet: the shield shows DR with Critical DR underneath, plus icons for "can't sneak" / "can't dodge".
 - Monsters: DR is typed into a box on the monster sheet (replacing AC). Monsters have no Critical DR.
 - Damage is applied automatically minus DR when the GM clicks to apply damage; a pop-up says how much armor stopped.
 - Shields give no DR.
@@ -185,10 +192,10 @@ Also includes Leather Armor, Chain Mail, Plate Mail, and Leather / Chain / Plate
 ## For Claude: where things live in the code
 
 - Rule numbers (attack bands, graze, DR maths, mana, rest, max HP, save modifiers, Death target, monster HD count): `src/module/homebrew/rules.js` (tests in `src/module/homebrew/__tests__/rules.unit.test.ts`)
-- Character saves: `rollHomebrewSave` in `src/module/actor/entity.js` (tests in `src/module/actor/__tests__/roll-save-options.unit.test.ts`); sheet boxes in `character-attributes-tab.html`
+- Character saves: `rollHomebrewSave` in `src/module/actor/entity.js` (tests in `src/module/actor/__tests__/roll-save-options.unit.test.ts`); sheet boxes in `character-side-panel.html`
 - Max HP, DEF, save bonuses for characters: `prepareDerivedData` in `src/module/actor/data-model-character.js`; monster DR/DEF in `data-model-monster.js`
-- Movement box: `character-attributes-tab.html` (`ose-movement`); typed-in encounter rate converted to `movement.base` (×3) in `_processFormData` of `character-sheet.js`. Exploration skills row removed from `character-abilities-tab.html` (data still exists).
-- Monster box row: `monster-stats` in `monster-attributes-tab.html` and `monster.scss`
+- Sheets: shared look in `src/scss/actor-base.scss` (colours are `--ink` and `--paper` at the top), extras in `character.scss` and `monster.scss`, fonts in `fonts.scss`. Black panels: `character-side-panel.html`, `monster-side-panel.html`. Combat tabs: `character-attributes-tab.html`, `monster-attributes-tab.html` (tab id is still `attributes`). Numbers shown: `src/module/homebrew/sheet-view.js`, `#inkContext` in `character-sheet.js`, `_weaponView` in `actor-sheet.js`. Never put two boxes with the same `name` on one sheet. Design mockup: https://claude.ai/artifact/CXHAVaecmVDSVjaeyiGatC
+- Movement number: `character-side-panel.html` (`ink-move`); typed-in encounter rate converted to `movement.base` (×3) in `_processFormData` of `character-sheet.js`. Exploration skills row removed from `character-abilities-tab.html` (data still exists).
 - DEF in attacks: `digestAttackResult` in `src/module/helpers-dice.js`
 - No HP rolling: `levelUp` and `addClass` in `entity.js`; roll-HP checkbox removed from `templates/actors/dialogs/class-start.html`
 - Generate Saves prefill: `monster-sheet.js` (`generateSave`) and `templates/actors/dialogs/monster-saves.html`

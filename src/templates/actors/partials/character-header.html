@@ -1,128 +1,62 @@
-<div class="profile">
-  <img class="profile-img" src="{{img}}" data-action="editImage" data-edit="img" data-tooltip="{{name}}" />
+<div class="ink-portrait">
+  <img class="profile-img" src="{{img}}" data-action="editImage" data-edit="img" data-tooltip="{{name}}" alt="" />
   {{#if isOwnerOrObserver}}
-    <div class="modifiers-btn">
-      {{#unless isNew}}
-      <a data-action="modifiers" data-tooltip="OSE.Modifiers"
-        ><i class="fas fa-book"></i
-      ></a>
-      <a data-action="gpCost" data-tooltip="OSE.dialog.shoppingCart"
-        ><i class="fas fa-coins"></i
-      ></a>
-      {{else}}
-      <a
-        class="blinking"
-        data-action="generateScores"
-        data-tooltip="OSE.dialog.generateScores"
-        ><i class="fa fa-dice"></i
-      ></a>
-      {{/unless}}
-    </div>
+  <div class="ink-portrait-buttons{{#if isNew}} always{{/if}}">
+    {{#unless isNew}}
+    <a data-action="modifiers" data-tooltip="OSE.Modifiers"><i class="fas fa-book"></i></a>
+    <a data-action="gpCost" data-tooltip="OSE.dialog.shoppingCart"><i class="fas fa-coins"></i></a>
+    {{else}}
+    <a class="blinking" data-action="generateScores" data-tooltip="OSE.dialog.generateScores"><i class="fa fa-dice"></i></a>
+    {{/unless}}
+  </div>
   {{/if}}
 </div>
-<section class="header-details flexrow">
-  <h1 class="charname">
-    <input
-      name="name"
-      type="text"
-      value="{{name}}"
-      placeholder="{{localize 'OSE.details.name'}}"
-      data-dtype="String"
-    />
+<div class="ink-identity">
+  <h1 class="ink-name {{ink.nameSize}}">
+    <input name="name" type="text" value="{{name}}" placeholder="{{localize 'OSE.details.name'}}" data-dtype="String" aria-label="{{localize 'OSE.details.name'}}" />
   </h1>
-  <ul class="summary flexrow">
-    {{#if system.retainer.enabled}}
-    <li>
-      <input
-        type="text"
-        name="system.retainer.wage"
-        value="{{system.retainer.wage}}"
-        data-dtype="String"
-      />
-      <label>{{localize 'OSE.RetainerWage'}}</label>
-    </li>
-    {{else}}
-    <li>
-      <input
-        type="text"
-        name="system.details.title"
-        value="{{system.details.title}}"
-        data-dtype="String"
-      />
-      <label>{{localize 'OSE.details.title'}}</label>
-      {{#if titleStored}}
-      <a class="title-control" data-action="clearTitle" data-tooltip="OSE.details.titleClear"><i class="fa-solid fa-xmark"></i></a>
-      {{else if titleCleared}}
-      <a class="title-control" data-action="resetTitle" data-tooltip="OSE.details.titleReset"><i class="fa-solid fa-rotate-left"></i></a>
-      {{/if}}
-    </li>
-    {{/if}}
+  <div class="ink-facts">
     {{#if isOwnerOrObserver}}
-      <li>
-        <input
-          type="text"
-          name="system.details.alignment"
-          value="{{system.details.alignment}}"
-          data-dtype="String"
-        />
-        <label>{{localize 'OSE.details.alignment'}}</label>
-      </li>
+    {{#if race}}<span class="item-entry" data-item-id="{{race.id}}"><a data-action="editItem" data-tooltip="TYPES.Item.race">{{race.name}}</a></span>{{/if}}
+    {{#if classes.length}}
+    {{#each classes as |cls|}}
+    <span class="item-entry" data-item-id="{{cls.id}}"><a data-action="editItem" data-tooltip="OSE.details.class">{{cls.name}}, {{localize "OSE.homebrew.sheet.levelLower"}} {{cls.level}}</a>{{#if cls.canLevelUp}} <a class="ink-levelup" data-action="levelUp" data-tooltip="OSE.classes.LevelUp"><i class="fas fa-circle-up"></i></a>{{/if}}</span>
+    {{/each}}
+    {{else}}
+    <span>
+      <input class="ink-fit" name="system.details.class" type="text" value="{{system.details.class}}" placeholder="{{localize 'OSE.details.class'}}" data-dtype="String" data-tooltip="OSE.details.class" />{{#if canConvert}}<a data-action="convertClass" data-tooltip="OSE.classes.Convert"><i class="fas fa-wand-magic-sparkles"></i></a>{{/if}}
+    </span>
+    <label data-tooltip="OSE.details.level">{{localize "OSE.homebrew.sheet.levelLower"}} <input class="ink-fit ink-number" name="system.details.level" type="text" value="{{system.details.level}}" placeholder="0" data-dtype="Number" /></label>
     {{/if}}
-  </ul>
+    <input class="ink-fit" name="system.details.alignment" type="text" value="{{system.details.alignment}}" placeholder="{{localize 'OSE.details.alignment'}}" data-dtype="String" data-tooltip="OSE.details.alignment" />
+    {{/if}}
+    {{#if system.retainer.enabled}}
+    <label>{{localize "OSE.homebrew.sheet.wage"}} <input class="ink-fit" name="system.retainer.wage" type="text" value="{{system.retainer.wage}}" placeholder="0" data-dtype="String" /></label>
+    {{else}}
+    <span class="ink-title">
+      <input class="ink-fit" name="system.details.title" type="text" value="{{system.details.title}}" placeholder="{{localize 'OSE.details.title'}}" data-dtype="String" data-tooltip="OSE.details.title" />
+      {{#if titleStored}}<a class="title-control" data-action="clearTitle" data-tooltip="OSE.details.titleClear"><i class="fa-solid fa-xmark"></i></a>
+      {{else if titleCleared}}<a class="title-control" data-action="resetTitle" data-tooltip="OSE.details.titleReset"><i class="fa-solid fa-rotate-left"></i></a>{{/if}}
+    </span>
+    {{/if}}
+    {{#if isOwnerOrObserver}}{{#if warnings.length}}<a class="warnings-badge" data-action="toggleWarnings" data-tooltip="OSE.warnings.Title"><i class="fas fa-triangle-exclamation"></i> {{warnings.length}}</a>{{/if}}{{/if}}
+  </div>
   {{#if isOwnerOrObserver}}
-    <ul class="summary flexrow">
-      {{#if race}}
-      <li class="flex1 class-summary">
-        <div class="class-summary-names item-entry" data-item-id="{{race.id}}"><a data-action="editItem">{{race.name}}</a>{{#unless classes.length}}{{#if warnings.length}}<a class="warnings-badge inline" data-action="toggleWarnings" data-tooltip="OSE.warnings.Title"><i class="fas fa-triangle-exclamation"></i> {{warnings.length}}</a>{{/if}}{{/unless}}</div>
-        <label>{{localize 'TYPES.Item.race'}}</label>
-      </li>
-      {{/if}}
-      {{#if classes.length}}
-      <li class="flex3 class-summary {{#if anyCanLevelUp}}notify{{/if}}">
-        <div class="class-summary-names">
-          {{#each classes as |cls|}}<span class="item-entry" data-item-id="{{cls.id}}"><a data-action="editItem" data-tooltip="{{cls.xp}} / {{#if cls.next}}{{cls.next}}{{else}}—{{/if}} XP">{{cls.name}} {{cls.level}}</a>{{#if cls.canLevelUp}} <a data-action="levelUp" data-tooltip="OSE.classes.LevelUp"><i class="fas fa-circle-up"></i></a>{{/if}}</span>{{#unless @last}} / {{/unless}}{{/each}}
-        </div>
-        <label>{{localize 'OSE.details.class'}}</label>
-        {{#if warnings.length}}<a class="warnings-badge" data-action="toggleWarnings" data-tooltip="OSE.warnings.Title"><i class="fas fa-triangle-exclamation"></i> {{warnings.length}}</a>{{/if}}
-      </li>
-      {{else}}
-      <li class="flex3">
-        <input
-          type="text"
-          name="system.details.class"
-          value="{{system.details.class}}"
-          data-dtype="String"
-        />
-        <label>
-          {{localize 'OSE.details.class'}}
-          {{#if canConvert}}<a data-action="convertClass" data-tooltip="OSE.classes.Convert"><i class="fas fa-wand-magic-sparkles"></i></a>{{/if}}
-        </label>
-      </li>
-      <li
-        class="{{#if (gte system.details.xp.value system.details.xp.next)}}notify{{/if}}"
-      >
-        <input
-          type="text"
-          name="system.details.level"
-          value="{{system.details.level}}"
-          data-dtype="Number"
-        />
-        <label>{{localize 'OSE.details.level'}}</label>
-      </li>
-      <li class="flex2">
-        <input
-          type="text"
-          name="system.details.xp.value"
-          value="{{system.details.xp.value}}"
-          data-dtype="Number"
-        />
-        <label>{{localize 'OSE.details.experience.base'}}</label>
-        {{#if system.details.xp.bonus}}
-        <span class="xp-bonus">+{{system.details.xp.bonus}}%</span>
-        {{/if}}
-      </li>
-      {{/if}}
-    </ul>
+  {{#if classes.length}}
+  {{#each classes as |cls|}}
+  <div class="ink-xp{{#if cls.canLevelUp}} ready{{/if}}">
+    <div class="ink-bar" data-tooltip="{{cls.name}}"><div style="width: {{cls.percent}}%"></div></div>
+    <span><input class="ink-fit ink-number" type="number" data-class-xp="{{cls.id}}" value="{{cls.xp}}" aria-label="{{localize 'OSE.details.experience.base'}}" />{{#if cls.next}} / {{cls.next}}{{/if}} XP</span>
+    {{#if cls.bonus}}<span class="ink-minor" data-tooltip="OSE.classes.XpAdjustment">{{numberFormat cls.bonus sign=true}}%</span>{{/if}}
+  </div>
+  {{/each}}
+  {{else}}
+  <div class="ink-xp">
+    <div class="ink-bar"><div style="width: {{ink.xpPercent}}%"></div></div>
+    <span><input class="ink-fit ink-number" name="system.details.xp.value" type="text" value="{{system.details.xp.value}}" placeholder="0" data-dtype="Number" aria-label="{{localize 'OSE.details.experience.base'}}" />{{#if system.details.xp.next}} / {{system.details.xp.next}}{{/if}} XP</span>
+    {{#if system.details.xp.bonus}}<span class="ink-minor">+{{system.details.xp.bonus}}%</span>{{/if}}
+  </div>
   {{/if}}
-</section>
+  {{/if}}
+</div>
 {{#if isOwnerOrObserver}}{{#if showWarnings}}{{> (path "/templates/actors/partials/character-warnings.html") }}{{/if}}{{/if}}

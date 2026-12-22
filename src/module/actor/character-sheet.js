@@ -11,7 +11,8 @@ import OseCharacterGpCost from "../dialog/character-gp-cost";
 import OseCharacterModifiers from "../dialog/character-modifiers";
 import skipRollDialogCheck from "../helpers-behaviour";
 import { restCharacter } from "../homebrew/rest";
-import { baseRateFromEncounter, encounterRate } from "../homebrew/rules";
+import { baseRateFromEncounter, DEATH_SAVE_TARGET, encounterRate } from "../homebrew/rules";
+import { barPercent, signed, sizeFor, sortSpells } from "../homebrew/sheet-view";
 import { convertSingleActor } from "../migration/convert-actor";
 import { toggleItemEquipped } from "../sheet/inventory-actions";
 import OseActorSheet from "./actor-sheet";
@@ -22,7 +23,7 @@ const TextEditor = foundry.applications.ux.TextEditor.implementation;
 export default class OseActorSheetCharacter extends OseActorSheet {
   static DEFAULT_OPTIONS = {
     classes: ["character"],
-    position: { width: 450, height: 558 },
+    position: { width: 880, height: 720 },
     actions: {
       rollAbilityScore: OseActorSheetCharacter._onRollAbilityScore,
       rollExploration: OseActorSheetCharacter._onRollExploration,
@@ -49,8 +50,10 @@ export default class OseActorSheetCharacter extends OseActorSheet {
       root: true,
       template: "systems/__SYSTEM_ID__/dist/templates/actors/character-sheet.html",
       scrollable: [
-        ...["abilities", "spells", "inventory"].map((tab) => `.tab[data-tab="${tab}"] .resizable`),
-        '.tab[data-tab="notes"]',
+        ".ink-side",
+        ...["attributes", "abilities", "spells", "inventory", "notes", "effects"].map(
+          (tab) => `.tab[data-tab="${tab}"]`,
+        ),
       ],
     },
   };
@@ -58,10 +61,10 @@ export default class OseActorSheetCharacter extends OseActorSheet {
   static TABS = {
     primary: {
       tabs: [
-        { id: "attributes", label: "OSE.category.attributes" },
-        { id: "abilities", label: "OSE.category.abilities" },
+        { id: "attributes", label: "OSE.homebrew.sheet.combat" },
         { id: "spells", label: "OSE.category.spells" },
-        { id: "inventory", label: "OSE.category.inventory" },
+        { id: "inventory", label: "OSE.homebrew.sheet.gear" },
+        { id: "abilities", label: "OSE.category.abilities" },
         { id: "notes", label: "OSE.category.notes" },
         { id: "effects", label: "OSE.category.effects" },
       ],
@@ -129,10 +132,46 @@ export default class OseActorSheetCharacter extends OseActorSheet {
     data.enrichedNotes = await TextEditor.enrichHTML(this.actor.system.details.notes, enrichOptions);
 
     this._prepareClasses(data);
+    data.ink = this.#inkContext(data);
     data.titleStored = !!this.actor._source.system.details.title;
     data.titleCleared = this.actor.flags[game.system.id]?.classTitles === false;
 
     return data;
+  }
+
+  // Homebrew: everything the "bold ink" side panel and Combat tab show.
+  #inkContext(data) {
+    const { system } = this.actor;
+    const { xp } = system.details;
+    return {
+      nameSize: sizeFor(this.actor.name, 19, 28),
+      scores: ["str", "int", "wis", "dex", "con", "cha"].map((key) => ({
+        key,
+        label: `OSE.scores.${key}.short`,
+        long: `OSE.scores.${key}.long`,
+        value: system.scores[key].value,
+        mod: signed(system.scores[key].mod),
+      })),
+      saves: ["death", "paralysis", "breath", "spell"].map((key) => ({
+        key,
+        label: `OSE.saves.${key}.long`,
+        hint: `OSE.homebrew.saves.${{ death: "death", paralysis: "fort", breath: "reflex", spell: "will" }[key]}Hint`,
+        value: key === "death" ? `${DEATH_SAVE_TARGET}+` : signed(system.saveMods[key]),
+      })),
+      def: signed(system.def.value),
+      init: signed(system.init),
+      attackBonus: signed(system.thac0.bba),
+      melee: signed(system.meleeMod),
+      missile: signed(system.rangedMod),
+      xpPercent: barPercent(xp?.value, xp?.next),
+      weapons: data.owned.weapons.map((item) => ({ item, ...this._weaponView(item) })),
+      spells: system.spells.enabled
+        ? sortSpells(this.actor.items.filter((i) => i.type === "spell" && !i.system.containerId)).map((item) => ({
+            item,
+            cost: Number(item.system.lvl) || 0,
+          }))
+        : null,
+    };
   }
 
   _prepareClasses(data) {
@@ -144,6 +183,7 @@ export default class OseActorSheetCharacter extends OseActorSheet {
       level: c.system.level,
       xp: c.system.xp,
       next: c.system.nextRow?.xp ?? null,
+      percent: barPercent(c.system.xp, c.system.nextRow?.xp),
       canLevelUp: c.system.canLevelUp,
       hasTable: c.system.hasTable,
       bonus: system.classXpBonus(c) + system.xpBonusFromEffects,

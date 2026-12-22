@@ -1,450 +1,241 @@
-@use "variables.scss";
-
-/* ----------------------------------------- */
-/*  Basic Structure                          */
-/* ----------------------------------------- */
+// Only on the character sheet. The shared look is in actor-base.scss.
 .ose.sheet.actor.character {
   &:not(.minimized) {
-    min-width: 450px;
-    min-height: 550px;
+    min-width: 760px;
+    min-height: 520px;
   }
 
-
-  /* ----------------------------------------- */
-  /*  Sheet Header                             */
-  /* ----------------------------------------- */
-
-  .sheet-header {
-    position: relative;
-    .xp-bonus {
-      top: -15px;
-      right: 3px;
-      color: variables.$colorTan;
-      font-size: 10px;
-      position: absolute;
-    }
-    .profile {
-      position: relative;
-      align-self: flex-start;
-
-      .modifiers-btn {
-        opacity: 0;
-        position: absolute;
-        left: 0;
-        bottom: 0;
-        height: 20px;
-        width: 145px;
-        padding: 2px 5px;
-        color: whitesmoke;
-        background: variables.$colorDark;
-      }
-      &:hover .modifiers-btn {
-        opacity: 1;
-      }
-      &:hover .profile-img {
-        box-shadow: 0 0 2px variables.$colorDark;
-      }
-    }
-
-    .header-details {
-      margin-left: 0.5rem;
-    }
-  }
-
-  /* ----------------------------------------- */
-  /*  Sheet Body                               */
-  /* ----------------------------------------- */
-  .sheet-body {
-    .tab {
-      height: 100%;
-    }
-    .attributes-tab {
-      justify-content: space-between;
-      height: 100%;
-    }
-    .resources {
-      display: flex;
-      justify-content: space-evenly;
-      flex-direction: column;
-      .attribute {
-        flex: 0 0 55px;
-        &.attribute-secondaries {
-          flex: 0 0 40px;
-          margin-bottom: 5px;
-        }
-        &.ose-movement {
-          flex: 0 0 80px;
-        }
-      }
-    }
-    .notes-tab {
-      .inventory {
-        .languages {
-          margin: 2px;
-          flex: 0 0 130px;
-          .item-category-title {
-            .item-controls {
-              flex: 0 0 20px;
-            }
-          }
-          ol {
-            height: 100px;
-            overflow: auto;
-            list-style: none;
-            padding: 5px;
-            li {
-              margin: 0;
-              &:hover .item-controls {
-                display: flex;
-              }
-              .item-controls {
-                flex: 0 0 20px;
-                display: none;
-              }
-            }
-          }
-        }
-        .description {
-          margin: 2px;
-          .editor {
-            height: 130px;
-            min-height: 130px;
-          }
-        }
-        &.notes {
-          margin: 2px;
-          .editor {
-            flex: 1 0 0;
-            min-height: 500px;
-            overflow-y: visible;
-          }
-        }
-      }
-    }
-    .health {
-      &.armor-class {
-        background: url("../assets/shield.png") no-repeat center;
-        background-size: 70px;
-        .shield {
-          text-align: right;
-          padding: 0 14px;
-          font-size: var(--font-size-18);
-        }
-      }
-      // Homebrew: DEF box next to the DR shield
-      &.ose-def .health-bottom {
-        font-size: var(--font-size-12);
-        letter-spacing: 1px;
-      }
-      height: 70px;
-      position: relative;
-      .health-value {
-        font-size: var(--font-size-16);
-        text-align: center;
-        font-weight: bolder;
-        text-shadow: 0 0 2px white, 0 1px 2px white, 1px 0 2px white,
-          1px 1px 2px white;
-      }
-      .health-top {
-        border-bottom: none;
-        position: absolute;
-        font-size: 24px;
-        top: 10px;
-        width: 70px;
-        left: calc(50% - 35px);
-      }
-      .health-bottom {
-        border-bottom: none;
-        position: absolute;
-        bottom: 8px;
-        width: 40px;
-        right: calc(50% + -20px);
-      }
-      .health-empty {
-        background: url("../assets/heart_empty.png") no-repeat center;
-        background-size: 70px;
-        background-position: top;
-      }
-      .health-full {
-        background: url("../assets/heart_full.png") no-repeat center;
-        background-size: 70px;
-        background-position: bottom;
-      }
-    }
-    .saving-throw {
-      .attribute-value.flat {
-        line-height: 30px;
-      }
-    }
-    .exploration {
-      flex-wrap: wrap;
-      .attribute {
-        margin: 4px;
-        flex: 1 0 calc(33.333% - 8px);
-        .attribute-name {
-          text-align: left;
-          flex: 1 0 60px;
-          line-height: 25px;
-          font-size: var(--font-size-12);
-        }
-      }
-    }
-  }
-
-  /* Encumbrance Bar */
-  .encumbrance-wrapper {
-    display: grid;
-    grid-template-columns: 1fr max-content;
-    gap: 5px 0;
-    margin-top: 5px;
-    padding-right: 14px;
-
-    .encumbrance-label {
-      height: 10px;
-      padding: 0 5px;
-      font-size: var(--font-size-13);
-      line-height: 12px;
-    }
-  }
-  .encumbrance {
-    height: 12px;
-    background: variables.$darkBackground;
-    border: 1px solid variables.$colorDark;
-    border-radius: 3px;
-    position: relative;
-
-    .encumbrance-bar {
-      position: absolute;
-      background: rgba(255, 0, 0, 0.6);
-      height: 10px;
-      border: 1px solid #777;
-      border-radius: 2px;
-    }
-
-    .encumbrance-breakpoint {
-      display: block;
-      position: absolute;
-    }
-
-    .arrow-up {
-      bottom: 0;
-      width: 0;
-      height: 0;
-      border-left: 4px solid transparent;
-      border-right: 4px solid transparent;
-      border-bottom: 4px solid variables.$colorFaint;
-    }
-
-    .arrow-down {
-      top: 0;
-      width: 0;
-      height: 0;
-      border-left: 4px solid transparent;
-      border-right: 4px solid transparent;
-      border-top: 4px solid variables.$colorFaint;
-    }
-
-    &.encumbered {
-      .arrow-up {
-        border-bottom: 4px solid variables.$colorDark;
-      }
-      .arrow-down {
-        border-top: 4px solid variables.$colorDark;
-      }
-    }
-  }
-  /* tag overflow */
-  .tag-row {
-    display: flex;
-    overflow: hidden;
-  }
-  /* ----------------------------------------- */
-  /*  Item Controls                            */
-  /* ----------------------------------------- */
-}
-
-.ose.sheet.actor.character {
-  .class-summary {
-    position: relative;
-
-    .class-summary-names {
-      line-height: 26px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .warnings-badge {
-      position: absolute;
-      right: 2px;
-      top: 2px;
-      color: var(--color-level-warning, #c68e00);
-
-      &.inline {
-        position: static;
-        margin-left: 0.35rem;
-      }
-    }
-  }
-
-  .character-classes {
-    .class-row.notify {
-      background: rgba(255, 215, 0, 0.2);
-    }
-
-    .class-xp {
-      align-items: center;
-      flex-wrap: nowrap;
-      gap: 2px;
-
-      input {
-        flex: 0 0 3.5rem;
-        height: 20px;
-      }
-
-      span {
-        flex: 0 0 auto;
-        font-size: var(--font-size-11, 11px);
-      }
-    }
-  }
-}
-
-.ose.sheet.actor.character .health .hp-fraction {
-  position: absolute;
-  right: 2px;
-  bottom: 2px;
-  font-size: var(--font-size-11, 11px);
-  opacity: 0.8;
-}
-
-.ose.sheet.actor.character {
-  .warnings-panel {
-    list-style: none;
-    margin: 0.25rem 0;
-    padding: 0.25rem;
-    flex: 0 0 100%;
-    border: 1px solid var(--color-level-warning, #c68e00);
-    background: rgba(255, 215, 0, 0.15);
-    max-height: 10rem;
-    overflow-y: auto;
-
-    .warning {
-      align-items: center;
-      gap: 0.25rem;
-
-      > i,
-      > a {
-        flex: 0 0 auto;
-      }
-
-      > i {
-        align-self: baseline;
-      }
-
-      .warning-text {
-        flex: 1;
-        text-align: left;
-      }
-    }
-  }
-
-  .item-warning {
-    flex: 0 0 1rem;
-    color: var(--color-level-warning, #c68e00);
-  }
-}
-
-.ose.sheet.actor.character .spell-pool {
-  margin-bottom: 0.25rem;
-
-  .spell-pool-title {
-    font-weight: bold;
-  }
-
-  &.spell-pool-other .spell-pool-title {
-    color: var(--color-level-warning, #c68e00);
-  }
-}
-
-.ose.sheet.actor.character .character-classes {
-  .item-category-title .field-long,
-  .item-header .field-long {
-    flex: 0 0 9.5rem;
-  }
-
-  .class-xp {
-    justify-content: center;
-  }
-
-  .xp-bonus {
-    opacity: 0.8;
-  }
-
-  .class-tables-toggle {
-    flex: 0 0 auto;
-    padding: 0 0.35rem;
-  }
-
-  // A class's table values at its level, e.g. thief skills; linked ones roll when clicked.
-  .class-table-row {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.1rem 0.25rem 0.35rem 2rem;
-    font-size: var(--font-size-11, 11px);
-  }
-
-  .class-table-label {
-    flex: 0 0 auto;
-    font-weight: bold;
-  }
-
-  .group-abilities {
-    min-height: 0.5rem;
-    margin: 0 0 0.25rem 1.5rem;
-    padding: 0;
-  }
-
-  .class-table-cells {
+  .ink-facts {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem;
+    align-items: center;
+    gap: 2px 14px;
+    font-size: 16px;
+    font-weight: 500;
+
+    a:hover {
+      text-decoration: underline;
+    }
+    .title-control {
+      visibility: hidden;
+      font-size: 11px;
+    }
+    .ink-title:hover .title-control {
+      visibility: visible;
+    }
   }
 
-  .class-table-cell {
-    display: inline-flex;
-    flex-direction: column;
+  .ink-xp {
+    display: flex;
     align-items: center;
-    min-width: 2.25rem;
-    padding: 1px 4px;
-    border: 1px solid rgba(0, 0, 0, 0.25);
-    border-radius: 3px;
-    line-height: 1.15;
-
-    .cell-label {
-      font-size: var(--font-size-10, 10px);
-      opacity: 0.7;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    &.ready .ink-bar {
+      animation: ink-pulse 1.6s ease-in-out infinite;
     }
-
-    .cell-value {
-      font-weight: bold;
+  }
+  .window-content .ink-move input:not([type="checkbox"]) {
+    width: 28px;
+  }
+  .window-content .ink-xp input {
+    font-weight: 600;
+    text-align: right;
+  }
+  .ink-bar {
+    flex: 1;
+    height: 12px;
+    box-sizing: border-box;
+    border: 2px solid var(--ink);
+    > div {
+      height: 100%;
+      background: var(--ink);
     }
+  }
 
-    &.rollable {
-      cursor: pointer;
+  .ink-attack-line {
+    display: flex;
+    gap: 14px;
+    font-size: 14px;
+    a:hover {
+      text-decoration: underline;
+    }
+  }
 
-      &:hover {
-        background: rgba(0, 0, 0, 0.08);
+  .ink-weapon {
+    display: grid;
+    grid-template-columns: 42% 13% 18% 27%;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--ink);
+    &:hover:not(.ink-weapon-head) {
+      background: #ededed;
+    }
+    > * {
+      min-width: 0;
+      padding-right: 6px;
+    }
+    b {
+      font-weight: 700;
+    }
+  }
+  .ink-weapon-head {
+    padding: 5px 0;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .ink-spells {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+    padding-top: 12px !important;
+  }
+
+  .warnings-panel {
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    max-height: 10rem;
+    padding: 6px 10px !important;
+    overflow-y: auto;
+    border: 2px solid var(--ink);
+    .warning {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      > i,
+      > a {
+        flex: none;
+      }
+      .warning-text {
+        flex: 1;
       }
     }
   }
-}
 
-.ose.sheet.actor.character .hit-dice .hd-parts {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  line-height: 1.2;
-  font-size: var(--font-size-12, 12px);
+  /* Encumbrance bar */
+  .encumbrance-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .encumbrance {
+    position: relative;
+    flex: 1;
+    height: 12px;
+    box-sizing: border-box;
+    border: 2px solid var(--ink);
+    .encumbrance-bar {
+      position: absolute;
+      inset: 0 auto 0 0;
+      max-width: 100%;
+      background: var(--ink);
+    }
+    .arrow-up {
+      display: none;
+    }
+    .arrow-down {
+      position: absolute;
+      inset: 0 auto 0;
+      width: 2px;
+      background: var(--paper);
+      box-shadow: 0 0 0 1px var(--ink);
+    }
+    &.encumbered .encumbrance-bar {
+      background: repeating-linear-gradient(45deg, var(--ink) 0 6px, var(--paper) 6px 9px);
+    }
+  }
+
+  /* Notes tab */
+  .notes-tab > .inventory > .flexrow {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 24px;
+    > .languages {
+      flex: 0 0 200px;
+    }
+    > .description {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+  .languages {
+    .item-controls {
+      width: auto;
+    }
+    ol {
+      margin-bottom: 14px;
+    }
+    li.item {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--ink);
+    }
+  }
+
+  /* Classes and race */
+  .character-classes {
+    .field-long {
+      width: 170px;
+    }
+    .class-xp {
+      gap: 4px;
+      > * {
+        flex: none;
+      }
+    }
+    .class-table-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 0 5px 40px;
+      font-size: 13px;
+    }
+    .class-table-label {
+      flex: none;
+      font-weight: 700;
+    }
+    .group-abilities {
+      min-height: 8px;
+      margin: 0 0 4px 24px !important;
+    }
+    .class-table-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .class-table-cell {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 36px;
+      padding: 1px 4px;
+      border: 1px solid var(--ink);
+      line-height: 1.2;
+      .cell-label {
+        font-size: 11px;
+      }
+      .cell-value {
+        font-weight: 700;
+      }
+      &.rollable:hover {
+        background: var(--ink);
+        color: var(--paper);
+      }
+    }
+  }
+  .window-content .class-xp input:not([type="checkbox"]) {
+    width: 64px;
+    text-align: right;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ink-xp.ready .ink-bar {
+      animation: none;
+    }
+  }
 }

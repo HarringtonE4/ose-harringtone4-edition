@@ -14,6 +14,7 @@ const preloadHandlebarsTemplates = async () => {
     `${OSE.systemPath()}/templates/actors/partials/character-race.html`,
     `${OSE.systemPath()}/templates/actors/partials/character-warnings.html`,
     `${OSE.systemPath()}/templates/actors/partials/actor-effects-tab.html`,
+    `${OSE.systemPath()}/templates/actors/partials/character-side-panel.html`,
     `${OSE.systemPath()}/templates/actors/partials/character-attributes-tab.html`,
     `${OSE.systemPath()}/templates/actors/partials/character-encumbrance.html`,
     `${OSE.systemPath()}/templates/actors/partials/character-abilities-tab.html`,
@@ -26,6 +27,7 @@ const preloadHandlebarsTemplates = async () => {
     `${OSE.systemPath()}/templates/actors/partials/actor-item-summary.html`,
     `${OSE.systemPath()}/templates/actors/partials/character-notes-tab.html`,
     `${OSE.systemPath()}/templates/actors/partials/monster-header.html`,
+    `${OSE.systemPath()}/templates/actors/partials/monster-side-panel.html`,
     `${OSE.systemPath()}/templates/actors/partials/monster-attributes-tab.html`,
     // Item Display
     `${OSE.systemPath()}/templates/actors/partials/item-auto-tags-partial.html`,

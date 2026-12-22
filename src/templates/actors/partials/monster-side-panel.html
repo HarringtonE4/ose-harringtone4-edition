@@ -1,0 +1,84 @@
+{{! HP heart, Hit Dice, DR shield and DEF pennant. Every number can be typed in. }}
+<div class="ink-vitals">
+  <div class="ink-shape ink-solid ink-heart" data-tooltip="OSE.Health">
+    <svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 88C20 62 4 46 4 27C4 12 15 3 27 3C37 3 45 8 50 17C55 8 63 3 73 3C85 3 96 12 96 27C96 46 80 62 50 88Z"></path></svg>
+    <div class="ink-shape-text">
+      <input class="ink-big" name="system.hp.value" type="text" value="{{system.hp.value}}" data-dtype="Number" placeholder="0" aria-label="{{localize 'OSE.Health'}}" />
+      <label>{{localize "OSE.homebrew.sheet.hpOfShort"}} <input class="ink-fit" name="system.hp.max" type="text" value="{{system.hp.max}}" data-dtype="Number" placeholder="0" /></label>
+    </div>
+    <a class="hp-roll" data-action="rollHP" data-tooltip="OSE.roll.hd"><i class="fas fa-dice"></i></a>
+  </div>
+  <div class="ink-shape ink-solid ink-die">
+    <svg viewBox="0 0 100 110" aria-hidden="true"><path d="M50 4L95 29V81L50 106L5 81V29Z"></path></svg>
+    <div class="ink-shape-text">
+      <input class="ink-big {{ink.hdSize}}" name="system.hp.hd" type="text" value="{{system.hp.hd}}" data-dtype="String" placeholder="1d8" aria-label="{{localize 'OSE.HitDice'}}" />
+      <a data-action="rollHitDice" data-tooltip="OSE.HitDice">{{localize "OSE.homebrew.sheet.hdShort"}}</a>
+    </div>
+  </div>
+  <div class="ink-shape ink-shield" data-tooltip="OSE.homebrew.armor.drHint">
+    <svg viewBox="0 0 100 110" aria-hidden="true"><path d="M50 4C64 12 80 15 94 14V52C94 78 76 96 50 107C24 96 6 78 6 52V14C20 15 36 12 50 4Z"></path></svg>
+    <div class="ink-shape-text">
+      <input class="ink-big" name="system.dr.value" type="text" value="{{system.dr.value}}" data-dtype="Number" placeholder="0" aria-label="{{localize 'OSE.homebrew.armor.dr'}}" />
+      <span>{{localize "OSE.homebrew.armor.drShort"}}</span>
+    </div>
+  </div>
+  <div class="ink-shape ink-pennant" data-tooltip="OSE.homebrew.def.monsterHint">
+    <svg viewBox="0 0 100 110" aria-hidden="true"><path d="M10 8H90V74L50 104L10 74Z"></path></svg>
+    <div class="ink-shape-text">
+      <input class="ink-big" name="system.def.value" type="text" value="{{system.def.value}}" data-dtype="Number" placeholder="0" aria-label="{{localize 'OSE.homebrew.def.short'}}" />
+      <span>{{localize "OSE.homebrew.def.short"}}</span>
+    </div>
+  </div>
+</div>
+
+{{! Attack bonus, movement, morale and loyalty. Click a name to roll it. }}
+<div class="ink-diamonds">
+  <div class="ink-diamond attack">
+    <svg viewBox="0 0 88 88" aria-hidden="true"><path d="M44 3L85 44L44 85L3 44Z"></path></svg>
+    {{#if config.ascendingAC}}
+    <a class="ink-diamond-roll" data-action="rollAttack" data-tooltip="OSE.AB" aria-label="{{localize 'OSE.AB'}}"></a>
+    <span class="ink-diamond-name">{{localize "OSE.ABShort"}}</span>
+    <input name="system.thac0.bba" type="text" value="{{system.thac0.bba}}" placeholder="0" data-dtype="Number" aria-label="{{localize 'OSE.AB'}}" />
+    {{else}}
+    <a class="ink-diamond-roll" data-action="rollAttack" data-tooltip="OSE.Thac0Long" aria-label="{{localize 'OSE.Thac0Long'}}"></a>
+    <span class="ink-diamond-name">{{localize "OSE.Thac0"}}</span>
+    <input name="system.thac0.value" type="text" value="{{system.thac0.value}}" placeholder="0" data-dtype="Number" aria-label="{{localize 'OSE.Thac0Long'}}" />
+    {{/if}}
+  </div>
+  <div class="ink-diamond" data-tooltip="OSE.movement.base">
+    <svg viewBox="0 0 88 88" aria-hidden="true"><path d="M44 3L85 44L44 85L3 44Z"></path></svg>
+    <span class="ink-diamond-name">{{localize "OSE.movement.short"}}</span>
+    <input name="system.movement.base" type="text" value="{{system.movement.base}}" placeholder="0" data-dtype="Number" aria-label="{{localize 'OSE.movement.base'}}" />
+  </div>
+  {{#if config.morale}}
+  <div class="ink-diamond">
+    <svg viewBox="0 0 88 88" aria-hidden="true"><path d="M44 3L85 44L44 85L3 44Z"></path></svg>
+    <a class="ink-diamond-roll" data-action="rollMorale" data-tooltip="OSE.roll.morale" aria-label="{{localize 'OSE.roll.morale'}}"></a>
+    <span class="ink-diamond-name">{{localize "OSE.homebrew.sheet.moraleShort"}}</span>
+    <input name="system.details.morale" type="text" value="{{system.details.morale}}" placeholder="0" aria-label="{{localize 'OSE.details.morale'}}" />
+  </div>
+  {{/if}}
+  {{#if system.retainer.enabled}}
+  <div class="ink-diamond" data-tooltip="OSE.Loyalty">
+    <svg viewBox="0 0 88 88" aria-hidden="true"><path d="M44 3L85 44L44 85L3 44Z"></path></svg>
+    <span class="ink-diamond-name">{{localize "OSE.LoyaltyShort"}}</span>
+    <input name="system.retainer.loyalty" type="text" value="{{system.retainer.loyalty}}" placeholder="0" data-dtype="Number" aria-label="{{localize 'OSE.Loyalty'}}" />
+  </div>
+  {{/if}}
+</div>
+
+<div class="ink-saves">
+  <div class="ink-save" data-save="death"><a data-action="rollSave">{{localize "OSE.saves.death.long"}}</a><input name="system.saves.death.value" type="text" value="{{system.saves.death.value}}" placeholder="0" data-dtype="Number" aria-label="{{localize 'OSE.saves.death.long'}}" /></div>
+  <div class="ink-save" data-save="paralysis"><a data-action="rollSave">{{localize "OSE.saves.paralysis.long"}}</a><input name="system.saves.paralysis.value" type="text" value="{{system.saves.paralysis.value}}" placeholder="0" data-dtype="Number" aria-label="{{localize 'OSE.saves.paralysis.long'}}" /></div>
+  <div class="ink-save" data-save="breath"><a data-action="rollSave">{{localize "OSE.saves.breath.long"}}</a><input name="system.saves.breath.value" type="text" value="{{system.saves.breath.value}}" placeholder="0" data-dtype="Number" aria-label="{{localize 'OSE.saves.breath.long'}}" /></div>
+  <div class="ink-save" data-save="spell"><a data-action="rollSave">{{localize "OSE.saves.spell.long"}}</a><input name="system.saves.spell.value" type="text" value="{{system.saves.spell.value}}" placeholder="0" data-dtype="Number" aria-label="{{localize 'OSE.saves.spell.long'}}" /></div>
+  {{#if isNew}}<a class="ink-button ink-wide" data-action="generateSaves">{{localize "OSE.dialog.generateSaves"}}</a>{{/if}}
+</div>
+
+<div class="ink-foot ink-stack">
+  <label class="ink-move" data-tooltip="OSE.movement.details">
+    <img src="{{asset '/ui/boots.svg'}}" alt="" />
+    <input name="system.details.movement" type="text" placeholder="{{system.details.movement}}" value="{{#unless system.config.movementDetailsAuto}}{{system.details.movement}}{{/unless}}" data-dtype="String" aria-label="{{localize 'OSE.movement.details'}}" />
+  </label>
+  <a class="ink-button" data-action="rollReaction" data-tooltip="OSE.roll.reaction">{{localize "OSE.homebrew.sheet.reaction"}}</a>
+</div>

@@ -1,48 +1,53 @@
-{{! Sheet Header }}
-<header class="sheet-header flexrow">
-  {{> (path "/templates/actors/partials/monster-header.html") }}
-</header>
-
-{{! Sheet Tab Navigation }}
-<nav class="sheet-tabs tabs" data-group="primary">
-  {{#each tabs as |tab|}}
-  <a class="item {{tab.cssClass}}" data-action="tab" data-group="{{tab.group}}" data-tab="{{tab.id}}">
-    {{localize tab.label}}
-  </a>
-  {{/each}}
-</nav>
-{{! Sheet Body }}
-<section class="sheet-body">
-  {{#if tabs.attributes}}
-  <div class="tab {{tabs.attributes.cssClass}}" data-group="primary" data-tab="attributes">
-    {{> (path "/templates/actors/partials/monster-attributes-tab.html") }}
-  </div>
-  {{/if}}
-  {{#if tabs.inventory}}
-  <div class="tab {{tabs.inventory.cssClass}}" data-group="primary" data-tab="inventory">
-    {{> (path "/templates/actors/partials/character-inventory-tab.html") }}
-  </div>
-  {{/if}}
-  {{#if tabs.spells}}
-  <div class="tab {{tabs.spells.cssClass}}" data-group="primary" data-tab="spells">
-    {{> (path "/templates/actors/partials/character-spells-tab.html") }}
-  </div>
-  {{/if}}
-{{#if effectGroups}}
-  <div class="tab {{tabs.effects.cssClass}}" data-group="primary" data-tab="effects">
-    {{> (path "/templates/actors/partials/actor-effects-tab.html") }}
-  </div>
+{{! Homebrew "bold ink" sheet: black side panel on the left, header and tabs on the right }}
+{{#if isOwnerOrObserver}}
+<aside class="ink-side">
+  {{> (path "/templates/actors/partials/monster-side-panel.html") }}
+</aside>
 {{/if}}
-  <div class="tab {{tabs.notes.cssClass}}" data-group="primary" data-tab="notes">
-    <div class="inventory">
-      <div class="item-category-title">{{localize "OSE.category.notes"}}</div>
-      <div class="resizable-editor">
-        {{#if editable}}
-        <prose-mirror name="system.details.biography" toggled="true" button="true" value="{{system.details.biography}}">{{{enrichedBiography}}}</prose-mirror>
-        {{else}}
-        <div class="editor-content">{{{enrichedBiography}}}</div>
-        {{/if}}
+
+<div class="ink-main">
+  <header class="ink-header">
+    {{> (path "/templates/actors/partials/monster-header.html") }}
+  </header>
+
+  <nav class="ink-tabs tabs" data-group="primary">
+    {{#each tabs as |tab|}}
+    <a class="item {{tab.cssClass}}" data-action="tab" data-group="{{tab.group}}" data-tab="{{tab.id}}">{{localize tab.label}}</a>
+    {{/each}}
+  </nav>
+
+  <section class="ink-body">
+    {{#if tabs.attributes}}
+    <div class="tab {{tabs.attributes.cssClass}}" data-group="primary" data-tab="attributes">
+      {{> (path "/templates/actors/partials/monster-attributes-tab.html") }}
+    </div>
+    {{/if}}
+    {{#if tabs.inventory}}
+    <div class="tab {{tabs.inventory.cssClass}}" data-group="primary" data-tab="inventory">
+      {{> (path "/templates/actors/partials/character-inventory-tab.html") }}
+    </div>
+    {{/if}}
+    {{#if tabs.spells}}
+    <div class="tab {{tabs.spells.cssClass}}" data-group="primary" data-tab="spells">
+      {{> (path "/templates/actors/partials/character-spells-tab.html") }}
+    </div>
+    {{/if}}
+    {{#if effectGroups}}
+    <div class="tab {{tabs.effects.cssClass}}" data-group="primary" data-tab="effects">
+      {{> (path "/templates/actors/partials/actor-effects-tab.html") }}
+    </div>
+    {{/if}}
+    <div class="tab {{tabs.notes.cssClass}}" data-group="primary" data-tab="notes">
+      <div class="inventory">
+        <div class="item-category-title"><img class="ink-icon" src="{{asset '/ui/quill-ink.svg'}}" alt="" /><div class="category-name">{{localize "OSE.category.notes"}}</div></div>
+        <div class="ink-editor">
+          {{#if editable}}
+          <prose-mirror name="system.details.biography" toggled="true" button="true" value="{{system.details.biography}}">{{{enrichedBiography}}}</prose-mirror>
+          {{else}}
+          <div class="editor-content">{{{enrichedBiography}}}</div>
+          {{/if}}
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+</div>

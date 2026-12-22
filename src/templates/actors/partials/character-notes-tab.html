@@ -4,7 +4,8 @@
       {{#if isOwnerOrObserver}}
         <div class="languages">
           <div class="item-category-title flexrow">
-            <div class="item-name">{{localize "OSE.category.languages"}}</div>
+            <img class="ink-icon" src="{{asset '/ui/conversation.svg'}}" alt="" />
+            <div class="category-name">{{localize "OSE.category.languages"}}</div>
             {{#if @root.owner}}
             <div class="item-controls">
               <a
@@ -36,7 +37,7 @@
         </div>
       {{/if}}
       <div class="flex3 description">
-        <div class="item-category-title">Biography</div>
+        <div class="item-category-title"><img class="ink-icon" src="{{asset '/ui/quill-ink.svg'}}" alt="" /><div class="category-name">Biography</div></div>
         <div>
           {{#if editable}}
           <prose-mirror name="system.details.biography" toggled="true" button="true" value="{{system.details.biography}}">{{{enrichedBiography}}}</prose-mirror>
@@ -49,8 +50,8 @@
   </div>
   {{#if isOwnerOrObserver}}
     <div class="inventory notes">
-      <div class="item-category-title">{{localize "OSE.category.notes"}}</div>
-      <div class="resizable-editor">
+      <div class="item-category-title"><img class="ink-icon" src="{{asset '/ui/quill-ink.svg'}}" alt="" /><div class="category-name">{{localize "OSE.category.notes"}}</div></div>
+      <div class="ink-editor">
         {{#if editable}}
         <prose-mirror name="system.details.notes" toggled="true" button="true" value="{{system.details.notes}}">{{{enrichedNotes}}}</prose-mirror>
         {{else}}

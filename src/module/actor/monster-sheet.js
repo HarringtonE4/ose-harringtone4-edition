@@ -5,6 +5,7 @@
 import { monsterCasterLevel } from "../classes/spells";
 import OSE from "../config";
 import { monsterHitDiceCount } from "../homebrew/rules";
+import { sizeFor } from "../homebrew/sheet-view";
 import OseActorSheet from "./actor-sheet";
 import { addTreasureTable, removeTreasureTable, treasureSummary } from "./treasure-links";
 
@@ -16,7 +17,7 @@ const TextEditor = foundry.applications.ux.TextEditor.implementation;
 export default class OseActorSheetMonster extends OseActorSheet {
   static DEFAULT_OPTIONS = {
     classes: ["monster"],
-    position: { width: 450, height: 573 },
+    position: { width: 820, height: 660 },
     actions: {
       rollMorale: OseActorSheetMonster._onRollMorale,
       rollReaction: OseActorSheetMonster._onRollReaction,
@@ -32,15 +33,18 @@ export default class OseActorSheetMonster extends OseActorSheet {
     sheet: {
       root: true,
       template: "systems/__SYSTEM_ID__/dist/templates/actors/monster-sheet.html",
-      scrollable: ["attributes", "spells", "inventory"].map((tab) => `.tab[data-tab="${tab}"] .resizable`),
+      scrollable: [
+        ".ink-side",
+        ...["attributes", "inventory", "spells", "notes", "effects"].map((tab) => `.tab[data-tab="${tab}"]`),
+      ],
     },
   };
 
   static TABS = {
     primary: {
       tabs: [
-        { id: "attributes", label: "OSE.category.attributes" },
-        { id: "inventory", label: "OSE.category.inventory" },
+        { id: "attributes", label: "OSE.homebrew.sheet.combat" },
+        { id: "inventory", label: "OSE.homebrew.sheet.gear" },
         { id: "spells", label: "OSE.category.spells" },
         { id: "notes", label: "OSE.category.notes" },
         { id: "effects", label: "OSE.category.effects" },
@@ -74,7 +78,12 @@ export default class OseActorSheetMonster extends OseActorSheet {
       treasures: this.actor.system.treasures,
     };
 
-    data.attackPatterns = this.actor.system.attackPatterns;
+    // Homebrew: weapons also show their attack and damage
+    data.attackPatterns = Object.entries(this.actor.system.attackPatterns).map(([pattern, items]) => ({
+      pattern,
+      rows: items.map((item) => ({ item, ...(item.type === "weapon" ? this._weaponView(item) : {}) })),
+    }));
+    data.ink = { nameSize: sizeFor(this.actor.name, 16, 24), hdSize: sizeFor(this.actor.system.hp?.hd, 3, 5) };
     data.spells = this.actor.system.spells.spellList;
   }
 

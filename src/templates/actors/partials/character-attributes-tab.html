@@ -1,217 +1,56 @@
-<section class="attributes-tab flexrow">
-    {{!-- Scores --}}
-    <div class="attribute-group">
-        <ul class="attributes">
-            <li class="attribute ability-score" data-score="str">
-                <h4 class="attribute-name box-title" data-tooltip="OSE.scores.str.long">
-                    <a data-action="rollAbilityScore">{{ localize "OSE.scores.str.short" }}</a>
-                </h4>
-                <div class="attribute-value">
-                    <input name="system.scores.str.value" type="text" value="{{system.scores.str.value}}" placeholder="0"
-                        data-dtype="Number" />
-                </div>
-            </li>
-            <li class="attribute ability-score" data-score="int">
-                <h4 class="attribute-name box-title" data-tooltip="OSE.scores.int.long">
-                    <a data-action="rollAbilityScore">{{ localize "OSE.scores.int.short" }}</a>
-                </h4>
-                <div class="attribute-value">
-                    <input name="system.scores.int.value" type="text" value="{{system.scores.int.value}}" placeholder="0"
-                        data-dtype="Number" />
-                </div>
-            </li>
-            <li class="attribute ability-score" data-score="wis">
-                <h4 class="attribute-name box-title" data-tooltip="OSE.scores.wis.long">
-                    <a data-action="rollAbilityScore">{{ localize "OSE.scores.wis.short" }}</a>
-                </h4>
-                <div class="attribute-value">
-                    <input name="system.scores.wis.value" type="text" value="{{system.scores.wis.value}}" placeholder="0"
-                        data-dtype="Number" />
-                </div>
-            </li>
-            <li class="attribute ability-score" data-score="dex">
-                <h4 class="attribute-name box-title" data-tooltip="OSE.scores.dex.long">
-                    <a data-action="rollAbilityScore">{{ localize "OSE.scores.dex.short" }}</a>
-                </h4>
-                <div class="attribute-value">
-                    <input name="system.scores.dex.value" type="text" value="{{system.scores.dex.value}}" placeholder="0"
-                        data-dtype="Number" />
-                </div>
-            </li>
-            <li class="attribute ability-score" data-score="con">
-                <h4 class="attribute-name box-title" data-tooltip="OSE.scores.con.long">
-                    <a data-action="rollAbilityScore">{{ localize "OSE.scores.con.short" }}</a>
-                </h4>
-                <div class="attribute-value">
-                    <input name="system.scores.con.value" type="text" value="{{system.scores.con.value}}" placeholder="0"
-                        data-dtype="Number" />
-                </div>
-            </li>
-            <li class="attribute ability-score" data-score="cha">
-                <h4 class="attribute-name box-title" data-tooltip="OSE.scores.cha.long">
-                    <a data-action="rollAbilityScore">{{ localize "OSE.scores.cha.short" }}</a>
-                </h4>
-                <div class="attribute-value">
-                    <input name="system.scores.cha.value" type="text" value="{{system.scores.cha.value}}" placeholder="0"
-                        data-dtype="Number" />
-                </div>
-            </li>
-            {{#if system.retainer.enabled}}
-            <li class="attribute ability-score" data-stat="lr">
-                <h4 class="attribute-name box-title" data-tooltip="OSE.Loyalty">
-                    <a data-action="rollAbilityScore">{{ localize "OSE.LoyaltyShort" }}</a>
-                </h4>
-                <div class="attribute-value">
-                    <input name="system.retainer.loyalty" type="text" value="{{system.retainer.loyalty}}" placeholder="0"
-                        data-dtype="Number" />
-                </div>
-            </li>
-            {{/if}}
-        </ul>
+{{! The Combat tab: weapons, then spells. Click a row to attack or cast; right-click it for more. }}
+<section class="ink-section">
+  <div class="ink-heading">
+    <img class="ink-icon" src="{{asset '/ui/crossed-swords.svg'}}" alt="" />
+    <h2>{{localize "OSE.homebrew.sheet.weapons"}}</h2>
+    <div class="ink-attack-line">
+      {{#if config.ascendingAC}}
+      <label data-tooltip="OSE.AB">{{localize "OSE.homebrew.sheet.attackBonus"}}
+        <input class="ink-fit ink-number" name="system.thac0.bba" type="text" value="{{ink.attackBonus}}" placeholder="0" data-dtype="Number" {{#if derivedFromClasses}}disabled data-tooltip="{{breakdown.bba}}"{{/if}} /></label>
+      {{else}}
+      <label data-tooltip="OSE.Thac0Long">{{localize "OSE.Thac0"}}
+        <input class="ink-fit ink-number" name="system.thac0.value" type="text" value="{{system.thac0.value}}" placeholder="0" data-dtype="Number" {{#if derivedFromClasses}}disabled data-tooltip="{{breakdown.thac0}}"{{/if}} /></label>
+      {{/if}}
+      <span class="attack" data-attack="melee"><a data-action="rollAttack" data-tooltip="{{localize 'OSE.scores.str.long'}} ({{system.scores.str.mod}}) + {{localize 'OSE.Modifier'}} ({{system.thac0.mod.melee}})">{{localize "OSE.homebrew.sheet.melee"}} <b>{{ink.melee}}</b></a></span>
+      <span class="attack" data-attack="missile"><a data-action="rollAttack" data-tooltip="{{localize 'OSE.scores.dex.long'}} ({{system.scores.dex.mod}}) + {{localize 'OSE.Modifier'}} ({{system.thac0.mod.missile}})">{{localize "OSE.homebrew.sheet.missile"}} <b>{{ink.missile}}</b></a></span>
     </div>
-    {{!-- Resource Tracking --}}
-    <div class="resources">
-        <div class="flexrow">
-            <div class="health">
-                <input class="health-value health-top" name="system.hp.value" type="text" value="{{system.hp.value}}"
-                    data-dtype="Number" placeholder="0" data-tooltip="OSE.Health" />
-                {{!-- Homebrew: maximum HP is worked out from CON, so it can't be typed in --}}
-                <input class="health-value health-bottom" type="text" value="{{system.hp.max}}"
-                    disabled data-tooltip="OSE.homebrew.hp.maxHint" />
-                <div class="health-empty" style="height:{{counter false system.hp.value system.hp.max}}%"></div>
-                <div class="health-full" style="height:{{counter true system.hp.value system.hp.max}}%"></div>
-            </div>
-            {{!-- Homebrew: armor gives Damage Reduction (top) and Critical Damage Reduction (bottom) --}}
-            <div class="health armor-class">
-                <div class="health-value health-top" data-tooltip="OSE.homebrew.armor.drHint">{{system.dr.value}}</div>
-                <div class="health-value health-bottom" data-tooltip="OSE.homebrew.armor.critDrHint">{{system.dr.crit}}</div>
-                {{#if (or system.dr.noSneak system.dr.noDodge)}}<div class="shield">
-                    {{#if system.dr.noSneak}}<i class="fas fa-shoe-prints" data-tooltip="OSE.homebrew.armor.noSneak"></i>{{/if}}
-                    {{#if system.dr.noDodge}}<i class="fas fa-running" data-tooltip="OSE.homebrew.armor.noDodge"></i>{{/if}}
-                </div>{{/if}}
-            </div>
-            {{!-- Homebrew: DEF (DEX modifier), subtracted from attacks against this character --}}
-            <div class="health armor-class ose-def" data-tooltip="OSE.homebrew.def.hint">
-                <div class="health-value health-top">{{mod system.def.value}}</div>
-                <div class="health-value health-bottom">{{localize "OSE.homebrew.def.short"}}</div>
-            </div>
-        </div>
-        <div class="flexrow">
-            <ul class="attributes flexrow">
-                {{!-- Homebrew: a night's rest --}}
-                <li class="attribute ose-rest">
-                    <h4 class="attribute-name box-title" data-tooltip="OSE.homebrew.rest.hint">
-                        <a data-action="rest">{{localize "OSE.homebrew.rest.button"}}</a>
-                    </h4>
-                    <div class="attribute-value">
-                        <a data-action="rest" data-tooltip="OSE.homebrew.rest.hint"><i class="fas fa-bed"></i></a>
-                    </div>
-                </li>
-                {{#if config.initiative}}
-                <li class="attribute">
-                    <h4 class="attribute-name box-title" data-tooltip="OSE.Initiative">
-                        {{ localize "OSE.InitiativeShort" }}</h4>
-                    <div class="attribute-value"
-                        data-tooltip="{{localize 'OSE.scores.dex.long'}}({{system.scores.dex.init}}) + {{localize 'OSE.Modifier'}}({{system.initiative.mod}})">
-                        {{system.init}}
-                    </div>
-                </li>
-                {{/if}}
-            </ul>
-        </div>
-        <div class="flexrow">
-            <ul class="attributes flexrow">
-                <li class="attribute attribute-secondaries attack" data-attack="melee">
-                    <h4 class="attribute-name box-title" data-tooltip="OSE.Melee">
-                        <a data-action="rollAttack">{{localize 'OSE.MeleeShort'}}</a>
-                    </h4>
-                    <div class="flexrow">
-                        <div class="attribute-value"
-                            data-tooltip="{{localize 'OSE.scores.str.long'}}({{system.scores.str.mod}}) + {{localize 'OSE.Modifier'}}({{system.thac0.mod.melee}})">
-                            {{system.meleeMod}}
-                        </div>
-                    </div>
-                </li>
-                {{#if config.ascendingAC}}
-                <li class="attribute">
-                    <h4 class="attribute-name box-title" data-tooltip="OSE.AB">{{ localize "OSE.ABShort"}}
-                    </h4>
-                    <div class="flexrow">
-                        <div class="attribute-value">
-                            <input name="system.thac0.bba" type="text" value="{{system.thac0.bba}}" placeholder="0"
-                                data-dtype="Number" {{#if derivedFromClasses}}disabled data-tooltip="{{breakdown.bba}}"{{/if}} />
-                        </div>
-                    </div>
-                </li>
-                {{else}}
-                <li class="attribute">
-                    <h4 class="attribute-name box-title" data-tooltip="OSE.Thac0Long">{{ localize "OSE.Thac0"}}
-                    </h4>
-                    <div class="flexrow">
-                        <div class="attribute-value">
-                            <input name="system.thac0.value" type="text" value="{{system.thac0.value}}" placeholder="0"
-                                data-dtype="Number" {{#if derivedFromClasses}}disabled data-tooltip="{{breakdown.thac0}}"{{/if}} />
-                        </div>
-                    </div>
-                </li>
-                {{/if}}
-                <li class="attribute attribute-secondaries attack" data-attack="missile">
-                    <h4 class="attribute-name box-title" data-tooltip="OSE.Missile">
-                        <a data-action="rollAttack">{{localize 'OSE.MissileShort'}}</a>
-                    </h4>
-                    <div class="flexrow">
-                        <div class="attribute-value"
-                            data-tooltip="{{localize 'OSE.scores.dex.long'}}({{system.scores.dex.mod}}) + {{localize 'OSE.Modifier'}}({{system.thac0.mod.missile}})">
-                            {{system.rangedMod}}
-                        </div>
-                    </div>
-                </li>
-            </ul>
-        </div>
-        <div class="flexrow">
-            <ul class="attributes flexrow">
-                {{!-- Homebrew: one box with the encounter rate. Hovering shows the exploration rate. Typed-in
-                      numbers are turned into the base rate in character-sheet.js --}}
-                <li class="attribute ose-movement"
-                    data-tooltip="{{localize 'OSE.homebrew.movement.hint' rate=system.movement.base}}">
-                    <h4 class="attribute-name box-title">{{localize "OSE.homebrew.movement.label"}}</h4>
-                    <div class="attribute-value flexrow">
-                        <input name="system.movement.base" type="text" value="{{encounterMovement}}" placeholder="0"
-                            data-dtype="Number" {{#if system.config.movementAuto}}disabled{{/if}} />
-                    </div>
-                </li>
-            </ul>
-        </div>
-    </div>
-    {{!-- Saving throws --}}
-    <div class="attribute-group">
-        <ul class="attributes">
-            {{!-- Homebrew: Death is a plain d20 needing 10+. Fort, Reflex and Will add two ability modifiers
-                  and the DM says what number is needed. --}}
-            <li class="attribute saving-throw" data-save="death">
-                <h4 class="attribute-name box-title">
-                    <a data-action="rollSave">{{ localize "OSE.saves.death.long" }}</a>
-                </h4>
-                <div class="attribute-value flat" data-tooltip="OSE.homebrew.saves.deathHint">10+</div>
-            </li>
-            <li class="attribute saving-throw" data-save="paralysis">
-                <h4 class="attribute-name box-title">
-                    <a data-action="rollSave">{{ localize "OSE.saves.paralysis.long" }}</a>
-                </h4>
-                <div class="attribute-value flat" data-tooltip="OSE.homebrew.saves.fortHint">{{mod system.saveMods.paralysis}}</div>
-            </li>
-            <li class="attribute saving-throw" data-save="breath">
-                <h4 class="attribute-name box-title">
-                    <a data-action="rollSave">{{ localize "OSE.saves.breath.long" }}</a>
-                </h4>
-                <div class="attribute-value flat" data-tooltip="OSE.homebrew.saves.reflexHint">{{mod system.saveMods.breath}}</div>
-            </li>
-            <li class="attribute saving-throw" data-save="spell">
-                <h4 class="attribute-name box-title">
-                    <a data-action="rollSave">{{ localize "OSE.saves.spell.long" }}</a>
-                </h4>
-                <div class="attribute-value flat" data-tooltip="OSE.homebrew.saves.willHint">{{mod system.saveMods.spell}}</div>
-            </li>
-        </ul>
-    </div>
+  </div>
+  {{#if ink.weapons.length}}
+  <div class="ink-weapon ink-weapon-head">
+    <span>{{localize "OSE.homebrew.sheet.weapon"}}</span><span>{{localize "OSE.homebrew.sheet.attack"}}</span><span>{{localize "OSE.homebrew.sheet.damage"}}</span><span>{{localize "OSE.homebrew.sheet.type"}}</span>
+  </div>
+  <ol class="ink-weapons">
+    {{#each ink.weapons as |w|}}
+    <li class="item-entry item draggable" data-item-id="{{w.item.id}}">
+      <a class="ink-weapon item-rollable" data-action="rollItem">
+        <span class="ink-named"><img class="ink-tile" draggable="false" src="{{w.item.img}}" alt="" /><span><b>{{w.item.name}}</b>{{#if (lookup @root.warnedItems w.item.id)}} <i class="fas fa-triangle-exclamation item-warning" data-tooltip="{{lookup @root.warnedItems w.item.id}}"></i>{{/if}}{{#if w.traits}}<small>{{w.traits}}</small>{{/if}}</span></span>
+        <b>{{w.attack}}</b><b>{{w.damage}}</b><span>{{w.damageType}}</span>
+      </a>
+    </li>
+    {{/each}}
+  </ol>
+  {{else}}
+  <p class="ink-empty">{{localize "OSE.homebrew.sheet.noWeapons"}}</p>
+  {{/if}}
 </section>
+
+{{#if ink.spells}}
+<section class="ink-section">
+  <div class="ink-heading">
+    <img class="ink-icon" src="{{asset '/ui/spell-book.svg'}}" alt="" />
+    <h2>{{localize "OSE.homebrew.sheet.spells"}}</h2>
+    <span>{{localize "OSE.homebrew.mana.label"}} <b>{{localize "OSE.homebrew.sheet.manaCount" value=system.mana.value max=system.mana.max}}</b></span>
+  </div>
+  {{#if ink.spells.length}}
+  <ol class="ink-spells">
+    {{#each ink.spells as |s|}}
+    <li class="item-entry item draggable" data-item-id="{{s.item.id}}">
+      <a class="ink-named item-rollable" data-action="rollItem"><img class="ink-tile" draggable="false" src="{{s.item.img}}" alt="" /><span><b>{{s.item.name}}</b><small>{{#if s.cost}}{{localize "OSE.homebrew.sheet.mana" cost=s.cost}}{{else}}{{localize "OSE.homebrew.sheet.free"}}{{/if}}</small></span></a>
+    </li>
+    {{/each}}
+  </ol>
+  {{else}}
+  <p class="ink-empty">{{localize "OSE.homebrew.sheet.noSpells"}}</p>
+  {{/if}}
+</section>
+{{/if}}

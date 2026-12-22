@@ -31,3 +31,21 @@ Icons made by Lorc, Delapouite, Skoll, Carl Olsen and Willdabeast. The only chan
 | default/ability.png | skills | Delapouite | https://game-icons.net/1x1/delapouite/skills.html |
 | default/class.png | battle-gear | Lorc | https://game-icons.net/1x1/lorc/battle-gear.html |
 | default/race.png | three-friends | Delapouite | https://game-icons.net/1x1/delapouite/three-friends.html |
+
+## Small icons on the sheets
+
+These are in `assets/ui`. The only change was removing the black background.
+
+| Picture (in the assets folder) | Artist | Link |
+|---|---|---|
+| ui/crossed-swords.svg | Lorc | https://game-icons.net/1x1/lorc/crossed-swords.html |
+| ui/spell-book.svg | Delapouite | https://game-icons.net/1x1/delapouite/spell-book.html |
+| ui/candle-flame.svg | Lorc | https://game-icons.net/1x1/lorc/candle-flame.html |
+| ui/leather-armor.svg | Delapouite | https://game-icons.net/1x1/delapouite/leather-armor.html |
+| ui/backpack.svg | Delapouite | https://game-icons.net/1x1/delapouite/backpack.html |
+| ui/two-coins.svg | Delapouite | https://game-icons.net/1x1/delapouite/two-coins.html |
+| ui/skills.svg | Delapouite | https://game-icons.net/1x1/delapouite/skills.html |
+| ui/conversation.svg | Lorc | https://game-icons.net/1x1/lorc/conversation.html |
+| ui/quill-ink.svg | Lorc | https://game-icons.net/1x1/lorc/quill-ink.html |
+| ui/sleeping-bag.svg | Delapouite | https://game-icons.net/1x1/delapouite/sleeping-bag.html |
+| ui/boots.svg | Lorc | https://game-icons.net/1x1/lorc/boots.html |

@@ -1,6 +1,7 @@
 {{!-- Homebrew: the six exploration skills are not shown --}}
 <div class="inventory abilities"{{#if groupAbilities}} data-ability-group="none"{{/if}}>
   <div data-action="toggleCategory" class="item-category-title flexrow">
+    <img class="ink-icon" src="{{asset '/ui/skills.svg'}}" alt="" />
     <div class="category-name">{{localize 'OSE.category.abilities'}}</div>
     <div class="item-controls">
       {{#if owner}}

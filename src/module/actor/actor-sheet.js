@@ -4,6 +4,7 @@
 import { readChanges } from "../classes/effects";
 import { withoutOverrides } from "../effects/form-overrides";
 import skipRollDialogCheck from "../helpers-behaviour";
+import { weaponNumbers } from "../homebrew/sheet-view";
 import { displayItemInChat } from "../sheet/chat-helpers";
 import { bindInventoryContextMenu } from "../sheet/context-menu";
 import { prepareActorContext } from "../sheet/data-context";
@@ -150,6 +151,22 @@ export default class OseActorSheet extends HandlebarsApplicationMixin(ActorSheet
     });
   }
 
+  // Homebrew: the attack, damage and traits shown beside a weapon.
+  _weaponView(item) {
+    const scope = game.system.id;
+    const type = CONFIG.OSE.damage_types?.[item.system.damageType];
+    return {
+      ...weaponNumbers(this.actor.system, item.system, {
+        monster: this.actor.type !== "character",
+        ascending: game.settings.get(scope, "ascendingAC"),
+        ignoreBonus:
+          game.settings.get(scope, "ignoreAttackBonusOnDamageRoll") || !!this.actor.system.config?.ignoreBonusDamage,
+      }),
+      traits: (item.system.tags ?? []).map((t) => t.value).join(", "),
+      damageType: type ? game.i18n.localize(type) : "",
+    };
+  }
+
   _getItemFromActor(element) {
     return this.actor.items.get(element.closest(".item-entry")?.dataset.itemId);
   }
@@ -191,23 +208,10 @@ export default class OseActorSheet extends HandlebarsApplicationMixin(ActorSheet
 
   async _onRender(context, options) {
     await super._onRender(context, options);
-    this._sizeResizables();
     if (!this.isEditable) return;
     this.#lockOverriddenFields();
     for (const input of this.element.querySelectorAll(".quantity input, .memorize input, .counter input")) {
       input.addEventListener("click", (event) => event.target.select());
-    }
-  }
-
-  _onPosition(position) {
-    super._onPosition(position);
-    this._sizeResizables();
-  }
-
-  _sizeResizables() {
-    const heightDelta = this.position.height - this.options.position.height;
-    for (const el of this.element?.querySelectorAll(".resizable") ?? []) {
-      el.style.height = `${heightDelta + Number.parseInt(el.dataset.baseSize, 10)}px`;
     }
   }
 
