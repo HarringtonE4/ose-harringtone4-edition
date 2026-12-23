@@ -13,8 +13,9 @@ system:
   noTableLink: false
   exploration: ''
   blindroll: false
-  description: <ul><li><strong>Cover:</strong> when you use a larger creature as cover, you get +2 DEF against ranged attacks. (Added by hand; this is on top of your Missile Attack Bonus.)</li><li><strong>Moving through others:</strong> you move freely through a Large creature's space, and have advantage on checks to move through a Medium creature's space.</li><li><strong>Weapons:</strong> you can't use longbows or polearms.</li></ul>
+  description: <ul><li><strong>Cover:</strong> You can use a larger creature as cover (this is on top of your Missile Attack Bonus).</li><li><strong>Moving through others:</strong> you move freely through a Large creature's space, and have advantage on checks to move through a Medium creature's space.</li><li><strong>Weapons:</strong> Cannot use tall weapons.</li></ul>
   tags: []
+  feat: small-creature
 effects: []
 folder: a10RbF27JLTjcjb8
 sort: 1800000

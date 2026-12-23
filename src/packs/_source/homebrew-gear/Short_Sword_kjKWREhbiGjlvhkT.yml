@@ -5,10 +5,10 @@ img: systems/ose-harringtone4/assets/icons/short-sword.png
 system:
   damage: 1d6
   damageType: slashingPiercing
-  description: '<p>Damage 1d6, Slashing or Piercing. Traits: Light.</p>'
+  description: <p>Damage 1d6, Slashing or Piercing.</p>
   tags:
-  - title: Light (trait rules coming later)
-    value: Light
+  - title: Off-hand
+    value: Off-hand
   equipped: false
   save: ''
   range:
@@ -30,6 +30,8 @@ system:
     max: null
   weight: 0
   itemslots: 1
+  damageTwo: ''
+  held: ''
 effects: []
 folder: null
 sort: 200000

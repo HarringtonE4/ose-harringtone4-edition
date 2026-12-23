@@ -7,18 +7,21 @@
 
 /**
  * Attack results on the d20 (after adding bonuses).
- * A total at or above each number gives that result:
- *   1-6 Miss, 7-12 Graze (half damage), 13-19 Hit, 20+ Critical.
+ * A natural 1, or a total of 1 or less, is a Critical Miss.
+ * Otherwise a total at or above each number gives that result:
+ *   2-6 Miss, 7-12 Graze (half damage), 13-19 Hit, 20+ Critical.
  */
 export const ATTACK_RESULTS = { graze: 7, hit: 13, crit: 20 };
 
 /**
- * Turns an attack roll total into "miss", "graze", "hit" or "crit".
+ * Turns an attack roll into "critMiss", "miss", "graze", "hit" or "crit".
  *
  * @param {number} total - The attack roll total, bonuses included
- * @returns {"miss" | "graze" | "hit" | "crit"}
+ * @param {number} [natural] - The number showing on the d20
+ * @returns {"critMiss" | "miss" | "graze" | "hit" | "crit"}
  */
-export const attackOutcome = (total) => {
+export const attackOutcome = (total, natural) => {
+  if (natural === 1 || total <= 1) return "critMiss";
   if (total >= ATTACK_RESULTS.crit) return "crit";
   if (total >= ATTACK_RESULTS.hit) return "hit";
   if (total >= ATTACK_RESULTS.graze) return "graze";
@@ -49,6 +52,7 @@ export const DAMAGE_TYPES = {
   magic: { label: "OSE.homebrew.damage.magic", physical: false, charts: ["Corruption"] },
   holy: { label: "OSE.homebrew.damage.holy", physical: false, charts: ["Madness"] },
   necrotic: { label: "OSE.homebrew.damage.necrotic", physical: false, charts: ["Disease"] },
+  fire: { label: "OSE.homebrew.damage.fire", physical: false },
 };
 
 /** Every wound chart, used when we don't know what kind of damage it was. */
@@ -82,7 +86,7 @@ export const armorReduces = (damageType) => DAMAGE_TYPES[damageType]?.physical !
 /**
  * Works out how much damage gets through armor.
  * Armor DR comes off the whole hit. On a critical, the helmet's Critical DR
- * comes off only the extra critical dice.
+ * comes off only the extra critical dice. Some weapon traits change this.
  *
  * @param {object} params
  * @param {number} params.amount - Total damage rolled (critical extra included)
@@ -90,16 +94,42 @@ export const armorReduces = (damageType) => DAMAGE_TYPES[damageType]?.physical !
  * @param {string} [params.damageType] - A key from DAMAGE_TYPES, or ""
  * @param {number} [params.dr] - The target's armor Damage Reduction
  * @param {number} [params.critDr] - The target's helmet Critical Damage Reduction
- * @returns {{ final: number, blocked: number }} - Damage taken, and how much armor stopped
+ * @param {boolean} [params.puncture] - DR can't take the damage below 1
+ * @param {number} [params.penetrate] - Points of DR to ignore
+ * @param {boolean} [params.crush] - Ignore the helmet
+ * @param {number} [params.chop] - Extra damage if the target has no DR
+ * @returns {{ final: number, blocked: number, added: number }} - Damage taken, how much armor stopped, and how much Chop added
  */
-export const reduceDamage = ({ amount, critExtra = 0, damageType = "", dr = 0, critDr = 0 }) => {
+export const reduceDamage = ({
+  amount,
+  critExtra = 0,
+  damageType = "",
+  dr = 0,
+  critDr = 0,
+  puncture = false,
+  penetrate = 0,
+  crush = false,
+  chop = 0,
+}) => {
   const total = Math.max(0, Number(amount) || 0);
-  if (!armorReduces(damageType)) return { final: total, blocked: 0 };
+  const armor = Math.max(0, Number(dr) || 0);
+  const added = total > 0 && armor === 0 ? Number(chop) || 0 : 0;
+  if (!armorReduces(damageType)) return { final: total + added, blocked: 0, added };
   const extra = Math.min(Math.max(0, Number(critExtra) || 0), total);
-  const keptExtra = Math.max(0, extra - (Number(critDr) || 0));
-  const final = Math.max(0, total - extra + keptExtra - (Number(dr) || 0));
-  return { final, blocked: total - final };
+  const keptExtra = Math.max(0, extra - (crush ? 0 : Number(critDr) || 0));
+  let left = Math.max(0, total - extra + keptExtra - Math.max(0, armor - penetrate));
+  if (puncture && total > 0) left = Math.max(1, left);
+  return { final: left + added, blocked: total - left, added };
 };
+
+/**
+ * The attack window's range checkboxes. Neither ticked is medium range.
+ *
+ * @param {boolean} close - Is "close range" ticked?
+ * @param {boolean} long - Is "long range" ticked?
+ * @returns {number} - Added to the attack roll
+ */
+export const rangeBonus = (close, long) => (close ? 1 : 0) - (long ? 1 : 0);
 
 /**
  * A character's maximum mana is their level plus their INT modifier, plus any bonus
@@ -222,6 +252,33 @@ export const shieldDefense = (equipped, raised) => (equipped ? SHIELD_DEF + (rai
  */
 export const isRangedAttack = (type, weapon) =>
   type === "missile" || (type === "attack" && !!weapon?.missile && !weapon?.melee);
+
+/** Back-Stab: added to the attack roll, and all the weapon damage is multiplied. Assassination adds the same to the attack. */
+export const BACKSTAB = { attack: 4, damage: 2 };
+
+/** Abilities and feats that change attacks: their setting, and their usual name for copies made before the setting existed. */
+const ATTACK_TALENTS = {
+  "back-stab": /^back[- ]?stab\b/i,
+  assassination: /^assassination\b/i,
+  "dual-wield": /^dual[- ]wield\b/i,
+  "small-creature": /^small creature\b/i,
+};
+
+/**
+ * Does this actor have an ability or feat that changes attacks?
+ *
+ * @param {Iterable<{ type: string, name: string, system: { feat?: string } }>} items - The actor's items
+ * @param {"back-stab" | "assassination" | "dual-wield" | "small-creature"} talent - Which one
+ * @returns {boolean}
+ */
+export const hasTalent = (items, talent) =>
+  [...(items ?? [])].some(
+    ({ type, name, system }) =>
+      type === "ability" && (system?.feat === talent || ATTACK_TALENTS[talent].test(name ?? "")),
+  );
+
+/** Extra fire damage from a lit torch. */
+export const TORCH_FIRE = 1;
 
 /** Armor Specialization makes that kind of armor weigh this much less. */
 export const ARMOR_SPECIALIZATION = 0.25;

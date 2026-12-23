@@ -6,6 +6,7 @@ import OseDice from "../helpers-dice";
 import { getRollMode } from "../helpers-message-mode";
 import OseTags from "../helpers-tags";
 import { spellManaCost } from "../homebrew/rules";
+import { traitsHtml } from "../homebrew/traits";
 import type OseDataModelClass from "./data-model-class";
 import type OseDataModelRace from "./data-model-race";
 import type { ITEM_DATA_MODELS } from "./data-models";
@@ -105,6 +106,9 @@ export default class OseItem extends Item {
       await foundry.applications.ux.TextEditor.implementation.enrichHTML((this.system as AnyItemSystem).description, {
         secrets: game.user?.isGM,
       });
+    // Homebrew: a weapon lists its traits and what they do
+    if (this.type === "weapon")
+      (this.system as AnyItemSystem).enrichedDescription += traitsHtml(this.system as AnyItemSystem);
   }
 
   static chatListeners(html: HTMLElement) {
@@ -518,6 +522,7 @@ export default class OseItem extends Item {
       config: CONFIG.OSE,
     };
     const chatItemData = templateData.data as AnyItemSystem;
+    if (itemType === "weapon") templateData.traits = traitsHtml(chatItemData);
     if (itemType === "spell") templateData.casterLevel = this.casterLevel;
     templateData.rollFormula = OseTags.displayFormula(chatItemData.roll ?? "", templateData);
     chatItemData.properties = this.system.autoTags;

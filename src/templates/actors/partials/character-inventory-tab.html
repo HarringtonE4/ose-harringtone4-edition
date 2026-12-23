@@ -5,6 +5,7 @@
     <div class="category-name">{{localize "OSE.items.Weapons"}}</div>
     <div class="icon-row">{{localize "OSE.items.Qualities"}}</div>
     <div class="field-short"><i class="fas fa-weight-hanging"></i></div>
+    {{#if (eq @root.type "character")}}<div class="ink-hands"></div>{{/if}}
     {{#if @root.owner}}
     <div class="item-controls">
       <a
@@ -47,19 +48,14 @@
           "basic")}}_{{else if (eq @root.config.encumbrance
             "itembased")}}{{item.system.itemslots}}{{else}}{{item.system.weight}}{{/if}}
         </div>
+        {{#if (eq @root.type "character")}}
+        {{> (path "/templates/actors/partials/weapon-hands.html") hands=(lookup @root.weaponHands item.id)}}
+        {{/if}}
         {{#if @root.owner }}
         <div class="item-controls">
           <a class="item-control item-show" data-action="showItem" data-tooltip="OSE.Show"
           ><i class="fas fa-eye"></i
           ></a>
-          {{#if (eq @root.type "character")}}
-            <a
-              data-action="toggleEquipped" class="item-control item-toggle {{#unless item.system.equipped}}item-unequipped{{/unless}}"
-              data-tooltip="OSE.items.Equip"
-            >
-              <i class="fas fa-hand"></i>
-            </a>
-          {{/if}}
           <a class="item-control item-edit" data-action="editItem" data-tooltip="OSE.Edit"
             ><i class="fas fa-edit"></i
           ></a>

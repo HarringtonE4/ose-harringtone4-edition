@@ -5,12 +5,11 @@ img: systems/ose-harringtone4/assets/icons/great-sword.png
 system:
   damage: 1d10
   damageType: slashing
-  description: '<p>Two-handed. Damage 1d10, Slashing. Traits: Cleave.</p><p>Damage
-    type set to Slashing; change it if you meant something else.</p>'
+  description: <p>Damage 1d10, Slashing.</p>
   tags:
   - title: Two-handed
     value: Two-handed
-  - title: Cleave (trait rules coming later)
+  - title: Cleave
     value: Cleave
   equipped: false
   save: ''
@@ -32,7 +31,9 @@ system:
     value: null
     max: null
   weight: 0
-  itemslots: 1
+  itemslots: 2
+  damageTwo: ''
+  held: ''
 effects: []
 folder: null
 sort: 800000

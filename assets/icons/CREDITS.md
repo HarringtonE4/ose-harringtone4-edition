@@ -103,3 +103,5 @@ These are in `assets/ui`. The only change was removing the black background.
 | icons/spring-attack.png | bouncing-sword | Lorc | https://game-icons.net/1x1/lorc/bouncing-sword.html |
 | icons/shield.png | templar-shield | Delapouite | https://game-icons.net/1x1/delapouite/templar-shield.html |
 | icons/staff.png | crescent-staff | Delapouite | https://game-icons.net/1x1/delapouite/crescent-staff.html |
+| icons/long-bow.png | high-shot | Lorc | https://game-icons.net/1x1/lorc/high-shot.html |
+| icons/torch.png | primitive-torch | Delapouite | https://game-icons.net/1x1/delapouite/primitive-torch.html |

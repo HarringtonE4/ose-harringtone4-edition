@@ -3,7 +3,17 @@
  */
 import OSE from "./config";
 import { getRollMode, getRollModes } from "./helpers-message-mode";
-import { attackOutcome, criticalDice, grazeDamage, isRangedAttack } from "./homebrew/rules";
+import { readChoices } from "./homebrew/attack";
+import { attackNotes } from "./homebrew/attack-notes";
+import {
+  attackOutcome,
+  BACKSTAB,
+  criticalDice,
+  DAMAGE_TYPES,
+  grazeDamage,
+  isRangedAttack,
+  TORCH_FIRE,
+} from "./homebrew/rules";
 
 const OseDice = {
   async sendRoll({
@@ -202,7 +212,7 @@ const OseDice = {
    */
   digestAttackResult(data, roll) {
     // Homebrew: the d20 total (with bonuses) decides the result.
-    // 1-6 Miss, 7-12 Graze (half damage), 13-19 Hit, 20+ Critical (damage dice rolled twice).
+    // Natural 1 or a total of 1 or less: Critical Miss. Otherwise 2-6 Miss, 7-12 Graze (half damage), 13-19 Hit, 20+ Critical (damage dice rolled twice).
     // Armor doesn't change the chance to hit; it reduces damage when it's applied.
     // The target's DEF (a character's DEX modifier) is subtracted from the attack total.
     const victim = data.roll.target || null;
@@ -211,14 +221,14 @@ const OseDice = {
     const ranged = isRangedAttack(data.roll.type, data.item?.system);
     const def = Number(ranged ? (defense?.missile ?? defense?.value) : defense?.value) || 0;
     const total = roll.total - def;
-    const outcome = attackOutcome(total);
+    const outcome = attackOutcome(total, roll.dice?.[0]?.total);
     let maths = `${total}`;
     if (def) maths = `${roll.total} ${def > 0 ? "−" : "+"} ${Math.abs(def)} DEF = ${total}`;
     if (!victim) maths += `, ${game.i18n.localize("OSE.homebrew.attack.noTarget")}`;
     return {
       outcome,
-      isSuccess: outcome !== "miss",
-      isFailure: outcome === "miss",
+      isSuccess: !["miss", "critMiss"].includes(outcome),
+      isFailure: ["miss", "critMiss"].includes(outcome),
       isGraze: outcome === "graze",
       isCrit: outcome === "crit",
       target: "",
@@ -279,10 +289,13 @@ const OseDice = {
     // Optionally include a situational bonus
     if (form?.bonus.value) parts.push(form.bonus.value);
 
+    // Homebrew: range, off-hand weapon, Back-Stab and so on, ticked in the attack window
+    const choices = readChoices(form, data.roll.offhand);
+    parts.push(...choices.bonuses);
+    templateData.backstab = choices.backstab;
+
     const roll = new Roll(parts.join("+"), data);
     await roll.evaluate();
-    const dmgRoll = new Roll(data.roll.dmg.join("+"), data);
-    await dmgRoll.evaluate();
 
     // Convert the roll to a chat message and return the roll
     let rollMode = getRollMode();
@@ -303,41 +316,64 @@ const OseDice = {
     templateData.result = OseDice.digestAttackResult(data, roll);
     const { result } = templateData;
 
-    // Homebrew: a critical rolls the weapon's damage dice a second time
-    let critRoll = null;
-    if (result.isCrit) {
-      // (twice as many extra dice with the Deadly Critical feat)
-      const deadly = !!data.actor?.system?.feats?.includes("deadly-critical");
-      templateData.deadlyCritical = deadly;
-      const critFormula = criticalDice(dmgRoll.dice, deadly);
-      if (critFormula) {
-        critRoll = new Roll(critFormula);
-        await critRoll.evaluate();
-      }
+    // Homebrew: every weapon used rolls its own damage, and its traits only change its own damage.
+    // A critical rolls the damage dice a second time (twice as many extra dice with the Deadly Critical feat).
+    // A back-stab doubles the damage, and a graze halves it (rounded down, at least 1).
+    const deadly = !!data.actor?.system?.feats?.includes("deadly-critical");
+    templateData.deadlyCritical = deadly;
+    const main = data.roll.weapon ?? { name: "", type: data.roll.damageType ?? "" };
+    const used = [{ ...main, dmg: data.roll.dmg }, ...(choices.offhand ? [data.roll.offhand] : [])];
+    const times = choices.backstab ? BACKSTAB.damage : 1;
+    const damageParts = [];
+    const damageRolls = [];
+    templateData.weaponRolls = [];
+    for (const { name, dmg, type, puncture, penetrate, crush, chop, flammable } of used) {
+      const dmgRoll = new Roll(dmg.join("+"), data);
+      await dmgRoll.evaluate();
+      const critFormula = result.isCrit ? criticalDice(dmgRoll.dice, deadly) : "";
+      const critRoll = critFormula ? new Roll(critFormula) : null;
+      await critRoll?.evaluate();
+      const critExtra = (critRoll?.total ?? 0) * times;
+      const rolled = dmgRoll.total * times + critExtra;
+      damageParts.push({
+        amount: result.isGraze ? grazeDamage(rolled) : Math.max(0, rolled),
+        critExtra,
+        damageType: type ?? "",
+        puncture,
+        penetrate,
+        crush,
+        chop,
+      });
+      if (flammable && choices.lit) damageParts.push({ amount: TORCH_FIRE, critExtra: 0, damageType: "fire" });
+      damageRolls.push(dmgRoll, ...(critRoll ? [critRoll] : []));
+      templateData.weaponRolls.push({
+        name: used.length > 1 ? name : "",
+        roll: await dmgRoll.render(),
+        crit: critRoll ? await critRoll.render() : "",
+      });
     }
-
-    // Homebrew: a graze does half damage (rounded down, at least 1)
-    const rolled = dmgRoll.total + (critRoll?.total ?? 0);
-    const damageType = data.roll.damageType ?? "";
+    const sum = (key) => damageParts.reduce((n, part) => n + part[key], 0);
+    const damageType = damageParts[0].damageType;
+    const typeLabel = (type) => (DAMAGE_TYPES[type] ? game.i18n.localize(DAMAGE_TYPES[type].label) : "");
     templateData.damage = {
-      rolled,
-      total: result.isGraze ? grazeDamage(dmgRoll.total) : rolled,
-      critExtra: critRoll?.total ?? 0,
+      total: sum("amount"),
+      critExtra: sum("critExtra"),
       type: damageType,
-      typeLabel: CONFIG.OSE.damage_types?.[damageType] ? game.i18n.localize(CONFIG.OSE.damage_types[damageType]) : "",
+      typeLabel: [...new Set(damageParts.map((part) => typeLabel(part.damageType)).filter(Boolean))].join(", "),
+      parts: JSON.stringify(damageParts),
     };
+    templateData.notes = attackNotes(used, choices, result, roll.total, data.actor);
+    templateData.assassination = choices.assassination && ["hit", "crit"].includes(result.outcome);
 
     templateData.rollOSE = await roll.render();
-    templateData.rollDamage = await dmgRoll.render();
-    templateData.rollCritExtra = critRoll ? await critRoll.render() : "";
     chatData.content = await foundry.applications.handlebars.renderTemplate(template, templateData);
 
     // Dice So Nice: show the attack, then the damage dice if it landed
     if (game.dice3d) {
       await game.dice3d.showForRoll(roll, game.user, true, chatData.whisper, chatData.blind);
       if (result.isSuccess) {
-        await game.dice3d.showForRoll(dmgRoll, game.user, true, chatData.whisper, chatData.blind);
-        if (critRoll) await game.dice3d.showForRoll(critRoll, game.user, true, chatData.whisper, chatData.blind);
+        for (const r of damageRolls)
+          await game.dice3d.showForRoll(r, game.user, true, chatData.whisper, chatData.blind);
       }
     } else {
       chatData.sound = CONFIG.sounds.dice;
@@ -452,6 +488,8 @@ const OseDice = {
     const dialogData = {
       formula: parts.join(" "),
       data,
+      // Homebrew: the checkboxes an attack can have
+      choices: data.roll.choices,
       rollMode: data.roll.blindroll ? "blindroll" : getRollMode(),
       rollModes: getRollModes(),
     };

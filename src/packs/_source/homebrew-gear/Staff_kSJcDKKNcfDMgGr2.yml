@@ -5,10 +5,12 @@ img: systems/ose-harringtone4/assets/icons/staff.png
 system:
   damage: 1d4
   damageType: bludgeoning
-  description: <p>Two-handed. Damage 1d4, Bludgeoning.</p>
+  description: <p>Damage 1d4 (1d6 in two hands), Bludgeoning.</p>
   tags:
-  - title: Two-handed
-    value: Two-handed
+  - title: Versatile
+    value: Versatile
+  - title: Disengage
+    value: Disengage
   equipped: false
   save: ''
   range:
@@ -30,6 +32,8 @@ system:
     max: null
   weight: 0
   itemslots: 1
+  damageTwo: 1d6
+  held: ''
 effects: []
 folder: null
 sort: 1900000

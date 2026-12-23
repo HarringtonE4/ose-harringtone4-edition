@@ -4,6 +4,8 @@
  * Nothing here changes an actor. It only prepares text for the sheet to show.
  */
 
+import { weaponDamage } from "./hands";
+
 const num = (n) => Number(n) || 0;
 
 /**
@@ -53,23 +55,29 @@ const damageText = (damage, bonus) => {
  * @param {object} [options]
  * @param {boolean} [options.monster] - Monsters don't add ability modifiers
  * @param {boolean} [options.ascending] - Is the attack bonus (not THAC0) in use?
+ * @param {number} [options.penalty] - Taken off for a weapon held in the off hand
  * @param {boolean} [options.ignoreBonus] - Is the weapon's own bonus left out of damage?
  * @returns {{ attack: string, damage: string }} - A weapon used both ways shows melee, then missile
  */
-export const weaponNumbers = (actor, weapon, { monster = false, ascending = true, ignoreBonus = false } = {}) => {
-  const base = ascending ? num(actor.thac0?.bba) : 19 - num(actor.thac0?.value ?? 19);
+export const weaponNumbers = (
+  actor,
+  weapon,
+  { monster = false, ascending = true, ignoreBonus = false, penalty = 0 } = {},
+) => {
+  const dice = weaponDamage(weapon);
+  const base = (ascending ? num(actor.thac0?.bba) : 19 - num(actor.thac0?.value ?? 19)) - penalty;
   const own = num(weapon.bonus);
   const kept = ignoreBonus ? 0 : own;
-  if (monster) return { attack: signed(base + own), damage: damageText(weapon.damage, kept) };
+  if (monster) return { attack: signed(base + own), damage: damageText(dice, kept) };
 
   const ways = [];
   if (weapon.melee || !weapon.missile) {
     const bonus = num(actor.scores?.str?.mod) + num(actor.thac0?.mod?.melee);
-    ways.push([signed(base + own + bonus), damageText(weapon.damage, kept + bonus + num(actor.damage?.mod?.melee))]);
+    ways.push([signed(base + own + bonus), damageText(dice, kept + bonus + num(actor.damage?.mod?.melee))]);
   }
   if (weapon.missile) {
     const bonus = num(actor.scores?.dex?.mod) + num(actor.thac0?.mod?.missile);
-    ways.push([signed(base + own + bonus), damageText(weapon.damage, kept + num(actor.damage?.mod?.missile))]);
+    ways.push([signed(base + own + bonus), damageText(dice, kept + num(actor.damage?.mod?.missile))]);
   }
   const join = (i) => [...new Set(ways.map((w) => w[i]))].filter(Boolean).join(" / ");
   return { attack: join(0), damage: join(1) };

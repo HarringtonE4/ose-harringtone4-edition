@@ -24,18 +24,34 @@
             </div>
             {{!-- Homebrew: the numbers used when the GM applies this damage --}}
             <div class="damage-roll" data-damage="{{damage.total}}" data-crit-extra="{{damage.critExtra}}"
-                data-damage-type="{{damage.type}}">
-                {{{rollDamage}}}
-                {{#if rollCritExtra}}
-                <div class="roll-result"><b>{{#if deadlyCritical}}{{localize 'OSE.homebrew.attack.deadlyExtra'}}{{else}}{{localize 'OSE.homebrew.attack.critExtra'}}{{/if}}</b></div>
-                {{{rollCritExtra}}}
+                data-damage-type="{{damage.type}}" data-parts="{{damage.parts}}">
+                {{#each weaponRolls as |w|}}
+                {{#if w.name}}<div class="roll-result"><b>{{w.name}}</b></div>{{/if}}
+                {{{w.roll}}}
+                {{#if w.crit}}
+                <div class="roll-result"><b>{{#if @root.deadlyCritical}}{{localize 'OSE.homebrew.attack.deadlyExtra'}}{{else}}{{localize 'OSE.homebrew.attack.critExtra'}}{{/if}}</b></div>
+                {{{w.crit}}}
+                {{/if}}
+                {{/each}}
+                {{#if backstab}}
+                <div class="roll-result">{{localize 'OSE.homebrew.backstab.doubled'}}</div>
                 {{/if}}
                 <div class="roll-result ose-damage-total">
                     <b>{{localize 'OSE.homebrew.attack.totalDamage' total=damage.total}}</b>
-                    {{#if result.isGraze}}({{localize 'OSE.homebrew.attack.halfOf' rolled=damage.rolled}}){{/if}}
+                    {{#if result.isGraze}}({{localize 'OSE.homebrew.attack.half'}}){{/if}}
                     {{#if damage.typeLabel}}· {{damage.typeLabel}}{{/if}}
                 </div>
             </div>
+            {{#each notes as |note|}}
+            <div class="roll-result ose-attack-note">{{note}}</div>
+            {{/each}}
+            {{#if assassination}}
+            <div class="card-buttons">
+                <button data-action="save" data-save="death">
+                    {{localize 'OSE.saves.death.long'}} - {{localize "OSE.spells.Save"}}
+                </button>
+            </div>
+            {{/if}}
             {{#if data.roll.save}}
             <div class="card-buttons">
                 <button data-action="save" data-save="{{data.roll.save}}">

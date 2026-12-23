@@ -3,13 +3,13 @@ name: Battle Axe
 type: weapon
 img: systems/ose-harringtone4/assets/icons/battle-axe.png
 system:
-  damage: 1d12
+  damage: 1d10
   damageType: slashing
-  description: '<p>Two-handed. Damage 1d12, Slashing. Traits: Chop.</p>'
+  description: <p>Damage 1d10, Slashing.</p>
   tags:
   - title: Two-handed
     value: Two-handed
-  - title: Chop (trait rules coming later)
+  - title: Chop
     value: Chop
   equipped: false
   save: ''
@@ -31,7 +31,9 @@ system:
     value: null
     max: null
   weight: 0
-  itemslots: 1
+  itemslots: 2
+  damageTwo: ''
+  held: ''
 effects: []
 folder: null
 sort: 1100000

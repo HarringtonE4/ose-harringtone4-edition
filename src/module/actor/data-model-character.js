@@ -15,6 +15,7 @@ import {
   CHARACTER_MOVE,
   characterMaxHp,
   characterMaxMana,
+  hasTalent,
   loadedSpeed,
   SLOWED_FROM,
   saveModifier,
@@ -349,6 +350,7 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
         requirements: a.system.requirements ?? "",
       })),
       sharedColumns: this.sharedColumns ?? [],
+      small: hasTalent(this.parent.items, "small-creature"),
     };
     this.warningContext = contextKey(input);
     this.warnings = computeWarnings(input).filter(

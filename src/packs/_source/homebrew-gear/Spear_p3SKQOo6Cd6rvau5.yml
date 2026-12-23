@@ -5,19 +5,19 @@ img: systems/ose-harringtone4/assets/icons/spear.png
 system:
   damage: 1d6
   damageType: piercing
-  description: '<p>Damage 1d6, Piercing. Traits: Reach.</p>'
+  description: <p>Damage 1d6, Piercing.</p>
   tags:
-  - title: Reach (trait rules coming later)
+  - title: Reach
     value: Reach
   equipped: false
   save: ''
   range:
-    short: 0
-    medium: 0
-    long: 0
+    short: 20
+    medium: 40
+    long: 60
   bonus: 0
   pattern: transparent
-  missile: false
+  missile: true
   melee: true
   slow: false
   counter:
@@ -30,6 +30,8 @@ system:
     max: null
   weight: 0
   itemslots: 1
+  damageTwo: ''
+  held: ''
 effects: []
 folder: null
 sort: 300000

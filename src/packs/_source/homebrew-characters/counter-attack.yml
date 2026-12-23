@@ -13,7 +13,7 @@ system:
   noTableLink: false
   exploration: ''
   blindroll: false
-  description: <p>If an enemy critically misses you, you get a free attack or reload action with your weapon.</p>
+  description: <p>If an enemy critically misses you (a natural 1, or a total of 1 or less), you get a free attack or reload action with your weapon.</p>
   tags: []
   feat: ''
 effects: []

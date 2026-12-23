@@ -21,11 +21,12 @@
   </div>
   <ol class="ink-weapons">
     {{#each ink.weapons as |w|}}
-    <li class="item-entry item draggable" data-item-id="{{w.item.id}}">
+    <li class="item-entry item draggable ink-weapon-row" data-item-id="{{w.item.id}}">
       <a class="ink-weapon item-rollable" data-action="rollItem">
         <span class="ink-named"><img class="ink-tile" draggable="false" src="{{w.item.img}}" alt="" /><span><b>{{w.item.name}}</b>{{#if (lookup @root.warnedItems w.item.id)}} <i class="fas fa-triangle-exclamation item-warning" data-tooltip="{{lookup @root.warnedItems w.item.id}}"></i>{{/if}}{{#if w.traits}}<small>{{w.traits}}</small>{{/if}}</span></span>
         <b>{{w.attack}}</b><b>{{w.damage}}</b><span>{{w.damageType}}</span>
       </a>
+      {{> (path "/templates/actors/partials/weapon-hands.html") hands=w.hands}}
     </li>
     {{/each}}
   </ol>

@@ -14,7 +14,7 @@ Every item that needs a picture, and which one it has. Claude updates this list 
 - **Done:** the icon is in the game files.
 - **Needs an icon:** nothing picked yet.
 
-**Progress:** 79 done, 16 waiting for the item to be made
+**Progress:** 81 done, 16 waiting for the item to be made
 
 ---
 
@@ -31,7 +31,9 @@ Every item that needs a picture, and which one it has. Claude updates this list 
 | Axe | battered-axe | Lorc | Done |
 | Battle Axe | battle-axe | Lorc | Done |
 | Maul | thor-hammer | Delapouite | Done |
-| Bow | pocket-bow | Lorc | Done |
+| Short Bow | pocket-bow | Lorc | Done |
+| Long Bow | high-shot | Lorc | Done |
+| Torch | primitive-torch | Delapouite | Done |
 | Crossbow | crossbow | Carl Olsen | Done |
 | Staff | crescent-staff | Delapouite | Done |
 

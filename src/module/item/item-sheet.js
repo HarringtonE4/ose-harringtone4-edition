@@ -24,6 +24,7 @@ import {
   legendSuggestions,
   renameColumnKeys,
 } from "../classes/tables";
+import { hasTrait, traitsHtml } from "../homebrew/traits";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
@@ -199,11 +200,14 @@ export default class OseItemSheet extends HandlebarsApplicationMixin(ItemSheetV2
         ...CONFIG.OSE,
         encumbrance: game.settings.get(game.system.id, "encumbranceOption"),
       },
+      // Homebrew: weapons that do more damage in two hands
+      versatile: item.type === "weapon" && hasTrait(item.system, "Versatile"),
       enriched: {
-        description: await TextEditor.enrichHTML(item.system?.description ?? "", {
-          relativeTo: item,
-          secrets: game.user.isGM,
-        }),
+        description:
+          (await TextEditor.enrichHTML(item.system?.description ?? "", {
+            relativeTo: item,
+            secrets: game.user.isGM,
+          })) + (item.type === "weapon" ? traitsHtml(item.system) : ""),
       },
       ...(["class", "race"].includes(item.type) ? await this.#prepareClassContext() : {}),
       castAsOptions: this.#castAsOptions(),

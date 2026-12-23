@@ -39,6 +39,14 @@
             />
           </div>
         </label>
+        {{#if versatile}}
+        <label class="form-group block-input">
+          <span class="form-label">{{localize 'OSE.homebrew.damage.twoHands'}}</span>
+          <div class="form-fields">
+            <input type="text" name="system.damageTwo" value="{{system.damageTwo}}" data-dtype="String" />
+          </div>
+        </label>
+        {{/if}}
         <label class="form-group">
           <span class="form-label" data-tooltip="OSE.items.AtkBonus"
             >{{localize 'OSE.items.Bonus'}}</span

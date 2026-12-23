@@ -12,7 +12,8 @@ system:
   critDr: 0
   noSneak: true
   noDodge: true
-  description: <p>Damage Reduction 3.</p><p>Can't sneak or dodge while wearing it.</p>
+  description: <p>Damage Reduction 3.</p><p>Can't sneak, move silently or dodge while
+    wearing it.</p>
   tags: []
   equipped: false
   cost: 0

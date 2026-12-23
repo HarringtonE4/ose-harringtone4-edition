@@ -5,11 +5,9 @@ img: systems/ose-harringtone4/assets/icons/long-sword.png
 system:
   damage: 1d6
   damageType: slashingPiercing
-  description: '<p>Damage 1d6, Slashing or Piercing. Traits: Versatile.</p><p>Versatile:
-    1d6 in one hand, 1d8 in two hands. For a two-handed attack, change the damage
-    to 1d8 for now.</p>'
+  description: <p>Damage 1d6 (1d8 in two hands), Slashing or Piercing.</p>
   tags:
-  - title: Versatile (trait rules coming later)
+  - title: Versatile
     value: Versatile
   equipped: false
   save: ''
@@ -32,6 +30,8 @@ system:
     max: null
   weight: 0
   itemslots: 1
+  damageTwo: 1d8
+  held: ''
 effects: []
 folder: null
 sort: 700000

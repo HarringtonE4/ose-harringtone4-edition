@@ -19,7 +19,7 @@ async function applyDamageToTarget(
   amount: string,
   multiplier: 1 | -1,
   nameOrId: string,
-  details: { critExtra?: number; damageType?: string } = {},
+  details: { critExtra?: number; damageType?: string; parts?: object[] } = {},
 ) {
   if (!game.user?.isGM || !(actor instanceof OseActor)) {
     ui.notifications?.error(game.i18n.format("OSE.error.cantDealDamageTo", { nameOrId }));
@@ -46,6 +46,8 @@ function applyChatCardDamage(html: HTMLElement, multiplier: 1 | -1) {
   const details = {
     critExtra: Number(damageInfo?.dataset.critExtra) || 0,
     damageType: typeInfo?.dataset.damageType || "",
+    // The damage of each weapon used, with its traits
+    parts: JSON.parse(damageInfo?.dataset.parts || "[]"),
   };
   const dmgTgt = game.settings.get(game.system.id, "applyDamageOption");
   if (dmgTgt === CONFIG.OSE.apply_damage_options.originalTarget) {

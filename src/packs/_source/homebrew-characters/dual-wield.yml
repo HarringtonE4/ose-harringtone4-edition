@@ -13,9 +13,9 @@ system:
   noTableLink: false
   exploration: ''
   blindroll: false
-  description: <p>The attack penalty for using an off-hand weapon is reduced by 2.</p>
+  description: <p>The attack penalty for using an off-hand weapon is reduced by 2. The attack window does this by itself.</p>
   tags: []
-  feat: ''
+  feat: dual-wield
 effects: []
 folder: UiYSateXJojF8YMb
 sort: 400000

@@ -4,8 +4,11 @@
 import { readChanges } from "../classes/effects";
 import { withoutOverrides } from "../effects/form-overrides";
 import skipRollDialogCheck from "../helpers-behaviour";
+import { attackHands } from "../homebrew/attack";
+import { handButtons } from "../homebrew/hands";
 import { baseRateFromEncounter, encounterRate } from "../homebrew/rules";
 import { signed, weaponNumbers } from "../homebrew/sheet-view";
+import { weaponTraits } from "../homebrew/traits";
 import { displayItemInChat } from "../sheet/chat-helpers";
 import { bindInventoryContextMenu } from "../sheet/context-menu";
 import { prepareActorContext } from "../sheet/data-context";
@@ -174,11 +177,16 @@ export default class OseActorSheet extends HandlebarsApplicationMixin(ActorSheet
     return {
       ...weaponNumbers(this.actor.system, item.system, {
         monster: this.actor.type !== "character",
+        penalty: attackHands(this.actor, item, "melee").penalty,
         ascending: game.settings.get(scope, "ascendingAC"),
         ignoreBonus:
           game.settings.get(scope, "ignoreAttackBonusOnDamageRoll") || !!this.actor.system.config?.ignoreBonusDamage,
       }),
-      traits: (item.system.tags ?? []).map((t) => t.value).join(", "),
+      traits: weaponTraits(item.system)
+        // (each trait stays on one line, so a range never breaks in the middle)
+        .map((t) => t.name.replaceAll(" ", "\u00a0").replaceAll("-", "\u2060-\u2060"))
+        .join(", "),
+      hands: this.actor.type === "character" ? handButtons(item.system) : [],
       damageType: type ? game.i18n.localize(type) : "",
     };
   }

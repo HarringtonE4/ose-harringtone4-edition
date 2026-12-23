@@ -106,6 +106,10 @@ export interface WeaponItemData extends PhysicalItemData {
   counter: { value: number; max: number };
   /** Homebrew: slashing, piercing, bludgeoning... (a key of CONFIG.OSE.damage_types) */
   damageType: string;
+  /** Homebrew: a versatile weapon's damage in two hands. */
+  damageTwo: string;
+  /** Homebrew: "main", "off" or "two", when equipped. */
+  held: string;
 
   /** Auto-tags carrying an image, plus manual tags — the inventory grid's "Qualities" column. */
   readonly qualities: DisplayTag[];

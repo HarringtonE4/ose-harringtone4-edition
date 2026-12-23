@@ -18,6 +18,8 @@ export default class OseDataModelWeapon extends foundry.abstract.TypeDataModel<a
   declare slow: boolean;
   declare counter: { value: number; max: number };
   declare damageType: string;
+  declare damageTwo: string;
+  declare held: string;
   declare description: string;
   declare tags: ItemTag[];
   declare equipped: boolean;
@@ -27,12 +29,32 @@ export default class OseDataModelWeapon extends foundry.abstract.TypeDataModel<a
   declare weight: number | null;
   declare itemslots: number;
 
+  // Homebrew: the traits used to be typed into the description. Now they're listed under it.
+  static migrateData(source: Record<string, unknown>) {
+    if (typeof source.description === "string")
+      source.description = source.description
+        .replace(/ Traits: [\w ,-]+\.(?=<\/p>)/, "")
+        .replace("<p>Two-handed. Damage", "<p>Damage")
+        .replace(
+          /<p>(Versatile: 1d6 in one hand|Range copied from the OSE|Damage type set to Slashing;)[^<]*<\/p>/,
+          "",
+        );
+    // Long Swords made before versatile weapons had a second damage
+    const tags = Array.isArray(source.tags) ? (source.tags as ItemTag[]) : [];
+    if (source.damageTwo === undefined && source.damage === "1d6" && tags.some((t) => t.value === "Versatile"))
+      source.damageTwo = "1d8";
+    return source;
+  }
+
   static defineSchema() {
     const { SchemaField, StringField, NumberField, BooleanField, ArrayField, ObjectField } = foundry.data.fields;
     return {
       damage: new StringField(),
       // Homebrew: slashing, piercing, bludgeoning... decides armor and wound charts
       damageType: new StringField({ initial: "" }),
+      // Homebrew: a versatile weapon's damage in two hands, and how it's held ("main", "off" or "two")
+      damageTwo: new StringField(),
+      held: new StringField(),
       description: new StringField(),
       tags: new ArrayField(new ObjectField()),
       equipped: new BooleanField(),

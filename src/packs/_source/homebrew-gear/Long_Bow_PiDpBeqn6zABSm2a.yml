@@ -1,0 +1,43 @@
+_id: PiDpBeqn6zABSm2a
+name: Long Bow
+type: weapon
+img: systems/ose-harringtone4/assets/icons/long-bow.png
+system:
+  damage: 1d6
+  damageType: piercing
+  description: <p>Damage 1d6, Piercing.</p>
+  tags:
+  - title: Two-handed
+    value: Two-handed
+  - title: Tall
+    value: Tall
+  equipped: false
+  save: ''
+  range:
+    short: 80
+    medium: 120
+    long: 160
+  bonus: 0
+  pattern: transparent
+  missile: true
+  melee: false
+  slow: false
+  counter:
+    value: 0
+    max: 0
+  cost: 0
+  containerId: ''
+  quantity:
+    value: null
+    max: null
+  weight: 0
+  itemslots: 2
+  damageTwo: ''
+  held: ''
+effects: []
+folder: null
+sort: 1050000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!PiDpBeqn6zABSm2a'

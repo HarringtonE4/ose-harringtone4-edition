@@ -1,0 +1,6 @@
+{{! Main hand, off hand and two hands: only the ones this weapon can use. Click the black one to put it away. }}
+<div class="ink-hands">
+  {{#each hands as |h|}}
+  <a class="{{#if h.active}}active{{/if}}" data-action="holdWeapon" data-hand="{{h.hand}}" data-tooltip="{{h.hint}}" aria-label="{{localize h.hint}}">{{localize h.label}}</a>
+  {{/each}}
+</div>

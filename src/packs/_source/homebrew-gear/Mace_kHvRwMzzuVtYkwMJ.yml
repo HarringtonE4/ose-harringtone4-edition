@@ -5,11 +5,11 @@ img: systems/ose-harringtone4/assets/icons/mace.png
 system:
   damage: 1d8
   damageType: bludgeoning
-  description: '<p>Damage 1d8, Bludgeoning. Traits: Crush.</p>'
+  description: <p>Damage 1d8, Bludgeoning.</p>
   tags:
-  - title: Blunt
-    value: Blunt
-  - title: Crush (trait rules coming later)
+  - title: Off-hand
+    value: Off-hand
+  - title: Crush
     value: Crush
   equipped: false
   save: ''
@@ -32,6 +32,8 @@ system:
     max: null
   weight: 0
   itemslots: 1
+  damageTwo: ''
+  held: ''
 effects: []
 folder: null
 sort: 400000

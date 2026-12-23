@@ -5,23 +5,22 @@ img: systems/ose-harringtone4/assets/icons/crossbow.png
 system:
   damage: 1d10
   damageType: piercing
-  description: '<p>Two-handed. Damage 1d10, Piercing. Traits: Puncture, Penetrate.</p><p>Range
-    copied from the OSE crossbow.</p>'
+  description: <p>Damage 1d10, Piercing.</p>
   tags:
   - title: Two-handed
     value: Two-handed
   - title: Reload
     value: Reload
-  - title: Puncture (trait rules coming later)
+  - title: Puncture
     value: Puncture
-  - title: Penetrate (trait rules coming later)
+  - title: Penetrate
     value: Penetrate
   equipped: false
   save: ''
   range:
     short: 80
-    medium: 160
-    long: 240
+    medium: 120
+    long: 160
   bonus: 0
   pattern: transparent
   missile: true
@@ -36,7 +35,9 @@ system:
     value: null
     max: null
   weight: 0
-  itemslots: 1
+  itemslots: 2
+  damageTwo: ''
+  held: ''
 effects: []
 folder: null
 sort: 900000

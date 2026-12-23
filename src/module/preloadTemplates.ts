@@ -25,6 +25,7 @@ const preloadHandlebarsTemplates = async () => {
     `${OSE.systemPath()}/templates/actors/partials/character-spell-level.html`,
     `${OSE.systemPath()}/templates/actors/partials/character-inventory-tab.html`,
     `${OSE.systemPath()}/templates/actors/partials/actor-item-summary.html`,
+    `${OSE.systemPath()}/templates/actors/partials/weapon-hands.html`,
     `${OSE.systemPath()}/templates/actors/partials/character-notes-tab.html`,
     `${OSE.systemPath()}/templates/actors/partials/monster-header.html`,
     `${OSE.systemPath()}/templates/actors/partials/monster-side-panel.html`,

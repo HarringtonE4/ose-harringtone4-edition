@@ -24,6 +24,15 @@ export default class OseDataModelArmor extends foundry.abstract.TypeDataModel<an
   declare weight: number | null;
   declare itemslots: number;
 
+  // Homebrew: the wording on armor given out before version 0.8.1
+  static migrateData(source: Record<string, unknown>) {
+    if (typeof source.description === "string")
+      source.description = source.description
+        .replace("Can't sneak while wearing it.", "Can't sneak or move silently while wearing it.")
+        .replace("Can't sneak or dodge while wearing it.", "Can't sneak, move silently or dodge while wearing it.");
+    return source;
+  }
+
   static defineSchema() {
     const { SchemaField, StringField, NumberField, BooleanField, ArrayField, ObjectField } = foundry.data.fields;
     return {

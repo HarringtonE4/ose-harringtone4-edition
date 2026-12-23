@@ -12,6 +12,7 @@ import {
   DEATH_SAVE_TARGET,
   encounterRate,
   grazeDamage,
+  hasTalent,
   monsterHitDiceCount,
   reduceDamage,
   restRecovery,
@@ -21,8 +22,8 @@ import {
 } from "../rules";
 
 describe("attackOutcome", () => {
-  it("follows 1-6 miss, 7-12 graze, 13-19 hit, 20+ crit", () => {
-    expect([1, 6, 7, 12, 13, 19, 20, 25].map(attackOutcome)).toEqual([
+  it("follows 2-6 miss, 7-12 graze, 13-19 hit, 20+ crit", () => {
+    expect([2, 6, 7, 12, 13, 19, 20, 25].map((n) => attackOutcome(n))).toEqual([
       "miss",
       "miss",
       "graze",
@@ -35,6 +36,22 @@ describe("attackOutcome", () => {
   });
 });
 
+describe("critical misses and Back-Stab", () => {
+  it("is a critical miss on a natural 1 or a total of 1 or less", () => {
+    expect(attackOutcome(9, 1)).toBe("critMiss");
+    expect(attackOutcome(1, 3)).toBe("critMiss");
+    expect(attackOutcome(-2, 2)).toBe("critMiss");
+    expect(attackOutcome(2, 2)).toBe("miss");
+  });
+
+  it("finds the Back-Stab ability by its setting or its name", () => {
+    expect(hasTalent([{ type: "ability", name: "Sneaky", system: { feat: "back-stab" } }], "back-stab")).toBe(true);
+    expect(hasTalent([{ type: "ability", name: "Back-Stab", system: {} }], "back-stab")).toBe(true);
+    expect(hasTalent([{ type: "ability", name: "Poison", system: {} }], "back-stab")).toBe(false);
+    expect(hasTalent([], "back-stab")).toBe(false);
+  });
+});
+
 describe("grazeDamage", () => {
   it("halves rounding down, minimum 1", () => {
     expect([1, 2, 7, 8].map(grazeDamage)).toEqual([1, 1, 3, 4]);
@@ -43,7 +60,7 @@ describe("grazeDamage", () => {
 
 describe("reduceDamage", () => {
   it("takes armor DR off physical damage", () => {
-    expect(reduceDamage({ amount: 7, damageType: "slashing", dr: 3 })).toEqual({ final: 4, blocked: 3 });
+    expect(reduceDamage({ amount: 7, damageType: "slashing", dr: 3 })).toEqual({ final: 4, blocked: 3, added: 0 });
   });
 
   it("treats damage with no type as physical", () => {

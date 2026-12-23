@@ -70,7 +70,7 @@ In the "Homebrew Races & Classes" compendium. Drag one onto a character. Each pa
 - **Sense Magic:** know whether an item you hold has a magical effect (doesn't identify it).
 - **Locate Secret Doors:** spend 10 minutes to locate a secret door in line of sight.
 - **Light Step:** never sets off floor traps and leaves no tracks, at any speed.
-- **Small Creature:** using a larger creature as cover gives +2 DEF against ranged attacks (added by hand). Moves freely through Large creatures' spaces, and has advantage on checks to move through Medium creatures. Can't use longbows or polearms (not checked automatically).
+- **Small Creature:** can use a larger creature as cover, for +2 DEF against ranged attacks on top of the Missile Attack Bonus (added by hand). Moves freely through Large creatures' spaces, and has advantage on checks to move through Medium creatures. Can't use Tall weapons (shows a warning).
 - **Missile Attack Bonus:** +2 to attacks with ranged weapons and +2 DEF against ranged attacks (both automatic).
 - Every race can be any class, except the classes made for one race. No level limits, ability score changes or infravision.
 - Items and effects can still change speed ("Move (before encumbrance)") and the weight where slowing starts ("Slowed from", `system.speed.slowedFrom`).
@@ -111,8 +111,8 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 | Feat | What it does | Automatic? |
 |---|---|---|
 | Armor Specialization (Plate, Chain or Leather) | That kind of armor weighs 25% less while worn | Yes |
-| Dual Wield | The penalty for attacking with an off-hand weapon is 2 smaller | No |
-| Counter Attack | When an enemy critically misses you, get a free attack or reload | No |
+| Dual Wield | The penalty for attacking with an off-hand weapon is 2 smaller | Yes |
+| Counter Attack | When an enemy critically misses you (natural 1, or a total of 1 or less), get a free attack or reload | No |
 | Deadly Critical | Critical hits roll twice as many extra dice | Yes |
 | Overwatch | Hold an attack until someone enters your weapon's range. Lost if you take damage or are moved by force | No |
 | Spring Attack | Move 5 feet and attack as a single action | No |
@@ -159,12 +159,33 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 
 | Total | Result | Damage |
 |---|---|---|
-| 1–6 | Miss | None |
+| 1 or less, or a natural 1 | Critical Miss | None |
+| 2–6 | Miss | None |
 | 7–12 | Graze | Half damage, rounded down, at least 1 |
 | 13–19 | Hit | Normal damage |
 | 20+ | Critical | Damage dice rolled twice |
 
+- **The attack window's checkboxes** (each one only shows when it applies):
+
+| Checkbox | Shows for | What it does |
+|---|---|---|
+| Close range / Long range | Missile attacks | +1 / -1 to the attack. Neither ticked = medium. Both can be ticked |
+| Off hand too | A main-hand attack while holding an off-hand weapon | Takes the off-hand penalty; on a hit, both weapons do damage |
+| Torch is lit | Torches | +1 fire damage, which armor doesn't reduce |
+| Back-Stab | Anyone with that ability | +4 to the attack, and doubles the weapon damage |
+| Assassination | Anyone with that ability | +4 to the attack. On a Hit or Critical, the card has a Save vs Death button and shows the change to the save |
+
+- **Reminders:** the attack card shows a note for Chop, Cleave, Disengage and fire.
 - The "Ascending AC" setting is on by default, so sheets show Attack Bonus instead of THAC0.
+
+## Holding weapons
+
+- Each weapon on a character's Combat and Gear tabs has buttons: **M** (main hand), **O** (off hand) and **2H** (two hands). Only the ones it can use are shown. Click the black one to put the weapon away.
+- Holding something puts away whatever was in that hand. A shield takes up the off hand.
+- A versatile weapon's damage follows the button.
+- **Off-hand penalty:** 4, and 2 smaller for each Light weapon in either hand and for the Dual Wield feat (never below 0). It comes off the one attack roll that both weapons share.
+- Attacking with only the off-hand weapon takes the penalty too.
+- Each weapon's damage meets the target's armor separately, and its traits only affect its own damage.
 
 ## Armor and helmets
 
@@ -173,8 +194,8 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 | Armor | DR | Restrictions |
 |---|---|---|
 | Leather | 1 | — |
-| Chain / Mail | 2 | Can't sneak |
-| Plate | 3 | Can't sneak or dodge |
+| Chain / Mail | 2 | Can't sneak or move silently |
+| Plate | 3 | Can't sneak, move silently or dodge |
 
 - Helmets give **Critical DR**, taken off only the extra dice of a critical hit.
 
@@ -184,7 +205,7 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 | Chain | 2 |
 | Plate | 3 |
 
-- Character sheet: the shield shows DR with Critical DR underneath, plus icons for "can't sneak" / "can't dodge".
+- Character sheet: the shield shows DR with Critical DR underneath, plus icons for "can't sneak or move silently" / "can't dodge".
 - Monsters: they have their own **natural DR**, typed into the shield on the monster sheet (replacing AC). **Armor they wear adds to it.** Monsters have no Critical DR, so helmets do nothing for them.
 - Damage is applied automatically minus DR when the GM clicks to apply damage; a pop-up says how much armor stopped.
 - Shields give no DR. They give DEF instead (see below).
@@ -238,22 +259,42 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 
 ## Equipment compendium
 
-"Homebrew Weapons & Armor" compendium. Cost and weight are 0 for now; traits are labels only.
+"Homebrew Weapons & Armor" compendium. Cost and weight are 0 for now. Each weapon's description lists its traits, one per line, with what each one does.
 
-| Weapon | Damage | Type | Traits |
-|---|---|---|---|
-| Dagger | 1d4 | Piercing | Puncture, Light |
-| Short Sword | 1d6 | Slashing or Piercing | Light |
-| Spear | 1d6 | Piercing | Reach |
-| Mace | 1d8 | Bludgeoning | Crush (also Blunt) |
-| Axe | 1d8 | Slashing | Chop |
-| Bow | 1d6, two-handed | Piercing | — |
-| Long Sword | 1d6 (two hands: 1d8) | Slashing or Piercing | Versatile |
-| Great Sword | 1d10, two-handed | Slashing (assumed) | Cleave |
-| Crossbow | 1d10, two-handed | Piercing | Puncture, Reload, Penetrate |
-| Maul | 1d12, two-handed | Bludgeoning | Crush (also Blunt) |
-| Battle Axe | 1d12, two-handed | Slashing | Chop |
-| Staff | 1d4, two-handed | Bludgeoning | — |
+| Weapon | Hands | Damage | Type | Traits |
+|---|---|---|---|---|
+| Dagger | One | 1d4 | Piercing | Off-hand, Light, Puncture, Missile (10-20-30) |
+| Short Sword | One | 1d6 | Slashing or Piercing | Off-hand |
+| Axe | One | 1d8 | Slashing | Off-hand, Chop, Missile (10-20-30) |
+| Mace | One | 1d8 | Bludgeoning | Off-hand, Crush |
+| Torch | One | 1d4 | Bludgeoning | Off-hand, Flammable |
+| Spear | One (main hand only) | 1d6 | Piercing | Reach, Missile (20-40-60) |
+| Long Sword | One (main hand only) or two | 1d6 / 1d8 | Slashing or Piercing | Versatile |
+| Staff | One (main hand only) or two | 1d4 / 1d6 | Bludgeoning | Versatile, Disengage |
+| Great Sword | Two | 1d10 | Slashing | Two-handed, Cleave |
+| Battle Axe | Two | 1d10 | Slashing | Two-handed, Chop |
+| Maul | Two | 1d10 | Bludgeoning | Two-handed, Crush |
+| Short Bow | Two | 1d6 | Piercing | Two-handed, Missile (40-80-120) |
+| Long Bow | Two | 1d6 | Piercing | Two-handed, Tall, Missile (80-120-160) |
+| Crossbow | Two | 1d10 | Piercing | Two-handed, Reload, Puncture, Penetrate, Missile (80-120-160) |
+
+| Trait | What it does | Automatic? |
+|---|---|---|
+| Two-handed | Requires both hands; the character cannot use a shield | Yes |
+| Off-hand | Subtract 4 from attack rolls; on a hit, both weapons deal damage. On a Graze, both deal half | Yes |
+| Light | Reduces the penalty for off-hand weapons by 2 (stacks) | Yes |
+| Missile | Thrown or fired. Short range +1, long range -1 | With the checkboxes |
+| Versatile | More damage in both hands | Yes |
+| Reload | Takes an action to reload | No |
+| Disengage | On a successful attack, move back 5 feet instead of dealing damage | Reminder |
+| Flammable | While lit, +1 fire damage and can ignite flammable objects | With the checkbox |
+| Tall | Small creatures can't use it | Warning |
+| Puncture | If it hits, DR can't reduce its damage below 1 | Yes |
+| Penetrate | Ignores up to 2 points of the target's DR | Yes |
+| Reach | Can hit enemies 10 feet away | No |
+| Chop | +1 damage to targets with no DR, +2 for two-handed weapons | Yes, when damage is applied |
+| Cleave | After downing a creature, use the same attack roll against a second creature in range | Reminder |
+| Crush | A critical hit ignores the target's helmet | Yes |
 
 Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Helmets, and a Shield.
 
@@ -268,11 +309,15 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - Damage can be reduced all the way to 0 by armor.
 - A Graze always does at least 1 damage.
 - Great Sword damage type set to Slashing.
-- The Staff's damage (1d4, two-handed) comes from OSE.
+- STR adds to the main weapon's damage, but not to the off-hand weapon's.
+- The torch's fire damage isn't doubled by Back-Stab or halved by a Graze.
+- Back-Stab and Assassination ticked together still add only +4 to the attack.
 - A shield only adds DEF for characters. Monsters' DEF is still typed in.
 - A halfling behind cover gets +4 DEF against ranged attacks in all (2 always, 2 from cover).
 - Spellblades can cast in any armor.
 - A Graze doesn't trigger Assassination.
+- A critical miss goes by the total after the target's DEF is taken off.
+- Back-Stab can be ticked for melee and ranged attacks, doubles both weapons' damage, and also doubles a critical hit's extra dice.
 - A negative CON or INT modifier doesn't make a rest with food worse.
 - Maximum HP is at least 1, even with a very low CON.
 - A 1 always fails a thief skill, even at chances OSE lists as 96% or more.
@@ -293,7 +338,11 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - Races: fields `move`, `slowedFrom`, `missileAttack`, `missileDefense`, `saveBonuses` in `src/module/item/data-model-race.ts` (which also converts races from 0.7.0); applied in `prepareBaseData` and `prepareDerivedData` of `data-model-character.js`; encumbrance maths `slowMarks`, `loadedSpeed` in `rules.js`
 - Race-only classes: `races` in `data-model-class.ts`, `raceAllowsClass` in `src/module/classes/warnings.ts`, blocked in `addClass` in `entity.js`. Weapon groups "Melee" and "One-handed melee": `allowsWeapon` in `warnings.ts`
 - Shield: `shieldDefense` in `rules.js`, `src/module/homebrew/shield.js` (button and turn hook), `shieldRaised` in `data-model-character.js`; ranged DEF used in `digestAttackResult`
-- Automatic feats: the `feat` field on abilities (`armor-plate`, `armor-chain`, `armor-leather`, `deadly-critical`); `armorWeightSaved` and `criticalDice` in `rules.js`
+- Weapon traits (wording and numbers): `src/module/homebrew/traits.js`. The Missile trait comes from a weapon's missile setting and ranges, not a tag. Damage traits are applied in `reduceDamage` in `rules.js`
+- Holding weapons: `src/module/homebrew/hands.js` (`held` and `damageTwo` on weapons), buttons in `weapon-hands.html`
+- Attack window checkboxes: `src/module/homebrew/attack.js`, `roll-dialog.html`; card reminders in `attack-notes.js`; damage for each weapon rolled in `sendAttackRoll` in `helpers-dice.js` and passed along in the card's `data-parts`
+- The Short Bow's file is still named `Bow_...yml`: website uploads can't delete files, so never rename a compendium file
+- Automatic feats: the `feat` field on abilities (`armor-plate`, `armor-chain`, `armor-leather`, `deadly-critical`, `dual-wield`, `back-stab`, `assassination`, `small-creature`); `armorWeightSaved` and `criticalDice` in `rules.js`
 - Monster mana: `mana` in `data-model-monster.js`, inputs in `monster-attributes-tab.html`
 - Races, classes and abilities compendium: `src/packs/_source/homebrew-characters/*.yml`. Ability links look like `Compendium.ose-harringtone4.homebrew-characters.Item.<_id>`, so never change an `_id`.
 - DEF in attacks: `digestAttackResult` in `src/module/helpers-dice.js`

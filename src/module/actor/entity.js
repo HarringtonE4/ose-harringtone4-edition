@@ -20,6 +20,8 @@ import OSE from "../config";
 import skipRollDialogCheck from "../helpers-behaviour";
 import OseDice from "../helpers-dice";
 import { archetypeScores } from "../homebrew/archetypes";
+import { attackChoices, attackHands, attackWeapon } from "../homebrew/attack";
+import { weaponDamage } from "../homebrew/hands";
 import { DEATH_SAVE_TARGET, reduceDamage, SAVE_MODIFIERS, saveModifier } from "../homebrew/rules";
 import OseItem from "../item/entity";
 
@@ -965,9 +967,13 @@ export default class OseActor extends Actor {
           name: this.name,
         });
 
+    // Homebrew: a versatile weapon's damage depends on how it's held
+    const weapon = attData.item ? (this.items?.get?.(attData.item._id) ?? attData.item) : undefined;
+    const hands = attackHands(this, weapon, options.type);
+
     const dmgParts = removeFalsyElements([
       // Weapon damage roll value
-      attData.item?.system?.damage ?? "1d6",
+      (weapon && weaponDamage(weapon.system ?? {})) ?? "1d6",
     ]);
 
     // Weapon Damage Bonus
@@ -1001,6 +1007,9 @@ export default class OseActor extends Actor {
 
     rollParts.push(...removeFalsyElements(attackMods));
 
+    // Homebrew: attacking with the weapon in the off hand
+    if (hands.penalty) rollParts.push(-hands.penalty);
+
     const damageMod = data.damage?.mod?.[options.type];
     if (damageMod) dmgParts.push(damageMod);
 
@@ -1015,6 +1024,9 @@ export default class OseActor extends Actor {
         save: attData.roll.save,
         target: attData.roll.target,
         damageType: attData.item?.system?.damageType ?? "",
+        weapon: attackWeapon(attData.item?.name ?? "", attData.item?.system, dmgParts),
+        offhand: hands.offhand,
+        choices: attackChoices(this, attData.item?.system, options.type, hands.offhand),
       },
     };
     // Roll and return
@@ -1040,9 +1052,10 @@ export default class OseActor extends Actor {
    * @param {object} [options]
    * @param {number} [options.critExtra] - How much of the damage came from extra critical dice
    * @param {string} [options.damageType] - Slashing, piercing, magic... ("" if unknown)
+   * @param {object[]} [options.parts] - The damage of each weapon used, with its traits (from an attack card)
    * @returns {Promise<OseActor>}
    */
-  async applyDamage(amount = 0, multiplier = 1, { critExtra = 0, damageType = "" } = {}) {
+  async applyDamage(amount = 0, multiplier = 1, { critExtra = 0, damageType = "", parts = [] } = {}) {
     const rolled = Math.floor(Number.parseInt(amount, 10) * multiplier) || 0;
     const { value, max } = this.system.hp;
 
@@ -1051,16 +1064,18 @@ export default class OseActor extends Actor {
       return this.update({ "system.hp.value": Math.clamp(value - rolled, 0, max) });
     }
 
-    const { final, blocked } = reduceDamage({
-      amount: rolled,
-      critExtra,
-      damageType,
-      dr: this.system.dr?.value ?? 0,
-      critDr: this.system.dr?.crit ?? 0,
-    });
-    if (blocked > 0) {
+    // Each weapon's damage meets the armor on its own, with its own traits
+    const armor = { dr: this.system.dr?.value ?? 0, critDr: this.system.dr?.crit ?? 0 };
+    const hits = (parts.length ? parts : [{ amount: rolled, critExtra, damageType }]).map((part) =>
+      reduceDamage({ ...part, ...armor }),
+    );
+    const [final, blocked, added] = ["final", "blocked", "added"].map((key) =>
+      hits.reduce((n, hit) => n + hit[key], 0),
+    );
+    if (blocked > 0 || added > 0) {
       ui.notifications?.info(
-        game.i18n.format("OSE.homebrew.armor.blocked", {
+        game.i18n.format(added > 0 ? "OSE.homebrew.armor.chopped" : "OSE.homebrew.armor.blocked", {
+          added: String(added),
           name: this.name,
           final: String(final),
           rolled: String(rolled),

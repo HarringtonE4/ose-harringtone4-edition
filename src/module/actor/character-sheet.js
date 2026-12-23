@@ -10,6 +10,7 @@ import OseCharacterCreator from "../dialog/character-creation";
 import OseCharacterGpCost from "../dialog/character-gp-cost";
 import OseCharacterModifiers from "../dialog/character-modifiers";
 import skipRollDialogCheck from "../helpers-behaviour";
+import { handButtons, holdWeapon } from "../homebrew/hands";
 import { restCharacter } from "../homebrew/rest";
 import { barPercent, signed, sizeFor, sortSpells } from "../homebrew/sheet-view";
 import { toggleShield } from "../homebrew/shield";
@@ -42,6 +43,7 @@ export default class OseActorSheetCharacter extends OseActorSheet {
       resetTitle: OseActorSheetCharacter._onResetTitle,
       rest: OseActorSheetCharacter._onRest,
       raiseShield: OseActorSheetCharacter._onRaiseShield,
+      holdWeapon: OseActorSheetCharacter._onHoldWeapon,
     },
   };
 
@@ -97,6 +99,7 @@ export default class OseActorSheetCharacter extends OseActorSheet {
     data.treasure = this.actor.system.carriedTreasure;
     data.containers = this.actor.system.containers;
     data.abilities = this.actor.system.abilities;
+    data.weaponHands = Object.fromEntries(data.owned.weapons.map((w) => [w.id, handButtons(w.system)]));
     data.spells = this.actor.system.spells.spellList;
     data.slots = this.actor.system.spellSlots;
 
@@ -465,6 +468,12 @@ export default class OseActorSheetCharacter extends OseActorSheet {
   // Homebrew: a night's rest (eat to heal and get mana back)
   static _onRest() {
     if (this.isEditable) return restCharacter(this.actor);
+  }
+
+  // Homebrew: hold a weapon in the main hand, off hand or both hands
+  static _onHoldWeapon(_event, target) {
+    const item = this._getItemFromActor(target);
+    if (this.isEditable && item) return holdWeapon(item, target.dataset.hand);
   }
 
   // Homebrew: the Raise Shield action

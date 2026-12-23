@@ -2,6 +2,7 @@
  * @file Action handlers for inventory operations (equip, stow, add, remove,
  *       quantity, container moves, rolls).
  */
+import { holdWeapon, toggleShieldEquipped } from "../homebrew/hands";
 import { chooseItemType } from "./dialogs";
 
 const getItemFromElement = (sheet, element) => sheet.actor.items.get(element.closest(".item-entry")?.dataset.itemId);
@@ -57,7 +58,14 @@ export const updateItemQuantity = async (item, field, value) => {
   if (field === "max") return item.update({ "system.quantity.max": value });
 };
 
-export const toggleItemEquipped = (item) => item.update({ system: { equipped: !item.system.equipped } });
+export const toggleItemEquipped = (item) => {
+  // Homebrew: a character only has two hands
+  if (item.actor?.type === "character") {
+    if (item.type === "weapon") return holdWeapon(item);
+    if (item.type === "armor" && item.system.type === "shield") return toggleShieldEquipped(item);
+  }
+  return item.update({ system: { equipped: !item.system.equipped } });
+};
 
 export const removeItemFromActor = async (actor, item) => {
   if (item.type === "ability" || item.type === "spell") {

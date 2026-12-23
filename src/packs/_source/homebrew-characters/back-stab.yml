@@ -13,8 +13,9 @@ system:
   noTableLink: false
   exploration: ''
   blindroll: false
-  description: <p>When you attack someone from behind who doesn't know you're there, you get +4 to the attack roll and deal double damage.</p>
+  description: <p>When you attack someone from behind who doesn't know you're there, you get +4 to the attack roll and deal double damage.</p><p>Tick Back-Stab in the attack window, and both are added for you.</p>
   tags: []
+  feat: back-stab
 effects: []
 folder: a10RbF27JLTjcjb8
 sort: 900000

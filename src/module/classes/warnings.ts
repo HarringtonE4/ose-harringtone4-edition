@@ -44,6 +44,7 @@ export interface WarningInput {
   unallocatedSpells: { id: string; name: string }[];
   misassignedSpells?: { id: string; name: string; pool: string }[];
   abilities: { id: string; name: string; requirements: string }[];
+  small?: boolean;
   sharedColumns?: { id: string; key: string; cls: string; other: string; used: string }[];
 }
 
@@ -170,6 +171,10 @@ export const computeWarnings = (input: WarningInput): Warning[] => {
   for (const weapon of restricted ? input.equippedWeapons : []) {
     if (weapon.granted) continue; // a class or race's own Item
     if (!classes.some((c) => allowsWeapon(c, weapon))) out.push(warn("weapon", weapon.id, { item: weapon.name }));
+  }
+  // Homebrew: small creatures can't use tall weapons
+  for (const weapon of input.small ? input.equippedWeapons : []) {
+    if (weapon.tags.includes("Tall")) out.push(warn("tall", weapon.id, { item: weapon.name }));
   }
   classes.forEach((cls, i) => {
     const clash = classes

@@ -1,21 +1,20 @@
 _id: r6f4gUy0BQ8DEoFo
-name: Bow
+name: Short Bow
 type: weapon
 img: systems/ose-harringtone4/assets/icons/bow.png
 system:
   damage: 1d6
   damageType: piercing
-  description: <p>Two-handed. Damage 1d6, Piercing.</p><p>Range copied from the OSE
-    short bow.</p>
+  description: <p>Damage 1d6, Piercing.</p>
   tags:
   - title: Two-handed
     value: Two-handed
   equipped: false
   save: ''
   range:
-    short: 50
-    medium: 100
-    long: 150
+    short: 40
+    medium: 80
+    long: 120
   bonus: 0
   pattern: transparent
   missile: true
@@ -30,7 +29,9 @@ system:
     value: null
     max: null
   weight: 0
-  itemslots: 1
+  itemslots: 2
+  damageTwo: ''
+  held: ''
 effects: []
 folder: null
 sort: 600000
