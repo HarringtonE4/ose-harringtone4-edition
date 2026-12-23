@@ -1,0 +1,25 @@
+_id: ZV1FqbfyryZA35wt
+name: Spring Attack
+type: ability
+img: systems/ose-harringtone4/assets/icons/spring-attack.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Weapon feat
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>You can move 5 feet and attack as a single action.</p>
+  tags: []
+  feat: ''
+effects: []
+folder: UiYSateXJojF8YMb
+sort: 800000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!ZV1FqbfyryZA35wt'

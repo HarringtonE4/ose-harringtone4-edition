@@ -1,0 +1,25 @@
+_id: wTUujKVxnvznaYoq
+name: Counter Attack
+type: ability
+img: systems/ose-harringtone4/assets/icons/counter-attack.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Weapon feat
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>If an enemy critically misses you, you get a free attack or reload action with your weapon.</p>
+  tags: []
+  feat: ''
+effects: []
+folder: UiYSateXJojF8YMb
+sort: 500000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!wTUujKVxnvznaYoq'

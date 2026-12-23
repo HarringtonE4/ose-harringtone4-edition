@@ -27,7 +27,7 @@
                 data-damage-type="{{damage.type}}">
                 {{{rollDamage}}}
                 {{#if rollCritExtra}}
-                <div class="roll-result"><b>{{localize 'OSE.homebrew.attack.critExtra'}}</b></div>
+                <div class="roll-result"><b>{{#if deadlyCritical}}{{localize 'OSE.homebrew.attack.deadlyExtra'}}{{else}}{{localize 'OSE.homebrew.attack.critExtra'}}{{/if}}</b></div>
                 {{{rollCritExtra}}}
                 {{/if}}
                 <div class="roll-result ose-damage-total">

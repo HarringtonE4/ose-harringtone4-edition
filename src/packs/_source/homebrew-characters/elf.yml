@@ -4,7 +4,7 @@ type: race
 img: systems/ose-harringtone4/assets/icons/elf.png
 system:
   key: elf
-  description: <p>Swift and graceful. Elves are the fastest of all, but the weight they carry slows them down sooner.</p>
+  description: <p>Swift and graceful. Elves are the fastest of all, but carrying weight slows them down sooner.</p>
   requirements:
     str:
       min: null
@@ -32,8 +32,9 @@ system:
   classLimits: []
   infravision: null
   move: 50
-  neverSlowed: false
-  tierSooner: 50
+  slowedFrom: 400
+  missileAttack: 0
+  missileDefense: 0
   saveBonuses:
   - saves:
     - breath

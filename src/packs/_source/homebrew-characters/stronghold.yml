@@ -5,7 +5,7 @@ img: systems/ose-harringtone4/assets/icons/stronghold.png
 system:
   save: ''
   pattern: ''
-  requirements: Cleric, Fighter, Magic-User
+  requirements: Cleric, Fighter, Magic-User, Paladin, Spellblade
   roll: ''
   rollType: result
   rollTarget: null

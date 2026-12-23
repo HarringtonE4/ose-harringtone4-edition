@@ -1,0 +1,24 @@
+_id: 2oB3b2M6XAY8TV5f
+name: Missile Attack Bonus
+type: ability
+img: systems/ose-harringtone4/assets/icons/missile-attack-bonus.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Halfling
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>You get +2 to attacks with ranged weapons, and +2 DEF against ranged attacks. The character sheet adds both by itself.</p>
+  tags: []
+effects: []
+folder: a10RbF27JLTjcjb8
+sort: 1900000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!2oB3b2M6XAY8TV5f'

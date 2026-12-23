@@ -1,0 +1,301 @@
+_id: PsfjT8w3Qui9K5kg
+name: Ranger
+type: class
+img: systems/ose-harringtone4/assets/icons/ranger.png
+system:
+  key: ranger
+  requirements:
+    str:
+      min: null
+      max: null
+    int:
+      min: null
+      max: null
+    wis:
+      min: 9
+      max: null
+    dex:
+      min: null
+      max: null
+    con:
+      min: 9
+      max: null
+    cha:
+      min: null
+      max: null
+  demihuman: false
+  primeReqs:
+  - ability: str
+    minScore: 3
+    percentage: -20
+    concatLogic: and
+  - ability: str
+    minScore: 6
+    percentage: -10
+    concatLogic: and
+  - ability: str
+    minScore: 9
+    percentage: 0
+    concatLogic: and
+  - ability: str
+    minScore: 13
+    percentage: 5
+    concatLogic: and
+  - ability: str
+    minScore: 16
+    percentage: 10
+    concatLogic: and
+  maxLevel: 14
+  spellList: Druid
+  tables:
+  - key: track
+    label: Tracking
+    columns:
+    - key: tr
+      name: Tracking
+    legend:
+    - value: '#'
+      text: Roll this or higher on 1d20
+    rows:
+    - tr: 17
+    - tr: 15
+    - tr: 13
+    - tr: 11
+    - tr: 9
+    - tr: 7
+    - tr: 5
+    - tr: 3
+    - tr: 2
+    - tr: 2
+    - tr: 2
+    - tr: 2
+    - tr: 2
+    - tr: 2
+  hitDie: 1d8
+  levels:
+  - xp: 0
+    hd: 1d8
+    hdcon: true
+    thac0: 19
+    bba: 0
+    saves:
+      death: 12
+      wand: 13
+      paralysis: 14
+      breath: 15
+      spell: 16
+    spellSlots: {}
+  - xp: 2250
+    hd: 2d8
+    hdcon: true
+    thac0: 19
+    bba: 0
+    saves:
+      death: 12
+      wand: 13
+      paralysis: 14
+      breath: 15
+      spell: 16
+    spellSlots: {}
+  - xp: 4500
+    hd: 3d8
+    hdcon: true
+    thac0: 19
+    bba: 0
+    saves:
+      death: 12
+      wand: 13
+      paralysis: 14
+      breath: 15
+      spell: 16
+    spellSlots: {}
+  - xp: 10000
+    hd: 4d8
+    hdcon: true
+    thac0: 17
+    bba: 2
+    saves:
+      death: 10
+      wand: 11
+      paralysis: 12
+      breath: 13
+      spell: 14
+    spellSlots: {}
+  - xp: 20000
+    hd: 5d8
+    hdcon: true
+    thac0: 17
+    bba: 2
+    saves:
+      death: 10
+      wand: 11
+      paralysis: 12
+      breath: 13
+      spell: 14
+    spellSlots: {}
+  - xp: 40000
+    hd: 6d8
+    hdcon: true
+    thac0: 17
+    bba: 2
+    saves:
+      death: 10
+      wand: 11
+      paralysis: 12
+      breath: 13
+      spell: 14
+    spellSlots: {}
+  - xp: 90000
+    hd: 7d8
+    hdcon: true
+    thac0: 14
+    bba: 5
+    saves:
+      death: 8
+      wand: 9
+      paralysis: 10
+      breath: 10
+      spell: 12
+    spellSlots: {}
+  - xp: 150000
+    hd: 8d8
+    hdcon: true
+    thac0: 14
+    bba: 5
+    saves:
+      death: 8
+      wand: 9
+      paralysis: 10
+      breath: 10
+      spell: 12
+    spellSlots:
+      '1': 1
+  - xp: 300000
+    hd: 9d8
+    hdcon: true
+    thac0: 14
+    bba: 5
+    saves:
+      death: 8
+      wand: 9
+      paralysis: 10
+      breath: 10
+      spell: 12
+    spellSlots:
+      '1': 2
+  - xp: 425000
+    hd: 9d8+2
+    hdcon: false
+    thac0: 12
+    bba: 7
+    saves:
+      death: 6
+      wand: 7
+      paralysis: 8
+      breath: 8
+      spell: 10
+    spellSlots:
+      '1': 2
+      '2': 1
+  - xp: 550000
+    hd: 9d8+4
+    hdcon: false
+    thac0: 12
+    bba: 7
+    saves:
+      death: 6
+      wand: 7
+      paralysis: 8
+      breath: 8
+      spell: 10
+    spellSlots:
+      '1': 2
+      '2': 2
+  - xp: 675000
+    hd: 9d8+6
+    hdcon: false
+    thac0: 12
+    bba: 7
+    saves:
+      death: 6
+      wand: 7
+      paralysis: 8
+      breath: 8
+      spell: 10
+    spellSlots:
+      '1': 2
+      '2': 2
+      '3': 1
+  - xp: 800000
+    hd: 9d8+8
+    hdcon: false
+    thac0: 10
+    bba: 9
+    saves:
+      death: 4
+      wand: 5
+      paralysis: 6
+      breath: 5
+      spell: 8
+    spellSlots:
+      '1': 3
+      '2': 2
+      '3': 1
+  - xp: 925000
+    hd: 9d8+10
+    hdcon: false
+    thac0: 10
+    bba: 9
+    saves:
+      death: 4
+      wand: 5
+      paralysis: 6
+      breath: 5
+      spell: 8
+    spellSlots:
+      '1': 3
+      '2': 2
+      '3': 2
+  description: <p>A warrior of the wilds who tracks, hunts and, in time, learns the magic of nature.</p>
+  requirementsText: ''
+  languages:
+  - Alignment
+  - Common
+  titles: []
+  races: []
+  abilities:
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.SeWZH4NKzFLioc5g
+    level: 1
+    target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.2dETdgJPo5iUqRiK
+    level: 1
+    target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.gG4PzsChEiiF4Hss
+    level: 1
+    target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.J8DExGruwmaM37oU
+    level: 1
+    target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.P9obThAebTJe8X4U
+    level: 1
+    target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.1WNiSWyNdWovA9Dm
+    level: 8
+    target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.yWn8wazdjhvCKEuB
+    level: 10
+    target: ''
+  armour:
+  - leather
+  - chain
+  - shield
+  armourText: Leather, chain, shields
+  weaponsText: Any
+  maxSpellLevel: 3
+effects: []
+folder: hybi2fT43oZsvq0u
+sort: 600000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!PsfjT8w3Qui9K5kg'

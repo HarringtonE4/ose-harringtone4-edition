@@ -54,8 +54,7 @@ export const effectKeys = (type: "character" | "monster", maxSpellLevel = 6): Ef
         // Homebrew: characters' saves are bonuses to the roll, not target numbers
         ...saves().map((s) => ({ key: `system.saveBonus.${s}`, label: `OSE.homebrew.saves.bonus.${s}` })),
         { key: "system.speed.base", label: "OSE.homebrew.movement.speedKey" },
-        { key: "system.speed.neverSlowed", label: "OSE.homebrew.movement.neverKey" },
-        { key: "system.speed.tierSooner", label: "OSE.homebrew.movement.soonerKey" },
+        { key: "system.speed.slowedFrom", label: "OSE.homebrew.race.slowedFrom" },
         { key: "system.mana.bonus", label: "OSE.homebrew.mana.bonus" },
         { key: "system.ac.mod", label: "OSE.ArmorClassBonus" },
         ...Object.entries(OSE.exploration_skills).map(([e, label]) => ({ key: `system.exploration.${e}`, label })),

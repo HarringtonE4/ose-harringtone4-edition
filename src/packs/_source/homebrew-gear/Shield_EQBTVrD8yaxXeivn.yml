@@ -1,0 +1,32 @@
+_id: EQBTVrD8yaxXeivn
+name: Shield
+type: armor
+img: systems/ose-harringtone4/assets/icons/shield.png
+system:
+  type: shield
+  ac:
+    value: 9
+  aac:
+    value: 10
+  dr: 0
+  critDr: 0
+  noSneak: false
+  noDodge: false
+  description: <p>+1 DEF while equipped. The Raise Shield action gives 2 more until
+    the start of your next turn.</p>
+  tags: []
+  equipped: false
+  cost: 0
+  containerId: ''
+  quantity:
+    value: 0
+    max: 0
+  weight: 0
+  itemslots: 1
+effects: []
+folder: null
+sort: 1800000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!EQBTVrD8yaxXeivn'

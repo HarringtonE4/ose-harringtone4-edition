@@ -15,6 +15,7 @@ import {
 } from "../classes/progression";
 import { casterLevelOf, monsterCasterLevel, spellLevels } from "../classes/spells";
 import { tableRowValues } from "../classes/tables";
+import { raceAllowsClass } from "../classes/warnings";
 import OSE from "../config";
 import skipRollDialogCheck from "../helpers-behaviour";
 import OseDice from "../helpers-dice";
@@ -279,6 +280,18 @@ export default class OseActor extends Actor {
    */
   async addClass(data, { level, rollHp: _rollHp = false, replace } = {}) {
     this.#requireCharacter();
+    // Homebrew: some classes can only be chosen by certain races
+    if (
+      !raceAllowsClass(
+        data.system?.races,
+        this.system.race && { name: this.system.race.name, key: this.system.race.system.key },
+      )
+    ) {
+      ui.notifications.warn(
+        game.i18n.format("OSE.homebrew.class.wrongRace", { cls: data.name, races: data.system.races.join(", ") }),
+      );
+      return;
+    }
     const item = foundry.utils.deepClone(data);
     const progress =
       replace && level === undefined

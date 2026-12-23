@@ -1,0 +1,24 @@
+_id: vcwJVXiruDsJWncQ
+name: Lay on Hands
+type: ability
+img: systems/ose-harringtone4/assets/icons/lay-on-hands.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Paladin
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>Once per day, heal a single character for up to as many hit points as your Charisma score. This also cures them of any diseases or poisons.</p>
+  tags: []
+effects: []
+folder: a10RbF27JLTjcjb8
+sort: 2200000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!vcwJVXiruDsJWncQ'

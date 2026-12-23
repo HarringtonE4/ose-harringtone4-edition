@@ -1,0 +1,24 @@
+_id: P9obThAebTJe8X4U
+name: Limited Possessions
+type: ability
+img: systems/ose-harringtone4/assets/icons/limited-possessions.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Ranger
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>You only keep what you can carry yourself or on your mount. Anything extra goes to a worthy cause.</p>
+  tags: []
+effects: []
+folder: a10RbF27JLTjcjb8
+sort: 2700000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!P9obThAebTJe8X4U'

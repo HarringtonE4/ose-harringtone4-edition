@@ -1,32 +1,11 @@
   <div data-action="toggleCategory" class="item-category-title flexrow">
     <div class="category-caret"><i class="fas fa-caret-down"></i></div>
     {{#if (eq lvl "0")}}<img class="ink-icon" src="{{asset '/ui/candle-flame.svg'}}" alt="" />{{else}}<img class="ink-icon" src="{{asset '/ui/spell-book.svg'}}" alt="" />{{/if}}
-    <div class="category-name">{{#if (and (eq lvl "0") (eq @root.document.type "character"))}}{{localize "OSE.homebrew.sheet.cantrips"}}{{else}}{{localize "OSE.homebrew.sheet.level" level=lvl}}{{/if}}</div>
-    {{#if (eq @root.document.type "character")}}
+    <div class="category-name">{{#if (eq lvl "0")}}{{localize "OSE.homebrew.sheet.cantrips"}}{{else}}{{localize "OSE.homebrew.sheet.level" level=lvl}}{{/if}}</div>
     {{!-- Homebrew: casting costs mana equal to the spell level; cantrips are free --}}
     <div class="field-long ose-mana-cost">
       {{#unless (eq lvl "0")}}{{localize "OSE.homebrew.sheet.mana" cost=lvl}}{{/unless}}
     </div>
-    {{else}}
-    <div class="field-short">{{localize 'OSE.spells.Slots'}}</div>
-    <div class="field-long flexrow">
-      <input
-        type="text"
-        value="{{used}}"
-        data-dtype="Number"
-        placeholder="0"
-        readonly
-        data-tooltip="OSE.spells.MemorizedSlotsHint"
-      />/<input
-        type="text"
-        value="{{max}}"
-        {{#if maxEditable}}name="system.spells.{{lvl}}.max"{{else}}disabled{{/if}}
-        data-dtype="Number"
-        placeholder="0"
-        data-tooltip="OSE.spells.MaximumSlotsHint"
-      />
-    </div>
-    {{/if}}
     {{#if @root.owner}}
     <div class="item-controls">
       <a
@@ -48,27 +27,6 @@
           style="background-image: url({{item.img}})"
         ></div>
         <h4 class="item-name" data-action="toggleSummary" data-tooltip="{{item.name}}">{{item.name~}}</h4>
-        {{#unless (eq @root.document.type "character")}}
-        <div class="field-long memorize flexrow">
-          <input
-            type="text"
-            value="{{system.cast}}"
-            data-dtype="Number"
-            placeholder="0"
-            data-field="cast"
-            data-tooltip="OSE.spells.Cast"
-          />
-          /
-          <input
-            type="text"
-            value="{{system.memorized}}"
-            data-field="memorize"
-            data-dtype="Number"
-            placeholder="0"
-            data-tooltip="OSE.spells.Memorized"
-          />
-        </div>
-        {{/unless}}
         {{#if @root.owner}}
         <div class="item-controls">
           <a class="item-control item-show" data-action="showItem" data-tooltip="OSE.Show"

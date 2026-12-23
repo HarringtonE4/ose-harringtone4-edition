@@ -1,0 +1,355 @@
+_id: ufDxntrkkW70dVDx
+name: Assassin
+type: class
+img: systems/ose-harringtone4/assets/icons/assassin.png
+system:
+  key: assassin
+  requirements:
+    str:
+      min: null
+      max: null
+    int:
+      min: null
+      max: null
+    wis:
+      min: null
+      max: null
+    dex:
+      min: null
+      max: null
+    con:
+      min: null
+      max: null
+    cha:
+      min: null
+      max: null
+  demihuman: false
+  primeReqs:
+  - ability: dex
+    minScore: 3
+    percentage: -20
+    concatLogic: and
+  - ability: dex
+    minScore: 6
+    percentage: -10
+    concatLogic: and
+  - ability: dex
+    minScore: 9
+    percentage: 0
+    concatLogic: and
+  - ability: dex
+    minScore: 13
+    percentage: 5
+    concatLogic: and
+  - ability: dex
+    minScore: 16
+    percentage: 10
+    concatLogic: and
+  maxLevel: 14
+  spellList: ''
+  tables:
+  - key: skills
+    label: Assassin Skills
+    columns:
+    - key: as
+      name: 'Assassination: change to the target''s Save vs Death'
+    - key: cs
+      name: Climb Sheer Surfaces
+    - key: hn
+      name: Hear Noise
+    - key: hs
+      name: Hide in Shadows
+    - key: ms
+      name: Move Silently
+    legend:
+    - value: '#'
+      text: Roll this or higher on 1d20
+    rows:
+    - as: –
+      cs: 4
+      hn: 14
+      hs: 19
+      ms: 17
+    - as: –
+      cs: 3
+      hn: 14
+      hs: 18
+      ms: 16
+    - as: –
+      cs: 3
+      hn: 11
+      hs: 17
+      ms: 15
+    - as: '-1'
+      cs: 3
+      hn: 11
+      hs: 16
+      ms: 14
+    - as: '-1'
+      cs: 3
+      hn: 11
+      hs: 15
+      ms: 13
+    - as: '-2'
+      cs: 3
+      hn: 11
+      hs: 14
+      ms: 12
+    - as: '-2'
+      cs: 2
+      hn: 8
+      hs: 14
+      ms: 12
+    - as: '-3'
+      cs: 2
+      hn: 8
+      hs: 13
+      ms: 11
+    - as: '-3'
+      cs: 2
+      hn: 8
+      hs: 12
+      ms: 10
+    - as: '-4'
+      cs: 2
+      hn: 8
+      hs: 12
+      ms: 10
+    - as: '-4'
+      cs: 2
+      hn: 4
+      hs: 11
+      ms: 9
+    - as: '-5'
+      cs: 2
+      hn: 4
+      hs: 10
+      ms: 8
+    - as: '-5'
+      cs: 2
+      hn: 4
+      hs: 10
+      ms: 8
+    - as: '-6'
+      cs: 2
+      hn: 4
+      hs: 9
+      ms: 7
+  hitDie: 1d4
+  levels:
+  - xp: 0
+    hd: 1d4
+    hdcon: true
+    thac0: 19
+    bba: 0
+    saves:
+      death: 13
+      wand: 14
+      paralysis: 13
+      breath: 16
+      spell: 15
+    spellSlots: {}
+  - xp: 1500
+    hd: 2d4
+    hdcon: true
+    thac0: 19
+    bba: 0
+    saves:
+      death: 13
+      wand: 14
+      paralysis: 13
+      breath: 16
+      spell: 15
+    spellSlots: {}
+  - xp: 3000
+    hd: 3d4
+    hdcon: true
+    thac0: 19
+    bba: 0
+    saves:
+      death: 13
+      wand: 14
+      paralysis: 13
+      breath: 16
+      spell: 15
+    spellSlots: {}
+  - xp: 6000
+    hd: 4d4
+    hdcon: true
+    thac0: 19
+    bba: 0
+    saves:
+      death: 13
+      wand: 14
+      paralysis: 13
+      breath: 16
+      spell: 15
+    spellSlots: {}
+  - xp: 12000
+    hd: 5d4
+    hdcon: true
+    thac0: 17
+    bba: 2
+    saves:
+      death: 12
+      wand: 13
+      paralysis: 11
+      breath: 14
+      spell: 13
+    spellSlots: {}
+  - xp: 25000
+    hd: 6d4
+    hdcon: true
+    thac0: 17
+    bba: 2
+    saves:
+      death: 12
+      wand: 13
+      paralysis: 11
+      breath: 14
+      spell: 13
+    spellSlots: {}
+  - xp: 50000
+    hd: 7d4
+    hdcon: true
+    thac0: 17
+    bba: 2
+    saves:
+      death: 12
+      wand: 13
+      paralysis: 11
+      breath: 14
+      spell: 13
+    spellSlots: {}
+  - xp: 100000
+    hd: 8d4
+    hdcon: true
+    thac0: 17
+    bba: 2
+    saves:
+      death: 12
+      wand: 13
+      paralysis: 11
+      breath: 14
+      spell: 13
+    spellSlots: {}
+  - xp: 200000
+    hd: 9d4
+    hdcon: true
+    thac0: 14
+    bba: 5
+    saves:
+      death: 10
+      wand: 11
+      paralysis: 9
+      breath: 12
+      spell: 10
+    spellSlots: {}
+  - xp: 300000
+    hd: 9d4+2
+    hdcon: false
+    thac0: 14
+    bba: 5
+    saves:
+      death: 10
+      wand: 11
+      paralysis: 9
+      breath: 12
+      spell: 10
+    spellSlots: {}
+  - xp: 425000
+    hd: 9d4+4
+    hdcon: false
+    thac0: 14
+    bba: 5
+    saves:
+      death: 10
+      wand: 11
+      paralysis: 9
+      breath: 12
+      spell: 10
+    spellSlots: {}
+  - xp: 575000
+    hd: 9d4+6
+    hdcon: false
+    thac0: 14
+    bba: 5
+    saves:
+      death: 10
+      wand: 11
+      paralysis: 9
+      breath: 12
+      spell: 10
+    spellSlots: {}
+  - xp: 750000
+    hd: 9d4+8
+    hdcon: false
+    thac0: 12
+    bba: 7
+    saves:
+      death: 8
+      wand: 9
+      paralysis: 7
+      breath: 10
+      spell: 8
+    spellSlots: {}
+  - xp: 900000
+    hd: 9d4+10
+    hdcon: false
+    thac0: 12
+    bba: 7
+    saves:
+      death: 8
+      wand: 9
+      paralysis: 7
+      breath: 10
+      spell: 8
+    spellSlots: {}
+  description: <p>A halfling killer who strikes from the shadows, and rarely needs a second blow.</p>
+  requirementsText: ''
+  languages:
+  - Alignment
+  - Common
+  titles: []
+  races:
+  - Halfling
+  abilities:
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.Jyd9h0U1JWgUBtiQ
+    level: 1
+    target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.hwjtBQZw87dgKBGs
+    level: 1
+    target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.fGe7FZ3o34cxSbFF
+    level: 1
+    target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.ywNX6zcP4sDwV27m
+    level: 1
+    target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.DLjYMTJN7wb3o2P4
+    level: 1
+    target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.4D5B70xWJoVEhZBt
+    level: 1
+    target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.YVmLSGRNYHqFJ8Cm
+    level: 1
+    target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.mSCV9boWu2rg4PEm
+    level: 12
+    target: ''
+  armour:
+  - leather
+  - shield
+  armourText: Leather, shields
+  weaponsText: Any
+  stealthSkills:
+  - Hide in Shadows
+  - Move Silently
+effects: []
+folder: hybi2fT43oZsvq0u
+sort: 800000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!ufDxntrkkW70dVDx'

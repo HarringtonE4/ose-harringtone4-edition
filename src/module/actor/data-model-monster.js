@@ -25,6 +25,8 @@ export default class OseDataModelMonster extends foundry.abstract.TypeDataModel 
 
     this.encumbrance = new OseDataModelCharacterEncumbranceDisabled();
     this.spells = new OseDataModelCharacterSpells(this.spells, this.#spellList);
+    // Homebrew: monsters pay mana for spells, like characters. Giving one a spell makes it a spellcaster.
+    if (this.#spellList.length) this.spells.enabled = true;
     this.config.movementAuto = false;
     this.movement = new OseDataModelCharacterMove(this.encumbrance, false, this.movement.base);
     // Homebrew: the Move number on the sheet is the only movement rate, so the written one always matches it
@@ -117,6 +119,11 @@ export default class OseDataModelMonster extends foundry.abstract.TypeDataModel 
       // Homebrew: DEF is subtracted from attacks against this monster
       def: new SchemaField({
         value: new NumberField({ integer: true, initial: 0 }),
+      }),
+      // Homebrew: mana, both numbers typed in by the DM
+      mana: new SchemaField({
+        value: new NumberField({ integer: true, min: 0, initial: 0 }),
+        max: new NumberField({ integer: true, min: 0, initial: 0 }),
       }),
       damage: new SchemaField({
         mod: new SchemaField({

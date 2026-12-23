@@ -12,6 +12,7 @@ import OseCharacterModifiers from "../dialog/character-modifiers";
 import skipRollDialogCheck from "../helpers-behaviour";
 import { restCharacter } from "../homebrew/rest";
 import { barPercent, signed, sizeFor, sortSpells } from "../homebrew/sheet-view";
+import { toggleShield } from "../homebrew/shield";
 import { convertSingleActor } from "../migration/convert-actor";
 import { toggleItemEquipped } from "../sheet/inventory-actions";
 import OseActorSheet from "./actor-sheet";
@@ -40,6 +41,7 @@ export default class OseActorSheetCharacter extends OseActorSheet {
       clearTitle: OseActorSheetCharacter._onClearTitle,
       resetTitle: OseActorSheetCharacter._onResetTitle,
       rest: OseActorSheetCharacter._onRest,
+      raiseShield: OseActorSheetCharacter._onRaiseShield,
     },
   };
 
@@ -148,6 +150,7 @@ export default class OseActorSheetCharacter extends OseActorSheet {
         value: signed(system.saveMods[key]),
       })),
       def: signed(system.def.value),
+      defMissile: system.def.missile === system.def.value ? "" : signed(system.def.missile),
       init: signed(system.init),
       attackBonus: signed(system.thac0.bba),
       melee: signed(system.meleeMod),
@@ -462,6 +465,11 @@ export default class OseActorSheetCharacter extends OseActorSheet {
   // Homebrew: a night's rest (eat to heal and get mana back)
   static _onRest() {
     if (this.isEditable) return restCharacter(this.actor);
+  }
+
+  // Homebrew: the Raise Shield action
+  static _onRaiseShield() {
+    if (this.isEditable) return toggleShield(this.actor);
   }
 
   static _onResetTitle() {

@@ -3,7 +3,7 @@
  */
 import OSE from "./config";
 import { getRollMode, getRollModes } from "./helpers-message-mode";
-import { attackOutcome, grazeDamage } from "./homebrew/rules";
+import { attackOutcome, criticalDice, grazeDamage, isRangedAttack } from "./homebrew/rules";
 
 const OseDice = {
   async sendRoll({
@@ -206,7 +206,10 @@ const OseDice = {
     // Armor doesn't change the chance to hit; it reduces damage when it's applied.
     // The target's DEF (a character's DEX modifier) is subtracted from the attack total.
     const victim = data.roll.target || null;
-    const def = Number(victim?.actor?.system?.def?.value) || 0;
+    // Some races have a higher DEF against ranged attacks.
+    const defense = victim?.actor?.system?.def;
+    const ranged = isRangedAttack(data.roll.type, data.item?.system);
+    const def = Number(ranged ? (defense?.missile ?? defense?.value) : defense?.value) || 0;
     const total = roll.total - def;
     const outcome = attackOutcome(total);
     let maths = `${total}`;
@@ -303,7 +306,10 @@ const OseDice = {
     // Homebrew: a critical rolls the weapon's damage dice a second time
     let critRoll = null;
     if (result.isCrit) {
-      const critFormula = dmgRoll.dice.map((d) => `${d.number}d${d.faces}`).join(" + ");
+      // (twice as many extra dice with the Deadly Critical feat)
+      const deadly = !!data.actor?.system?.feats?.includes("deadly-critical");
+      templateData.deadlyCritical = deadly;
+      const critFormula = criticalDice(dmgRoll.dice, deadly);
       if (critFormula) {
         critRoll = new Roll(critFormula);
         await critRoll.evaluate();

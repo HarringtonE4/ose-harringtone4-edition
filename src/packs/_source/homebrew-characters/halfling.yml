@@ -1,0 +1,60 @@
+_id: 30M9d435zTH8nJJn
+name: Halfling
+type: race
+img: systems/ose-harringtone4/assets/icons/halfling.png
+system:
+  key: halfling
+  description: <p>Small, nimble and hard to hit. Halflings are deadly with thrown and ranged weapons.</p>
+  requirements:
+    str:
+      min: null
+      max: null
+    int:
+      min: null
+      max: null
+    wis:
+      min: null
+      max: null
+    dex:
+      min: null
+      max: null
+    con:
+      min: null
+      max: null
+    cha:
+      min: null
+      max: null
+  requirementsText: ''
+  languages:
+  - Alignment
+  - Common
+  - Halfling
+  classLimits: []
+  infravision: null
+  move: 30
+  slowedFrom: 800
+  missileAttack: 2
+  missileDefense: 2
+  saveBonuses:
+  - saves:
+    - paralysis
+    bonus: 2
+    against: ''
+  - saves:
+    - breath
+    bonus: 2
+    against: ''
+  abilities:
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.Hp5PAudw06HGNuuV
+    level: 1
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.Y8WkodFBe2Wfw9qy
+    level: 1
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.2oB3b2M6XAY8TV5f
+    level: 1
+effects: []
+folder: VYg380H7i8fghoj9
+sort: 400000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!30M9d435zTH8nJJn'

@@ -1,0 +1,25 @@
+_id: 7go4kdJhXLoiGGAj
+name: Overwatch
+type: ability
+img: systems/ose-harringtone4/assets/icons/overwatch.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Weapon feat
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>You can hold an attack action until someone enters your weapon's range. If you take damage or are moved by force, you lose Overwatch.</p>
+  tags: []
+  feat: ''
+effects: []
+folder: UiYSateXJojF8YMb
+sort: 700000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!7go4kdJhXLoiGGAj'

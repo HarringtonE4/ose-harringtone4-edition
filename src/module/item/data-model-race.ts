@@ -5,7 +5,7 @@ import { SAVE_KEYS } from "../classes/progression";
 import type { RaceSaveBonus } from "../classes/race-saves";
 import type { ScoreRequirements } from "../classes/requirements";
 import OSE from "../config";
-import { CHARACTER_MOVE } from "../homebrew/rules";
+import { CHARACTER_MOVE, SLOWED_FROM } from "../homebrew/rules";
 import type { ClassAccess, ClassLimit, RaceItemData } from "./item-types";
 
 const SCORES = Object.keys(OSE.scores);
@@ -20,8 +20,9 @@ export default class OseDataModelRace extends foundry.abstract.TypeDataModel<any
   declare classLimits: ClassLimit[];
   declare infravision: number | null;
   declare move: number;
-  declare neverSlowed: boolean;
-  declare tierSooner: number;
+  declare slowedFrom: number;
+  declare missileAttack: number;
+  declare missileDefense: number;
   declare saveBonuses: RaceSaveBonus[];
   declare abilities: { uuid: string; level: number }[];
 
@@ -32,6 +33,11 @@ export default class OseDataModelRace extends foundry.abstract.TypeDataModel<any
         .split(",")
         .map((l) => l.trim())
         .filter(Boolean);
+    }
+    // Races added in homebrew version 0.7.0 described encumbrance another way.
+    if (source.slowedFrom === undefined) {
+      if (source.neverSlowed) source.slowedFrom = 1200;
+      else if (source.tierSooner) source.slowedFrom = 400;
     }
     return source;
   }
@@ -51,10 +57,11 @@ export default class OseDataModelRace extends foundry.abstract.TypeDataModel<any
         new SchemaField({ classKey: new StringField(), maxLevel: int(1), npcOnly: new BooleanField() }),
       ),
       infravision: new NumberField({ integer: true, nullable: true, initial: null, min: 0 }),
-      // Homebrew: distance per movement action, whether gear never slows them, and how many coins sooner each tier comes
+      // Homebrew: distance per movement action, the weight that starts to slow them, and bonuses with and against ranged attacks
       move: new NumberField({ initial: CHARACTER_MOVE, min: 0 }),
-      neverSlowed: new BooleanField(),
-      tierSooner: new NumberField({ initial: 0 }),
+      slowedFrom: new NumberField({ integer: true, initial: SLOWED_FROM, min: 0 }),
+      missileAttack: int(0),
+      missileDefense: int(0),
       saveBonuses: new ArrayField(
         new SchemaField({
           saves: new ArrayField(new StringField({ choices: SAVE_KEYS })),

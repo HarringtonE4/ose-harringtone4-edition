@@ -23,6 +23,7 @@ import handlebarsHelpers from "./module/helpers-handlebars";
 import * as macros from "./module/helpers-macros";
 import * as party from "./module/helpers-party";
 import * as treasure from "./module/helpers-treasure";
+import { lowerAllShields, lowerShieldOnTurn } from "./module/homebrew/shield";
 import { activateDeathSaveButtons, checkZeroHp, rememberHp } from "./module/homebrew/zero-hp";
 import { ITEM_DATA_MODELS } from "./module/item/data-models";
 import OseItem from "./module/item/entity";
@@ -181,6 +182,11 @@ Hooks.on("updateActor", party.update);
 Hooks.on("preUpdateActor", rememberHp);
 Hooks.on("updateActor", checkZeroHp);
 Hooks.on("renderChatMessageHTML", activateDeathSaveButtons);
+
+// Homebrew: a raised shield comes down at the start of the character's next turn
+Hooks.on("updateCombat", lowerShieldOnTurn);
+Hooks.on("deleteCombat", lowerAllShields);
+
 /**
  * @param {OSECombatTracker} app - The combat tracker application
  * @param {HTMLElement} html - The HTML element of the combat tracker

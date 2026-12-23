@@ -4,7 +4,7 @@ type: race
 img: systems/ose-harringtone4/assets/icons/dwarf.png
 system:
   key: dwarf
-  description: <p>Tough and steady. Dwarves are slower than others, but no load slows them down, and they know when stonework hides something.</p>
+  description: <p>Tough and steady. Dwarves are slower than others, but they can carry far more before it slows them down, and they know when stonework hides something.</p>
   requirements:
     str:
       min: null
@@ -32,8 +32,9 @@ system:
   classLimits: []
   infravision: null
   move: 30
-  neverSlowed: true
-  tierSooner: 0
+  slowedFrom: 1200
+  missileAttack: 0
+  missileDefense: 0
   saveBonuses:
   - saves:
     - paralysis

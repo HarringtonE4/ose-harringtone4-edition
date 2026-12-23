@@ -5,7 +5,7 @@ img: systems/ose-harringtone4/assets/icons/arcane-magic.png
 system:
   save: ''
   pattern: ''
-  requirements: Magic-User
+  requirements: Magic-User, Spellblade
   roll: ''
   rollType: result
   rollTarget: null

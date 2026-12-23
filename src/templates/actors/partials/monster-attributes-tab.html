@@ -51,3 +51,27 @@
   <p class="ink-empty">{{localize "OSE.homebrew.sheet.noAttacks"}}</p>
   {{/each}}
 </section>
+
+{{#if ink.spells}}
+<section class="ink-section">
+  <div class="ink-heading">
+    <img class="ink-icon" src="{{asset '/ui/spell-book.svg'}}" alt="" />
+    <h2>{{localize "OSE.homebrew.sheet.spells"}}</h2>
+    <label class="ink-mana" data-tooltip="OSE.homebrew.mana.monsterHint">{{localize "OSE.homebrew.mana.label"}}
+      <input class="ink-fit ink-number" name="system.mana.value" type="text" value="{{system.mana.value}}" placeholder="0" data-dtype="Number" aria-label="{{localize 'OSE.homebrew.mana.current'}}" />
+      {{localize "OSE.homebrew.mana.of"}}
+      <input class="ink-fit ink-number" name="system.mana.max" type="text" value="{{system.mana.max}}" placeholder="0" data-dtype="Number" aria-label="{{localize 'OSE.homebrew.mana.maximum'}}" /></label>
+  </div>
+  {{#if ink.spells.length}}
+  <ol class="ink-spells">
+    {{#each ink.spells as |s|}}
+    <li class="item-entry item draggable" data-item-id="{{s.item.id}}">
+      <a class="ink-named item-rollable" data-action="rollItem"><img class="ink-tile" draggable="false" src="{{s.item.img}}" alt="" /><span><b>{{s.item.name}}</b><small>{{#if s.cost}}{{localize "OSE.homebrew.sheet.mana" cost=s.cost}}{{else}}{{localize "OSE.homebrew.sheet.free"}}{{/if}}</small></span></a>
+    </li>
+    {{/each}}
+  </ol>
+  {{else}}
+  <p class="ink-empty">{{localize "OSE.homebrew.sheet.noSpells"}}</p>
+  {{/if}}
+</section>
+{{/if}}

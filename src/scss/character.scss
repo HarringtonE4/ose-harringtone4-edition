@@ -73,13 +73,6 @@
     font-size: 13px;
     font-weight: 700;
   }
-  .ink-spells {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 16px;
-    padding-top: 12px !important;
-  }
-
   .warnings-panel {
     flex: 0 0 100%;
     box-sizing: border-box;

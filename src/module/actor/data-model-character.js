@@ -8,16 +8,18 @@ import { advancedHitDiceOn } from "../classes/hit-dice";
 import { primeReqBonus, SAVE_KEYS, scoreValues } from "../classes/progression";
 import { totalRaceSaveBonus } from "../classes/race-saves";
 import { buildSpellPools, classSpellLevels, spellLevels } from "../classes/spells";
-import { computeWarnings, contextKey } from "../classes/warnings";
+import { armourCategory, computeWarnings, contextKey } from "../classes/warnings";
 import {
+  armorWeightSaved,
   baseRateFromMove,
   CHARACTER_MOVE,
   characterMaxHp,
   characterMaxMana,
-  encumbranceTier,
-  encumbranceTiers,
-  moveAtTier,
+  loadedSpeed,
+  SLOWED_FROM,
   saveModifier,
+  shieldDefense,
+  slowMarks,
 } from "../homebrew/rules";
 import OseDataModelCharacterAC from "./data-model-classes/data-model-character-ac";
 import OseDataModelCharacterMove from "./data-model-classes/data-model-character-move";
@@ -39,9 +41,12 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
     if (race)
       Object.assign(this.speed, {
         base: race.system.move,
-        neverSlowed: race.system.neverSlowed,
-        tierSooner: race.system.tierSooner,
+        slowedFrom: race.system.slowedFrom,
       });
+    if (race?.system.missileAttack) {
+      const mod = this.thac0?.mod ?? {};
+      this.thac0 = { ...this.thac0, mod: { ...mod, missile: (Number(mod.missile) || 0) + race.system.missileAttack } };
+    }
 
     this.derivedFromClasses = false;
     this.classSpellSlots = {};
@@ -112,8 +117,18 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
 
     // Homebrew: maximum HP = CON score + CON modifier (no hit dice for characters)
     this.hp.max = characterMaxHp(this.scores.con);
-    // Homebrew: DEF = DEX modifier, subtracted from attacks against this character
-    this.def = { value: this.scores.dex.mod || 0 };
+    // Homebrew: DEF = DEX modifier + shield, subtracted from attacks against this character
+    const shield = getItemsOfActorOfType(this.parent, "armor").some(
+      (a) => a.system.equipped && a.system.type === "shield",
+    );
+    const value = (this.scores.dex.mod || 0) + shieldDefense(shield, this.shieldRaised);
+    this.def = {
+      value,
+      // Some races are harder to hit at range
+      missile: value + (this.race?.system.missileDefense || 0),
+      shield,
+      raised: shield && !!this.shieldRaised,
+    };
     // Homebrew: Fort = STR + CON, Reflex = DEX + WIS, Will = INT + CHA (added to the roll)
     // Items, effects and the character's race can add to any save. Death has only those bonuses.
     this.saveMods = Object.fromEntries(
@@ -138,22 +153,29 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
     );
 
     // Homebrew: everyone moves 40 per movement action unless their race, an item or an effect changes it.
-    // Each encumbrance tier then takes 10 away. A race can reach the tiers sooner, or never be slowed.
-    const { neverSlowed, tierSooner } = this.speed;
-    const tier = neverSlowed ? 0 : encumbranceTier(this.encumbrance, tierSooner);
-    this.movement = new OseDataModelCharacterMove(
-      this.encumbrance,
-      false,
-      baseRateFromMove(moveAtTier(this.speed.base, tier)),
-    );
-    // What the encumbrance bar shows
-    const limits = encumbranceTiers(this.encumbrance, neverSlowed ? 0 : tierSooner);
-    const loadMax = limits.pop();
+    // Carrying 800 coins of weight takes 10 away, and so does every 200 after that. A race can change where that starts.
+    const marks = slowMarks(this.speed.base, this.speed.slowedFrom, this.encumbrance);
+    const saved = ["detailed", "complete"].includes(this.encumbrance.variant)
+      ? armorWeightSaved(
+          getItemsOfActorOfType(this.parent, "armor", (a) => a.system.equipped).map((a) => ({
+            category: armourCategory({ name: a.name, type: a.system.type, ac: a.system.ac?.value ?? 9 }),
+            weight: a.system.weight,
+          })),
+          this.feats,
+        )
+      : 0;
+    const carried = Math.max(0, (this.encumbrance.value ?? 0) - saved);
+    const slowed = this.encumbrance.variant !== "disabled";
+    const move = slowed ? loadedSpeed(this.speed.base, carried, marks) : this.speed.base;
+    this.movement = new OseDataModelCharacterMove(this.encumbrance, false, baseRateFromMove(move));
+    // What the encumbrance bar shows: its end is the weight that stops the character
+    const loadMax = marks.at(-1) ?? this.encumbrance.max;
     this.load = {
+      value: carried,
       max: loadMax,
-      pct: loadMax > 0 ? Math.clamp((this.encumbrance.value / loadMax) * 100, 0, 100) : 100,
-      steps: neverSlowed || !loadMax ? [] : limits.map((limit) => (100 * limit) / loadMax),
-      over: tier === 4,
+      pct: loadMax > 0 ? Math.clamp((carried / loadMax) * 100, 0, 100) : 100,
+      steps: loadMax > 0 ? marks.slice(0, -1).map((mark) => (100 * mark) / loadMax) : [],
+      over: slowed && marks.length > 0 && move === 0,
     };
 
     const sourceMod = this.parent._source.system.ac?.mod ?? 0;
@@ -290,6 +312,7 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
         weapons: c.system.weapons,
         stealthSkills: c.system.stealthSkills,
         demihuman: c.system.demihuman,
+        races: c.system.races ?? [],
         requirements: c.system.requirements,
       })),
       race: race
@@ -311,6 +334,7 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
         id: w.id,
         name: w.name,
         tags: (w.system.tags ?? []).map((t) => t.value),
+        melee: !!w.system.melee,
         granted: !!w.getFlag(game.system.id, "grantedBy"),
       })),
       // Requirements are checked against the rolled scores, before race or class adjustments.
@@ -360,9 +384,10 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
       // Homebrew: distance per movement action before encumbrance. Items and effects can change it.
       speed: new SchemaField({
         base: new NumberField({ initial: CHARACTER_MOVE }),
-        neverSlowed: new BooleanField(),
-        tierSooner: new NumberField({ initial: 0 }),
+        slowedFrom: new NumberField({ initial: SLOWED_FROM }),
       }),
+      // Homebrew: did they use Raise Shield? Cleared at the start of their next turn.
+      shieldRaised: new BooleanField(),
       // Homebrew: bonuses to saves that items and effects can change
       saveBonus: new SchemaField({
         death: new NumberField({ integer: true, initial: 0 }),
@@ -505,6 +530,13 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
     return getItemsOfActorOfType(this.parent, "ability", ({ system: { containerId } }) => !containerId).sort(
       (a, b) => (a.sort || 0) - (b.sort || 0),
     );
+  }
+
+  // Homebrew: feats with rules the system applies by itself, e.g. "deadly-critical"
+  get feats() {
+    return getItemsOfActorOfType(this.parent, "ability")
+      .map((a) => a.system.feat)
+      .filter(Boolean);
   }
 
   get classes() {

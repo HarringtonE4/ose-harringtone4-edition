@@ -1,0 +1,25 @@
+_id: 7vddcbXfX5bhQs9x
+name: Deadly Critical
+type: ability
+img: systems/ose-harringtone4/assets/icons/deadly-critical.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Weapon feat
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>When you critically hit, you roll twice as many extra dice. The attack card does this by itself.</p>
+  tags: []
+  feat: deadly-critical
+effects: []
+folder: UiYSateXJojF8YMb
+sort: 600000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!7vddcbXfX5bhQs9x'

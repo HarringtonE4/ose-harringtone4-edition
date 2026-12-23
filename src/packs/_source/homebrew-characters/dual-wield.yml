@@ -1,0 +1,25 @@
+_id: ELyg6KRzzdL8U3W2
+name: Dual Wield
+type: ability
+img: systems/ose-harringtone4/assets/icons/dual-wield.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Weapon feat
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>The attack penalty for using an off-hand weapon is reduced by 2.</p>
+  tags: []
+  feat: ''
+effects: []
+folder: UiYSateXJojF8YMb
+sort: 400000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!ELyg6KRzzdL8U3W2'

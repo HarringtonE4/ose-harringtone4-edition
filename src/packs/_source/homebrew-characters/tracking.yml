@@ -1,0 +1,24 @@
+_id: SeWZH4NKzFLioc5g
+name: Tracking
+type: ability
+img: systems/ose-harringtone4/assets/icons/tracking.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Ranger
+  roll: 1d20
+  rollType: above
+  rollTarget: null
+  targetFrom: track.tr
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: '<p>Find and follow tracks. Roll 1d20 and reach the number for your level. The DM can change the roll:</p><ul><li>Soft or hard ground: from +4 down to -10</li><li>A group: +2 for every 5 extra creatures</li><li>Mixed in with other tracks: -10</li><li>Old tracks: -1 for every 12 hours</li><li>Rain: -5 for each hour of it</li><li>The quarry hides its tracks: -5</li></ul>'
+  tags: []
+effects: []
+folder: a10RbF27JLTjcjb8
+sort: 2300000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!SeWZH4NKzFLioc5g'

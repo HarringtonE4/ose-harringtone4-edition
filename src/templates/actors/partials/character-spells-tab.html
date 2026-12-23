@@ -8,20 +8,10 @@
       <input type="text" data-dtype="Number" name="system.spells.casterLevel" value="{{@root.casterLevelValue}}" placeholder="{{@root.casterLevelFallback}}" />
     </div>
     {{/if}}
-    {{#if (eq @root.document.type "character")}}
     {{!-- Homebrew: mana instead of spell slots --}}
-    <div data-tooltip="OSE.homebrew.mana.hint">{{localize "OSE.homebrew.mana.label"}} <b>{{localize "OSE.homebrew.sheet.manaCount" value=@root.system.mana.value max=@root.system.mana.max}}</b></div>
-    {{/if}}
+    <div {{#if (eq @root.document.type "character")}}data-tooltip="OSE.homebrew.mana.hint"{{else}}data-tooltip="OSE.homebrew.mana.monsterHint"{{/if}}>{{localize "OSE.homebrew.mana.label"}} <b>{{localize "OSE.homebrew.sheet.manaCount" value=@root.system.mana.value max=@root.system.mana.max}}</b></div>
     {{#if @root.owner}}
     <div class="item-controls">
-      {{#unless (eq @root.document.type "character")}}
-      <a
-        class="item-control item-reset"
-        data-tooltip="OSE.spells.ResetSlots"
-        data-action="resetSpells"
-        ><i class="fas fa-sync"></i
-      ></a>
-      {{/unless}}
       <a
         class="item-control item-create" data-action="createItem"
         data-type="spell"

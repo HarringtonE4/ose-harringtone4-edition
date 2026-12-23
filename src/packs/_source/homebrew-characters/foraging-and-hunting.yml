@@ -1,0 +1,24 @@
+_id: gG4PzsChEiiF4Hss
+name: Foraging and Hunting
+type: ability
+img: systems/ose-harringtone4/assets/icons/foraging-and-hunting.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Ranger
+  roll: 1d20
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: '<p>Living off the land, roll 1d20: foraging for food works on 14 or higher, and hunting finds prey on 4 or higher.</p>'
+  tags: []
+effects: []
+folder: a10RbF27JLTjcjb8
+sort: 2500000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!gG4PzsChEiiF4Hss'

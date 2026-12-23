@@ -1,0 +1,25 @@
+_id: ZUXKhuFSuiDFVNg2
+name: Armor Specialization (Leather)
+type: ability
+img: systems/ose-harringtone4/assets/icons/armor-specialization.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Armor feat
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>Leather armor weighs 25% less while you wear it. The character sheet takes the weight off by itself.</p>
+  tags: []
+  feat: armor-leather
+effects: []
+folder: UiYSateXJojF8YMb
+sort: 300000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!ZUXKhuFSuiDFVNg2'

@@ -416,6 +416,7 @@ system:
   - Alignment
   - Common
   titles: []
+  races: []
   abilities:
   - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.v2SWPsVBMbwQxhQQ
     level: 1
@@ -428,8 +429,8 @@ system:
     target: ''
   maxSpellLevel: 5
   weapons:
-  - Blunt
-  weaponsText: Blunt weapons only
+  - Melee
+  weaponsText: Any melee weapon
   armourText: Any, including shields
 effects: []
 folder: hybi2fT43oZsvq0u

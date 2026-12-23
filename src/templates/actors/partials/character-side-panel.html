@@ -35,6 +35,7 @@
     <div class="ink-shape-text">
       <span class="ink-big">{{ink.def}}</span>
       <span>{{localize "OSE.homebrew.def.short"}}</span>
+      {{#if ink.defMissile}}<span class="ink-minor ink-ranged" data-tooltip="OSE.homebrew.def.missileHint">{{localize "OSE.homebrew.def.missile" def=ink.defMissile}}</span>{{/if}}
     </div>
   </div>
 </div>
@@ -56,6 +57,9 @@
   {{#each ink.saves as |s|}}
   <a class="ink-save" data-save="{{s.key}}" data-action="rollSave" data-tooltip="{{s.hint}}"><span>{{localize s.label}}</span><b>{{s.value}}</b></a>
   {{/each}}
+  {{#if system.def.shield}}
+  <a class="ink-button ink-wide{{#if system.def.raised}} active{{/if}}" data-action="raiseShield" data-tooltip="OSE.homebrew.shield.hint"><i class="fas fa-shield-alt"></i>{{#if system.def.raised}}{{localize "OSE.homebrew.shield.raised"}}{{else}}{{localize "OSE.homebrew.shield.raise"}}{{/if}}</a>
+  {{/if}}
   {{#if system.retainer.enabled}}
   <div class="ink-save ink-wide ability-score" data-stat="lr" data-tooltip="OSE.Loyalty">
     <a data-action="rollAbilityScore">{{localize "OSE.homebrew.sheet.loyalty"}}</a>

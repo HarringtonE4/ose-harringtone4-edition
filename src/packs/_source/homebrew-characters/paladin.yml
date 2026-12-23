@@ -1,0 +1,249 @@
+_id: NJo6Zn7gV2b3Tts4
+name: Paladin
+type: class
+img: systems/ose-harringtone4/assets/icons/paladin.png
+system:
+  key: paladin
+  requirements:
+    str:
+      min: null
+      max: null
+    int:
+      min: null
+      max: null
+    wis:
+      min: null
+      max: null
+    dex:
+      min: null
+      max: null
+    con:
+      min: null
+      max: null
+    cha:
+      min: null
+      max: null
+  demihuman: false
+  primeReqs:
+  - ability: wis
+    minScore: 3
+    percentage: -20
+    concatLogic: and
+  - ability: wis
+    minScore: 6
+    percentage: -10
+    concatLogic: and
+  - ability: wis
+    minScore: 9
+    percentage: 0
+    concatLogic: and
+  - ability: wis
+    minScore: 13
+    percentage: 5
+    concatLogic: and
+  - ability: wis
+    minScore: 16
+    percentage: 10
+    concatLogic: and
+  maxLevel: 14
+  spellList: ''
+  tables: []
+  hitDie: 1d6
+  levels:
+  - xp: 0
+    hd: 1d6
+    hdcon: true
+    thac0: 19
+    bba: 0
+    saves:
+      death: 11
+      wand: 12
+      paralysis: 14
+      breath: 16
+      spell: 15
+    spellSlots: {}
+  - xp: 1500
+    hd: 2d6
+    hdcon: true
+    thac0: 19
+    bba: 0
+    saves:
+      death: 11
+      wand: 12
+      paralysis: 14
+      breath: 16
+      spell: 15
+    spellSlots: {}
+  - xp: 3000
+    hd: 3d6
+    hdcon: true
+    thac0: 19
+    bba: 0
+    saves:
+      death: 11
+      wand: 12
+      paralysis: 14
+      breath: 16
+      spell: 15
+    spellSlots: {}
+  - xp: 6000
+    hd: 4d6
+    hdcon: true
+    thac0: 19
+    bba: 0
+    saves:
+      death: 11
+      wand: 12
+      paralysis: 14
+      breath: 16
+      spell: 15
+    spellSlots: {}
+  - xp: 12000
+    hd: 5d6
+    hdcon: true
+    thac0: 17
+    bba: 2
+    saves:
+      death: 9
+      wand: 10
+      paralysis: 12
+      breath: 14
+      spell: 12
+    spellSlots: {}
+  - xp: 25000
+    hd: 6d6
+    hdcon: true
+    thac0: 17
+    bba: 2
+    saves:
+      death: 9
+      wand: 10
+      paralysis: 12
+      breath: 14
+      spell: 12
+    spellSlots: {}
+  - xp: 50000
+    hd: 7d6
+    hdcon: true
+    thac0: 17
+    bba: 2
+    saves:
+      death: 9
+      wand: 10
+      paralysis: 12
+      breath: 14
+      spell: 12
+    spellSlots: {}
+  - xp: 100000
+    hd: 8d6
+    hdcon: true
+    thac0: 17
+    bba: 2
+    saves:
+      death: 9
+      wand: 10
+      paralysis: 12
+      breath: 14
+      spell: 12
+    spellSlots: {}
+  - xp: 200000
+    hd: 9d6
+    hdcon: true
+    thac0: 14
+    bba: 5
+    saves:
+      death: 6
+      wand: 7
+      paralysis: 9
+      breath: 11
+      spell: 9
+    spellSlots: {}
+  - xp: 300000
+    hd: 9d6+1
+    hdcon: false
+    thac0: 14
+    bba: 5
+    saves:
+      death: 6
+      wand: 7
+      paralysis: 9
+      breath: 11
+      spell: 9
+    spellSlots: {}
+  - xp: 400000
+    hd: 9d6+2
+    hdcon: false
+    thac0: 14
+    bba: 5
+    saves:
+      death: 6
+      wand: 7
+      paralysis: 9
+      breath: 11
+      spell: 9
+    spellSlots: {}
+  - xp: 500000
+    hd: 9d6+3
+    hdcon: false
+    thac0: 14
+    bba: 5
+    saves:
+      death: 6
+      wand: 7
+      paralysis: 9
+      breath: 11
+      spell: 9
+    spellSlots: {}
+  - xp: 600000
+    hd: 9d6+4
+    hdcon: false
+    thac0: 12
+    bba: 7
+    saves:
+      death: 3
+      wand: 5
+      paralysis: 7
+      breath: 8
+      spell: 7
+    spellSlots: {}
+  - xp: 700000
+    hd: 9d6+5
+    hdcon: false
+    thac0: 12
+    bba: 7
+    saves:
+      death: 3
+      wand: 5
+      paralysis: 7
+      breath: 8
+      spell: 7
+    spellSlots: {}
+  description: <p>A holy warrior who fights evil with weapons instead of spells.</p>
+  requirementsText: ''
+  languages:
+  - Alignment
+  - Common
+  titles: []
+  races: []
+  abilities:
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.i343pTGnMz2gVjRg
+    level: 2
+    target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.QXjwZYt5B2BoRojX
+    level: 3
+    target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.vcwJVXiruDsJWncQ
+    level: 4
+    target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.4d9LXqkR97ivgs2q
+    level: 9
+    target: ''
+  armourText: Any, including shields
+  weaponsText: Any
+effects: []
+folder: hybi2fT43oZsvq0u
+sort: 500000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!NJo6Zn7gV2b3Tts4'

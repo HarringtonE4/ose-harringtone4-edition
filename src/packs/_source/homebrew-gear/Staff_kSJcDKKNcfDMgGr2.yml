@@ -1,0 +1,39 @@
+_id: kSJcDKKNcfDMgGr2
+name: Staff
+type: weapon
+img: systems/ose-harringtone4/assets/icons/staff.png
+system:
+  damage: 1d4
+  damageType: bludgeoning
+  description: <p>Two-handed. Damage 1d4, Bludgeoning.</p>
+  tags:
+  - title: Two-handed
+    value: Two-handed
+  equipped: false
+  save: ''
+  range:
+    short: 0
+    medium: 0
+    long: 0
+  bonus: 0
+  pattern: transparent
+  missile: false
+  melee: true
+  slow: false
+  counter:
+    value: 0
+    max: 0
+  cost: 0
+  containerId: ''
+  quantity:
+    value: null
+    max: null
+  weight: 0
+  itemslots: 1
+effects: []
+folder: null
+sort: 1900000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!kSJcDKKNcfDMgGr2'

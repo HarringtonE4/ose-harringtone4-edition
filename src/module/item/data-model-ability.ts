@@ -24,6 +24,7 @@ export default class OseDataModelAbility extends foundry.abstract.TypeDataModel<
   declare blindroll: boolean;
   declare description: string;
   declare tags: ItemTag[];
+  declare feat: string;
 
   /** True when `rollTarget` comes from a class table (see `classTarget` flag). */
   rollTargetFromClass = false;
@@ -49,6 +50,8 @@ export default class OseDataModelAbility extends foundry.abstract.TypeDataModel<
       blindroll: new BooleanField(),
       description: new StringField(),
       tags: new ArrayField(new ObjectField()),
+      // Homebrew: a feat whose rule the system applies by itself, e.g. "deadly-critical" or "armor-plate".
+      feat: new StringField(),
     };
   }
 

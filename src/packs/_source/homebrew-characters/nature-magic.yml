@@ -1,0 +1,24 @@
+_id: 1WNiSWyNdWovA9Dm
+name: Nature Magic
+type: ability
+img: systems/ose-harringtone4/assets/icons/nature-magic.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Ranger
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>You cast spells from the druid spell list. Each spell costs mana equal to its level.</p>
+  tags: []
+effects: []
+folder: a10RbF27JLTjcjb8
+sort: 2800000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!1WNiSWyNdWovA9Dm'

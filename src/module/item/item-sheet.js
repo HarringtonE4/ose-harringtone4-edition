@@ -304,11 +304,9 @@ export default class OseItemSheet extends HandlebarsApplicationMixin(ItemSheetV2
           ? game.i18n.format("OSE.race.InfravisionText", { range: system.infravision })
           : "",
         // Homebrew: how gear slows the race down
-        loadText: system.neverSlowed
-          ? game.i18n.localize("OSE.homebrew.race.never")
-          : system.tierSooner
-            ? game.i18n.format("OSE.homebrew.race.sooner", { n: system.tierSooner })
-            : game.i18n.localize("OSE.homebrew.race.normal"),
+        loadText: game.i18n.format("OSE.homebrew.race.slowed", { n: system.slowedFrom }),
+        missileAttackText: system.missileAttack ? signed(system.missileAttack) : "",
+        missileDefenseText: system.missileDefense ? signed(system.missileDefense) : "",
         saveBonusRows: system.saveBonuses.map((entry, index) => ({
           ...entry,
           index,
@@ -361,6 +359,8 @@ export default class OseItemSheet extends HandlebarsApplicationMixin(ItemSheetV2
       primeReqCustom: this.primeReqCustom,
       primeReqEditable: this.editing && this.primeReqCustom,
       weaponsList: system.weapons.join(", "),
+      racesList: (system.races ?? []).join(", "),
+      raceChoices: ["Human", "Dwarf", "Elf", "Halfling"],
       stealthList: system.stealthSkills.join(", "),
       xpText: system.levels.map((row) => formatNumber(row.xp)),
       // A character's level in this class, up to the class's maximum.
@@ -376,7 +376,7 @@ export default class OseItemSheet extends HandlebarsApplicationMixin(ItemSheetV2
       columnHeaders: system.tables.map((t) => Object.fromEntries(t.columns.map((c) => [c.key, columnHeader(c.key)]))),
       formulaKeys: system.tables.map((t) => Object.fromEntries(t.columns.map((c) => [c.key, isFormulaKey(c.key)]))),
       hitDieChoices: ["1d4", "1d6", "1d8", "1d10", "1d12"],
-      weaponChoices: known.weapons,
+      weaponChoices: ["Melee", "One-handed melee", ...known.weapons],
       stealthChoices: [...new Set(abilityLinks.map((l) => l.name.replace(/\s*\([A-Z]+\)$/, "")))],
       targetChoices: system.tables.flatMap((t) =>
         t.columns.map((c) => ({ value: `${t.key}.${c.key}`, label: `${c.name || columnHeader(c.key)} (${t.label})` })),

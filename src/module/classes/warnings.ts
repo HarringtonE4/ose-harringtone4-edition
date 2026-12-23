@@ -17,6 +17,7 @@ export interface ClassInput {
   stealthSkills: string[];
   requirements?: ScoreRequirements;
   demihuman?: boolean;
+  races?: string[];
 }
 
 export interface RaceInput {
@@ -38,7 +39,7 @@ export interface WarningInput {
   classes: ClassInput[];
   race: RaceInput | null;
   equippedArmour: ArmourInput[];
-  equippedWeapons: { id: string; name: string; tags: string[]; granted?: boolean }[];
+  equippedWeapons: { id: string; name: string; tags: string[]; granted?: boolean; melee?: boolean }[];
   scores: Record<string, number>;
   unallocatedSpells: { id: string; name: string }[];
   misassignedSpells?: { id: string; name: string; pool: string }[];
@@ -80,18 +81,28 @@ export const armourCategory = ({ name, type, ac }: Omit<ArmourInput, "id">) => {
 
 const allowsArmour = (cls: ClassInput, category: string) => !cls.armour.length || cls.armour.includes(category);
 
-const allowsWeapon = (cls: ClassInput, weapon: { name: string; tags: string[] }) => {
+const allowsWeapon = (cls: ClassInput, weapon: { name: string; tags: string[]; melee?: boolean }) => {
   if (!cls.weapons.length) return true;
   const name = weapon.name.toLowerCase();
   const tags = weapon.tags.map((t) => t.toLowerCase());
   return cls.weapons.some((w) => {
     const entry = w.toLowerCase();
+    // Homebrew: whole groups of weapons
+    if (entry === "melee") return !!weapon.melee;
+    if (entry === "one-handed melee") return !!weapon.melee && !tags.includes("two-handed");
     return (
       tags.includes(entry) ||
       name === entry ||
       new RegExp(`\\b${entry.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(name)
     );
   });
+};
+
+// Homebrew: can a character of this race choose the class?
+export const raceAllowsClass = (races: string[] | undefined, race: { name: string; key?: string } | null) => {
+  if (!races?.length) return true;
+  const allowed = races.map(toKey);
+  return !!race && (allowed.includes(toKey(race.name)) || allowed.includes(race.key ?? ""));
 };
 
 const warn = (key: string, itemId: string, data: Record<string, string | number> = {}): Warning => ({
@@ -178,6 +189,10 @@ export const computeWarnings = (input: WarningInput): Warning[] => {
     }
   }
   const { race } = input;
+  for (const cls of classes) {
+    if (!raceAllowsClass(cls.races, race))
+      out.push(warn("classRaces", cls.id, { cls: cls.name, races: (cls.races ?? []).join(", ") }));
+  }
   if (race) {
     // A demihuman class already includes its race (Player's Tome p18).
     for (const cls of classes.filter((c) => c.demihuman)) {

@@ -5,7 +5,7 @@ img: systems/ose-harringtone4/assets/icons/hear-noise.png
 system:
   save: ''
   pattern: ''
-  requirements: Thief
+  requirements: Thief, Assassin
   roll: 1d20
   rollType: above
   rollTarget: null

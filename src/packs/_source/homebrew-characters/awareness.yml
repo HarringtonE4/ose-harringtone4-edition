@@ -1,0 +1,24 @@
+_id: 2dETdgJPo5iUqRiK
+name: Awareness
+type: ability
+img: systems/ose-harringtone4/assets/icons/awareness.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Ranger
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>You are only surprised on a roll of 1.</p>
+  tags: []
+effects: []
+folder: a10RbF27JLTjcjb8
+sort: 2400000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!2dETdgJPo5iUqRiK'

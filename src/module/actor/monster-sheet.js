@@ -6,7 +6,7 @@ import { monsterCasterLevel } from "../classes/spells";
 import OSE from "../config";
 import { archetypeOptions } from "../homebrew/archetypes";
 import { monsterHitDiceCount } from "../homebrew/rules";
-import { sizeFor } from "../homebrew/sheet-view";
+import { sizeFor, sortSpells } from "../homebrew/sheet-view";
 import OseActorSheet from "./actor-sheet";
 import { addTreasureTable, removeTreasureTable, treasureSummary } from "./treasure-links";
 
@@ -87,6 +87,13 @@ export default class OseActorSheetMonster extends OseActorSheet {
       scores: this._scoreView(),
       nameSize: sizeFor(this.actor.name, 16, 24),
       hdSize: sizeFor(this.actor.system.hp?.hd, 3, 5),
+      // Homebrew: monsters cast with mana, like characters
+      spells: this.actor.system.spells.enabled
+        ? sortSpells(this.actor.items.filter((i) => i.type === "spell" && !i.system.containerId)).map((item) => ({
+            item,
+            cost: Number(item.system.lvl) || 0,
+          }))
+        : null,
     };
     data.spells = this.actor.system.spells.spellList;
   }
@@ -223,6 +230,15 @@ export default class OseActorSheetMonster extends OseActorSheet {
       const table = removeTreasureTable(this.actor.system.details.treasure.table, uuid);
       this.actor.update({ "system.details.treasure.table": table });
     });
+  }
+
+  _processFormData(event, form, formData) {
+    const data = super._processFormData(event, form, formData);
+    // Homebrew: a monster at full mana stays full when the DM changes its maximum
+    const mana = data.system?.mana;
+    const now = this.actor.system.mana;
+    if (mana && now.value === now.max && Number(mana.value) === now.value) mana.value = mana.max;
+    return data;
   }
 
   _onChangeForm(formConfig, event) {

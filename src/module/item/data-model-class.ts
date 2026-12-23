@@ -33,6 +33,7 @@ export default class OseDataModelClass extends foundry.abstract.TypeDataModel<an
   declare weaponsText: string;
   declare stealthSkills: string[];
   declare demihuman: boolean;
+  declare races: string[];
   declare level: number;
   declare xp: number;
   declare xpBonusOverride: number | null;
@@ -109,6 +110,8 @@ export default class OseDataModelClass extends foundry.abstract.TypeDataModel<an
       stealthSkills: new ArrayField(new StringField()),
       // Race and class in one (e.g. Elf); a race item alongside it is warned about.
       demihuman: new BooleanField(),
+      // Homebrew: only these races can choose the class (empty = every race).
+      races: new ArrayField(new StringField()),
       level: int(1),
       xp: int(0),
       xpBonusOverride: new NumberField({ integer: true, nullable: true, initial: null }),

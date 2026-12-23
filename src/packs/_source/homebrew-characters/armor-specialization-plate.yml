@@ -1,0 +1,25 @@
+_id: a1HTX2ZGcz5vZCme
+name: Armor Specialization (Plate)
+type: ability
+img: systems/ose-harringtone4/assets/icons/armor-specialization.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Armor feat
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>Plate armor weighs 25% less while you wear it. The character sheet takes the weight off by itself.</p>
+  tags: []
+  feat: armor-plate
+effects: []
+folder: UiYSateXJojF8YMb
+sort: 100000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!a1HTX2ZGcz5vZCme'

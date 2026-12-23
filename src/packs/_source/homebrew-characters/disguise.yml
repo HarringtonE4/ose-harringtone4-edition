@@ -1,0 +1,24 @@
+_id: fGe7FZ3o34cxSbFF
+name: Disguise
+type: ability
+img: systems/ose-harringtone4/assets/icons/disguise.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Assassin
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: '<p>Disguise yourself as someone else. For each person who meets you, and again each day after, the DM rolls 1d100: on 99 or higher they see through it. Subtract 2 from that number for each of these you change: class, race or sex.</p>'
+  tags: []
+effects: []
+folder: a10RbF27JLTjcjb8
+sort: 3100000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!fGe7FZ3o34cxSbFF'

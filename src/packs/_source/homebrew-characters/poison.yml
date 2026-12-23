@@ -1,0 +1,24 @@
+_id: hwjtBQZw87dgKBGs
+name: Poison
+type: ability
+img: systems/ose-harringtone4/assets/icons/poison.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Assassin
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>Anyone you poison takes -2 on their save against it.</p>
+  tags: []
+effects: []
+folder: a10RbF27JLTjcjb8
+sort: 3200000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!hwjtBQZw87dgKBGs'

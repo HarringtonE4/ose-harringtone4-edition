@@ -159,6 +159,7 @@ export interface AbilityItemData extends NonPhysicalItemData {
   noTableLink: boolean;
   exploration: string;
   blindroll: boolean;
+  feat: string;
 }
 
 export interface SpellItemData extends NonPhysicalItemData {
@@ -205,6 +206,7 @@ export interface ClassItemData {
   readonly nextRow: ClassLevelRow | null;
   readonly canLevelUp: boolean;
   readonly title: string;
+  races: string[];
 }
 
 export interface ClassLimit {
@@ -223,8 +225,9 @@ export interface RaceItemData {
   languages: string[];
   classLimits: ClassLimit[];
   move: number;
-  neverSlowed: boolean;
-  tierSooner: number;
+  slowedFrom: number;
+  missileAttack: number;
+  missileDefense: number;
   infravision: number | null;
   saveBonuses: RaceSaveBonus[];
   abilities: { uuid: string; level: number }[];

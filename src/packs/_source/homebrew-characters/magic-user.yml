@@ -278,6 +278,7 @@ system:
   - Alignment
   - Common
   titles: []
+  races: []
   abilities:
   - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.TxQs1CpfztimG2yM
     level: 1
@@ -293,9 +294,9 @@ system:
   - none
   armourText: None
   weapons:
-  - Dagger
+  - One-handed melee
   - Staff
-  weaponsText: Dagger or staff
+  weaponsText: Any one-handed melee weapon, or a staff
 effects: []
 folder: hybi2fT43oZsvq0u
 sort: 300000

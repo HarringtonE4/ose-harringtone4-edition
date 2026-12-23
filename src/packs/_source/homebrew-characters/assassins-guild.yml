@@ -1,0 +1,24 @@
+_id: mSCV9boWu2rg4PEm
+name: Assassins Guild
+type: ability
+img: systems/ose-harringtone4/assets/icons/assassins-guild.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Assassin
+  roll: 7d4
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>You can try to take over a guild of assassins or thieves by killing its leader. If you succeed, you run a guild of 7d4 members.</p>
+  tags: []
+effects: []
+folder: a10RbF27JLTjcjb8
+sort: 3300000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!mSCV9boWu2rg4PEm'

@@ -31,8 +31,9 @@ system:
   classLimits: []
   infravision: null
   move: 40
-  neverSlowed: false
-  tierSooner: 0
+  slowedFrom: 800
+  missileAttack: 0
+  missileDefense: 0
   saveBonuses:
   - saves:
     - spell

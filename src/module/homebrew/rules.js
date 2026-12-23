@@ -157,57 +157,95 @@ export const CHARACTER_MOVE = 40;
  */
 export const baseRateFromMove = (move) => Math.max(0, Number(move) || 0) * 3;
 
-/** How much movement each encumbrance tier takes away. */
-export const MOVE_LOST_PER_TIER = 10;
+/** Everyone moves at full speed until they carry this many coins of weight, unless their race says otherwise. */
+export const SLOWED_FROM = 800;
+
+/** After that, every this many coins of weight slows them down again. */
+export const SLOWED_EVERY = 200;
+
+/** How much movement is lost each time. */
+export const MOVE_LOST = 10;
+
+/** The most a character can usually carry. Changing it on one character (Tweaks) moves all their marks by the same amount. */
+const USUAL_MAX = 1600;
 
 /**
- * Distance per movement action at an encumbrance tier.
- * Example: a base of 40 gives 40, 30, 20, 10, then 0 when carrying more than the maximum.
- * A slow character still moves at least 5 until they pass their maximum.
+ * The weights at which a character slows down. Reaching a mark takes 10 off their speed,
+ * and at the last mark they can't move.
+ * Example: a human (speed 40, slowed from 800) has marks at 800, 1000, 1200 and 1400.
  *
- * @param {number} base - Distance per movement action with no load
- * @param {number} tier - 0 (not slowed) to 4 (over the maximum)
- * @returns {number}
- */
-export const moveAtTier = (base, tier) => {
-  const move = Math.max(0, Number(base) || 0);
-  if (tier >= 4) return 0;
-  return tier > 0 ? Math.max(Math.min(5, move), move - MOVE_LOST_PER_TIER * tier) : move;
-};
-
-/**
- * The weights a character must go over to reach each encumbrance tier. A race can reach every tier sooner,
- * and the difference adds up: with 50 sooner, 400 / 600 / 800 / 1600 becomes 350 / 500 / 650 / 1400.
- *
- * @param {object} encumbrance - The character's encumbrance
- * @param {number} sooner - Coins of weight sooner per tier (negative means later)
+ * @param {number} speed - Distance per movement action with no load
+ * @param {number} from - The weight of the first mark
+ * @param {{ variant?: string, max?: number }} [encumbrance] - The character's encumbrance
  * @returns {number[]}
  */
-export const encumbranceTiers = ({ steps, max, variant }, sooner) => {
-  // Slot-based encumbrance counts items instead of coins, so shrink the difference to match
-  const each = (Number(sooner) || 0) * (variant === "itembased" ? max / 1600 : 1);
-  return [...steps.map((step) => (step * max) / 100), max].map((limit, i) => Math.max(0, limit - each * (i + 1)));
+export const slowMarks = (speed, from, { variant = "", max = USUAL_MAX } = {}) => {
+  // Slot-based encumbrance counts items instead of coins, so shrink the marks to match
+  const slots = variant === "itembased";
+  const scale = slots ? max / USUAL_MAX : 1;
+  const extra = slots ? 0 : max - USUAL_MAX;
+  const count = Math.ceil(Math.max(0, Number(speed) || 0) / MOVE_LOST);
+  return Array.from({ length: count }, (_, i) => Math.max(0, ((Number(from) || 0) + extra + SLOWED_EVERY * i) * scale));
 };
 
 /**
- * Which encumbrance tier a character is in, from 0 (not slowed) to 4 (over the maximum).
+ * Distance per movement action when carrying a weight.
  *
- * @param {object} encumbrance - The character's encumbrance
- * @param {number} sooner - Coins of weight sooner per tier
+ * @param {number} speed - Distance per movement action with no load
+ * @param {number} weight - The weight carried
+ * @param {number[]} marks - From slowMarks
  * @returns {number}
  */
-export const encumbranceTier = (encumbrance, sooner) => {
-  if (encumbrance.variant === "disabled") return 0;
-  // "Basic" encumbrance goes by armor worn, so it has no weights to move
-  if (sooner && encumbrance.steps.length === 3) {
-    const spare = encumbrance.usingEquippedEncumbrance === false ? (encumbrance.weightMod ?? 0) : 0;
-    return encumbranceTiers(encumbrance, sooner).filter((limit) => encumbrance.value - spare > limit).length;
-  }
-  if (encumbrance.encumbered) return 4;
-  if (encumbrance.atThirdBreakpoint) return 3;
-  if (encumbrance.atSecondBreakpoint) return 2;
-  return encumbrance.atFirstBreakpoint ? 1 : 0;
-};
+export const loadedSpeed = (speed, weight, marks) =>
+  Math.max(0, (Number(speed) || 0) - MOVE_LOST * marks.filter((mark) => weight >= mark).length);
+
+/** Defense from a shield: this much just for having one equipped, and more after the Raise Shield action. */
+export const SHIELD_DEF = 1;
+export const RAISED_SHIELD_DEF = 2;
+
+/**
+ * The Defense a character gets from shields.
+ *
+ * @param {boolean} equipped - Is a shield equipped?
+ * @param {boolean} raised - Did they use Raise Shield?
+ * @returns {number}
+ */
+export const shieldDefense = (equipped, raised) => (equipped ? SHIELD_DEF + (raised ? RAISED_SHIELD_DEF : 0) : 0);
+
+/**
+ * Is this attack made at range? Monsters don't say how they attack, so go by the weapon:
+ * one that can only be used at range counts.
+ *
+ * @param {string} type - "melee", "missile" or "attack"
+ * @param {{ missile?: boolean, melee?: boolean }} [weapon] - The weapon's system data
+ * @returns {boolean}
+ */
+export const isRangedAttack = (type, weapon) =>
+  type === "missile" || (type === "attack" && !!weapon?.missile && !weapon?.melee);
+
+/** Armor Specialization makes that kind of armor weigh this much less. */
+export const ARMOR_SPECIALIZATION = 0.25;
+
+/**
+ * Weight saved by Armor Specialization, for armor being worn.
+ *
+ * @param {{ category: string | null, weight: number }[]} worn - The armor being worn
+ * @param {string[]} feats - The feats the character has, e.g. "armor-plate"
+ * @returns {number}
+ */
+export const armorWeightSaved = (worn, feats) =>
+  worn
+    .filter(({ category }) => feats.includes(`armor-${category}`))
+    .reduce((sum, { weight }) => sum + (Number(weight) || 0) * ARMOR_SPECIALIZATION, 0);
+
+/**
+ * The extra dice a critical hit rolls: the weapon's dice again, or twice that with Deadly Critical.
+ *
+ * @param {{ number: number, faces: number }[]} dice - The weapon's damage dice
+ * @param {boolean} deadly - Does the attacker have Deadly Critical?
+ * @returns {string}
+ */
+export const criticalDice = (dice, deadly) => dice.map((d) => `${d.number * (deadly ? 2 : 1)}d${d.faces}`).join(" + ");
 
 /**
  * The Movement box shows the encounter rate, which is a third of the base (exploration) rate.

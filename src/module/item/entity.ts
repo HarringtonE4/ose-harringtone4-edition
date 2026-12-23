@@ -262,11 +262,11 @@ export default class OseItem extends Item {
     const config = { consume: true };
     if (Hooks.call("ose.preSpendSpell", this, config) === false) return;
 
-    // Homebrew: characters cast any spell they know by paying mana equal to its level.
-    // Level 0 spells (cantrips) are free. Monsters still use OSE's memorised spells.
+    // Homebrew: characters and monsters cast any spell they have by paying mana equal to its level.
+    // Level 0 spells (cantrips) are free.
     // biome-ignore lint/suspicious/noExplicitAny: the actor's system data isn't typed here
     const caster = this.actor as any;
-    if (caster?.type === "character") {
+    if (caster) {
       const cost = spellManaCost(itemData.lvl);
       const mana = caster.system.mana?.value ?? 0;
       if (config.consume && cost > mana) {
@@ -281,8 +281,6 @@ export default class OseItem extends Item {
         return;
       }
       if (config.consume && cost > 0) await caster.update({ "system.mana.value": mana - cost });
-    } else if (config.consume) {
-      await this.update({ system: { cast: (itemData.cast ?? 0) - 1 } });
     }
 
     if (itemData.roll) {
