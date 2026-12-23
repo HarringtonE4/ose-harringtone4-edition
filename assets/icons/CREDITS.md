@@ -2,7 +2,7 @@
 
 These icons come from https://game-icons.net and are used under the Creative Commons Attribution 3.0 license (CC BY 3.0): https://creativecommons.org/licenses/by/3.0/
 
-Icons made by Lorc, Delapouite, Skoll, Carl Olsen, Willdabeast and Caro Asercion. The only changes made were converting them to PNG pictures and renaming the files.
+Icons made by Lorc, Delapouite, Skoll, Carl Olsen, Willdabeast, Caro Asercion and DarkZaitzev. The only changes made were converting them to PNG pictures and renaming the files.
 
 | Picture (in the assets folder) | Original icon | Artist | Link |
 |---|---|---|---|
@@ -74,3 +74,32 @@ These are in `assets/ui`. The only change was removing the black background.
 | icons/read-languages.png | read | Skoll | https://game-icons.net/1x1/skoll/read.html |
 | icons/scroll-use.png | tied-scroll | Lorc | https://game-icons.net/1x1/lorc/tied-scroll.html |
 | icons/light-step.png | wingfoot | Lorc | https://game-icons.net/1x1/lorc/wingfoot.html |
+| icons/halfling.png | barefoot | Lorc | https://game-icons.net/1x1/lorc/barefoot.html |
+| icons/paladin.png | cross-shield | Delapouite | https://game-icons.net/1x1/delapouite/cross-shield.html |
+| icons/ranger.png | bowman | Lorc | https://game-icons.net/1x1/lorc/bowman.html |
+| icons/assassin.png | hooded-assassin | DarkZaitzev | https://game-icons.net/1x1/darkzaitzev/hooded-assassin.html |
+| icons/spellblade.png | rune-sword | Lorc | https://game-icons.net/1x1/lorc/rune-sword.html |
+| icons/small-creature.png | mouse | Lorc | https://game-icons.net/1x1/lorc/mouse.html |
+| icons/missile-attack-bonus.png | crosshair-arrow | Lorc | https://game-icons.net/1x1/lorc/crosshair-arrow.html |
+| icons/disease-immunity.png | virus | Lorc | https://game-icons.net/1x1/lorc/virus.html |
+| icons/smite-unholy.png | zeus-sword | Lorc | https://game-icons.net/1x1/lorc/zeus-sword.html |
+| icons/lay-on-hands.png | healing | Delapouite | https://game-icons.net/1x1/delapouite/healing.html |
+| icons/tracking.png | paw-print | Lorc | https://game-icons.net/1x1/lorc/paw-print.html |
+| icons/awareness.png | hunter-eyes | Delapouite | https://game-icons.net/1x1/delapouite/hunter-eyes.html |
+| icons/foraging-and-hunting.png | berries-bowl | Delapouite | https://game-icons.net/1x1/delapouite/berries-bowl.html |
+| icons/pursuit.png | sprint | Lorc | https://game-icons.net/1x1/lorc/sprint.html |
+| icons/limited-possessions.png | knapsack | Lorc | https://game-icons.net/1x1/lorc/knapsack.html |
+| icons/nature-magic.png | oak-leaf | Delapouite | https://game-icons.net/1x1/delapouite/oak-leaf.html |
+| icons/followers.png | backup | Lorc | https://game-icons.net/1x1/lorc/backup.html |
+| icons/assassination.png | bloody-sword | Lorc | https://game-icons.net/1x1/lorc/bloody-sword.html |
+| icons/disguise.png | domino-mask | Lorc | https://game-icons.net/1x1/lorc/domino-mask.html |
+| icons/poison.png | poison-bottle | Lorc | https://game-icons.net/1x1/lorc/poison-bottle.html |
+| icons/assassins-guild.png | robber-mask | Delapouite | https://game-icons.net/1x1/delapouite/robber-mask.html |
+| icons/armor-specialization.png | armor-upgrade | Delapouite | https://game-icons.net/1x1/delapouite/armor-upgrade.html |
+| icons/dual-wield.png | crossed-sabres | Lorc | https://game-icons.net/1x1/lorc/crossed-sabres.html |
+| icons/counter-attack.png | sword-clash | Lorc | https://game-icons.net/1x1/lorc/sword-clash.html |
+| icons/deadly-critical.png | skull-crack | Lorc | https://game-icons.net/1x1/lorc/skull-crack.html |
+| icons/overwatch.png | crosshair | Delapouite | https://game-icons.net/1x1/delapouite/crosshair.html |
+| icons/spring-attack.png | bouncing-sword | Lorc | https://game-icons.net/1x1/lorc/bouncing-sword.html |
+| icons/shield.png | templar-shield | Delapouite | https://game-icons.net/1x1/delapouite/templar-shield.html |
+| icons/staff.png | crescent-staff | Delapouite | https://game-icons.net/1x1/delapouite/crescent-staff.html |

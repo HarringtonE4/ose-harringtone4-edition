@@ -2,14 +2,18 @@
 
 Ideas and fixes Eric has decided to save for later. Claude adds to this list as they come up and moves an item to [CHANGES-FROM-CORE-OSE.md](CHANGES-FROM-CORE-OSE.md) once it's built.
 
-**Last updated:** December 22, 2026
+**Last updated:** December 23, 2026
 
 ---
 
 ## Game rules
 
 - **Racial ability score bonuses.** An earlier idea: elves get a bonus to DEX. Not added yet. The race window has a Modifiers tab for this.
-- **Classes.** Cleric, Fighter, Magic-User and Thief are OSE copies for Eric to modify. (Changed so far: Clerics cast from level 1, and thief skills roll 1d20.)
+- **Sorcerer (human-only class).** A spellcaster with more dangerous ways of casting, with ideas from Dungeon Crawl Classics: a d20 roll to cast, stronger spells on high rolls, backfires or corruption on low ones, hurting yourself to boost a roll. To decide: which parts, and whether it still uses mana.
+- **Morale.** Leave it as it is for now, check later. (Idea: roll high like everything else, either a flipped 2d6 or a d20.)
+- **Off-hand penalty.** Dual Wield makes it 2 smaller, but there's no penalty rule yet.
+- **Critical misses.** Counter Attack needs one. There's no critical miss rule yet (a natural 1, maybe).
+- **How characters get feats** (which levels, how many).
 - **More monster archetypes** besides Soldier and Caster.
 - **Turn Undead** is a Cleric class ability now, and is also on the divine cantrip list below. Decide which one to keep.
 - **Actions per turn.**
@@ -24,7 +28,6 @@ Ideas and fixes Eric has decided to save for later. Claude adds to this list as 
   - Primal: Read/Write Primal Magic, Animal Friendship, Talk to Animals, Fog Cloud
   - Occult: Read/Write Occult Magic, Hypnotism, Illusion, Detect Illusion
 - **Magic items that change maximum mana, saves or movement speed.** The characters are ready for it. Item windows still need a place to add an effect like "+2 maximum mana", "+1 Death save" or "+10 Move".
-- **Morale rolls** might switch to roll high like everything else.
 - **Abilities tab:** maybe add new abilities back in place of the six OSE exploration skills.
 - **Overland movement:** new party-based travel rules.
 

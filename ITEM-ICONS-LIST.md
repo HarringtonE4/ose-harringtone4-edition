@@ -2,7 +2,7 @@
 
 Every item that needs a picture, and which one it has. Claude updates this list as icons are chosen, added to the game, or new items are made.
 
-**Last updated:** December 22, 2026
+**Last updated:** December 23, 2026
 
 **Where the icons come from:** https://game-icons.net
 
@@ -14,7 +14,7 @@ Every item that needs a picture, and which one it has. Claude updates this list 
 - **Done:** the icon is in the game files.
 - **Needs an icon:** nothing picked yet.
 
-**Progress:** 50 done, 17 waiting for the item to be made
+**Progress:** 79 done, 16 waiting for the item to be made
 
 ---
 
@@ -33,6 +33,7 @@ Every item that needs a picture, and which one it has. Claude updates this list 
 | Maul | thor-hammer | Delapouite | Done |
 | Bow | pocket-bow | Lorc | Done |
 | Crossbow | crossbow | Carl Olsen | Done |
+| Staff | crescent-staff | Delapouite | Done |
 
 ## Armor and helmets
 
@@ -44,8 +45,9 @@ Every item that needs a picture, and which one it has. Claude updates this list 
 | Leather Helmet | hood | Lorc | Done |
 | Chain Helmet | light-helm | Delapouite | Done |
 | Plate Helmet | visored-helm | Lorc | Done |
+| Shield | templar-shield | Delapouite | Done |
 
-## Races, classes and abilities
+## Races, classes, abilities and feats
 
 | Name | Kind | Icon name | Artist | Status |
 |---|---|---|---|---|
@@ -74,6 +76,33 @@ Every item that needs a picture, and which one it has. Claude updates this list 
 | Pick Pockets | Ability | snatch | Lorc | Done |
 | Read Languages | Ability | read | Skoll | Done |
 | Scroll Use | Ability | tied-scroll | Lorc | Done |
+| Halfling | Race | barefoot | Lorc | Done |
+| Paladin | Class | cross-shield | Delapouite | Done |
+| Ranger | Class | bowman | Lorc | Done |
+| Assassin | Class | hooded-assassin | DarkZaitzev | Done |
+| Spellblade | Class | rune-sword | Lorc | Done |
+| Small Creature | Ability | mouse | Lorc | Done |
+| Missile Attack Bonus | Ability | crosshair-arrow | Lorc | Done |
+| Disease Immunity | Ability | virus | Lorc | Done |
+| Smite Unholy | Ability | zeus-sword | Lorc | Done |
+| Lay on Hands | Ability | healing | Delapouite | Done |
+| Tracking | Ability | paw-print | Lorc | Done |
+| Awareness | Ability | hunter-eyes | Delapouite | Done |
+| Foraging and Hunting | Ability | berries-bowl | Delapouite | Done |
+| Pursuit | Ability | sprint | Lorc | Done |
+| Limited Possessions | Ability | knapsack | Lorc | Done |
+| Nature Magic | Ability | oak-leaf | Delapouite | Done |
+| Followers | Ability | backup | Lorc | Done |
+| Assassination | Ability | bloody-sword | Lorc | Done |
+| Disguise | Ability | domino-mask | Lorc | Done |
+| Poison | Ability | poison-bottle | Lorc | Done |
+| Assassins Guild | Ability | robber-mask | Delapouite | Done |
+| Armor Specialization | Feat | armor-upgrade | Delapouite | Done |
+| Dual Wield | Feat | crossed-sabres | Lorc | Done |
+| Counter Attack | Feat | sword-clash | Lorc | Done |
+| Deadly Critical | Feat | skull-crack | Lorc | Done |
+| Overwatch | Feat | crosshair | Delapouite | Done |
+| Spring Attack | Feat | bouncing-sword | Lorc | Done |
 
 ## Starter pictures
 
@@ -94,7 +123,6 @@ The picture Foundry gives a brand-new item before you choose one for it.
 
 | Item | Status |
 |---|---|
-| Shield | Needs an icon (there is no shield in the equipment compendium yet) |
 | Arcane cantrips: Read/Write Arcane Magic, Read Languages, Light, Detect Magic | Need icons |
 | Divine cantrips: Read/Write Divine Magic, Turn Undead (can use the class ability's icon), Remove Fear, Detect Evil | Need icons |
 | Primal cantrips: Read/Write Primal Magic, Animal Friendship, Talk to Animals, Fog Cloud | Need icons |

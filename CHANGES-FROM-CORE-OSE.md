@@ -5,7 +5,7 @@ Everything in Eric's homebrew Old-School Essentials system (Foundry VTT 14) that
 - **System name in Foundry:** Old-School Essentials: HarringtonE4 Edition (ID `ose-harringtone4`)
 - **Based on:** official OSE system 3.7.0 (NecroticGnome/ose-foundry-core)
 - **Repository:** https://github.com/HarringtonE4/ose-harringtone4-edition
-- **Last updated:** December 22, 2026
+- **Last updated:** December 23, 2026
 
 ---
 
@@ -41,7 +41,7 @@ Everything in Eric's homebrew Old-School Essentials system (Foundry VTT 14) that
 - The "vs Magic" (adds WIS) and "vs Poison" buttons are gone from characters' save window, and the "Bonus vs Magic" box is gone from the sheet.
 - Monsters keep core OSE saves: roll 1d20, equal or higher than their save number succeeds.
 - **Generate Saves (monsters):** the button is on every monster's sheet. The Hit Dice box is filled in from the sheet automatically (e.g. "3d8" becomes "3"), and an **Archetype menu** can fill in the ability scores too (see Monster archetypes below).
-- **Races add to saves:** Dwarf +4 Fort, Elf +4 Reflex, Human +4 Will.
+- **Races add to saves:** Dwarf +4 Fort, Elf +4 Reflex, Human +4 Will, Halfling +2 Fort and +2 Reflex.
 
 ## Monster archetypes
 
@@ -59,41 +59,63 @@ Picked from a menu in the Generate Saves window. Saves and attack bonus still co
 
 In the "Homebrew Races & Classes" compendium. Drag one onto a character. Each part can be changed in the race's own window.
 
-| Race | Base speed | Encumbrance | Save bonus | Ability | Extra language |
-|---|---|---|---|---|---|
-| Human | 40 | Normal | +4 Will | Sense Magic: know if an item you hold has a magical effect (doesn't identify it) | — |
-| Dwarf | 30 | Never slows them down | +4 Fort | Locate Secret Doors: spend 10 minutes to locate a secret door in line of sight | Dwarvish |
-| Elf | 50 | Slowed sooner (see below) | +4 Reflex | Light Step: at half speed, never sets off floor traps and leaves no tracks | Elvish |
+| Race | Speed | Slowed from | Can't move at | Save bonus | Abilities | Extra language |
+|---|---|---|---|---|---|---|
+| Human | 40 | 800 coins | 1,400 | +4 Will | Sense Magic | — |
+| Dwarf | 30 | 1,200 coins | 1,600 | +4 Fort | Locate Secret Doors | Dwarvish |
+| Elf | 50 | 400 coins | 1,200 | +4 Reflex | Light Step | Elvish |
+| Halfling | 30 | 800 coins | 1,200 | +2 Fort, +2 Reflex | Small Creature, Light Step, Missile Attack Bonus | Halfling |
 
-- **Encumbrance tiers** (each one takes 10 off speed; the last one stops you). An elf's tiers come 50 coins sooner each time, adding up. The bar on the Gear tab shows the race's own marks and maximum.
-
-| Carrying (coins) | Tier 1 | Tier 2 | Tier 3 | Maximum |
-|---|---|---|---|---|
-| Human: over | 400 (speed 30) | 600 (20) | 800 (10) | 1,600 (0) |
-| Elf: over | 350 (speed 40) | 500 (30) | 650 (20) | 1,400 (0) |
-| Dwarf | 30 | 30 | 30 | 30 |
-
-- **Light Step** has no armor or weight limit. The only condition is moving at half speed.
-- Every race can be any class, with no level limit, ability score change or infravision.
-- Items and effects can still change speed on top of race, and can change encumbrance: "Never slowed by gear" (`system.speed.neverSlowed`) and "Slowed sooner by" (`system.speed.tierSooner`; a negative number means later).
+- **Encumbrance, the whole rule:** at your "slowed from" weight you lose 10 speed. Every 200 coins after that, you lose another 10. At 0 you can't move. A new race uses the human weights unless it says otherwise.
+- **Sense Magic:** know whether an item you hold has a magical effect (doesn't identify it).
+- **Locate Secret Doors:** spend 10 minutes to locate a secret door in line of sight.
+- **Light Step:** never sets off floor traps and leaves no tracks, at any speed.
+- **Small Creature:** using a larger creature as cover gives +2 DEF against ranged attacks (added by hand). Moves freely through Large creatures' spaces, and has advantage on checks to move through Medium creatures. Can't use longbows or polearms (not checked automatically).
+- **Missile Attack Bonus:** +2 to attacks with ranged weapons and +2 DEF against ranged attacks (both automatic).
+- Every race can be any class, except the classes made for one race. No level limits, ability score changes or infravision.
+- Items and effects can still change speed ("Move (before encumbrance)") and the weight where slowing starts ("Slowed from", `system.speed.slowedFrom`).
 
 ## Classes
 
-Cleric, Fighter, Magic-User and Thief are in the same compendium, copied from the basic OSE rules as a starting point to modify. (OSE's Dwarf, Elf and Halfling classes are left out because races are separate here.)
+In the same compendium. Based on OSE's classes, as a starting point to modify. (OSE's Dwarf, Elf and Halfling classes are left out because races are separate here.)
 
-| Class | Armor | Weapons | Abilities |
-|---|---|---|---|
-| Cleric | Any | Blunt | Divine Magic, Turn Undead; Stronghold at level 9 |
-| Fighter | Any | Any | Stronghold |
-| Magic-User | None | Dagger or staff | Arcane Magic, Magical Research; Stronghold at level 11 |
-| Thief | Leather, no shield | Any | Back-Stab and the seven thief skills; Read Languages at level 4, Scroll Use at level 10 |
+| Class | Who | Armor | Weapons | Abilities (level) |
+|---|---|---|---|---|
+| Cleric | Any race | Any | Any melee | Divine Magic, Turn Undead; Stronghold (9) |
+| Fighter | Any race | Any | Any | Stronghold |
+| Magic-User | Any race | None | One-handed melee, or a staff | Arcane Magic, Magical Research; Stronghold (11) |
+| Thief | Any race | Leather, no shield | Any | Back-Stab, seven thief skills; Read Languages (4), Scroll Use (10) |
+| Paladin | Any race | Any | Any | Disease Immunity (2), Smite Unholy (3), Lay on Hands (4), Stronghold (9) |
+| Ranger | Any race, CON 9+ and WIS 9+ | Leather, chain, shields | Any | Tracking, Awareness, Foraging and Hunting, Pursuit, Limited Possessions; Nature Magic (8), Followers (10) |
+| Spellblade | Elf only | Any | Any | Arcane Magic; Stronghold (9) |
+| Assassin | Halfling only | Leather, shields | Any | Assassination, Poison, Disguise, four thief skills; Assassins Guild (12) |
 
+- **Race-only classes:** the sheet refuses the class unless the character already has that race. Change this under "Only for races" in the class window.
 - **Clerics cast from level 1** (core OSE: level 2).
-- **Thief skills roll 1d20, and rolling the number or higher succeeds** (core OSE: a low roll on 1d100, or 1d6 for Hear Noise). OSE's chances are rounded to the nearest 1 in 20, and a 1 always fails. Example: a 20% chance is 17 or higher.
+- **Paladin:** same XP and attack bonus as the Cleric, but no spells and no Turn Undead.
+  - Smite Unholy: the first time each unholy target (undead or demon) is hit by an attack, it takes 1d6 holy damage. Not again on the same target for 24 hours.
+  - Lay on Hands: once per day, heal one character up to your Charisma score, and cure their diseases and poisons.
+- **Ranger:** OSE's Ranger. Casts druid spells with mana from level 8.
+- **Spellblade:** a Fighter's attack bonus and a Magic-User's spells. Needs double the Fighter's XP (4,000 for level 2). Can cast in armor.
+- **Assassin:** OSE's Assassin. Assassination makes the target save vs death or die.
+- **Thief, Assassin and Ranger skills roll 1d20, and rolling the number or higher succeeds** (core OSE: a low roll on 1d100, or 1d6). OSE's chances are rounded to the nearest 1 in 20, and a 1 always fails. Example: a 20% chance is 17 or higher.
   - Pick Pockets: the "NT" column in the skills table shows which failed rolls get the thief noticed.
   - Read Languages works on 5 or higher, Scroll Use on 3 or higher.
-- XP needed, attack bonus and the Turn Undead table are OSE's. Armor and weapon limits show a warning but never block.
+- Armor and weapon limits show a warning but never block.
 - The Hit Dice, save numbers and spell slots inside the class windows don't affect characters in this version, except that having spell slots is what makes a class a spellcaster.
+
+## Feats
+
+In the "Feats" folder of the same compendium. Drag one onto a character.
+
+| Feat | What it does | Automatic? |
+|---|---|---|
+| Armor Specialization (Plate, Chain or Leather) | That kind of armor weighs 25% less while worn | Yes |
+| Dual Wield | The penalty for attacking with an off-hand weapon is 2 smaller | No |
+| Counter Attack | When an enemy critically misses you, get a free attack or reload | No |
+| Deadly Critical | Critical hits roll twice as many extra dice | Yes |
+| Overwatch | Hold an attack until someone enters your weapon's range. Lost if you take damage or are moved by force | No |
+| Spring Attack | Move 5 feet and attack as a single action | No |
 
 ## Ability score checks
 
@@ -104,9 +126,7 @@ Cleric, Fighter, Magic-User and Thief are in the same compendium, copied from th
 
 - The six OSE exploration skills (Listen, Open Doors, Find Secret Doors, Find Traps, Forage, Hunt) are **removed from the character sheet's Abilities tab** for now.
 - The three movement boxes (Ex, En, Ov) are replaced by **one "Move" number** at the bottom of the black panel, the **distance per movement action** (40 to start with).
-- **Each encumbrance tier takes 10 off speed**, whatever the base speed is. Someone slow still moves at least 5 until they pass their maximum.
-- **Every character's base speed is 40, unless their race changes it.** It isn't typed in: encumbrance slows it down automatically, and the sheet shows the result.
-- With the "Detailed" encumbrance setting (the default), weight in coins gives: up to 400 = 40, over 400 = 30, over 600 = 20, over 800 = 10, over 1,600 = 0.
+- **Speed comes from the race** (40 with no race). It isn't typed in: carried weight slows it down automatically, and the sheet shows the result. See Races for the weights.
 - **Items and effects can change a character's base speed** through an effect called "Move (before encumbrance)" (`system.speed.base`).
 - **Monsters' Move is typed in**, and encumbrance doesn't affect it.
 - **Overland movement** is no longer shown; it will use separate, party-based rules.
@@ -167,11 +187,13 @@ Cleric, Fighter, Magic-User and Thief are in the same compendium, copied from th
 - Character sheet: the shield shows DR with Critical DR underneath, plus icons for "can't sneak" / "can't dodge".
 - Monsters: they have their own **natural DR**, typed into the shield on the monster sheet (replacing AC). **Armor they wear adds to it.** Monsters have no Critical DR, so helmets do nothing for them.
 - Damage is applied automatically minus DR when the GM clicks to apply damage; a pop-up says how much armor stopped.
-- Shields give no DR.
+- Shields give no DR. They give DEF instead (see below).
 
 ## Defense (DEF)
 
-- **Characters:** DEF = DEX modifier (can be negative, making them easier to hit). Shown in a box next to the DR shield.
+- **Characters:** DEF = DEX modifier + shield (can be negative, making them easier to hit). Shown next to the DR shield.
+- **Shields:** +1 DEF just for having one equipped. The **Raise Shield** button on the sheet gives 2 more (+3 in all) until the start of that character's next turn, when it switches off by itself during combat.
+- **DEF against ranged attacks** shows separately when it's different (halflings).
 - **Monsters:** DEF is typed into a box on the monster sheet (starts at 0).
 - DEF is subtracted from attack rolls made against them.
 
@@ -203,7 +225,7 @@ Cleric, Fighter, Magic-User and Thief are in the same compendium, copied from th
 - **Items and effects can change maximum mana** through an effect called "Maximum mana bonus" (`system.mana.bonus`).
 - Casters can cast **any spell they know**, paying mana equal to the spell's level. No daily preparing/memorizing.
 - **Cantrips (level 0 spells) are free.**
-- Monsters still use core OSE memorized spells.
+- **Monsters use the same mana system.** The DM types in their mana and maximum on the Combat tab and drags on their spells. Giving a monster a spell makes its Spells section appear.
 - Design goal: spellcasters rely more on magic items (scrolls, wands, staves).
 
 ## Rest, food and healing
@@ -231,12 +253,13 @@ Cleric, Fighter, Magic-User and Thief are in the same compendium, copied from th
 | Crossbow | 1d10, two-handed | Piercing | Puncture, Reload, Penetrate |
 | Maul | 1d12, two-handed | Bludgeoning | Crush (also Blunt) |
 | Battle Axe | 1d12, two-handed | Slashing | Chop |
+| Staff | 1d4, two-handed | Bludgeoning | — |
 
-Also includes Leather Armor, Chain Mail, Plate Mail, and Leather / Chain / Plate Helmets.
+Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Helmets, and a Shield.
 
 ## Icons
 
-- All homebrew weapons, armor, helmets, races, classes and their abilities have their own **black and white icon** (white drawing on a black square) from https://game-icons.net.
+- All homebrew weapons, armor, helmets, races, classes, abilities and feats have their own **black and white icon** (white drawing on a black square) from https://game-icons.net.
 - Brand-new items start with a matching black and white picture for their kind: weapon, armor, spell, item, container, ability, class, race.
 - The full list, including what still needs an icon, is in [ITEM-ICONS-LIST.md](ITEM-ICONS-LIST.md). The artists are credited in `assets/icons/CREDITS.md`.
 
@@ -245,12 +268,14 @@ Also includes Leather Armor, Chain Mail, Plate Mail, and Leather / Chain / Plate
 - Damage can be reduced all the way to 0 by armor.
 - A Graze always does at least 1 damage.
 - Great Sword damage type set to Slashing.
-- Shields give no DR.
+- The Staff's damage (1d4, two-handed) comes from OSE.
+- A shield only adds DEF for characters. Monsters' DEF is still typed in.
+- A halfling behind cover gets +4 DEF against ranged attacks in all (2 always, 2 from cover).
+- Spellblades can cast in any armor.
+- A Graze doesn't trigger Assassination.
 - A negative CON or INT modifier doesn't make a rest with food worse.
 - Maximum HP is at least 1, even with a very low CON.
 - A 1 always fails a thief skill, even at chances OSE lists as 96% or more.
-- A dwarf is never slowed, even when carrying more than the maximum.
-- Every race can be any class.
 - Race save bonuses that name a condition ("Against") aren't added automatically.
 - The "vs Poison" save button was removed along with "vs Magic", since Death has no modifiers.
 
@@ -265,7 +290,11 @@ Also includes Leather Armor, Chain Mail, Plate Mail, and Leather / Chain / Plate
 - Movement number: `ink-move` in the side panels. Characters: `CHARACTER_MOVE` in `rules.js`, `speed.base` and `prepareDerivedData` in `data-model-character.js`. Monsters: typed-in rate converted to `movement.base` (×3) in `_processFormData` of `actor-sheet.js`. Exploration skills row removed from `character-abilities-tab.html` (data still exists).
 - Worn look: `--worn-ink` (`assets/back.png`) and `--worn-paper` (`assets/paper.png`) at the top of `actor-base.scss`
 - Archetypes: `src/module/homebrew/archetypes.js`; window in `monster-sheet.js` `generateSave`; scores saved by `generateSave` in `entity.js`
-- Races: fields `move`, `neverSlowed`, `tierSooner`, `saveBonuses` in `src/module/item/data-model-race.ts`; applied in `prepareBaseData` (speed) and `prepareDerivedData` (load, saves) of `data-model-character.js`; tier maths `encumbranceTiers`, `encumbranceTier`, `moveAtTier` in `rules.js`
+- Races: fields `move`, `slowedFrom`, `missileAttack`, `missileDefense`, `saveBonuses` in `src/module/item/data-model-race.ts` (which also converts races from 0.7.0); applied in `prepareBaseData` and `prepareDerivedData` of `data-model-character.js`; encumbrance maths `slowMarks`, `loadedSpeed` in `rules.js`
+- Race-only classes: `races` in `data-model-class.ts`, `raceAllowsClass` in `src/module/classes/warnings.ts`, blocked in `addClass` in `entity.js`. Weapon groups "Melee" and "One-handed melee": `allowsWeapon` in `warnings.ts`
+- Shield: `shieldDefense` in `rules.js`, `src/module/homebrew/shield.js` (button and turn hook), `shieldRaised` in `data-model-character.js`; ranged DEF used in `digestAttackResult`
+- Automatic feats: the `feat` field on abilities (`armor-plate`, `armor-chain`, `armor-leather`, `deadly-critical`); `armorWeightSaved` and `criticalDice` in `rules.js`
+- Monster mana: `mana` in `data-model-monster.js`, inputs in `monster-attributes-tab.html`
 - Races, classes and abilities compendium: `src/packs/_source/homebrew-characters/*.yml`. Ability links look like `Compendium.ose-harringtone4.homebrew-characters.Item.<_id>`, so never change an `_id`.
 - DEF in attacks: `digestAttackResult` in `src/module/helpers-dice.js`
 - No HP rolling: `levelUp` and `addClass` in `entity.js`; roll-HP checkbox removed from `templates/actors/dialogs/class-start.html`
