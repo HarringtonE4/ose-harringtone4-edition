@@ -6,10 +6,10 @@
     <div class="ink-attack-line">
       {{#if config.ascendingAC}}
       <label data-tooltip="OSE.AB">{{localize "OSE.homebrew.sheet.attackBonus"}}
-        <input class="ink-fit ink-number" name="system.thac0.bba" type="text" value="{{ink.attackBonus}}" placeholder="0" data-dtype="Number" {{#if derivedFromClasses}}disabled data-tooltip="{{breakdown.bba}}"{{/if}} /></label>
+        <input class="ink-fit ink-number" name="system.thac0.bba" type="text" value="{{ink.attackBonus}}" placeholder="0" data-dtype="Number" {{#if derivedFromClasses}}disabled data-tooltip="OSE.homebrew.sheet.attackBonusHint"{{/if}} /></label>
       {{else}}
       <label data-tooltip="OSE.Thac0Long">{{localize "OSE.Thac0"}}
-        <input class="ink-fit ink-number" name="system.thac0.value" type="text" value="{{system.thac0.value}}" placeholder="0" data-dtype="Number" {{#if derivedFromClasses}}disabled data-tooltip="{{breakdown.thac0}}"{{/if}} /></label>
+        <input class="ink-fit ink-number" name="system.thac0.value" type="text" value="{{system.thac0.value}}" placeholder="0" data-dtype="Number" {{#if derivedFromClasses}}disabled data-tooltip="OSE.homebrew.sheet.attackBonusHint"{{/if}} /></label>
       {{/if}}
     </div>
   </div>
@@ -42,6 +42,14 @@
   {{else}}
   <p class="ink-empty">{{localize "OSE.homebrew.sheet.noWeapons"}}</p>
   {{/if}}
+  {{! A shield, spell book and holy symbol }}
+  {{#each ink.ready as |r|}}
+  <div class="ink-ready{{#if r.itemId}} item-entry{{/if}}" data-item-id="{{r.itemId}}">
+    <img class="ink-tile" draggable="false" src="{{r.img}}" alt="" />
+    <span><b>{{r.name}}</b><small>{{localize r.status}}</small></span>
+    {{#if r.button}}<a class="ink-button{{#if r.active}} active{{/if}}" data-action="{{r.action}}"{{#if r.hint}} data-tooltip="{{r.hint}}"{{/if}}>{{localize r.button}}</a>{{/if}}
+  </div>
+  {{/each}}
 </section>
 
 {{#if ink.spells}}

@@ -13,7 +13,7 @@ system:
   noTableLink: false
   exploration: ''
   blindroll: false
-  description: '<p>Present your holy symbol and roll 2d6. Compare the roll with the number for that undead''s Hit Dice on the Cleric''s Turning Undead table (the 2* column is for 2 Hit Dice monsters with a special ability).</p><ul><li><strong>A number:</strong> the turning works if you roll that number or higher.</li><li><strong>T:</strong> the turning works automatically.</li><li><strong>D:</strong> it works automatically and the undead are destroyed.</li><li><strong>–</strong>: it can''t work.</li></ul><p>If it works, roll 2d6 again: that many Hit Dice of undead are affected, weakest first, and always at least one creature. Turned undead leave if they can, and won''t harm or touch you.</p>'
+  description: '<p>With your holy symbol equipped, roll 2d6. Compare the roll with the number for that undead''s Hit Dice on the Cleric''s Turning Undead table (the 2* column is for 2 Hit Dice monsters with a special ability).</p><ul><li><strong>A number:</strong> the turning works if you roll that number or higher.</li><li><strong>T:</strong> the turning works automatically.</li><li><strong>D:</strong> it works automatically and the undead are destroyed.</li><li><strong>–</strong>: it can''t work.</li></ul><p>If it works, roll 2d6 again: that many Hit Dice of undead are affected, weakest first, and always at least one creature. Turned undead leave if they can, and won''t harm or touch you.</p>'
   tags: []
 effects: []
 folder: a10RbF27JLTjcjb8

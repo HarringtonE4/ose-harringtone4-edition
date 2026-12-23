@@ -14,7 +14,7 @@ Every item that needs a picture, and which one it has. Claude updates this list 
 - **Done:** the icon is in the game files.
 - **Needs an icon:** nothing picked yet.
 
-**Progress:** 125 done, 16 waiting for the item to be made
+**Progress:** 126 done, 16 waiting for the item to be made
 
 ---
 
@@ -56,6 +56,7 @@ Every item that needs a picture, and which one it has. Claude updates this list 
 | Arrows (20) | quiver | Delapouite | Done |
 | Crossbow Bolts (30) | arrow-cluster | Lorc | Done |
 | Backpack | backpack | Delapouite | Done |
+| Spell Book | open-book | Lorc | Done |
 | Crowbar | crowbar | Delapouite | Done |
 | Garlic | garlic | Delapouite | Done |
 | Grappling Hook | grapple | Lorc | Done |

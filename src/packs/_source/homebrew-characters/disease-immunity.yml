@@ -13,7 +13,7 @@ system:
   noTableLink: false
   exploration: ''
   blindroll: false
-  description: <p>Paladins are immune to all diseases.</p>
+  description: <p>You are immune to all diseases while your holy symbol is equipped.</p>
   tags: []
 effects: []
 folder: a10RbF27JLTjcjb8

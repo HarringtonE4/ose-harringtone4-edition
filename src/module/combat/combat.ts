@@ -16,9 +16,9 @@ export const actionGroups = {
  * @todo Use a single chat card for rolling group initiative
  */
 export class OSECombat extends foundry.documents.Combat {
-  static FORMULA = "1d6 + @init";
+  static FORMULA = "1d20 + @init";
 
-  static GROUP_FORMULA = "1d6";
+  static GROUP_FORMULA = "1d20";
 
   static get GROUPS() {
     return {
@@ -198,8 +198,8 @@ export class OSECombat extends foundry.documents.Combat {
 
   /** @override */
   async rollInitiative(ids: string | string[], options = {}) {
-    if (!this.isGroupInitiative) return super.rollInitiative(ids, options);
     const idList = typeof ids === "string" ? [ids] : ids;
+    if (!this.isGroupInitiative) return this.#rollIndividual(idList, options);
     const groups = new Set<CombatantGroup>();
     const loose = [];
     for (const id of idList) {
@@ -209,6 +209,42 @@ export class OSECombat extends foundry.documents.Combat {
     }
     if (loose.length) await super.rollInitiative(loose, options);
     return this.rollGroupInitiative([...groups]);
+  }
+
+  /**
+   * Homebrew: every character rolls their own d20. Monsters rolled at the same time share one d20.
+   * Rolling a single monster gives it a turn of its own.
+   */
+  async #rollIndividual(ids: string[], options = {}) {
+    const isMonster = (id: string) => {
+      const c = this.combatants.get(id) as OSECombatant | undefined;
+      return !!c?.isOwner && c.actor?.type !== "character" && !c.hasPlayerOwner && !c.isSlow && !c.isDefeated;
+    };
+    const monsters = ids.filter(isMonster);
+    if (monsters.length < 2) return super.rollInitiative(ids, options);
+    // Afterwards it's still the same combatant's turn
+    const { updateTurn = true, messageOptions = {} } = options as { updateTurn?: boolean; messageOptions?: object };
+    const current = updateTurn ? this.combatant?.id : null;
+    const others = ids.filter((id) => !monsters.includes(id));
+    if (others.length) await super.rollInitiative(others, options);
+
+    const roll = await new Roll(OSECombat.GROUP_FORMULA).evaluate();
+    await this.updateEmbeddedDocuments(
+      "Combatant",
+      monsters.map((_id) => ({ _id, initiative: roll.total })),
+      { turnEvents: false },
+    );
+    const turn = current ? this.turns.findIndex((t) => t.id === current) : -1;
+    if (turn >= 0 && turn !== this.turn) await this.update({ turn }, { turnEvents: false });
+    await roll.toMessage(
+      {
+        speaker: { alias: game.i18n.localize("OSE.homebrew.initiative.monsters") },
+        flavor: game.i18n.localize("OSE.homebrew.initiative.monstersRoll"),
+        flags: { core: { initiativeRoll: true } },
+      } as never,
+      messageOptions,
+    );
+    return this;
   }
 
   /**

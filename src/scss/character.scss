@@ -129,6 +129,34 @@
       color: var(--ink);
     }
   }
+  .ink-ready {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--ink);
+    > span {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+  .window-content .ink-ready .ink-button {
+    flex: none;
+    min-width: 110px;
+    box-sizing: border-box;
+    padding: 5px 12px;
+    border: 2px solid var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    background: var(--paper);
+    color: var(--ink);
+    &.active,
+    &:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+  }
   .ink-shots {
     display: flex;
     align-items: center;

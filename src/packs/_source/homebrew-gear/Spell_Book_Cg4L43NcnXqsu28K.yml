@@ -1,0 +1,23 @@
+_id: Cg4L43NcnXqsu28K
+name: Spell Book
+type: item
+img: systems/ose-harringtone4/assets/icons/spell-book.png
+system:
+  treasure: false
+  description: <p>Arcane casters read their spells from this. It must be held to cast a spell, and takes up the off hand.</p>
+  tags: []
+  equipped: false
+  cost: 0
+  containerId: ''
+  quantity:
+    value: 1
+    max: 0
+  weight: 30
+  itemslots: 1
+effects: []
+folder: XJynYSJk7rwDGfTk
+sort: 850000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!Cg4L43NcnXqsu28K'

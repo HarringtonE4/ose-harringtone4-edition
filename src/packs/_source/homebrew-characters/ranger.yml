@@ -12,39 +12,19 @@ system:
       min: null
       max: null
     wis:
-      min: 9
+      min: null
       max: null
     dex:
       min: null
       max: null
     con:
-      min: 9
+      min: null
       max: null
     cha:
       min: null
       max: null
   demihuman: false
-  primeReqs:
-  - ability: str
-    minScore: 3
-    percentage: -20
-    concatLogic: and
-  - ability: str
-    minScore: 6
-    percentage: -10
-    concatLogic: and
-  - ability: str
-    minScore: 9
-    percentage: 0
-    concatLogic: and
-  - ability: str
-    minScore: 13
-    percentage: 5
-    concatLogic: and
-  - ability: str
-    minScore: 16
-    percentage: 10
-    concatLogic: and
+  primeReqs: []
   maxLevel: 14
   spellList: Druid
   tables:
@@ -112,8 +92,8 @@ system:
   - xp: 10000
     hd: 4d8
     hdcon: true
-    thac0: 17
-    bba: 2
+    thac0: 19
+    bba: 0
     saves:
       death: 10
       wand: 11
@@ -124,8 +104,8 @@ system:
   - xp: 20000
     hd: 5d8
     hdcon: true
-    thac0: 17
-    bba: 2
+    thac0: 19
+    bba: 0
     saves:
       death: 10
       wand: 11
@@ -136,8 +116,8 @@ system:
   - xp: 40000
     hd: 6d8
     hdcon: true
-    thac0: 17
-    bba: 2
+    thac0: 19
+    bba: 0
     saves:
       death: 10
       wand: 11
@@ -148,8 +128,8 @@ system:
   - xp: 90000
     hd: 7d8
     hdcon: true
-    thac0: 14
-    bba: 5
+    thac0: 19
+    bba: 0
     saves:
       death: 8
       wand: 9
@@ -160,8 +140,8 @@ system:
   - xp: 150000
     hd: 8d8
     hdcon: true
-    thac0: 14
-    bba: 5
+    thac0: 19
+    bba: 0
     saves:
       death: 8
       wand: 9
@@ -173,8 +153,8 @@ system:
   - xp: 300000
     hd: 9d8
     hdcon: true
-    thac0: 14
-    bba: 5
+    thac0: 19
+    bba: 0
     saves:
       death: 8
       wand: 9
@@ -186,8 +166,8 @@ system:
   - xp: 425000
     hd: 9d8+2
     hdcon: false
-    thac0: 12
-    bba: 7
+    thac0: 19
+    bba: 0
     saves:
       death: 6
       wand: 7
@@ -200,8 +180,8 @@ system:
   - xp: 550000
     hd: 9d8+4
     hdcon: false
-    thac0: 12
-    bba: 7
+    thac0: 19
+    bba: 0
     saves:
       death: 6
       wand: 7
@@ -214,8 +194,8 @@ system:
   - xp: 675000
     hd: 9d8+6
     hdcon: false
-    thac0: 12
-    bba: 7
+    thac0: 19
+    bba: 0
     saves:
       death: 6
       wand: 7
@@ -229,8 +209,8 @@ system:
   - xp: 800000
     hd: 9d8+8
     hdcon: false
-    thac0: 10
-    bba: 9
+    thac0: 19
+    bba: 0
     saves:
       death: 4
       wand: 5
@@ -244,8 +224,8 @@ system:
   - xp: 925000
     hd: 9d8+10
     hdcon: false
-    thac0: 10
-    bba: 9
+    thac0: 19
+    bba: 0
     saves:
       death: 4
       wand: 5

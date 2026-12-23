@@ -24,27 +24,7 @@ system:
       min: null
       max: null
   demihuman: false
-  primeReqs:
-  - ability: int
-    minScore: 3
-    percentage: -20
-    concatLogic: and
-  - ability: int
-    minScore: 6
-    percentage: -10
-    concatLogic: and
-  - ability: int
-    minScore: 9
-    percentage: 0
-    concatLogic: and
-  - ability: int
-    minScore: 13
-    percentage: 5
-    concatLogic: and
-  - ability: int
-    minScore: 16
-    percentage: 10
-    concatLogic: and
+  primeReqs: []
   maxLevel: 14
   spellList: ''
   tables: []
@@ -122,8 +102,8 @@ system:
   - xp: 40000
     hd: 6d4
     hdcon: true
-    thac0: 17
-    bba: 2
+    thac0: 19
+    bba: 0
     saves:
       death: 11
       wand: 12
@@ -137,8 +117,8 @@ system:
   - xp: 80000
     hd: 7d4
     hdcon: true
-    thac0: 17
-    bba: 2
+    thac0: 19
+    bba: 0
     saves:
       death: 11
       wand: 12
@@ -153,8 +133,8 @@ system:
   - xp: 150000
     hd: 8d4
     hdcon: true
-    thac0: 17
-    bba: 2
+    thac0: 19
+    bba: 0
     saves:
       death: 11
       wand: 12
@@ -169,8 +149,8 @@ system:
   - xp: 300000
     hd: 9d4
     hdcon: true
-    thac0: 17
-    bba: 2
+    thac0: 19
+    bba: 0
     saves:
       death: 11
       wand: 12
@@ -186,8 +166,8 @@ system:
   - xp: 450000
     hd: 9d4+1
     hdcon: false
-    thac0: 17
-    bba: 2
+    thac0: 19
+    bba: 0
     saves:
       death: 11
       wand: 12
@@ -203,8 +183,8 @@ system:
   - xp: 600000
     hd: 9d4+2
     hdcon: false
-    thac0: 14
-    bba: 5
+    thac0: 19
+    bba: 0
     saves:
       death: 8
       wand: 9
@@ -221,8 +201,8 @@ system:
   - xp: 750000
     hd: 9d4+3
     hdcon: false
-    thac0: 14
-    bba: 5
+    thac0: 19
+    bba: 0
     saves:
       death: 8
       wand: 9
@@ -239,8 +219,8 @@ system:
   - xp: 900000
     hd: 9d4+4
     hdcon: false
-    thac0: 14
-    bba: 5
+    thac0: 19
+    bba: 0
     saves:
       death: 8
       wand: 9
@@ -257,8 +237,8 @@ system:
   - xp: 1050000
     hd: 9d4+5
     hdcon: false
-    thac0: 14
-    bba: 5
+    thac0: 19
+    bba: 0
     saves:
       death: 8
       wand: 9

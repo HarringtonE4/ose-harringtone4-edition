@@ -57,9 +57,6 @@
   {{#each ink.saves as |s|}}
   <a class="ink-save" data-save="{{s.key}}" data-action="rollSave" data-tooltip="{{s.hint}}"><span>{{localize s.label}}</span><b>{{s.value}}</b></a>
   {{/each}}
-  {{#if system.def.shield}}
-  <a class="ink-button ink-wide{{#if system.def.raised}} active{{/if}}" data-action="raiseShield" data-tooltip="OSE.homebrew.shield.hint"><i class="fas fa-shield-alt"></i>{{#if system.def.raised}}{{localize "OSE.homebrew.shield.raised"}}{{else}}{{localize "OSE.homebrew.shield.raise"}}{{/if}}</a>
-  {{/if}}
   {{#if system.retainer.enabled}}
   <div class="ink-save ink-wide ability-score" data-stat="lr" data-tooltip="OSE.Loyalty">
     <a data-action="rollAbilityScore">{{localize "OSE.homebrew.sheet.loyalty"}}</a>
@@ -75,7 +72,7 @@
     <b>{{encounterMovement}}</b>
   </div>
   {{#if config.initiative}}
-  <span data-tooltip="{{localize 'OSE.scores.dex.long'}} ({{system.scores.dex.init}}) + {{localize 'OSE.Modifier'}} ({{system.initiative.mod}})">{{localize "OSE.homebrew.sheet.init"}} <b>{{ink.init}}</b></span>
+  <span data-tooltip="OSE.homebrew.initiative.hint">{{localize "OSE.homebrew.sheet.init"}} <b>{{ink.init}}</b></span>
   {{/if}}
   <a class="ink-button" data-action="rest" data-tooltip="OSE.homebrew.rest.hint"><img src="{{asset '/ui/sleeping-bag.svg'}}" alt="" />{{localize "OSE.homebrew.rest.button"}}</a>
 </div>

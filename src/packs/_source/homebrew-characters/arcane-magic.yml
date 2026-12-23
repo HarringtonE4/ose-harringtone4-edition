@@ -13,8 +13,9 @@ system:
   noTableLink: false
   exploration: ''
   blindroll: false
-  description: <p>You cast arcane spells from your spell book. Each spell costs mana equal to its level.</p>
+  description: <p>You cast arcane spells by reading them from your spell book, which you must be holding (it takes up your off hand). Each spell costs mana equal to its level.</p>
   tags: []
+  feat: arcane-magic
 effects: []
 folder: a10RbF27JLTjcjb8
 sort: 600000

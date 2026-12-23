@@ -24,27 +24,7 @@ system:
       min: null
       max: null
   demihuman: false
-  primeReqs:
-  - ability: wis
-    minScore: 3
-    percentage: -20
-    concatLogic: and
-  - ability: wis
-    minScore: 6
-    percentage: -10
-    concatLogic: and
-  - ability: wis
-    minScore: 9
-    percentage: 0
-    concatLogic: and
-  - ability: wis
-    minScore: 13
-    percentage: 5
-    concatLogic: and
-  - ability: wis
-    minScore: 16
-    percentage: 10
-    concatLogic: and
+  primeReqs: []
   maxLevel: 14
   spellList: ''
   tables: []
@@ -101,8 +81,8 @@ system:
   - xp: 12000
     hd: 5d6
     hdcon: true
-    thac0: 17
-    bba: 2
+    thac0: 19
+    bba: 0
     saves:
       death: 9
       wand: 10
@@ -113,8 +93,8 @@ system:
   - xp: 25000
     hd: 6d6
     hdcon: true
-    thac0: 17
-    bba: 2
+    thac0: 19
+    bba: 0
     saves:
       death: 9
       wand: 10
@@ -125,8 +105,8 @@ system:
   - xp: 50000
     hd: 7d6
     hdcon: true
-    thac0: 17
-    bba: 2
+    thac0: 19
+    bba: 0
     saves:
       death: 9
       wand: 10
@@ -137,8 +117,8 @@ system:
   - xp: 100000
     hd: 8d6
     hdcon: true
-    thac0: 17
-    bba: 2
+    thac0: 19
+    bba: 0
     saves:
       death: 9
       wand: 10
@@ -149,8 +129,8 @@ system:
   - xp: 200000
     hd: 9d6
     hdcon: true
-    thac0: 14
-    bba: 5
+    thac0: 19
+    bba: 0
     saves:
       death: 6
       wand: 7
@@ -161,8 +141,8 @@ system:
   - xp: 300000
     hd: 9d6+1
     hdcon: false
-    thac0: 14
-    bba: 5
+    thac0: 19
+    bba: 0
     saves:
       death: 6
       wand: 7
@@ -173,8 +153,8 @@ system:
   - xp: 400000
     hd: 9d6+2
     hdcon: false
-    thac0: 14
-    bba: 5
+    thac0: 19
+    bba: 0
     saves:
       death: 6
       wand: 7
@@ -185,8 +165,8 @@ system:
   - xp: 500000
     hd: 9d6+3
     hdcon: false
-    thac0: 14
-    bba: 5
+    thac0: 19
+    bba: 0
     saves:
       death: 6
       wand: 7
@@ -197,8 +177,8 @@ system:
   - xp: 600000
     hd: 9d6+4
     hdcon: false
-    thac0: 12
-    bba: 7
+    thac0: 19
+    bba: 0
     saves:
       death: 3
       wand: 5
@@ -209,8 +189,8 @@ system:
   - xp: 700000
     hd: 9d6+5
     hdcon: false
-    thac0: 12
-    bba: 7
+    thac0: 19
+    bba: 0
     saves:
       death: 3
       wand: 5
@@ -226,6 +206,9 @@ system:
   titles: []
   races: []
   abilities:
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.v2SWPsVBMbwQxhQQ
+    level: 1
+    target: ''
   - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.i343pTGnMz2gVjRg
     level: 2
     target: ''

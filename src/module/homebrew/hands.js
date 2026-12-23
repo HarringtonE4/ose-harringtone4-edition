@@ -3,6 +3,7 @@
  *
  * "main", "off" or "two". A weapon that isn't equipped isn't held at all.
  */
+import { isFocus } from "./focus";
 import { hasTrait, OFFHAND_PENALTY, OFFHAND_REDUCTION } from "./traits";
 
 /**
@@ -61,6 +62,9 @@ export const heldWeapons = (items) => {
   return { main: held("main", "two"), off: held("off") };
 };
 
+/** Things that aren't weapons, but are held in the off hand: shields and spell books. */
+const isOffhandGear = (i) => (i.type === "armor" && i.system.type === "shield") || isFocus(i, "arcane");
+
 /** Holding something one way means putting away whatever was in those hands. */
 const CLASHES = { main: ["main", "two"], off: ["off", "two"], two: ["main", "off", "two"] };
 
@@ -78,7 +82,7 @@ export const holdUpdates = (items, id, hand) => {
   const putAway = items.filter((i) => {
     if (i.id === id || !i.system.equipped) return false;
     if (i.type === "weapon") return CLASHES[hand].includes(heldIn(i.system));
-    return i.type === "armor" && i.system.type === "shield" && hand !== "main";
+    return isOffhandGear(i) && hand !== "main";
   });
   return [
     { _id: id, "system.equipped": true, "system.held": hand },
@@ -87,13 +91,13 @@ export const holdUpdates = (items, id, hand) => {
 };
 
 /**
- * The changes needed to put a shield on (it takes up the off hand) or take it off.
+ * The changes needed to hold a shield or a spell book (they take up the off hand), or put it away.
  *
  * @param {{ id: string, type: string, system: object }[]} items - Everything the character has
- * @param {string} id - The shield
+ * @param {string} id - The shield or spell book
  * @returns {Record<string, unknown>[]} - Item updates
  */
-export const shieldUpdates = (items, id) => {
+export const offhandGearUpdates = (items, id) => {
   const equip = !items.find((i) => i.id === id).system.equipped;
   const updates = [{ _id: id, "system.equipped": equip }];
   if (!equip) return updates;
@@ -101,7 +105,7 @@ export const shieldUpdates = (items, id) => {
     if (i.id === id || !i.system.equipped) continue;
     if (i.type === "weapon" && ["off", "two"].includes(heldIn(i.system)))
       updates.push({ _id: i.id, "system.equipped": false, "system.held": "" });
-    if (i.type === "armor" && i.system.type === "shield") updates.push({ _id: i.id, "system.equipped": false });
+    if (isOffhandGear(i)) updates.push({ _id: i.id, "system.equipped": false });
   }
   return updates;
 };
@@ -117,9 +121,9 @@ export const holdWeapon = (item, hand) => {
   return item.actor.updateEmbeddedDocuments("Item", holdUpdates([...item.actor.items], item.id, how));
 };
 
-/** Put a shield on or take it off. */
-export const toggleShieldEquipped = (item) =>
-  item.actor.updateEmbeddedDocuments("Item", shieldUpdates([...item.actor.items], item.id));
+/** Hold a shield or a spell book, or put it away. */
+export const toggleOffhandGear = (item) =>
+  item.actor.updateEmbeddedDocuments("Item", offhandGearUpdates([...item.actor.items], item.id));
 
 /**
  * The buttons shown beside a weapon.

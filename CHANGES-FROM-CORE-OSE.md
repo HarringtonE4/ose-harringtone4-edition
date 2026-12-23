@@ -85,22 +85,28 @@ In the same compendium. Based on OSE's classes, as a starting point to modify. (
 | Fighter | Any race | Any | Any | Stronghold |
 | Magic-User | Any race | None | One-handed melee, or a staff | Arcane Magic, Magical Research; Stronghold (11) |
 | Thief | Any race | Leather, no shield | Any | Back-Stab, seven thief skills; Read Languages (4), Scroll Use (10) |
-| Paladin | Any race | Any | Any | Disease Immunity (2), Smite Unholy (3), Lay on Hands (4), Stronghold (9) |
-| Ranger | Any race, CON 9+ and WIS 9+ | Leather, chain, shields | Any | Tracking, Awareness, Foraging and Hunting, Pursuit, Limited Possessions; Nature Magic (8), Followers (10) |
+| Paladin | Any race | Any | Any | Divine Magic; Disease Immunity (2), Smite Unholy (3), Lay on Hands (4), Stronghold (9) |
+| Ranger | Any race | Leather, chain, shields | Any | Tracking, Awareness, Foraging and Hunting, Pursuit, Limited Possessions; Nature Magic (8), Followers (10) |
 | Spellblade | Elf only | Any | Any | Arcane Magic; Stronghold (9) |
 | Assassin | Halfling only | Leather, shields | Any | Assassination, Poison, Disguise, four thief skills; Assassins Guild (12) |
 
 - **Race-only classes:** the sheet refuses the class unless the character already has that race. Change this under "Only for races" in the class window.
+- **Gaining a level changes nothing by itself** except the level number, plus the things that count it (maximum mana, and what a rest gives back). Everything else comes from the class's own list of what it gets at each level. HP and saves don't go up.
+- **No attack bonus from levels:** every class starts and stays at +0. Feats, items and effects can add to it. (Monsters still get theirs from Hit Dice.)
+- **No prime requisites.** Ability scores don't change how much XP a character earns. (The class window still has an "XP Bonus %" box to type one in by hand.)
 - **Clerics cast from level 1** (core OSE: level 2).
-- **Paladin:** same XP and attack bonus as the Cleric, but no spells and no Turn Undead.
+- **Arcane casters (Magic-User, Spellblade) read spells from a spell book.** Adding the class to a character adds a Spell Book (30 coins). It must be held in the off hand to cast.
+- **Divine casters (Cleric, Paladin) need a holy symbol equipped** (5 coins). Adding the class adds one. It's worn, so it doesn't use a hand. Without it they can't cast spells, and Turn Undead, Smite Unholy, Lay on Hands and Disease Immunity don't work.
+- **Paladin:** a divine caster with no spells and no Turn Undead. Same XP as the Cleric.
   - Smite Unholy: the first time each unholy target (undead or demon) is hit by an attack, it takes 1d6 holy damage. Not again on the same target for 24 hours.
   - Lay on Hands: once per day, heal one character up to your Charisma score, and cure their diseases and poisons.
-- **Ranger:** OSE's Ranger. Casts druid spells with mana from level 8.
-- **Spellblade:** a Fighter's attack bonus and a Magic-User's spells. Needs double the Fighter's XP (4,000 for level 2). Can cast in armor.
+- **Ranger:** OSE's Ranger, with no minimum ability scores. Casts druid spells with mana from level 8, and needs no item to do it.
+- **Spellblade:** any armor and weapons, with a Magic-User's spells. Needs double the Fighter's XP (4,000 for level 2). Can cast in armor.
 - **Assassin:** OSE's Assassin. Assassination makes the target save vs death or die.
 - **Thief, Assassin and Ranger skills roll 1d20, and rolling the number or higher succeeds** (core OSE: a low roll on 1d100, or 1d6). OSE's chances are rounded to the nearest 1 in 20, and a 1 always fails. Example: a 20% chance is 17 or higher.
   - Pick Pockets: the "NT" column in the skills table shows which failed rolls get the thief noticed.
-  - Read Languages works on 5 or higher, Scroll Use on 3 or higher.
+  - Read Languages works on 5 or higher.
+  - Scroll Use: roll 1d20 + INT modifier. The spell's level or higher works; otherwise the scroll is lost.
 - Armor and weapon limits show a warning but never block.
 - The Hit Dice, save numbers and spell slots inside the class windows don't affect characters in this version, except that having spell slots is what makes a class a spellcaster.
 
@@ -137,7 +143,7 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 - **Worn look:** the black and white areas have the speckled, worn texture of the old sheets.
 - **Shapes:** HP is a heart, mana a drop, DR a shield, DEF a pennant, a monster's Hit Dice a die, and ability scores are diamonds. The mana drop only shows for spellcasters.
 - **Clicking:** click a diamond or a save to roll it. Click the number inside a diamond to change it.
-- **Combat tab (characters):** one **Attack** button, the weapons being held, and every spell with its mana cost. Click a spell to cast it; right-click a row for more choices.
+- **Combat tab (characters):** one **Attack** button, the weapons being held, rows for a shield (Raise Shield), spell book and holy symbol, and every spell with its mana cost. Click a spell to cast it; right-click a row for more choices.
 - **Gear tab:** weapon traits are small pictures. Point at one to read what it does.
 - **Combat tab (monsters):** click the picture, attack or damage to roll; click the name to read the description. The coloured strips (which attacks go together) are the only colour on the sheet.
 - **Gear tab (monsters):** every monster has one. Weapons added to a monster show up on its Combat tab by themselves. Armor is put on as soon as it's added; the shirt symbol takes it off or puts it back on.
@@ -151,15 +157,22 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 
 - Morale still rolls low, as in core.
 
+## Turn order
+
+- **Every character rolls 1d20**, plus any initiative bonus from items or effects. DEX doesn't add to it.
+- **All the monsters share one d20** and act together. The DM can drag one to another place, or click the die beside a single monster to give it its own roll.
+- Rolled again every round, as before (Foundry's "Reroll initiative" setting changes this).
+- Core OSE: each side rolls 1d6.
+
 ## Attacks
 
-- Attack roll = d20 + class attack bonus + any weapon bonus.
-- **Ability scores don't change attack rolls or damage.** Items, feats and effects still can. (DEX still counts toward DEF.)
+- Attack roll = d20 + any bonus from the weapon, feats, items or effects.
+- **Ability scores don't change attack rolls or damage.** Items, feats and effects still can.
 - **The Attack button** uses the weapons being held. With nothing in hand, it offers an **unarmed attack** (1 bludgeoning damage, 2 on a critical).
 - A weapon that can be swung or thrown asks which one first.
 - **The target's DEF is subtracted** from the attack total (see Defense below). DEF only counts when the target token is targeted before rolling; otherwise the chat card says DEF wasn't used.
 - The target's Armor Class no longer matters. Armor reduces damage instead (see below).
-- Results by total (after DEF):
+- Results by total (after DEF). A natural 20 isn't special: the total decides.
 
 | Total | Result | Damage |
 |---|---|---|
@@ -186,7 +199,7 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 ## Holding weapons
 
 - A character has two hands. Each weapon on the **Gear tab** has buttons: **M** (main hand), **O** (off hand) and **2H** (both hands). Only the ones it can use are shown. Click the black one to put the weapon away.
-- Holding something puts away whatever was in that hand. A shield takes up the off hand.
+- Holding something puts away whatever was in that hand. A shield or a spell book takes up the off hand.
 - **Dual-wield attack:** a weapon in each hand counts as one weapon, used on one target.
   - One attack roll, with a penalty of 4, made 2 smaller by each Light weapon.
   - Both weapons' damage is added up into one total. Armor (DR) comes off that total once.
@@ -221,8 +234,8 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 
 ## Defense (DEF)
 
-- **Characters:** DEF = DEX modifier + shield (can be negative, making them easier to hit). Shown next to the DR shield.
-- **Shields:** +1 DEF just for having one equipped. The **Raise Shield** button on the sheet gives 2 more (+3 in all) until the start of that character's next turn, when it switches off by itself during combat.
+- **Characters:** DEF comes from a shield, and from being a halfling (ranged attacks only). Ability scores don't change it. Shown next to the DR shield.
+- **Shields:** +1 DEF just for having one equipped. The **Raise Shield** button on the Combat tab gives 2 more (+3 in all) until the start of that character's next turn, when it switches off by itself during combat.
 - **DEF against ranged attacks** shows separately when it's different (halflings).
 - **Monsters:** DEF is typed into a box on the monster sheet (starts at 0).
 - DEF is subtracted from attack rolls made against them.
@@ -230,7 +243,7 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 ## Damage types
 
 - Weapons and spells have a Damage Type: Slashing, Piercing, Bludgeoning, Slashing or Piercing, Magic, Holy, Necrotic.
-- Armor does **not** reduce Magic, Holy or Necrotic damage.
+- Armor does **not** reduce Magic, Holy, Necrotic or Fire damage.
 
 ## 0 HP and wound charts (charts not written yet)
 
@@ -245,7 +258,9 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 | Magic | Corruption Wound Chart |
 | Holy | Madness Wound Chart |
 | Necrotic | Disease Wound Chart |
+| Fire | Corruption Wound Chart |
 
+- **After a successful save they are unconscious until healed.** On a **natural 20** they are at 1 HP instead, with no wound, but still prone. A failed save is left to the DM. The card's save button sets this by itself, and healing wakes them up.
 - The card's buttons look for Foundry Roll Tables with exactly those names.
 - Monsters at 0 HP don't get the save.
 
@@ -253,7 +268,7 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 
 - Characters have **mana** instead of spell slots. **Maximum mana = level + INT modifier** (never below 0). Example: level 3 with INT 15 (+1) = 4 mana. With more than one class, the highest level counts.
 - **Items and effects can change maximum mana** through an effect called "Maximum mana bonus" (`system.mana.bonus`).
-- Casters can cast **any spell they know**, paying mana equal to the spell's level. No daily preparing/memorizing.
+- Casters can cast **any spell they know**, at any character level, paying mana equal to the spell's level. No daily preparing/memorizing.
 - **Cantrips (level 0 spells) are free.**
 - **Monsters use the same mana system.** The DM types in their mana and maximum on the Combat tab and drags on their spells. Giving a monster a spell makes its Spells section appear.
 - Design goal: spellcasters rely more on magic items (scrolls, wands, staves).
@@ -264,6 +279,7 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 - **Every rest:** regain **1 HP and 1 mana per character level**.
 - **With food and water:** also regain the **CON modifier in HP** and the **INT modifier in mana**.
 - Nothing goes above the character's maximum.
+- Players keep track of their own rations; the game doesn't use them up.
 - Core OSE: 1d3 HP per full day of rest.
 
 ## Equipment compendium
@@ -338,6 +354,7 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 | Arrows (20) | 0 |
 | Crossbow Bolts (30) | 0 |
 | Backpack | 0 |
+| Spell Book | 30 |
 | Crowbar | 30 |
 | Garlic | 1 |
 | Grappling Hook | 20 |
@@ -413,6 +430,11 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - Weapon traits (wording and numbers): `src/module/homebrew/traits.js`. The Missile trait comes from a weapon's missile setting and ranges, not a tag. Damage traits are applied in `reduceDamage` in `rules.js`
 - Holding weapons: `src/module/homebrew/hands.js` (`held` and `damageTwo` on weapons), buttons in `weapon-hands.html` (Gear tab only)
 - Attack button: `attackWithHeld` in `attack.js`; its text comes from `_attackView` in `actor-sheet.js`. Dual-wield: `attackHands` and `combineWeapons` in `attack.js`; the feat's numbers are `DUAL_WIELD` in `rules.js`
+- Spell books and holy symbols: `src/module/homebrew/focus.js`. Any item with "Spell Book" or "Holy Symbol" in its name counts. Checked in `spendSpell` and `rollFormula` in `src/module/item/entity.ts`; the starting item is added by `addFocus`, called from `addClass` in `entity.js`; rows come from `#readyView` in `character-sheet.js`
+- Prime requisites: `classXpBonus` in `data-model-character.js` ignores them. The `primeReqs` field still exists on classes, but is empty and has no box in the class window
+- Turn order: `#rollIndividual` in `src/module/combat/combat.ts`; the setting's default is in `settings.ts`
+- Attack bonus from levels is switched off in `deriveFromClasses`' caller in `data-model-character.js` (`thac0` 19, `bba` 0); its columns are gone from the class window
+- After the Save vs Death: `applyDeathSave` in `zero-hp.js`, `deathSaveOutcome` in `rules.js`
 - Reload: `src/module/homebrew/reload.js` (shots are the weapon's `counter`; a `max` of 0 is an old copy and counts as 1 loaded)
 - Trait pictures: `assets/traits`, `traitImage` in `traits.js`, shown by `qualities` in `data-model-weapon.ts`
 - Encumbrance default ("complete"): `encumbranceOption` in `settings.ts`

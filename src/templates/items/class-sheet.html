@@ -21,7 +21,7 @@
         </label>
         <label class="form-group" data-tooltip="OSE.classes.XpBonusOverrideHint">
           <span class="form-label">{{localize 'OSE.classes.XpBonusOverride'}}</span>
-          <input type="number" name="system.xpBonusOverride" value="{{system.xpBonusOverride}}" placeholder="{{computedBonus}}" />
+          <input type="number" name="system.xpBonusOverride" value="{{system.xpBonusOverride}}" placeholder="0" />
         </label>
       </div>
       {{/if}}
@@ -68,7 +68,6 @@
         {{#if requirementsText}}<dt>{{localize 'OSE.abilities.Requirements'}}</dt><dd>{{requirementsText}}</dd>{{/if}}
         {{#if system.requirementsText}}<dt>{{localize 'OSE.classes.RequirementsText'}}</dt><dd>{{system.requirementsText}}</dd>{{/if}}
         {{#if racesList}}<dt>{{localize 'OSE.homebrew.class.races'}}</dt><dd>{{racesList}}</dd>{{/if}}
-        {{#if primeReqText}}<dt>{{localize 'OSE.classes.PrimeRequisite'}}</dt><dd>{{primeReqText}}</dd>{{/if}}
         <dt>{{localize 'OSE.classes.HitDie'}}</dt><dd>{{system.hitDie}}</dd>
         {{#if system.advancedHitDie}}<dt>{{localize 'OSE.classes.AdvancedHitDie'}}</dt><dd>{{system.advancedHitDie}}</dd>{{/if}}
         {{#if system.maxLevel}}<dt>{{localize 'OSE.classes.MaxLevel'}}</dt><dd>{{system.maxLevel}}</dd>{{/if}}
@@ -92,68 +91,6 @@
       {{> (path "/templates/items/partials/requirements-table.html") }}
 
       <div class="detail-blocks">
-      <section class="detail-block prime-reqs-block">
-      <h3 class="section-title">
-        {{localize 'OSE.classes.PrimeRequisite'}}
-        <a class="help" {{#if rules.primeRequisites}}data-action="openRules" data-rule="primeRequisites"{{/if}} data-tooltip="OSE.classes.PrimeRequisiteHelp"><i class="fas fa-circle-question"></i></a>
-      </h3>
-      {{#if editing}}
-      <div class="prime-req-mode">
-        {{#unless primeReqCustom}}
-        <label>
-          {{localize 'OSE.classes.Ability'}}
-          <select name="primeReqAbility">{{selectOptions scoreOptions selected=primeReqStandard blank=""}}</select>
-        </label>
-        {{/unless}}
-        <label class="checkbox" data-tooltip="OSE.classes.PrimeRequisiteCustomHint">
-          <input type="checkbox" data-action="togglePrimeReqCustom" {{checked primeReqCustom}} />
-          {{localize 'OSE.classes.Custom'}}
-        </label>
-      </div>
-      {{else if primeReqStandard}}
-      <p>{{lookup scoreOptions primeReqStandard}}</p>
-      {{/if}}
-      {{#if primeReqRows.length}}
-      <table class="class-table prime-reqs">
-        <thead>
-          <tr>
-            {{#if primeReqCustom}}<th>{{localize 'OSE.classes.Ability'}}</th>{{/if}}
-            <th>{{localize 'OSE.classes.MinScore'}}</th>
-            <th>{{localize 'OSE.classes.XpBonus'}}</th>
-            {{#if primeReqCustom}}
-            <th>{{localize 'OSE.classes.Logic'}}</th>
-            <th data-tooltip="OSE.classes.GroupHint">{{localize 'OSE.classes.Group'}}</th>
-            {{#if editing}}<th class="control"><a data-action="addPrimeReq" data-tooltip="OSE.Add"><i class="fas fa-plus"></i></a></th>{{/if}}
-            {{/if}}
-          </tr>
-        </thead>
-        <tbody>
-          {{#each primeReqRows as |req|}}
-          <tr>
-            {{#if @root.primeReqEditable}}
-            <td><select name="system.primeReqs.{{req.index}}.ability">{{selectOptions @root.scoreOptions selected=req.ability}}</select></td>
-            <td><input type="number" name="system.primeReqs.{{req.index}}.minScore" value="{{req.minScore}}" /></td>
-            <td><input type="number" name="system.primeReqs.{{req.index}}.percentage" value="{{req.percentage}}" /></td>
-            <td><select name="system.primeReqs.{{req.index}}.concatLogic">{{selectOptions @root.logicOptions selected=req.concatLogic}}</select></td>
-            <td><input type="text" name="system.primeReqs.{{req.index}}.group" value="{{req.group}}" list="ose-groups-{{@root.document.id}}" /></td>
-            <td class="control"><a data-action="removeRow" data-field="primeReqs" data-index="{{req.index}}" data-tooltip="OSE.Delete"><i class="fas fa-trash"></i></a></td>
-            {{else}}
-            {{#if @root.primeReqCustom}}<td>{{lookup @root.scoreOptions req.ability}}</td>{{/if}}
-            <td>{{req.minScore}}+</td>
-            <td>{{req.percentText}}</td>
-            {{#if @root.primeReqCustom}}
-            <td>{{lookup @root.logicOptions req.concatLogic}}</td>
-            <td>{{req.group}}</td>
-            {{/if}}
-            {{/if}}
-          </tr>
-          {{/each}}
-        </tbody>
-      </table>
-      <datalist id="ose-groups-{{document.id}}"><option value="a"></option><option value="b"></option><option value="c"></option><option value="d"></option></datalist>
-      {{/if}}
-      </section>
-
       {{#if showTitles}}
       <section class="detail-block titles-block">
       <h3 class="section-title">{{localize 'OSE.classes.Titles'}}</h3>
@@ -187,8 +124,6 @@
               <th class="xp">{{localize 'OSE.classes.XpShort'}}</th>
               <th class="hd">{{localize 'OSE.HitDice'}}</th>
               <th data-tooltip="OSE.classes.HdConHint">{{localize 'OSE.scores.con.short'}}</th>
-              <th>{{localize 'OSE.Thac0'}}</th>
-              <th>{{localize 'OSE.AB'}}</th>
               {{#each saveKeys as |s|}}<th data-tooltip="{{lookup @root.config.saves_long s}}">{{lookup @root.config.saves_short s}}</th>{{/each}}
               {{#each spellLevels as |lvl|}}<th data-tooltip="OSE.classes.SpellSlots">{{lvl}}</th>{{/each}}
             </tr>
@@ -201,16 +136,12 @@
               <td><input type="number" name="system.levels.{{i}}.xp" value="{{row.xp}}" /></td>
               <td><input type="text" name="system.levels.{{i}}.hd" value="{{row.hd}}" /></td>
               <td><input type="checkbox" name="system.levels.{{i}}.hdcon" {{checked row.hdcon}} /></td>
-              <td><input type="number" name="system.levels.{{i}}.thac0" value="{{row.thac0}}" /></td>
-              <td><input type="number" name="system.levels.{{i}}.bba" value="{{row.bba}}" /></td>
               {{#each @root.saveKeys as |s|}}<td><input type="number" name="system.levels.{{i}}.saves.{{s}}" value="{{lookup row.saves s}}" /></td>{{/each}}
               {{#each @root.spellLevels as |lvl|}}<td><input type="number" name="system.levels.{{i}}.spellSlots.{{lvl}}" value="{{lookup row.spellSlots lvl}}" min="0" /></td>{{/each}}
               {{else}}
               <td class="xp">{{lookup @root.xpText i}}</td>
               <td>{{row.hd}}</td>
               <td>{{#if row.hdcon}}<i class="fas fa-check"></i>{{/if}}</td>
-              <td>{{row.thac0}}</td>
-              <td>{{row.bba}}</td>
               {{#each @root.saveKeys as |s|}}<td>{{lookup row.saves s}}</td>{{/each}}
               {{#each @root.spellLevels as |lvl|}}<td>{{lookup row.spellSlots lvl}}</td>{{/each}}
               {{/if}}

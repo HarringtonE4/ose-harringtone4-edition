@@ -52,7 +52,7 @@ export const DAMAGE_TYPES = {
   magic: { label: "OSE.homebrew.damage.magic", physical: false, charts: ["Corruption"] },
   holy: { label: "OSE.homebrew.damage.holy", physical: false, charts: ["Madness"] },
   necrotic: { label: "OSE.homebrew.damage.necrotic", physical: false, charts: ["Disease"] },
-  fire: { label: "OSE.homebrew.damage.fire", physical: false },
+  fire: { label: "OSE.homebrew.damage.fire", physical: false, charts: ["Corruption"] },
 };
 
 /** Every wound chart, used when we don't know what kind of damage it was. */
@@ -335,6 +335,19 @@ export const baseRateFromEncounter = (typed, base) =>
  * (The DM can call out a different number at the table.)
  */
 export const DEATH_SAVE_TARGET = 10;
+
+/**
+ * What a Save vs Death means for a character at 0 HP.
+ * A natural 20: at 1 HP with no wound, but still prone. Any other success: unconscious until healed.
+ *
+ * @param {number} natural - The number showing on the d20
+ * @param {number} total - The roll with its bonuses
+ * @returns {"awake" | "unconscious" | "failed"}
+ */
+export const deathSaveOutcome = (natural, total) => {
+  if (natural === 20) return "awake";
+  return total >= DEATH_SAVE_TARGET ? "unconscious" : "failed";
+};
 
 /**
  * Which two ability modifiers are added to each save.

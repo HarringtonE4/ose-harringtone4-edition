@@ -2,7 +2,8 @@
  * @file Action handlers for inventory operations (equip, stow, add, remove,
  *       quantity, container moves, rolls).
  */
-import { holdWeapon, toggleShieldEquipped } from "../homebrew/hands";
+import { isFocus } from "../homebrew/focus";
+import { holdWeapon, toggleOffhandGear } from "../homebrew/hands";
 import { chooseItemType } from "./dialogs";
 
 const getItemFromElement = (sheet, element) => sheet.actor.items.get(element.closest(".item-entry")?.dataset.itemId);
@@ -62,7 +63,8 @@ export const toggleItemEquipped = (item) => {
   // Homebrew: a character only has two hands
   if (item.actor?.type === "character") {
     if (item.type === "weapon") return holdWeapon(item);
-    if (item.type === "armor" && item.system.type === "shield") return toggleShieldEquipped(item);
+    if (item.type === "armor" && item.system.type === "shield") return toggleOffhandGear(item);
+    if (isFocus(item, "arcane")) return toggleOffhandGear(item);
   }
   return item.update({ system: { equipped: !item.system.equipped } });
 };

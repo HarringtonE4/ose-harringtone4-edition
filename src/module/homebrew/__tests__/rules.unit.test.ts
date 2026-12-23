@@ -10,6 +10,7 @@ import {
   characterMaxHp,
   characterMaxMana,
   DEATH_SAVE_TARGET,
+  deathSaveOutcome,
   encounterRate,
   grazeDamage,
   hasTalent,
@@ -200,5 +201,16 @@ describe("character movement", () => {
 
   it("slows down from a changed base speed too", () => {
     expect([moveWith(0, 50), moveWith(601, 50)]).toEqual([50, 25]);
+  });
+});
+
+describe("deathSaveOutcome", () => {
+  it("knocks a character out on a success, and wakes them on a natural 20", () => {
+    expect([
+      deathSaveOutcome(20, 20),
+      deathSaveOutcome(19, 21),
+      deathSaveOutcome(10, 10),
+      deathSaveOutcome(9, 9),
+    ]).toEqual(["awake", "unconscious", "unconscious", "failed"]);
   });
 });

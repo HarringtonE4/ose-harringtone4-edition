@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { attackHands, attackWeapon, combineWeapons, readChoices } from "../attack";
-import { handOptions, heldIn, holdUpdates, offhandPenalty, shieldUpdates, weaponDamage } from "../hands";
+import { handOptions, heldIn, holdUpdates, offhandGearUpdates, offhandPenalty, weaponDamage } from "../hands";
 import { shots } from "../reload";
 import { rangeBonus, reduceDamage } from "../rules";
 import { weaponTraits } from "../traits";
@@ -46,7 +46,7 @@ describe("holding weapons", () => {
     ];
     expect(applied(items, holdUpdates(items, "sword", "main"))).toEqual(["dagger:off", "sword:main"]);
     expect(applied(items, holdUpdates(items, "sword", "two"))).toEqual(["sword:two"]);
-    expect(applied(items, shieldUpdates(items, "shield"))).toEqual(["shield:worn"]);
+    expect(applied(items, offhandGearUpdates(items, "shield"))).toEqual(["shield:worn"]);
     expect(applied(items, holdUpdates(items, "axe", "main"))).toEqual(["axe:main", "shield:worn"]);
     expect(applied(items, holdUpdates(items, "dagger", "off"))).toEqual(["axe:main", "dagger:off"]);
     expect(applied(items, holdUpdates(items, "maul", "two"))).toEqual(["maul:two"]);

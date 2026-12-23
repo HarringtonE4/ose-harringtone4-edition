@@ -203,7 +203,7 @@ export default class OSECombatTracker extends foundry.applications.sidebar.tabs.
       } else if (isOwner && unrolled) {
         initiativeCounter = document.createElement("button");
         initiativeCounter.setAttribute("type", "button");
-        initiativeCounter.classList.add("inline-control", "icon", "fa-solid", "fa-dice-d6");
+        initiativeCounter.classList.add("inline-control", "icon", "fa-solid", "fa-dice-d20");
         initiativeCounter.dataset.action = "rollGroup";
         initiativeCounter.dataset.groupId = combatantGroup.id;
         initiativeCounter.dataset.tooltip = game.i18n.localize("OSE.combat.RollGroupInitiative");
@@ -236,7 +236,7 @@ export default class OSECombatTracker extends foundry.applications.sidebar.tabs.
       nameStrong.className = "name";
 
       const diceIcon = document.createElement("i");
-      diceIcon.className = "fas fa-dice-d6";
+      diceIcon.className = "fas fa-dice-d20";
       nameStrong.append(diceIcon);
 
       nameStrong.append(" ", game.i18n.localize(label === "slow" ? "OSE.items.Slow" : `OSE.colors.${label}`));

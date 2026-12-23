@@ -6,10 +6,12 @@
  * (Slashing, Piercing, Bludgeoning, or Corruption/Madness/Disease for
  * magic/holy/necrotic damage).
  *
+ * They are then unconscious until healed. On a natural 20 they are at 1 HP instead, with no wound, but still prone.
+ *
  * The wound charts are ordinary Foundry Roll Tables. Name them exactly like
  * "Slashing Wound Chart" and the buttons on the card will find them.
  */
-import { DAMAGE_TYPES, DEATH_SAVE_TARGET, woundChartName, woundChartsFor } from "./rules";
+import { DAMAGE_TYPES, DEATH_SAVE_TARGET, deathSaveOutcome, woundChartName, woundChartsFor } from "./rules";
 
 /**
  * Before an update: remember the HP so we can tell when it crosses 0.
@@ -23,14 +25,37 @@ export const rememberHp = (actor, changes, options) => {
 
 /**
  * After an update: if a character just went from above 0 HP to 0 or less, post the card.
+ * If they were at 0 and got healed, they wake up.
  * (Foundry hook "updateActor")
  */
 export const checkZeroHp = async (actor, changes, options, userId) => {
   if (userId !== game.user.id || actor.type !== "character") return;
   const newHp = foundry.utils.getProperty(changes, "system.hp.value");
+  if (newHp > 0 && options.osePreviousHp <= 0 && actor.statuses?.has("unconscious"))
+    await actor.toggleStatusEffect("unconscious", { active: false });
   if (newHp === undefined || newHp > 0 || !(options.osePreviousHp > 0)) return;
   await postDeathSaveCard(actor, options.oseDamageType ?? "");
 };
+
+/**
+ * After the Save vs Death: knock the character out, or bring them back to 1 HP on a natural 20.
+ * A failed save changes nothing here, because the DM may have called a different number.
+ *
+ * @param {Actor} actor - The character at 0 HP
+ * @param {Roll} roll - The save they rolled
+ */
+export async function applyDeathSave(actor, roll) {
+  const outcome = deathSaveOutcome(roll.dice?.[0]?.total, roll.total);
+  if (outcome === "failed" || actor.system.hp.value > 0) return;
+  await actor.toggleStatusEffect("prone", { active: true });
+  if (outcome === "awake") await actor.update({ "system.hp.value": 1 });
+  else await actor.toggleStatusEffect("unconscious", { active: true });
+  const text = game.i18n.format(`OSE.homebrew.death.${outcome}`, { name: actor.name });
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: `<p>${foundry.utils.escapeHTML(text)}</p>`,
+  });
+}
 
 /**
  * Post the "Save vs Death" chat card.
@@ -62,6 +87,7 @@ export async function postDeathSaveCard(actor, damageType = "") {
           ${typeLabel ? `<p>${i18n.format("OSE.homebrew.death.cause", { type: typeLabel })}</p>` : ""}
           <p>${i18n.format("OSE.homebrew.death.save", { target: String(DEATH_SAVE_TARGET) })}</p>
           <p>${i18n.format("OSE.homebrew.death.ifSuccess", { charts: chartList })}</p>
+          <p>${i18n.localize("OSE.homebrew.death.after")}</p>
         </div>
         <div class="card-buttons ose-homebrew-buttons">
           <button type="button" data-homebrew-action="deathSave">
@@ -91,7 +117,8 @@ export const activateDeathSaveButtons = (_message, html) => {
           ui.notifications.warn(game.i18n.localize("OSE.homebrew.death.notYours"));
           return;
         }
-        await actor.rollSave("death", { event });
+        const roll = await actor.rollSave("death", { event });
+        if (roll) await applyDeathSave(actor, roll);
       }
 
       if (button.dataset.homebrewAction === "woundChart") {

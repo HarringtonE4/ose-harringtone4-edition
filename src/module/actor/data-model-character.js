@@ -5,7 +5,7 @@ import { deriveTables } from "../classes/actor-tables";
 import { characterTitle, deriveFromClasses, summariseClasses } from "../classes/derive";
 import { clampRaceModifier, readChanges } from "../classes/effects";
 import { advancedHitDiceOn } from "../classes/hit-dice";
-import { primeReqBonus, SAVE_KEYS, scoreValues } from "../classes/progression";
+import { SAVE_KEYS } from "../classes/progression";
 import { totalRaceSaveBonus } from "../classes/race-saves";
 import { buildSpellPools, classSpellLevels, spellLevels } from "../classes/spells";
 import { armourCategory, computeWarnings, contextKey } from "../classes/warnings";
@@ -72,7 +72,8 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
     if (!derived) return;
     this.derivedFromClasses = true;
     for (const [key, value] of Object.entries(derived.saves)) this.saves[key].value = value;
-    this.thac0 = { ...this.thac0, value: derived.thac0, bba: derived.bba };
+    // Homebrew: levels never raise the attack bonus. Feats, items and effects can.
+    this.thac0 = { ...this.thac0, value: 19, bba: 0 };
     for (const lvl of this.spellSlotLevels) {
       this.classSpellSlots[lvl] = derived.spellSlots[lvl] ?? 0;
       this.spells[lvl] = { ...(this.spells[lvl] ?? {}), max: this.classSpellSlots[lvl] };
@@ -118,11 +119,11 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
 
     // Homebrew: maximum HP = CON score + CON modifier (no hit dice for characters)
     this.hp.max = characterMaxHp(this.scores.con);
-    // Homebrew: DEF = DEX modifier + shield, subtracted from attacks against this character
+    // Homebrew: DEF comes from a shield (and some races). It is subtracted from attacks against this character
     const shield = getItemsOfActorOfType(this.parent, "armor").some(
       (a) => a.system.equipped && a.system.type === "shield",
     );
-    const value = (this.scores.dex.mod || 0) + shieldDefense(shield, this.shieldRaised);
+    const value = shieldDefense(shield, this.shieldRaised);
     this.def = {
       value,
       // Some races are harder to hit at range
@@ -472,7 +473,8 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
   }
 
   classXpBonus(cls) {
-    return cls.system.xpBonusOverride ?? primeReqBonus(cls.system.primeReqs, scoreValues(this.scores));
+    // Homebrew: there are no prime requisites, so there is only a bonus if one is typed into the class
+    return cls.system.xpBonusOverride ?? 0;
   }
 
   // XP bonus effects add to each class's adjustment.
@@ -569,6 +571,7 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
   get init() {
     const group = game.settings.get(game.system.id, "initiative") !== "group";
 
-    return group ? (this.initiative.value || 0) + (this.initiative.mod || 0) + this.scores.dex.init : 0;
+    // Homebrew: DEX doesn't change initiative
+    return group ? (this.initiative.value || 0) + (this.initiative.mod || 0) : 0;
   }
 }

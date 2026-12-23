@@ -11,6 +11,7 @@ import OseCharacterGpCost from "../dialog/character-gp-cost";
 import OseCharacterModifiers from "../dialog/character-modifiers";
 import skipRollDialogCheck from "../helpers-behaviour";
 import { attackWithHeld } from "../homebrew/attack";
+import { findFocus, magicKinds } from "../homebrew/focus";
 import { handButtons, heldIn, holdWeapon } from "../homebrew/hands";
 import { reloadWeapon, shots } from "../homebrew/reload";
 import { restCharacter } from "../homebrew/rest";
@@ -161,6 +162,7 @@ export default class OseActorSheetCharacter extends OseActorSheet {
       init: signed(system.init),
       attackBonus: signed(system.thac0.bba),
       attack: this._attackView(),
+      ready: this.#readyView(),
       xpPercent: barPercent(xp?.value, xp?.next),
       // Homebrew: the Combat tab only shows what the character is holding, main hand first
       weapons: data.owned.weapons
@@ -180,6 +182,41 @@ export default class OseActorSheetCharacter extends OseActorSheet {
           }))
         : null,
     };
+  }
+
+  // Homebrew: the shield, spell book and holy symbol rows on the Combat tab.
+  #readyView() {
+    const { items, system } = this.actor;
+    const say = "OSE.homebrew.ready";
+    const rows = [];
+    const shield = items.find((i) => i.type === "armor" && i.system.type === "shield" && i.system.equipped);
+    if (shield) {
+      const { raised } = system.def;
+      rows.push({
+        itemId: shield.id,
+        img: shield.img,
+        name: shield.name,
+        status: `${say}.shield${raised ? "Raised" : ""}`,
+        button: `OSE.homebrew.shield.${raised ? "raised" : "raise"}`,
+        action: "raiseShield",
+        hint: "OSE.homebrew.shield.hint",
+        active: raised,
+      });
+    }
+    for (const kind of magicKinds(items)) {
+      const item = findFocus(items, kind);
+      const equipped = !!item?.system.equipped;
+      rows.push({
+        itemId: item?.id,
+        img: item?.img ?? `${CONFIG.OSE.assetsPath}/icons/${kind === "arcane" ? "spell-book" : "holy-symbol"}.png`,
+        name: item?.name ?? game.i18n.localize(`${say}.${kind}Name`),
+        status: `${say}.${kind}${item ? (equipped ? "Ready" : "Away") : "None"}`,
+        button: item ? `${say}.${kind}${equipped ? "Off" : "On"}` : "",
+        action: "toggleEquipped",
+        active: equipped,
+      });
+    }
+    return rows;
   }
 
   _prepareClasses(data) {

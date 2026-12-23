@@ -6,14 +6,7 @@ import { insertByLevel, sortByLevel } from "../classes/abilities";
 import { buildEffectData, readChanges } from "../classes/effects";
 import { resizeLevels, xpForLevel } from "../classes/levels";
 import { toKey } from "../classes/matching";
-import {
-  defaultPrimeReqs,
-  primeReqBonus,
-  primeReqDisplayOrder,
-  SAVE_KEYS,
-  scoreValues,
-  standardPrimeReq,
-} from "../classes/progression";
+import { SAVE_KEYS } from "../classes/progression";
 import { boundLabels } from "../classes/requirements";
 import { classSpellLevels } from "../classes/spells";
 import {
@@ -96,7 +89,6 @@ export default class OseItemSheet extends HandlebarsApplicationMixin(ItemSheetV2
       missileToggle: OseItemSheet._onMissileToggle,
       addLevel: OseItemSheet._onAddLevel,
       removeLevel: OseItemSheet._onRemoveLevel,
-      addPrimeReq: OseItemSheet._onAddPrimeReq,
       removeRow: OseItemSheet._onRemoveRow,
       openUuid: OseItemSheet._onOpenUuid,
       addClassLimit: OseItemSheet._onAddClassLimit,
@@ -112,7 +104,6 @@ export default class OseItemSheet extends HandlebarsApplicationMixin(ItemSheetV2
       removeListValue: OseItemSheet._onRemoveListValue,
       sortAbilities: OseItemSheet._onSortAbilities,
       openRules: OseItemSheet._onOpenRules,
-      togglePrimeReqCustom: OseItemSheet._onTogglePrimeReqCustom,
       copyFormula: OseItemSheet._onCopyFormula,
     },
   };
@@ -158,15 +149,6 @@ export default class OseItemSheet extends HandlebarsApplicationMixin(ItemSheetV2
 
   // Class and race sheets open read-only unless the item is new.
   #editing = null;
-
-  // Classes with the standard prime requisite table edit just its ability.
-  #primeReqCustom = null;
-
-  get primeReqCustom() {
-    const rows = this.item.system?.primeReqs ?? [];
-    this.#primeReqCustom ??= rows.length > 0 && !standardPrimeReq(rows);
-    return this.#primeReqCustom;
-  }
 
   get editing() {
     this.#editing ??= !this.item.system?.key;
@@ -326,8 +308,6 @@ export default class OseItemSheet extends HandlebarsApplicationMixin(ItemSheetV2
       };
     }
     if (this.item.type !== "class") return context;
-    const actor = this.item.parent;
-    const scores = actor ? scoreValues(actor.system.scores) : {};
     const armour = new Set(system.armour);
     const armourLabel = (value) => game.i18n.localize(`OSE.classes.armour.${value}`);
     // Titles beyond the maximum level are kept, just not shown.
@@ -339,8 +319,6 @@ export default class OseItemSheet extends HandlebarsApplicationMixin(ItemSheetV2
       spellLevels: classSpellLevels(system).filter(
         (lvl) => this.editing || system.levels.some((row) => row.spellSlots?.[lvl] > 0),
       ),
-      scoreOptions: Object.fromEntries(Object.keys(CONFIG.OSE.scores).map((k) => [k, k.toUpperCase()])),
-      logicOptions: { and: game.i18n.localize("OSE.classes.LogicAnd"), or: game.i18n.localize("OSE.classes.LogicOr") },
       armourOptions: ["none", "leather", "chain", "plate", "shield"].map((value) => ({
         value,
         label: armourLabel(value),
@@ -354,15 +332,7 @@ export default class OseItemSheet extends HandlebarsApplicationMixin(ItemSheetV2
         title: system.titles[i] ?? "",
       })).filter((row) => this.editing || row.title),
       showTitles: this.editing || system.titles.some(Boolean),
-      primeReqRows: primeReqDisplayOrder(system.primeReqs).map((r) => ({
-        ...r,
-        percentText: `${r.percentage > 0 ? "+" : ""}${r.percentage}%`,
-      })),
-      primeReqText: list([...new Set(system.primeReqs.map((r) => r.ability.toUpperCase()))]),
       rules: CONFIG.OSE.rulesReferences ?? {},
-      primeReqStandard: standardPrimeReq(system.primeReqs) ?? "",
-      primeReqCustom: this.primeReqCustom,
-      primeReqEditable: this.editing && this.primeReqCustom,
       weaponsList: system.weapons.join(", "),
       racesList: (system.races ?? []).join(", "),
       raceChoices: ["Human", "Dwarf", "Elf", "Halfling"],
@@ -386,7 +356,6 @@ export default class OseItemSheet extends HandlebarsApplicationMixin(ItemSheetV2
       targetChoices: system.tables.flatMap((t) =>
         t.columns.map((c) => ({ value: `${t.key}.${c.key}`, label: `${c.name || columnHeader(c.key)} (${t.label})` })),
       ),
-      computedBonus: actor ? primeReqBonus(system.primeReqs, scores) : "",
     };
   }
 
@@ -432,10 +401,6 @@ export default class OseItemSheet extends HandlebarsApplicationMixin(ItemSheetV2
       }));
     }
     if ("maxLevel" in data.system && this.item.type === "class") Object.assign(data, this.#resized(data));
-    if (data.primeReqAbility && data.primeReqAbility !== standardPrimeReq(this.item.system.primeReqs)) {
-      data.system.primeReqs = defaultPrimeReqs([data.primeReqAbility]);
-    }
-    delete data.primeReqAbility;
     return data;
   }
 
@@ -601,12 +566,6 @@ export default class OseItemSheet extends HandlebarsApplicationMixin(ItemSheetV2
     return this.item.update(this.#resized({ system: { maxLevel: this.item.system.levels.length - 1 } }));
   }
 
-  static _onAddPrimeReq() {
-    const primeReqs = this.item.system.toObject().primeReqs;
-    primeReqs.push({ ability: "str", minScore: 13, percentage: 5, concatLogic: "and" });
-    return this.item.update({ "system.primeReqs": primeReqs });
-  }
-
   static async _onRemoveRow(_event, target) {
     const { field, index, name } = target.dataset;
     if (!(await OseItemSheet.#confirmDelete(name || game.i18n.localize("OSE.classes.ThisRow")))) return;
@@ -686,26 +645,6 @@ export default class OseItemSheet extends HandlebarsApplicationMixin(ItemSheetV2
       content: `<p>${game.i18n.format("OSE.classes.ConfirmDelete", { name: foundry.utils.escapeHTML(name ?? "") })}</p>`,
       rejectClose: false,
     });
-  }
-
-  // Leaving custom mode replaces the rows with the standard table, so confirm if they differ.
-  static async _onTogglePrimeReqCustom() {
-    if (!this.primeReqCustom) {
-      this.#primeReqCustom = true;
-      return this.render();
-    }
-    const rows = this.item.system.primeReqs;
-    const ability = rows[0]?.ability || "str";
-    if (rows.length && !standardPrimeReq(rows)) {
-      const ok = await foundry.applications.api.DialogV2.confirm({
-        window: { title: game.i18n.localize("OSE.classes.PrimeRequisite") },
-        content: `<p>${game.i18n.format("OSE.classes.PrimeRequisiteReplace", { ability: ability.toUpperCase() })}</p>`,
-        rejectClose: false,
-      });
-      if (!ok) return this.render();
-    }
-    this.#primeReqCustom = false;
-    return this.item.update({ "system.primeReqs": defaultPrimeReqs([ability]) });
   }
 
   static async _onCopyFormula(_event, target) {

@@ -21,6 +21,7 @@ import skipRollDialogCheck from "../helpers-behaviour";
 import OseDice from "../helpers-dice";
 import { archetypeScores } from "../homebrew/archetypes";
 import { attackChoices, attackHands, attackWeapon } from "../homebrew/attack";
+import { addFocus } from "../homebrew/focus";
 import { weaponDamage } from "../homebrew/hands";
 import { stopIfEmpty } from "../homebrew/reload";
 import { DEATH_SAVE_TARGET, reduceDamage, SAVE_MODIFIERS, saveModifier, UNARMED_DAMAGE } from "../homebrew/rules";
@@ -305,6 +306,7 @@ export default class OseActor extends Actor {
     if (replace) await replace.delete();
     const [cls] = await this.createEmbeddedDocuments("Item", [item]);
     if (!cls) return;
+    await addFocus(this, cls);
     // Homebrew: characters' HP comes from CON, so adding a class never rolls hit points
     await this.postClassChanges(cls, before, null);
     await this.addLanguages(cls.system.languages);

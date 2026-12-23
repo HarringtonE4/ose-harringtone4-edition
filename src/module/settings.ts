@@ -10,7 +10,8 @@ const registerSettings = () => {
   game.settings.register(game.system.id, "initiative", {
     name: game.i18n.localize("OSE.Setting.Initiative"),
     hint: game.i18n.localize("OSE.Setting.InitiativeHint"),
-    default: "group",
+    // Homebrew: every character rolls, and the monsters share one roll
+    default: "individual",
     scope: "world",
     type: String,
     requiresReload: true,

@@ -5,6 +5,7 @@ import OSE from "../config";
 import OseDice from "../helpers-dice";
 import { getRollMode } from "../helpers-message-mode";
 import OseTags from "../helpers-tags";
+import { stopWithoutFocus } from "../homebrew/focus";
 import { spellManaCost } from "../homebrew/rules";
 import { traitsHtml } from "../homebrew/traits";
 import type OseDataModelClass from "./data-model-class";
@@ -208,6 +209,8 @@ export default class OseItem extends Item {
     if (!itemData.roll) {
       throw new Error("This Item does not have a formula to roll!");
     }
+    // Homebrew: a Cleric's and Paladin's abilities need a holy symbol
+    if (this.type === "ability" && stopWithoutFocus(this)) return;
     if (this.type === "spell" && !this.actor && /@casterLevel\b/.test(itemData.roll)) {
       ui.notifications.warn(
         game.i18n.format("OSE.error.casterLevelNoActor", { name: this.name, formula: itemData.roll }),
@@ -262,6 +265,8 @@ export default class OseItem extends Item {
     if (this.type !== "spell") throw new Error("Trying to spend a spell on an item that is not a spell.");
 
     const itemData = this.system;
+    // Homebrew: arcane casters read from a spell book, and divine casters need a holy symbol
+    if (stopWithoutFocus(this)) return;
     // Modules can cancel the cast, or keep the spell memorised with consume: false.
     const config = { consume: true };
     if (Hooks.call("ose.preSpendSpell", this, config) === false) return;

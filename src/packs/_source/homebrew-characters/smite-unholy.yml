@@ -13,7 +13,7 @@ system:
   noTableLink: false
   exploration: ''
   blindroll: false
-  description: <p>You call on the power of your deity to smite the unholy (undead and demons). The first time each unholy target is hit by an attack, it takes 1d6 holy damage.</p><p>A target damaged by Smite Unholy can't be damaged by it again for 24 hours.</p>
+  description: <p>You call on the power of your deity to smite the unholy (undead and demons). The first time each unholy target is hit by an attack, it takes 1d6 holy damage.</p><p>A target damaged by Smite Unholy can't be damaged by it again for 24 hours.</p><p>Your holy symbol must be equipped.</p>
   tags: []
 effects: []
 folder: a10RbF27JLTjcjb8

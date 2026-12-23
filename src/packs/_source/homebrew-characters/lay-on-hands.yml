@@ -13,7 +13,7 @@ system:
   noTableLink: false
   exploration: ''
   blindroll: false
-  description: <p>Once per day, heal a single character for up to as many hit points as your Charisma score. This also cures them of any diseases or poisons.</p>
+  description: <p>Once per day, heal a single character for up to as many hit points as your Charisma score. This also cures them of any diseases or poisons.</p><p>Your holy symbol must be equipped.</p>
   tags: []
 effects: []
 folder: a10RbF27JLTjcjb8

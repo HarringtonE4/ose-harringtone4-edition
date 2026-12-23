@@ -137,6 +137,7 @@ These are in `assets/ui`. The only change was removing the black background.
 | icons/scroll.png | scroll-unfurled | Lorc | https://game-icons.net/1x1/lorc/scroll-unfurled.html |
 | icons/wand.png | crystal-wand | Lorc | https://game-icons.net/1x1/lorc/crystal-wand.html |
 | icons/rod.png | winged-scepter | Delapouite | https://game-icons.net/1x1/delapouite/winged-scepter.html |
+| icons/spell-book.png | open-book | Lorc | https://game-icons.net/1x1/lorc/open-book.html |
 
 ## Weapon trait icons
 

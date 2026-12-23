@@ -4,7 +4,7 @@ type: item
 img: systems/ose-harringtone4/assets/icons/holy-symbol.png
 system:
   treasure: false
-  description: ''
+  description: <p>A Cleric or Paladin must have this equipped to cast spells or use holy abilities. It is worn, so it doesn't use a hand.</p>
   tags: []
   equipped: false
   cost: 0
