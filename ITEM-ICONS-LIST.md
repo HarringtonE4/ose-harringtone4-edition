@@ -14,7 +14,7 @@ Every item that needs a picture, and which one it has. Claude updates this list 
 - **Done:** the icon is in the game files.
 - **Needs an icon:** nothing picked yet.
 
-**Progress:** 81 done, 16 waiting for the item to be made
+**Progress:** 125 done, 16 waiting for the item to be made
 
 ---
 
@@ -48,6 +48,62 @@ Every item that needs a picture, and which one it has. Claude updates this list 
 | Chain Helmet | light-helm | Delapouite | Done |
 | Plate Helmet | visored-helm | Lorc | Done |
 | Shield | templar-shield | Delapouite | Done |
+
+## Adventuring gear and treasure
+
+| Item | Icon name | Artist | Status |
+|---|---|---|---|
+| Arrows (20) | quiver | Delapouite | Done |
+| Crossbow Bolts (30) | arrow-cluster | Lorc | Done |
+| Backpack | backpack | Delapouite | Done |
+| Crowbar | crowbar | Delapouite | Done |
+| Garlic | garlic | Delapouite | Done |
+| Grappling Hook | grapple | Lorc | Done |
+| Hammer (small) | claw-hammer | Lorc | Done |
+| Holy Symbol | gothic-cross | Lorc | Done |
+| Holy Water (vial) | holy-water | Delapouite | Done |
+| Iron Spikes (12) | nails | Lorc | Done |
+| Lantern | old-lantern | Delapouite | Done |
+| Mirror (small, steel) | mirror-mirror | Lorc | Done |
+| Oil (1 flask) | round-bottom-flask | Lorc | Done |
+| Pole (10 feet) | wood-stick | Delapouite | Done |
+| Iron Rations (1 day) | meat | Lorc | Done |
+| Standard Rations (1 day) | sliced-bread | Lorc | Done |
+| Rope (50 feet) | rope-coil | Delapouite | Done |
+| Sack (large) | powder-bag | Delapouite | Done |
+| Sack (small) | swap-bag | Lorc | Done |
+| Stakes (3) and Mallet | stake-hammer | Delapouite | Done |
+| Thieves' Tools | lock-picking | Delapouite | Done |
+| Tinder Box | flint-spark | Delapouite | Done |
+| Waterskin | waterskin | Delapouite | Done |
+| Wine (2 pints) | wine-bottle | Delapouite | Done |
+| Wolfsbane (1 bunch) | herbs-bundle | Delapouite | Done |
+| Coins (all five kinds) | two-coins | Delapouite | Done |
+| Gem | cut-diamond | Lorc | Done |
+| Jewelry (1 piece) | gem-necklace | Lorc | Done |
+| Potion | standing-potion | Lorc | Done |
+| Scroll | scroll-unfurled | Lorc | Done |
+| Wand | crystal-wand | Lorc | Done |
+| Rod | winged-scepter | Delapouite | Done |
+
+## Weapon traits
+
+Black drawings with no background, shown on the Gear tab. (Melee, Missile, Two-handed and Reload use pictures from the original OSE system.)
+
+| Trait | Icon name | Artist | Status |
+|---|---|---|---|
+| Off-hand | crossed-sabres | Lorc | Done |
+| Light | feather | Lorc | Done |
+| Versatile | back-forth | Lorc | Done |
+| Disengage | return-arrow | Lorc | Done |
+| Flammable | small-fire | Lorc | Done |
+| Tall | body-height | Delapouite | Done |
+| Puncture | pierced-body | Lorc | Done |
+| Penetrate | arrows-shield | Lorc | Done |
+| Reach | arrowhead | Lorc | Done |
+| Chop | wood-axe | Lorc | Done |
+| Cleave | spinning-sword | Lorc | Done |
+| Crush | cracked-helm | Lorc | Done |
 
 ## Races, classes, abilities and feats
 
@@ -139,6 +195,7 @@ The picture Foundry gives a brand-new item before you choose one for it.
 
 - Get icons by cloning https://github.com/game-icons/icons (path: `artist/icon-name.svg`). Convert to 512×512 PNG, white on black.
 - Item icons: `assets/icons/<item-name>.png`, set by the `img:` line in each `src/packs/_source/homebrew-gear/*.yml` and `src/packs/_source/homebrew-characters/*.yml`.
+- Weapon trait pictures: `assets/traits/<trait>.png`, chosen in `src/module/homebrew/traits.js`.
 - Starter pictures: `assets/default/*.png`, chosen in `defaultIcons` in `src/module/item/entity.ts`.
 - Add every new icon to `assets/icons/CREDITS.md`.
 - This list lives in the repository root as `ITEM-ICONS-LIST.md` and in the "VTT Game" Claude project; keep both copies the same.

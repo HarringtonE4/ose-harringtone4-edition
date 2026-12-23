@@ -5,7 +5,7 @@ import { readChanges } from "../classes/effects";
 import { withoutOverrides } from "../effects/form-overrides";
 import skipRollDialogCheck from "../helpers-behaviour";
 import { attackHands } from "../homebrew/attack";
-import { handButtons } from "../homebrew/hands";
+import { heldWeapons } from "../homebrew/hands";
 import { baseRateFromEncounter, encounterRate } from "../homebrew/rules";
 import { signed, weaponNumbers } from "../homebrew/sheet-view";
 import { weaponTraits } from "../homebrew/traits";
@@ -177,17 +177,39 @@ export default class OseActorSheet extends HandlebarsApplicationMixin(ActorSheet
     return {
       ...weaponNumbers(this.actor.system, item.system, {
         monster: this.actor.type !== "character",
-        penalty: attackHands(this.actor, item, "melee").penalty,
         ascending: game.settings.get(scope, "ascendingAC"),
-        ignoreBonus:
-          game.settings.get(scope, "ignoreAttackBonusOnDamageRoll") || !!this.actor.system.config?.ignoreBonusDamage,
+        ignoreBonus: this.#ignoreBonus,
       }),
       traits: weaponTraits(item.system)
         // (each trait stays on one line, so a range never breaks in the middle)
         .map((t) => t.name.replaceAll(" ", "\u00a0").replaceAll("-", "\u2060-\u2060"))
         .join(", "),
-      hands: this.actor.type === "character" ? handButtons(item.system) : [],
       damageType: type ? game.i18n.localize(type) : "",
+    };
+  }
+
+  // Is a weapon's own bonus left out of damage?
+  get #ignoreBonus() {
+    return (
+      game.settings.get(game.system.id, "ignoreAttackBonusOnDamageRoll") ||
+      !!this.actor.system.config?.ignoreBonusDamage
+    );
+  }
+
+  // Homebrew: what the Attack button on a character's Combat tab says.
+  _attackView() {
+    const { main, off } = heldWeapons(this.actor.items);
+    const weapon = main ?? off;
+    if (!weapon) return { name: game.i18n.localize("OSE.homebrew.unarmed.name"), attack: "", damage: "" };
+    const offhand = (type) => attackHands(this.actor, weapon, type, this.#ignoreBonus).offhand;
+    const ways = { melee: offhand("melee"), missile: offhand("missile") };
+    return {
+      name: main && off ? `${main.name} + ${off.name}` : weapon.name,
+      ...weaponNumbers(this.actor.system, weapon.system, {
+        ascending: game.settings.get(game.system.id, "ascendingAC"),
+        ignoreBonus: this.#ignoreBonus,
+        offhand: ways,
+      }),
     };
   }
 

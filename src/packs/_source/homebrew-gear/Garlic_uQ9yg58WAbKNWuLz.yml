@@ -1,0 +1,23 @@
+_id: uQ9yg58WAbKNWuLz
+name: Garlic
+type: item
+img: systems/ose-harringtone4/assets/icons/garlic.png
+system:
+  treasure: false
+  description: ''
+  tags: []
+  equipped: false
+  cost: 0
+  containerId: ''
+  quantity:
+    value: 1
+    max: 0
+  weight: 1
+  itemslots: 1
+effects: []
+folder: XJynYSJk7rwDGfTk
+sort: 500000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!uQ9yg58WAbKNWuLz'

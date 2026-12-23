@@ -64,11 +64,11 @@
             {{#if (eq e.type 'character')}}
             <div class="field-short" title="{{localize 'OSE.Melee'}}">
               <i class="fas fa-fist-raised"></i>
-              {{add e.system.scores.str.mod e.system.thac0.mod.melee}}
+              {{e.system.thac0.mod.melee}}
             </div>
             <div class="field-short" title="{{localize 'OSE.Missile'}}">
               <i class="fas fa-bullseye"></i>
-              {{add e.system.scores.dex.mod e.system.thac0.mod.missile}}
+              {{e.system.thac0.mod.missile}}
             </div>
             {{/if}}
             <div class="field-short flex2">

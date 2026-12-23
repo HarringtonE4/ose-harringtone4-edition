@@ -1,0 +1,23 @@
+_id: T0LAW3nbPX8StxbD
+name: Iron Spikes (12)
+type: item
+img: systems/ose-harringtone4/assets/icons/iron-spikes.png
+system:
+  treasure: false
+  description: ''
+  tags: []
+  equipped: false
+  cost: 0
+  containerId: ''
+  quantity:
+    value: 1
+    max: 0
+  weight: 24
+  itemslots: 1
+effects: []
+folder: XJynYSJk7rwDGfTk
+sort: 1000000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!T0LAW3nbPX8StxbD'

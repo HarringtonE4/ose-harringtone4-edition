@@ -1,0 +1,23 @@
+_id: TCSTewg5GJAWrMYF
+name: Wand
+type: item
+img: systems/ose-harringtone4/assets/icons/wand.png
+system:
+  treasure: false
+  description: ''
+  tags: []
+  equipped: false
+  cost: 0
+  containerId: ''
+  quantity:
+    value: 1
+    max: 0
+  weight: 10
+  itemslots: 1
+effects: []
+folder: yWcAfjYMMdcWu4na
+sort: 3500000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!TCSTewg5GJAWrMYF'

@@ -1,0 +1,23 @@
+_id: oHRR1W2sACxXwCWe
+name: Standard Rations (1 day)
+type: item
+img: systems/ose-harringtone4/assets/icons/standard-rations.png
+system:
+  treasure: false
+  description: <p>Fresh food for one day. Set the quantity to the number of days.</p>
+  tags: []
+  equipped: false
+  cost: 0
+  containerId: ''
+  quantity:
+    value: 1
+    max: 0
+  weight: 10
+  itemslots: 1
+effects: []
+folder: XJynYSJk7rwDGfTk
+sort: 1600000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!oHRR1W2sACxXwCWe'

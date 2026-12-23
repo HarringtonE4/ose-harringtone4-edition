@@ -1,0 +1,23 @@
+_id: fCSXGLd3ALYBKzgn
+name: Platinum Coins
+type: item
+img: systems/ose-harringtone4/assets/icons/coins.png
+system:
+  treasure: true
+  description: ''
+  tags: []
+  equipped: false
+  cost: 10
+  containerId: ''
+  quantity:
+    value: 1
+    max: 0
+  weight: 1
+  itemslots: 1
+effects: []
+folder: yWcAfjYMMdcWu4na
+sort: 3000000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!fCSXGLd3ALYBKzgn'

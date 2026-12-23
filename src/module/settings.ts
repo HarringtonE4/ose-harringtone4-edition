@@ -57,7 +57,8 @@ const registerSettings = () => {
   game.settings.register(game.system.id, "encumbranceOption", {
     name: game.i18n.localize("OSE.Setting.Encumbrance"),
     hint: game.i18n.localize("OSE.Setting.EncumbranceHint"),
-    default: "detailed",
+    // Homebrew: every item has its own weight ("detailed" counts all gear as 80 coins)
+    default: "complete",
     scope: "world",
     type: String,
     config: true,

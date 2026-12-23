@@ -47,6 +47,14 @@
           </div>
         </label>
         {{/if}}
+        {{#if reloads}}
+        <label class="form-group" data-tooltip="OSE.homebrew.reload.maxHint">
+          <span class="form-label">{{localize 'OSE.homebrew.reload.max'}}</span>
+          <div class="form-fields">
+            <input type="text" name="system.counter.max" value="{{system.counter.max}}" data-dtype="Number" />
+          </div>
+        </label>
+        {{/if}}
         <label class="form-group">
           <span class="form-label" data-tooltip="OSE.items.AtkBonus"
             >{{localize 'OSE.items.Bonus'}}</span

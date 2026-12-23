@@ -1,0 +1,23 @@
+_id: Svq6jKXvff0tBL1P
+name: Tinder Box
+type: item
+img: systems/ose-harringtone4/assets/icons/tinder-box.png
+system:
+  treasure: false
+  description: ''
+  tags: []
+  equipped: false
+  cost: 0
+  containerId: ''
+  quantity:
+    value: 1
+    max: 0
+  weight: 5
+  itemslots: 1
+effects: []
+folder: XJynYSJk7rwDGfTk
+sort: 2200000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!Svq6jKXvff0tBL1P'

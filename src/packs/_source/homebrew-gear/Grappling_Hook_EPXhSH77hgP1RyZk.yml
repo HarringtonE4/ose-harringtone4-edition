@@ -1,0 +1,23 @@
+_id: EPXhSH77hgP1RyZk
+name: Grappling Hook
+type: item
+img: systems/ose-harringtone4/assets/icons/grappling-hook.png
+system:
+  treasure: false
+  description: ''
+  tags: []
+  equipped: false
+  cost: 0
+  containerId: ''
+  quantity:
+    value: 1
+    max: 0
+  weight: 20
+  itemslots: 1
+effects: []
+folder: XJynYSJk7rwDGfTk
+sort: 600000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!EPXhSH77hgP1RyZk'

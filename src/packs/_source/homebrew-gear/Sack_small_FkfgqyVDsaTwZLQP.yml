@@ -1,0 +1,23 @@
+_id: FkfgqyVDsaTwZLQP
+name: Sack (small)
+type: container
+img: systems/ose-harringtone4/assets/icons/small-sack.png
+system:
+  itemIds: []
+  description: <p>Holds 200 coins of weight.</p>
+  tags: []
+  equipped: false
+  cost: 0
+  containerId: ''
+  quantity:
+    value: 1
+    max: 0
+  weight: 0
+  itemslots: 1
+effects: []
+folder: XJynYSJk7rwDGfTk
+sort: 1900000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!FkfgqyVDsaTwZLQP'

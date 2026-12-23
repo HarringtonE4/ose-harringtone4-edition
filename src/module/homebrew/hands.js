@@ -38,16 +38,27 @@ export const weaponDamage = (weapon) =>
   hasTrait(weapon, "Versatile") && weapon.damageTwo && heldIn(weapon) === "two" ? weapon.damageTwo : weapon.damage;
 
 /**
- * The penalty for using a weapon in the off hand. Each Light weapon and the Dual Wield feat make it 2 smaller.
+ * The penalty for a dual-wield attack. Each Light weapon makes it 2 smaller.
  *
  * @param {object} off - The off-hand weapon's system data
- * @param {object | null} main - The main-hand weapon's system data, if there is one
- * @param {boolean} dualWield - Does the character have the Dual Wield feat?
+ * @param {object} main - The main-hand weapon's system data
  * @returns {number} - Never below 0
  */
-export const offhandPenalty = (off, main, dualWield) => {
-  const reductions = [hasTrait(off, "Light"), hasTrait(main, "Light"), dualWield].filter(Boolean).length;
+export const offhandPenalty = (off, main) => {
+  const reductions = [hasTrait(off, "Light"), hasTrait(main, "Light")].filter(Boolean).length;
   return Math.max(0, OFFHAND_PENALTY - OFFHAND_REDUCTION * reductions);
+};
+
+/**
+ * The weapons a character is holding.
+ *
+ * @param {Iterable<Item>} items - Everything the character has
+ * @returns {{ main: Item | undefined, off: Item | undefined }} - A weapon in both hands is the main one
+ */
+export const heldWeapons = (items) => {
+  const weapons = [...(items ?? [])].filter((i) => i.type === "weapon");
+  const held = (...hands) => weapons.find((w) => hands.includes(heldIn(w.system)));
+  return { main: held("main", "two"), off: held("off") };
 };
 
 /** Holding something one way means putting away whatever was in those hands. */

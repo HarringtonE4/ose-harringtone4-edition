@@ -1,0 +1,10 @@
+name: Weapons
+type: Item
+sorting: m
+sort: 100000
+folder: null
+color: null
+description: ''
+flags: {}
+_id: bCkYJncErLGz9dWM
+_key: '!folders!bCkYJncErLGz9dWM'

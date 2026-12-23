@@ -1,0 +1,23 @@
+_id: Uv6xZ0FAyirSR4R8
+name: Waterskin
+type: item
+img: systems/ose-harringtone4/assets/icons/waterskin.png
+system:
+  treasure: false
+  description: <p>Weight when full.</p>
+  tags: []
+  equipped: false
+  cost: 0
+  containerId: ''
+  quantity:
+    value: 1
+    max: 0
+  weight: 20
+  itemslots: 1
+effects: []
+folder: XJynYSJk7rwDGfTk
+sort: 2300000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!Uv6xZ0FAyirSR4R8'

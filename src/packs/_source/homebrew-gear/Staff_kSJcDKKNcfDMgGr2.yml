@@ -30,12 +30,12 @@ system:
   quantity:
     value: null
     max: null
-  weight: 0
+  weight: 40
   itemslots: 1
   damageTwo: 1d6
   held: ''
 effects: []
-folder: null
+folder: bCkYJncErLGz9dWM
 sort: 1900000
 ownership:
   default: 0

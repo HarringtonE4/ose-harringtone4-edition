@@ -202,6 +202,7 @@ export default class OseItemSheet extends HandlebarsApplicationMixin(ItemSheetV2
       },
       // Homebrew: weapons that do more damage in two hands
       versatile: item.type === "weapon" && hasTrait(item.system, "Versatile"),
+      reloads: item.type === "weapon" && hasTrait(item.system, "Reload"),
       enriched: {
         description:
           (await TextEditor.enrichHTML(item.system?.description ?? "", {

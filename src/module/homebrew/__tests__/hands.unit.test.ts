@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { attackWeapon, readChoices } from "../attack";
+import { attackHands, attackWeapon, combineWeapons, readChoices } from "../attack";
 import { handOptions, heldIn, holdUpdates, offhandPenalty, shieldUpdates, weaponDamage } from "../hands";
+import { shots } from "../reload";
 import { rangeBonus, reduceDamage } from "../rules";
 import { weaponTraits } from "../traits";
 
@@ -58,14 +59,54 @@ describe("holding weapons", () => {
     expect(weaponDamage(sword().system)).toBe("1d6");
   });
 
-  it("makes the off-hand penalty smaller for each Light weapon and for Dual Wield", () => {
+  it("makes the dual-wield penalty smaller for each Light weapon", () => {
     const [a, d] = [axe("a").system, dagger("d").system];
-    expect(offhandPenalty(a, a, false)).toBe(4);
-    expect(offhandPenalty(d, a, false)).toBe(2);
-    expect(offhandPenalty(a, d, false)).toBe(2);
-    expect(offhandPenalty(d, d, false)).toBe(0);
-    expect(offhandPenalty(a, null, true)).toBe(2);
-    expect(offhandPenalty(d, d, true)).toBe(0);
+    expect([offhandPenalty(a, a), offhandPenalty(d, a), offhandPenalty(a, d), offhandPenalty(d, d)]).toEqual([
+      4, 2, 2, 0,
+    ]);
+  });
+});
+
+describe("dual-wield attacks", () => {
+  const actor = (...items: object[]) => ({ type: "character", items }) as unknown as Actor;
+  const feat = { type: "ability", name: "Dual Wield", system: { feat: "dual-wield" } };
+  const main = axe("axe", { name: "Axe", equipped: true, held: "main", melee: true });
+  const off = (extra = {}) => dagger("dagger", { equipped: true, held: "off", melee: true, damage: "1d4", ...extra });
+  const hands = (a: Actor, item: object, type = "melee") => attackHands(a, item as Item, type);
+
+  it("adds the Dual Wield feat once to the attack and once to the damage", () => {
+    expect(hands(actor(main, off()), main).offhand).toMatchObject({ attack: -2, dmg: ["1d4"] });
+    expect(hands(actor(main, off(), feat), main).offhand).toMatchObject({ attack: -1, dmg: ["1d4", 1] });
+  });
+
+  it("uses the better of the two weapons' bonuses for the attack", () => {
+    expect(hands(actor(main, off({ bonus: 1 })), main).offhand).toMatchObject({ attack: -1, dmg: ["1d4", 1] });
+  });
+
+  it("only throws both if both can be thrown", () => {
+    expect(hands(actor(main, off()), main, "missile").offhand).toBeNull();
+    expect(hands(actor(main, off({ missile: true })), main, "missile").offhand).not.toBeNull();
+  });
+
+  it("offers one or two hands for a versatile weapon held in both", () => {
+    const longSword = sword({ equipped: true, held: "two" });
+    expect(hands(actor(longSword), longSword)).toEqual({ offhand: null, versatile: { one: "1d6", two: "1d8" } });
+  });
+
+  it("has the traits of both weapons, without making a trait stronger", () => {
+    const [a, d] = [attackWeapon("Axe", axe("a").system, ["1d8"]), attackWeapon("Dagger", dagger("d").system, ["1d4"])];
+    expect(combineWeapons(a, d)).toMatchObject({ name: "Axe + Dagger", dmg: ["1d8", "1d4"], chop: 1, puncture: true });
+    expect(combineWeapons(a, a).chop).toBe(1);
+  });
+});
+
+describe("reloading", () => {
+  it("counts shots, and treats older copies as loaded with one", () => {
+    const crossbow = (counter?: object) => gear("x", ["Reload"], { counter }).system;
+    expect(shots(crossbow())).toEqual({ left: 1, max: 1 });
+    expect(shots(crossbow({ value: 0, max: 1 }))).toEqual({ left: 0, max: 1 });
+    expect(shots(crossbow({ value: 5, max: 3 }))).toEqual({ left: 3, max: 3 });
+    expect(shots(axe("a").system)).toBeNull();
   });
 });
 
@@ -108,7 +149,7 @@ describe("the attack window", () => {
       rangeBonus(true, true),
     ]).toEqual([0, 1, -1, 0]);
     const form = { rangeClose: { checked: true }, offhand: { checked: true }, assassination: { checked: true } };
-    const read = readChoices(form as unknown as HTMLFormElement, { attackPenalty: 4 });
+    const read = readChoices(form as unknown as HTMLFormElement, { attack: -4 });
     expect(read.bonuses).toEqual([1, -4, 4]);
     expect(readChoices(null, null).bonuses).toEqual([]);
   });

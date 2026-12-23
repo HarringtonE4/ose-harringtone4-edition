@@ -25,9 +25,17 @@
     {{/if}}
     {{#if choices.offhand}}
     <div class="form-group">
-        <label>{{localize "OSE.homebrew.choice.offhand" weapon=choices.offhand.name penalty=choices.offhand.attackPenalty}}</label>
-        <input type="checkbox" name="offhand" />
+        <label>{{localize "OSE.homebrew.choice.offhand" weapon=choices.offhand.name attack=choices.offhand.attack}}</label>
+        <input type="checkbox" name="offhand" checked />
     </div>
+    <p class="hint">{{localize "OSE.homebrew.choice.offhandHint"}}</p>
+    {{/if}}
+    {{#if choices.versatile}}
+    <div class="form-group">
+        <label>{{localize "OSE.homebrew.choice.twoHands" two=choices.versatile.two}}</label>
+        <input type="checkbox" name="twoHands" checked />
+    </div>
+    <p class="hint">{{localize "OSE.homebrew.choice.twoHandsHint" one=choices.versatile.one}}</p>
     {{/if}}
     {{#if choices.lit}}
     <div class="form-group">

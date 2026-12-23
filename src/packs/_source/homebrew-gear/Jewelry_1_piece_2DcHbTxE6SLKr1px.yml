@@ -1,0 +1,23 @@
+_id: 2DcHbTxE6SLKr1px
+name: Jewelry (1 piece)
+type: item
+img: systems/ose-harringtone4/assets/icons/jewelry.png
+system:
+  treasure: true
+  description: ''
+  tags: []
+  equipped: false
+  cost: 0
+  containerId: ''
+  quantity:
+    value: 1
+    max: 0
+  weight: 10
+  itemslots: 1
+effects: []
+folder: yWcAfjYMMdcWu4na
+sort: 3200000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!2DcHbTxE6SLKr1px'

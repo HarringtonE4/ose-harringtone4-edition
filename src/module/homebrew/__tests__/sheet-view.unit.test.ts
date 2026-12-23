@@ -20,14 +20,22 @@ describe("signed and barPercent", () => {
 });
 
 describe("weaponNumbers", () => {
-  it("adds STR to melee attack and damage, but DEX only to missile attacks", () => {
-    expect(weaponNumbers(elf, { damage: "1d6", melee: true })).toEqual({ attack: "+1", damage: "1d6 + 1" });
-    expect(weaponNumbers(elf, { damage: "1d6", missile: true })).toEqual({ attack: "+2", damage: "1d6" });
+  it("leaves ability scores out, so only the attack bonus and weapon bonus count", () => {
+    expect(weaponNumbers(elf, { damage: "1d6", melee: true })).toEqual({ attack: "+0", damage: "1d6" });
+    expect(weaponNumbers(elf, { damage: "1d6", missile: true, bonus: 1 })).toEqual({ attack: "+1", damage: "1d6 + 1" });
   });
 
-  it("shows both ways for a weapon that can be thrown", () => {
-    const thrown = { damage: "1d4", melee: true, missile: true, bonus: 1 };
-    expect(weaponNumbers(elf, thrown)).toEqual({ attack: "+2 / +3", damage: "1d4 + 2 / 1d4 + 1" });
+  it("shows melee, then thrown, when they're different", () => {
+    const halfling = { ...elf, thac0: { bba: 0, mod: { melee: 0, missile: 2 } } };
+    expect(weaponNumbers(halfling, { damage: "1d4", melee: true, missile: true }).attack).toBe("+0 / +2");
+  });
+
+  it("adds up both weapons of a dual-wield attack", () => {
+    const offhand = { melee: { attack: -1, dmg: ["1d4", 1] } };
+    expect(weaponNumbers(elf, { damage: "1d8", melee: true }, { offhand })).toEqual({
+      attack: "-1",
+      damage: "1d8 + 1d4 + 1",
+    });
   });
 
   it("uses only the attack bonus and weapon bonus for monsters", () => {

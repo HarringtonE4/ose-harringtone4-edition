@@ -111,7 +111,7 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 | Feat | What it does | Automatic? |
 |---|---|---|
 | Armor Specialization (Plate, Chain or Leather) | That kind of armor weighs 25% less while worn | Yes |
-| Dual Wield | The penalty for attacking with an off-hand weapon is 2 smaller | Yes |
+| Dual Wield | +1 to the attack roll and +1 to the total damage of a dual-wield attack | Yes |
 | Counter Attack | When an enemy critically misses you (natural 1, or a total of 1 or less), get a free attack or reload | No |
 | Deadly Critical | Critical hits roll twice as many extra dice | Yes |
 | Overwatch | Hold an attack until someone enters your weapon's range. Lost if you take damage or are moved by force | No |
@@ -137,12 +137,13 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 - **Worn look:** the black and white areas have the speckled, worn texture of the old sheets.
 - **Shapes:** HP is a heart, mana a drop, DR a shield, DEF a pennant, a monster's Hit Dice a die, and ability scores are diamonds. The mana drop only shows for spellcasters.
 - **Clicking:** click a diamond or a save to roll it. Click the number inside a diamond to change it.
-- **Combat tab (characters):** shows every weapon with its attack, damage and type, and every spell with its mana cost. Click a row to attack or cast; right-click it for more choices.
+- **Combat tab (characters):** one **Attack** button, the weapons being held, and every spell with its mana cost. Click a spell to cast it; right-click a row for more choices.
+- **Gear tab:** weapon traits are small pictures. Point at one to read what it does.
 - **Combat tab (monsters):** click the picture, attack or damage to roll; click the name to read the description. The coloured strips (which attacks go together) are the only colour on the sheet.
 - **Gear tab (monsters):** every monster has one. Weapons added to a monster show up on its Combat tab by themselves. Armor is put on as soon as it's added; the shirt symbol takes it off or puts it back on.
 - **Monsters have all six ability scores**, starting at 10. Clicking one rolls 1d20, like characters. The scores don't change a monster's attacks, saves or HP.
 - **Morale** is a button above Reaction, with its number beside it. A monster's **attack bonus** is at the top of its Combat tab.
-- A weapon that works both ways shows two numbers: melee first, then thrown/missile.
+- When melee and thrown/missile numbers are different, both show: melee first.
 - The Gear tab shows **DR and Crit DR** for armor instead of Armor Class.
 - **Lettering:** Barlow and Big Shoulders Display, two free fonts (licences in `assets/fonts`).
 
@@ -152,7 +153,10 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 
 ## Attacks
 
-- Attack roll = d20 + class attack bonus + STR modifier (melee) or DEX modifier (missile) + any weapon bonus.
+- Attack roll = d20 + class attack bonus + any weapon bonus.
+- **Ability scores don't change attack rolls or damage.** Items, feats and effects still can. (DEX still counts toward DEF.)
+- **The Attack button** uses the weapons being held. With nothing in hand, it offers an **unarmed attack** (1 bludgeoning damage, 2 on a critical).
+- A weapon that can be swung or thrown asks which one first.
 - **The target's DEF is subtracted** from the attack total (see Defense below). DEF only counts when the target token is targeted before rolling; otherwise the chat card says DEF wasn't used.
 - The target's Armor Class no longer matters. Armor reduces damage instead (see below).
 - Results by total (after DEF):
@@ -170,7 +174,8 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 | Checkbox | Shows for | What it does |
 |---|---|---|
 | Close range / Long range | Missile attacks | +1 / -1 to the attack. Neither ticked = medium. Both can be ticked |
-| Off hand too | A main-hand attack while holding an off-hand weapon | Takes the off-hand penalty; on a hit, both weapons do damage |
+| Dual-wield | A weapon in each hand | Starts ticked. Makes a dual-wield attack (see below). Untick it to use the main hand only |
+| Use both hands | A versatile weapon held in both hands | Starts ticked. Untick it to do the one-handed damage |
 | Torch is lit | Torches | +1 fire damage, which armor doesn't reduce |
 | Back-Stab | Anyone with that ability | +4 to the attack, and doubles the weapon damage |
 | Assassination | Anyone with that ability | +4 to the attack. On a Hit or Critical, the card has a Save vs Death button and shows the change to the save |
@@ -180,12 +185,16 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 
 ## Holding weapons
 
-- Each weapon on a character's Combat and Gear tabs has buttons: **M** (main hand), **O** (off hand) and **2H** (two hands). Only the ones it can use are shown. Click the black one to put the weapon away.
+- A character has two hands. Each weapon on the **Gear tab** has buttons: **M** (main hand), **O** (off hand) and **2H** (both hands). Only the ones it can use are shown. Click the black one to put the weapon away.
 - Holding something puts away whatever was in that hand. A shield takes up the off hand.
-- A versatile weapon's damage follows the button.
-- **Off-hand penalty:** 4, and 2 smaller for each Light weapon in either hand and for the Dual Wield feat (never below 0). It comes off the one attack roll that both weapons share.
-- Attacking with only the off-hand weapon takes the penalty too.
-- Each weapon's damage meets the target's armor separately, and its traits only affect its own damage.
+- **Dual-wield attack:** a weapon in each hand counts as one weapon, used on one target.
+  - One attack roll, with a penalty of 4, made 2 smaller by each Light weapon.
+  - Both weapons' damage is added up into one total. Armor (DR) comes off that total once.
+  - The attack has the traits of both weapons. Having the same trait twice doesn't make it stronger.
+  - A Graze halves the total.
+  - If either weapon has its own bonus (like a +1 sword), the better one goes on the attack roll, and both go on the damage.
+  - Both weapons are swung, or both are thrown. If only one can be thrown, throwing uses just the main hand.
+- **Reload:** weapons with this trait count their shots (the Crossbow has 1). Attacking when it's empty reminds the player to reload. The **Reload** button is on the Combat tab, and the number of shots is in the weapon's window. Arrows and bolts in the backpack aren't used up. Only for characters, not monsters.
 
 ## Armor and helmets
 
@@ -259,7 +268,7 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 
 ## Equipment compendium
 
-"Homebrew Weapons & Armor" compendium. Cost and weight are 0 for now. Each weapon's description lists its traits, one per line, with what each one does.
+The "Homebrew Items" compendium has four folders: Weapons, Armor, Adventuring Gear and Treasure. Costs are 0 for now, except coins. Each weapon's description lists its traits, one per line, with what each one does.
 
 | Weapon | Hands | Damage | Type | Traits |
 |---|---|---|---|---|
@@ -281,11 +290,11 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 | Trait | What it does | Automatic? |
 |---|---|---|
 | Two-handed | Requires both hands; the character cannot use a shield | Yes |
-| Off-hand | Subtract 4 from attack rolls; on a hit, both weapons deal damage. On a Graze, both deal half | Yes |
-| Light | Reduces the penalty for off-hand weapons by 2 (stacks) | Yes |
+| Off-hand | Can be held in the off hand for a dual-wield attack (penalty of 4) | Yes |
+| Light | Reduces the penalty of a dual-wield attack by 2 (stacks) | Yes |
 | Missile | Thrown or fired. Short range +1, long range -1 | With the checkboxes |
 | Versatile | More damage in both hands | Yes |
-| Reload | Takes an action to reload | No |
+| Reload | Takes an action to reload once its shots are used up | Counts shots and reminds |
 | Disengage | On a successful attack, move back 5 feet instead of dealing damage | Reminder |
 | Flammable | While lit, +1 fire damage and can ignite flammable objects | With the checkbox |
 | Tall | Small creatures can't use it | Warning |
@@ -298,9 +307,70 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 
 Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Helmets, and a Shield.
 
+### Weights (in coins)
+
+- **Every item counts its own weight.** (Core OSE counts all adventuring gear together as 80 coins.) This is the "Complete" choice in the Encumbrance setting, which is now the usual one.
+- Weights can be changed in Eric's sheet: https://claude.ai/artifact/Jq5BrZPABXtx9TCkjjYuBS
+
+| Item | Weight |
+|---|---|
+| Dagger | 10 |
+| Short Sword | 30 |
+| Axe | 30 |
+| Mace | 30 |
+| Torch | 10 |
+| Spear | 30 |
+| Long Sword | 60 |
+| Staff | 40 |
+| Great Sword | 100 |
+| Battle Axe | 100 |
+| Maul | 100 |
+| Short Bow | 30 |
+| Long Bow | 40 |
+| Crossbow | 50 |
+| Leather Armor | 200 |
+| Chain Mail | 400 |
+| Plate Mail | 500 |
+| Shield | 100 |
+| Leather Helmet | 10 |
+| Chain Helmet | 30 |
+| Plate Helmet | 50 |
+| Arrows (20) | 0 |
+| Crossbow Bolts (30) | 0 |
+| Backpack | 0 |
+| Crowbar | 30 |
+| Garlic | 1 |
+| Grappling Hook | 20 |
+| Hammer (small) | 10 |
+| Holy Symbol | 5 |
+| Holy Water (vial) | 5 |
+| Iron Spikes (12) | 24 |
+| Lantern | 30 |
+| Mirror (small, steel) | 5 |
+| Oil (1 flask) | 10 |
+| Pole (10 feet) | 40 |
+| Iron Rations (1 day) | 10 |
+| Standard Rations (1 day) | 10 |
+| Rope (50 feet) | 50 |
+| Sack (large) | 0 |
+| Sack (small) | 0 |
+| Stakes (3) and Mallet | 20 |
+| Thieves' Tools | 10 |
+| Tinder Box | 5 |
+| Waterskin | 20 |
+| Wine (2 pints) | 20 |
+| Wolfsbane (1 bunch) | 1 |
+| Coins (copper, silver, electrum, gold, platinum) | 1 |
+| Gem | 1 |
+| Jewelry (1 piece) | 10 |
+| Potion | 10 |
+| Scroll | 1 |
+| Wand | 10 |
+| Rod | 20 |
+
 ## Icons
 
-- All homebrew weapons, armor, helmets, races, classes, abilities and feats have their own **black and white icon** (white drawing on a black square) from https://game-icons.net.
+- All homebrew weapons, armor, helmets, gear, treasure, races, classes, abilities and feats have their own **black and white icon** (white drawing on a black square) from https://game-icons.net.
 - Brand-new items start with a matching black and white picture for their kind: weapon, armor, spell, item, container, ability, class, race.
 - The full list, including what still needs an icon, is in [ITEM-ICONS-LIST.md](ITEM-ICONS-LIST.md). The artists are credited in `assets/icons/CREDITS.md`.
 
@@ -309,7 +379,9 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - Damage can be reduced all the way to 0 by armor.
 - A Graze always does at least 1 damage.
 - Great Sword damage type set to Slashing.
-- STR adds to the main weapon's damage, but not to the off-hand weapon's.
+- A dual-wield attack uses the better of the two weapons' own bonuses on the attack roll.
+- An unarmed critical does 2 damage.
+- The main weapon's damage type decides the wound chart for a dual-wield attack.
 - The torch's fire damage isn't doubled by Back-Stab or halved by a Graze.
 - Back-Stab and Assassination ticked together still add only +4 to the attack.
 - A shield only adds DEF for characters. Monsters' DEF is still typed in.
@@ -317,7 +389,7 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - Spellblades can cast in any armor.
 - A Graze doesn't trigger Assassination.
 - A critical miss goes by the total after the target's DEF is taken off.
-- Back-Stab can be ticked for melee and ranged attacks, doubles both weapons' damage, and also doubles a critical hit's extra dice.
+- Back-Stab can be ticked for melee and ranged attacks, doubles the whole damage total, and also doubles a critical hit's extra dice.
 - A negative CON or INT modifier doesn't make a rest with food worse.
 - Maximum HP is at least 1, even with a very low CON.
 - A 1 always fails a thief skill, even at chances OSE lists as 96% or more.
@@ -339,8 +411,12 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - Race-only classes: `races` in `data-model-class.ts`, `raceAllowsClass` in `src/module/classes/warnings.ts`, blocked in `addClass` in `entity.js`. Weapon groups "Melee" and "One-handed melee": `allowsWeapon` in `warnings.ts`
 - Shield: `shieldDefense` in `rules.js`, `src/module/homebrew/shield.js` (button and turn hook), `shieldRaised` in `data-model-character.js`; ranged DEF used in `digestAttackResult`
 - Weapon traits (wording and numbers): `src/module/homebrew/traits.js`. The Missile trait comes from a weapon's missile setting and ranges, not a tag. Damage traits are applied in `reduceDamage` in `rules.js`
-- Holding weapons: `src/module/homebrew/hands.js` (`held` and `damageTwo` on weapons), buttons in `weapon-hands.html`
-- Attack window checkboxes: `src/module/homebrew/attack.js`, `roll-dialog.html`; card reminders in `attack-notes.js`; damage for each weapon rolled in `sendAttackRoll` in `helpers-dice.js` and passed along in the card's `data-parts`
+- Holding weapons: `src/module/homebrew/hands.js` (`held` and `damageTwo` on weapons), buttons in `weapon-hands.html` (Gear tab only)
+- Attack button: `attackWithHeld` in `attack.js`; its text comes from `_attackView` in `actor-sheet.js`. Dual-wield: `attackHands` and `combineWeapons` in `attack.js`; the feat's numbers are `DUAL_WIELD` in `rules.js`
+- Reload: `src/module/homebrew/reload.js` (shots are the weapon's `counter`; a `max` of 0 is an old copy and counts as 1 loaded)
+- Trait pictures: `assets/traits`, `traitImage` in `traits.js`, shown by `qualities` in `data-model-weapon.ts`
+- Encumbrance default ("complete"): `encumbranceOption` in `settings.ts`
+- Attack window checkboxes: `src/module/homebrew/attack.js`, `roll-dialog.html`; card reminders in `attack-notes.js`; damage rolled in `sendAttackRoll` in `helpers-dice.js` and passed along in the card's `data-parts`
 - The Short Bow's file is still named `Bow_...yml`: website uploads can't delete files, so never rename a compendium file
 - Automatic feats: the `feat` field on abilities (`armor-plate`, `armor-chain`, `armor-leather`, `deadly-critical`, `dual-wield`, `back-stab`, `assassination`, `small-creature`); `armorWeightSaved` and `criticalDice` in `rules.js`
 - Monster mana: `mana` in `data-model-monster.js`, inputs in `monster-attributes-tab.html`

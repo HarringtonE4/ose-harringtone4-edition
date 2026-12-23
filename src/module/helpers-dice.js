@@ -3,8 +3,9 @@
  */
 import OSE from "./config";
 import { getRollMode, getRollModes } from "./helpers-message-mode";
-import { readChoices } from "./homebrew/attack";
+import { combineWeapons, readChoices } from "./homebrew/attack";
 import { attackNotes } from "./homebrew/attack-notes";
+import { spendShot } from "./homebrew/reload";
 import {
   attackOutcome,
   BACKSTAB,
@@ -13,6 +14,7 @@ import {
   grazeDamage,
   isRangedAttack,
   TORCH_FIRE,
+  UNARMED_DAMAGE,
 } from "./homebrew/rules";
 
 const OseDice = {
@@ -292,6 +294,14 @@ const OseDice = {
     // Homebrew: range, off-hand weapon, Back-Stab and so on, ticked in the attack window
     const choices = readChoices(form, data.roll.offhand);
     parts.push(...choices.bonuses);
+    const main = data.roll.weapon ?? { name: "", type: data.roll.damageType ?? "" };
+    let weapon = { ...main, dmg: [...data.roll.dmg] };
+    if (choices.oneHand && data.roll.versatile) weapon.dmg[0] = data.roll.versatile.one;
+    if (choices.offhand) {
+      weapon = combineWeapons(weapon, data.roll.offhand);
+      templateData.title = game.i18n.format("OSE.roll.attacksWith", { name: weapon.name });
+      templateData.dualWield = true;
+    }
     templateData.backstab = choices.backstab;
 
     const roll = new Roll(parts.join("+"), data);
@@ -316,42 +326,40 @@ const OseDice = {
     templateData.result = OseDice.digestAttackResult(data, roll);
     const { result } = templateData;
 
-    // Homebrew: every weapon used rolls its own damage, and its traits only change its own damage.
+    // Homebrew: a dual-wield attack counts as one weapon, with one damage total and the traits of both.
     // A critical rolls the damage dice a second time (twice as many extra dice with the Deadly Critical feat).
     // A back-stab doubles the damage, and a graze halves it (rounded down, at least 1).
     const deadly = !!data.actor?.system?.feats?.includes("deadly-critical");
     templateData.deadlyCritical = deadly;
-    const main = data.roll.weapon ?? { name: "", type: data.roll.damageType ?? "" };
-    const used = [{ ...main, dmg: data.roll.dmg }, ...(choices.offhand ? [data.roll.offhand] : [])];
+    const dmgRoll = new Roll(weapon.dmg.join("+"), data);
+    await dmgRoll.evaluate();
+    // An unarmed attack has no dice, so a critical just does its damage twice
+    const critFormula = result.isCrit
+      ? data.roll.unarmed
+        ? `${UNARMED_DAMAGE * (deadly ? 2 : 1)}`
+        : criticalDice(dmgRoll.dice, deadly)
+      : "";
+    const critRoll = critFormula ? new Roll(critFormula) : null;
+    await critRoll?.evaluate();
     const times = choices.backstab ? BACKSTAB.damage : 1;
-    const damageParts = [];
-    const damageRolls = [];
-    templateData.weaponRolls = [];
-    for (const { name, dmg, type, puncture, penetrate, crush, chop, flammable } of used) {
-      const dmgRoll = new Roll(dmg.join("+"), data);
-      await dmgRoll.evaluate();
-      const critFormula = result.isCrit ? criticalDice(dmgRoll.dice, deadly) : "";
-      const critRoll = critFormula ? new Roll(critFormula) : null;
-      await critRoll?.evaluate();
-      const critExtra = (critRoll?.total ?? 0) * times;
-      const rolled = dmgRoll.total * times + critExtra;
-      damageParts.push({
+    const critExtra = (critRoll?.total ?? 0) * times;
+    const rolled = dmgRoll.total * times + critExtra;
+    const { puncture, penetrate, crush, chop } = weapon;
+    const damageParts = [
+      {
         amount: result.isGraze ? grazeDamage(rolled) : Math.max(0, rolled),
         critExtra,
-        damageType: type ?? "",
+        damageType: weapon.type ?? "",
         puncture,
         penetrate,
         crush,
         chop,
-      });
-      if (flammable && choices.lit) damageParts.push({ amount: TORCH_FIRE, critExtra: 0, damageType: "fire" });
-      damageRolls.push(dmgRoll, ...(critRoll ? [critRoll] : []));
-      templateData.weaponRolls.push({
-        name: used.length > 1 ? name : "",
-        roll: await dmgRoll.render(),
-        crit: critRoll ? await critRoll.render() : "",
-      });
-    }
+      },
+    ];
+    if (weapon.flammable && choices.lit) damageParts.push({ amount: TORCH_FIRE, critExtra: 0, damageType: "fire" });
+    const damageRolls = [dmgRoll, ...(critRoll ? [critRoll] : [])];
+    templateData.damageRoll = await dmgRoll.render();
+    templateData.critRoll = critRoll ? await critRoll.render() : "";
     const sum = (key) => damageParts.reduce((n, part) => n + part[key], 0);
     const damageType = damageParts[0].damageType;
     const typeLabel = (type) => (DAMAGE_TYPES[type] ? game.i18n.localize(DAMAGE_TYPES[type].label) : "");
@@ -359,10 +367,15 @@ const OseDice = {
       total: sum("amount"),
       critExtra: sum("critExtra"),
       type: damageType,
-      typeLabel: [...new Set(damageParts.map((part) => typeLabel(part.damageType)).filter(Boolean))].join(", "),
+      typeLabel: [
+        ...new Set([...(weapon.types ?? [weapon.type]), ...damageParts.slice(1).map((part) => part.damageType)]),
+      ]
+        .map(typeLabel)
+        .filter(Boolean)
+        .join(", "),
       parts: JSON.stringify(damageParts),
     };
-    templateData.notes = attackNotes(used, choices, result, roll.total, data.actor);
+    templateData.notes = attackNotes(weapon, choices, result, roll.total, data.actor);
     templateData.assassination = choices.assassination && ["hit", "crit"].includes(result.outcome);
 
     templateData.rollOSE = await roll.render();
@@ -379,6 +392,12 @@ const OseDice = {
       chatData.sound = CONFIG.sounds.dice;
     }
     await ChatMessage.create(chatData);
+
+    // Homebrew: a character's crossbow has to be reloaded after its shots
+    if (data.actor?.type === "character") {
+      for (const id of [data.itemId, choices.offhand && data.roll.offhand.id].filter(Boolean))
+        await spendShot(data.actor.items?.get?.(id));
+    }
     return roll;
   },
 

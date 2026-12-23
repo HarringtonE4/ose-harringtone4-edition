@@ -10,7 +10,9 @@ import OseCharacterCreator from "../dialog/character-creation";
 import OseCharacterGpCost from "../dialog/character-gp-cost";
 import OseCharacterModifiers from "../dialog/character-modifiers";
 import skipRollDialogCheck from "../helpers-behaviour";
-import { handButtons, holdWeapon } from "../homebrew/hands";
+import { attackWithHeld } from "../homebrew/attack";
+import { handButtons, heldIn, holdWeapon } from "../homebrew/hands";
+import { reloadWeapon, shots } from "../homebrew/reload";
 import { restCharacter } from "../homebrew/rest";
 import { barPercent, signed, sizeFor, sortSpells } from "../homebrew/sheet-view";
 import { toggleShield } from "../homebrew/shield";
@@ -44,6 +46,8 @@ export default class OseActorSheetCharacter extends OseActorSheet {
       rest: OseActorSheetCharacter._onRest,
       raiseShield: OseActorSheetCharacter._onRaiseShield,
       holdWeapon: OseActorSheetCharacter._onHoldWeapon,
+      attack: OseActorSheetCharacter._onAttack,
+      reload: OseActorSheetCharacter._onReload,
     },
   };
 
@@ -156,10 +160,19 @@ export default class OseActorSheetCharacter extends OseActorSheet {
       defMissile: system.def.missile === system.def.value ? "" : signed(system.def.missile),
       init: signed(system.init),
       attackBonus: signed(system.thac0.bba),
-      melee: signed(system.meleeMod),
-      missile: signed(system.rangedMod),
+      attack: this._attackView(),
       xpPercent: barPercent(xp?.value, xp?.next),
-      weapons: data.owned.weapons.map((item) => ({ item, ...this._weaponView(item) })),
+      // Homebrew: the Combat tab only shows what the character is holding, main hand first
+      weapons: data.owned.weapons
+        .filter((item) => item.system.equipped)
+        .map((item) => ({
+          item,
+          ...this._weaponView(item),
+          held: heldIn(item.system),
+          heldLabel: `OSE.homebrew.hands.${heldIn(item.system)}Long`,
+          shots: shots(item.system),
+        }))
+        .sort((a, b) => Number(a.held === "off") - Number(b.held === "off")),
       spells: system.spells.enabled
         ? sortSpells(this.actor.items.filter((i) => i.type === "spell" && !i.system.containerId)).map((item) => ({
             item,
@@ -474,6 +487,17 @@ export default class OseActorSheetCharacter extends OseActorSheet {
   static _onHoldWeapon(_event, target) {
     const item = this._getItemFromActor(target);
     if (this.isEditable && item) return holdWeapon(item, target.dataset.hand);
+  }
+
+  // Homebrew: the Attack button, for the weapons being held
+  static _onAttack(event) {
+    return attackWithHeld(this.actor, { skipDialog: skipRollDialogCheck(event) });
+  }
+
+  // Homebrew: reload a crossbow
+  static _onReload(_event, target) {
+    const item = this._getItemFromActor(target);
+    if (this.isEditable && item) return reloadWeapon(item);
   }
 
   // Homebrew: the Raise Shield action

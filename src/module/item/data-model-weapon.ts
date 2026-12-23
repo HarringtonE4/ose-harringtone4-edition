@@ -2,6 +2,7 @@
  * @file The data model for Items of type Weapon
  */
 import type { Save } from "../config";
+import { traitHint, traitImage } from "../homebrew/traits";
 import type { DisplayTag, ItemTag, WeaponItemData } from "./item-types";
 
 // fvtt-types cannot resolve this system's data models, so a precise Parent forces
@@ -132,10 +133,18 @@ export default class OseDataModelWeapon extends foundry.abstract.TypeDataModel<a
         .filter((t) => !!t.image)
         .map((t) => ({
           ...t,
-          title: t.label,
+          title: traitHint(t.label ?? ""),
         })),
-      ...(this.manualTags ?? []),
-    ];
+      // Homebrew: each weapon trait has a picture too
+      ...(this.manualTags ?? []).map((t) =>
+        traitImage(t.value) ? { ...t, title: traitHint(t.value), image: traitImage(t.value) } : t,
+      ),
+    ] as DisplayTag[];
+  }
+
+  /** Tags without a picture, which the inventory shows as words */
+  get wordTags(): ItemTag[] {
+    return (this.manualTags ?? []).filter(({ value }) => !traitImage(value));
   }
 
   get autoTags(): DisplayTag[] {

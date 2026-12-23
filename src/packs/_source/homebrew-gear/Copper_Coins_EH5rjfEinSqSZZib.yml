@@ -1,0 +1,23 @@
+_id: EH5rjfEinSqSZZib
+name: Copper Coins
+type: item
+img: systems/ose-harringtone4/assets/icons/coins.png
+system:
+  treasure: true
+  description: ''
+  tags: []
+  equipped: false
+  cost: 0.01
+  containerId: ''
+  quantity:
+    value: 1
+    max: 0
+  weight: 1
+  itemslots: 1
+effects: []
+folder: yWcAfjYMMdcWu4na
+sort: 2600000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!EH5rjfEinSqSZZib'

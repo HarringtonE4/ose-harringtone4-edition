@@ -20,10 +20,10 @@ system:
   quantity:
     value: 0
     max: 0
-  weight: 0
+  weight: 200
   itemslots: 1
 effects: []
-folder: null
+folder: qUYtBCN2N5ivt621
 sort: 1200000
 ownership:
   default: 0

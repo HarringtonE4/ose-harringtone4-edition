@@ -1,4 +1,4 @@
-{{! The Combat tab: weapons, then spells. Click a row to attack or cast; right-click it for more. }}
+{{! The Combat tab: the Attack button and the weapons being held, then spells. Right-click a row for more. }}
 <section class="ink-section">
   <div class="ink-heading">
     <img class="ink-icon" src="{{asset '/ui/crossed-swords.svg'}}" alt="" />
@@ -11,22 +11,31 @@
       <label data-tooltip="OSE.Thac0Long">{{localize "OSE.Thac0"}}
         <input class="ink-fit ink-number" name="system.thac0.value" type="text" value="{{system.thac0.value}}" placeholder="0" data-dtype="Number" {{#if derivedFromClasses}}disabled data-tooltip="{{breakdown.thac0}}"{{/if}} /></label>
       {{/if}}
-      <span class="attack" data-attack="melee"><a data-action="rollAttack" data-tooltip="{{localize 'OSE.scores.str.long'}} ({{system.scores.str.mod}}) + {{localize 'OSE.Modifier'}} ({{system.thac0.mod.melee}})">{{localize "OSE.homebrew.sheet.melee"}} <b>{{ink.melee}}</b></a></span>
-      <span class="attack" data-attack="missile"><a data-action="rollAttack" data-tooltip="{{localize 'OSE.scores.dex.long'}} ({{system.scores.dex.mod}}) + {{localize 'OSE.Modifier'}} ({{system.thac0.mod.missile}})">{{localize "OSE.homebrew.sheet.missile"}} <b>{{ink.missile}}</b></a></span>
     </div>
   </div>
+  <button type="button" class="ink-attack-button" data-action="attack" data-tooltip="OSE.homebrew.sheet.attackHint">
+    <b>{{localize "OSE.homebrew.sheet.attack"}}</b>
+    <span>{{ink.attack.name}}</span>
+    {{#if ink.attack.attack}}<span class="ink-attack-sum">{{localize "OSE.homebrew.sheet.toHit" attack=ink.attack.attack}}<br />{{localize "OSE.homebrew.sheet.damageOf" damage=ink.attack.damage}}</span>{{/if}}
+  </button>
   {{#if ink.weapons.length}}
   <div class="ink-weapon ink-weapon-head">
-    <span>{{localize "OSE.homebrew.sheet.weapon"}}</span><span>{{localize "OSE.homebrew.sheet.attack"}}</span><span>{{localize "OSE.homebrew.sheet.damage"}}</span><span>{{localize "OSE.homebrew.sheet.type"}}</span>
+    <span>{{localize "OSE.homebrew.sheet.weapon"}}</span><span>{{localize "OSE.homebrew.sheet.held"}}</span><span>{{localize "OSE.homebrew.sheet.damage"}}</span><span>{{localize "OSE.homebrew.sheet.type"}}</span>
   </div>
   <ol class="ink-weapons">
     {{#each ink.weapons as |w|}}
     <li class="item-entry item draggable ink-weapon-row" data-item-id="{{w.item.id}}">
-      <a class="ink-weapon item-rollable" data-action="rollItem">
+      <div class="ink-weapon">
         <span class="ink-named"><img class="ink-tile" draggable="false" src="{{w.item.img}}" alt="" /><span><b>{{w.item.name}}</b>{{#if (lookup @root.warnedItems w.item.id)}} <i class="fas fa-triangle-exclamation item-warning" data-tooltip="{{lookup @root.warnedItems w.item.id}}"></i>{{/if}}{{#if w.traits}}<small>{{w.traits}}</small>{{/if}}</span></span>
-        <b>{{w.attack}}</b><b>{{w.damage}}</b><span>{{w.damageType}}</span>
-      </a>
-      {{> (path "/templates/actors/partials/weapon-hands.html") hands=w.hands}}
+        <span>{{localize w.heldLabel}}</span><b>{{w.damage}}</b><div>{{w.damageType}}
+          {{#if w.shots}}
+          <div class="ink-shots">
+            <span>{{localize "OSE.homebrew.reload.shots" left=w.shots.left max=w.shots.max}}</span>
+            <a data-action="reload">{{localize "OSE.homebrew.reload.button"}}</a>
+          </div>
+          {{/if}}
+        </div>
+      </div>
     </li>
     {{/each}}
   </ol>

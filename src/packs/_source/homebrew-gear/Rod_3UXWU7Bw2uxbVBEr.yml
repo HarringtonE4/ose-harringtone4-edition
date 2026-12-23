@@ -1,0 +1,23 @@
+_id: 3UXWU7Bw2uxbVBEr
+name: Rod
+type: item
+img: systems/ose-harringtone4/assets/icons/rod.png
+system:
+  treasure: false
+  description: ''
+  tags: []
+  equipped: false
+  cost: 0
+  containerId: ''
+  quantity:
+    value: 1
+    max: 0
+  weight: 20
+  itemslots: 1
+effects: []
+folder: yWcAfjYMMdcWu4na
+sort: 3600000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!3UXWU7Bw2uxbVBEr'

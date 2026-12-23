@@ -1,0 +1,23 @@
+_id: gW6vLjfM3CV8QuMX
+name: Crowbar
+type: item
+img: systems/ose-harringtone4/assets/icons/crowbar.png
+system:
+  treasure: false
+  description: ''
+  tags: []
+  equipped: false
+  cost: 0
+  containerId: ''
+  quantity:
+    value: 1
+    max: 0
+  weight: 30
+  itemslots: 1
+effects: []
+folder: XJynYSJk7rwDGfTk
+sort: 400000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!gW6vLjfM3CV8QuMX'

@@ -1,0 +1,23 @@
+_id: vyzsVGYrWkdT1jmx
+name: Backpack
+type: container
+img: systems/ose-harringtone4/assets/icons/backpack.png
+system:
+  itemIds: []
+  description: <p>Holds 400 coins of weight.</p>
+  tags: []
+  equipped: false
+  cost: 0
+  containerId: ''
+  quantity:
+    value: 1
+    max: 0
+  weight: 0
+  itemslots: 1
+effects: []
+folder: XJynYSJk7rwDGfTk
+sort: 300000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!vyzsVGYrWkdT1jmx'

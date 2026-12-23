@@ -15,6 +15,7 @@
         {{/if}}
         <div class="blindable" data-blind="{{data.roll.blindroll}}">
             <div class="chat-details">
+                {{#if dualWield}}<div class="roll-result">{{localize 'OSE.homebrew.choice.dualWield'}}</div>{{/if}}
                 <div class="roll-result">{{{result.details}}}</div>
             </div>
             {{#if rollOSE}}<div>{{{rollOSE}}}</div>{{/if}}
@@ -25,14 +26,11 @@
             {{!-- Homebrew: the numbers used when the GM applies this damage --}}
             <div class="damage-roll" data-damage="{{damage.total}}" data-crit-extra="{{damage.critExtra}}"
                 data-damage-type="{{damage.type}}" data-parts="{{damage.parts}}">
-                {{#each weaponRolls as |w|}}
-                {{#if w.name}}<div class="roll-result"><b>{{w.name}}</b></div>{{/if}}
-                {{{w.roll}}}
-                {{#if w.crit}}
-                <div class="roll-result"><b>{{#if @root.deadlyCritical}}{{localize 'OSE.homebrew.attack.deadlyExtra'}}{{else}}{{localize 'OSE.homebrew.attack.critExtra'}}{{/if}}</b></div>
-                {{{w.crit}}}
+                {{{damageRoll}}}
+                {{#if critRoll}}
+                <div class="roll-result"><b>{{#if deadlyCritical}}{{localize 'OSE.homebrew.attack.deadlyExtra'}}{{else}}{{localize 'OSE.homebrew.attack.critExtra'}}{{/if}}</b></div>
+                {{{critRoll}}}
                 {{/if}}
-                {{/each}}
                 {{#if backstab}}
                 <div class="roll-result">{{localize 'OSE.homebrew.backstab.doubled'}}</div>
                 {{/if}}

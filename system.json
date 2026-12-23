@@ -44,7 +44,7 @@
   "packs": [
     {
       "name": "homebrew-gear",
-      "label": "Homebrew Weapons & Armor",
+      "label": "Homebrew Items",
       "path": "dist/packs/homebrew-gear",
       "type": "Item",
       "ownership": {

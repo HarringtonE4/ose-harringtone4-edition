@@ -53,13 +53,10 @@
 
   .ink-weapon {
     display: grid;
-    grid-template-columns: 45% 11% 22% 22%;
+    grid-template-columns: 44% 16% 13% 27%;
     align-items: center;
     padding: 6px 0;
     border-bottom: 1px solid var(--ink);
-    &:hover:not(.ink-weapon-head) {
-      background: #ededed;
-    }
     > * {
       min-width: 0;
       padding-right: 6px;
@@ -101,8 +98,56 @@
       color: var(--paper);
     }
   }
+  .window-content .ink-attack-button {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    height: auto;
+    margin: 10px 0 6px;
+    padding: 8px 16px;
+    border: 3px solid var(--ink);
+    border-radius: 0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: left;
+    cursor: pointer;
+    b {
+      font: 900 30px/34px var(--ink-heavy);
+    }
+    .ink-attack-sum {
+      margin-left: auto;
+      text-align: right;
+    }
+    &:hover,
+    &:focus-visible {
+      background: var(--paper);
+      color: var(--ink);
+    }
+  }
+  .ink-shots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 3px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .window-content .ink-shots a {
+    padding: 1px 6px;
+    border: 1.5px solid var(--ink);
+    font-weight: 700;
+    &:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+  }
   .ink-weapon-head {
-    padding: 5px 56px 5px 0;
+    padding: 5px 0;
     font-size: 13px;
     font-weight: 700;
   }

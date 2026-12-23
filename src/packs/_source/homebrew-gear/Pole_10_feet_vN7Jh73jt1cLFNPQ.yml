@@ -1,0 +1,23 @@
+_id: vN7Jh73jt1cLFNPQ
+name: Pole (10 feet)
+type: item
+img: systems/ose-harringtone4/assets/icons/pole.png
+system:
+  treasure: false
+  description: ''
+  tags: []
+  equipped: false
+  cost: 0
+  containerId: ''
+  quantity:
+    value: 1
+    max: 0
+  weight: 40
+  itemslots: 1
+effects: []
+folder: XJynYSJk7rwDGfTk
+sort: 1400000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!vN7Jh73jt1cLFNPQ'

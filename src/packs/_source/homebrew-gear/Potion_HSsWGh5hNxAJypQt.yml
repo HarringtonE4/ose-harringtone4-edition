@@ -1,0 +1,23 @@
+_id: HSsWGh5hNxAJypQt
+name: Potion
+type: item
+img: systems/ose-harringtone4/assets/icons/potion.png
+system:
+  treasure: false
+  description: ''
+  tags: []
+  equipped: false
+  cost: 0
+  containerId: ''
+  quantity:
+    value: 1
+    max: 0
+  weight: 10
+  itemslots: 1
+effects: []
+folder: yWcAfjYMMdcWu4na
+sort: 3300000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!HSsWGh5hNxAJypQt'

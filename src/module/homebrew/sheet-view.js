@@ -53,31 +53,40 @@ const damageText = (damage, bonus) => {
  * @param {object} actor - The actor's system data
  * @param {object} weapon - The weapon's system data
  * @param {object} [options]
- * @param {boolean} [options.monster] - Monsters don't add ability modifiers
+ * @param {boolean} [options.monster] - Monsters don't have separate melee and missile bonuses
  * @param {boolean} [options.ascending] - Is the attack bonus (not THAC0) in use?
- * @param {number} [options.penalty] - Taken off for a weapon held in the off hand
+ * @param {{ melee?: object | null, missile?: object | null }} [options.offhand] - The off-hand weapon in each kind of attack (from attackHands)
  * @param {boolean} [options.ignoreBonus] - Is the weapon's own bonus left out of damage?
  * @returns {{ attack: string, damage: string }} - A weapon used both ways shows melee, then missile
  */
 export const weaponNumbers = (
   actor,
   weapon,
-  { monster = false, ascending = true, ignoreBonus = false, penalty = 0 } = {},
+  { monster = false, ascending = true, ignoreBonus = false, offhand = {} } = {},
 ) => {
   const dice = weaponDamage(weapon);
-  const base = (ascending ? num(actor.thac0?.bba) : 19 - num(actor.thac0?.value ?? 19)) - penalty;
+  const base = ascending ? num(actor.thac0?.bba) : 19 - num(actor.thac0?.value ?? 19);
   const own = num(weapon.bonus);
   const kept = ignoreBonus ? 0 : own;
   if (monster) return { attack: signed(base + own), damage: damageText(dice, kept) };
 
   const ways = [];
+  const add = (off, attack, damage) => {
+    const [offDice, ...more] = off?.dmg ?? [];
+    ways.push([
+      signed(attack + num(off?.attack)),
+      damageText(
+        [dice, offDice].filter(Boolean).join(" + "),
+        more.reduce((sum, n) => sum + num(n), damage),
+      ),
+    ]);
+  };
   if (weapon.melee || !weapon.missile) {
-    const bonus = num(actor.scores?.str?.mod) + num(actor.thac0?.mod?.melee);
-    ways.push([signed(base + own + bonus), damageText(dice, kept + bonus + num(actor.damage?.mod?.melee))]);
+    const bonus = num(actor.thac0?.mod?.melee);
+    add(offhand.melee, base + own + bonus, kept + bonus + num(actor.damage?.mod?.melee));
   }
   if (weapon.missile) {
-    const bonus = num(actor.scores?.dex?.mod) + num(actor.thac0?.mod?.missile);
-    ways.push([signed(base + own + bonus), damageText(dice, kept + num(actor.damage?.mod?.missile))]);
+    add(offhand.missile, base + own + num(actor.thac0?.mod?.missile), kept + num(actor.damage?.mod?.missile));
   }
   const join = (i) => [...new Set(ways.map((w) => w[i]))].filter(Boolean).join(" / ");
   return { attack: join(0), damage: join(1) };

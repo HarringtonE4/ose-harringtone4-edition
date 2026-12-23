@@ -27,19 +27,19 @@ system:
   melee: false
   slow: false
   counter:
-    value: 0
-    max: 0
+    value: 1
+    max: 1
   cost: 0
   containerId: ''
   quantity:
     value: null
     max: null
-  weight: 0
+  weight: 50
   itemslots: 2
   damageTwo: ''
   held: ''
 effects: []
-folder: null
+folder: bCkYJncErLGz9dWM
 sort: 900000
 ownership:
   default: 0

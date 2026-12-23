@@ -1,0 +1,23 @@
+_id: eST1dR75pBVH0y2Z
+name: Arrows (20)
+type: item
+img: systems/ose-harringtone4/assets/icons/arrows.png
+system:
+  treasure: false
+  description: <p>Their weight is already counted in the bow's.</p>
+  tags: []
+  equipped: false
+  cost: 0
+  containerId: ''
+  quantity:
+    value: 1
+    max: 0
+  weight: 0
+  itemslots: 1
+effects: []
+folder: XJynYSJk7rwDGfTk
+sort: 100000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!eST1dR75pBVH0y2Z'

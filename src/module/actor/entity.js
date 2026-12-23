@@ -22,7 +22,8 @@ import OseDice from "../helpers-dice";
 import { archetypeScores } from "../homebrew/archetypes";
 import { attackChoices, attackHands, attackWeapon } from "../homebrew/attack";
 import { weaponDamage } from "../homebrew/hands";
-import { DEATH_SAVE_TARGET, reduceDamage, SAVE_MODIFIERS, saveModifier } from "../homebrew/rules";
+import { stopIfEmpty } from "../homebrew/reload";
+import { DEATH_SAVE_TARGET, reduceDamage, SAVE_MODIFIERS, saveModifier, UNARMED_DAMAGE } from "../homebrew/rules";
 import OseItem from "../item/entity";
 
 /**
@@ -894,8 +895,6 @@ export default class OseActor extends Actor {
   }
 
   async rollDamage(attData, options = {}) {
-    const data = this.system;
-
     const rollData = {
       actor: this,
       item: attData.item,
@@ -911,11 +910,6 @@ export default class OseActor extends Actor {
       dmgParts.push("1d6");
     }
 
-    // Add Str to damage
-    if (attData.roll?.type === "melee" && data.scores.str.mod) {
-      dmgParts.push(data.scores.str.mod);
-    }
-
     // Damage roll
     return OseDice.Roll({
       event: options.event,
@@ -929,15 +923,23 @@ export default class OseActor extends Actor {
   }
 
   async targetAttack(data, type, options) {
+    // Homebrew: a character's empty crossbow has to be reloaded first
+    const weapon = this.type === "character" ? this.items.get(data.item?._id) : undefined;
+    const isEmpty = () => {
+      if (!weapon) return false;
+      const { offhand } = attackHands(this, weapon, type);
+      return stopIfEmpty([weapon, ...(offhand ? [this.items.get(offhand.id)] : [])]);
+    };
     if (game.user.targets.size > 0) {
-      for (const t of game.user.targets.values()) {
+      for (const t of [...game.user.targets.values()]) {
+        if (await isEmpty()) return;
         data.roll.target = t;
         await this.rollAttack(data, {
           type,
           skipDialog: options.skipDialog,
         });
       }
-    } else {
+    } else if (!(await isEmpty())) {
       await this.rollAttack(data, { type, skipDialog: options.skipDialog });
     }
   }
@@ -959,29 +961,28 @@ export default class OseActor extends Actor {
   rollAttack(attData, options = {}) {
     const data = this.system;
 
-    const label = attData.item
-      ? game.i18n.format("OSE.roll.attacksWith", {
-          name: attData.item.name,
-        })
+    const { unarmed } = attData.roll;
+    const withWeapon = attData.item?.name ?? (unarmed ? game.i18n.localize("OSE.homebrew.unarmed.name") : "");
+    const label = withWeapon
+      ? game.i18n.format("OSE.roll.attacksWith", { name: withWeapon })
       : game.i18n.format("OSE.roll.attacks", {
           name: this.name,
         });
 
     // Homebrew: a versatile weapon's damage depends on how it's held
     const weapon = attData.item ? (this.items?.get?.(attData.item._id) ?? attData.item) : undefined;
-    const hands = attackHands(this, weapon, options.type);
+    // Global and per-actor flag to leave a weapon's bonus out of damage
+    const ignoreBonus =
+      game.settings.get(game.system.id, "ignoreAttackBonusOnDamageRoll") || !!this.system.config?.ignoreBonusDamage;
+    const hands = attackHands(this, weapon, options.type, ignoreBonus);
 
     const dmgParts = removeFalsyElements([
       // Weapon damage roll value
-      (weapon && weaponDamage(weapon.system ?? {})) ?? "1d6",
+      unarmed ? `${UNARMED_DAMAGE}` : ((weapon && weaponDamage(weapon.system ?? {})) ?? "1d6"),
     ]);
 
     // Weapon Damage Bonus
-    const globalIgnoreAttackBonusOnDamageRoll = game.settings.get(game.system.id, "ignoreAttackBonusOnDamageRoll");
-
-    // Global and per-actor flag to ignore bonus dmg are set
-    if (!globalIgnoreAttackBonusOnDamageRoll && !this.system.config?.ignoreBonusDamage && attData.item?.system?.bonus)
-      dmgParts.push(attData.item?.system?.bonus);
+    if (!ignoreBonus && attData.item?.system?.bonus) dmgParts.push(attData.item?.system?.bonus);
 
     const rollParts = ["1d20"];
     const ascending = game.settings.get(game.system.id, "ascendingAC");
@@ -991,24 +992,21 @@ export default class OseActor extends Actor {
     const attackBonus = ascending ? Number(data.thac0?.bba) : 19 - Number(data.thac0?.value);
     if (Number.isFinite(attackBonus) && attackBonus) rollParts.push(attackBonus);
 
-    // for each type of attack, add the Tweaks bonus
-    // and str/dex modifier only if it's non-zero
+    // for each type of attack, add the Tweaks bonus only if it's non-zero
+    // Homebrew: ability scores don't change attacks or damage
     let attackMods = [];
 
-    if (options.type === "melee") attackMods = [data.scores.str.mod, data.thac0.mod.melee];
+    if (options.type === "melee") attackMods = [data.thac0.mod.melee];
 
     dmgParts.push(...removeFalsyElements(attackMods));
 
     // Add missile mod to attack roll only (missile attacks don't get bonus damage)
-    if (options.type === "missile") attackMods = [data.scores.dex.mod, data.thac0.mod.missile];
+    if (options.type === "missile") attackMods = [data.thac0.mod.missile];
 
     // Add weapon bonus to attack roll only (already added to dmgParts)
     if (attData.item) attackMods.push(attData.item?.system?.bonus);
 
     rollParts.push(...removeFalsyElements(attackMods));
-
-    // Homebrew: attacking with the weapon in the off hand
-    if (hands.penalty) rollParts.push(-hands.penalty);
 
     const damageMod = data.damage?.mod?.[options.type];
     if (damageMod) dmgParts.push(damageMod);
@@ -1024,9 +1022,15 @@ export default class OseActor extends Actor {
         save: attData.roll.save,
         target: attData.roll.target,
         damageType: attData.item?.system?.damageType ?? "",
-        weapon: attackWeapon(attData.item?.name ?? "", attData.item?.system, dmgParts),
+        unarmed,
+        weapon: attackWeapon(
+          withWeapon,
+          unarmed ? { damageType: "bludgeoning", tags: [] } : attData.item?.system,
+          dmgParts,
+        ),
         offhand: hands.offhand,
-        choices: attackChoices(this, attData.item?.system, options.type, hands.offhand),
+        versatile: hands.versatile,
+        choices: attackChoices(this, attData.item?.system, options.type, hands),
       },
     };
     // Roll and return

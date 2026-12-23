@@ -1,0 +1,23 @@
+_id: zwQGo2sxtAsPE1w4
+name: Oil (1 flask)
+type: item
+img: systems/ose-harringtone4/assets/icons/oil.png
+system:
+  treasure: false
+  description: ''
+  tags: []
+  equipped: false
+  cost: 0
+  containerId: ''
+  quantity:
+    value: 1
+    max: 0
+  weight: 10
+  itemslots: 1
+effects: []
+folder: XJynYSJk7rwDGfTk
+sort: 1300000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!zwQGo2sxtAsPE1w4'

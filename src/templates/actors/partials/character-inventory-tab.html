@@ -22,7 +22,7 @@
     <li class="item-entry item draggable" data-item-id="{{item.id}}">
       <div class="item-header item-rollable flexrow">
         <div
-          class="item-image" data-action="rollItem"
+          class="item-image" data-action="{{#if (eq @root.type "character")}}toggleSummary{{else}}rollItem{{/if}}"
           style="background-image: url({{item.img}})"
         ></div>
         <h4 class="item-name" data-action="toggleSummary" data-tooltip="{{item.name}}">{{item.name~}}</h4>
@@ -35,7 +35,7 @@
             width="24"
             height="24"
           />
-          {{/if}} {{/each}} {{#each item.system.manualTags as |tag|}} {{#unless
+          {{/if}} {{/each}} {{#each item.system.wordTags as |tag|}} {{#unless
           (getTagIcon tag.value)}}
           <span data-tooltip="{{tag.title}}"
             >{{tag.value}}{{#unless @last}},{{/unless}}</span

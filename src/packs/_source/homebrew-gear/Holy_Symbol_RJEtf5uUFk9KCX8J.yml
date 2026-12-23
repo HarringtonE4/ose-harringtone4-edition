@@ -1,0 +1,23 @@
+_id: RJEtf5uUFk9KCX8J
+name: Holy Symbol
+type: item
+img: systems/ose-harringtone4/assets/icons/holy-symbol.png
+system:
+  treasure: false
+  description: ''
+  tags: []
+  equipped: false
+  cost: 0
+  containerId: ''
+  quantity:
+    value: 1
+    max: 0
+  weight: 5
+  itemslots: 1
+effects: []
+folder: XJynYSJk7rwDGfTk
+sort: 800000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!RJEtf5uUFk9KCX8J'

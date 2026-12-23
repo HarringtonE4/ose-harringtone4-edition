@@ -277,6 +277,12 @@ export const hasTalent = (items, talent) =>
       type === "ability" && (system?.feat === talent || ATTACK_TALENTS[talent].test(name ?? "")),
   );
 
+/** Dual Wield: added to the attack roll and the damage of a dual-wield attack. */
+export const DUAL_WIELD = { attack: 1, damage: 1 };
+
+/** Damage from an unarmed attack. */
+export const UNARMED_DAMAGE = 1;
+
 /** Extra fire damage from a lit torch. */
 export const TORCH_FIRE = 1;
 
