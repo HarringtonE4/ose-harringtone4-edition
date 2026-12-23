@@ -105,3 +105,54 @@ These are in `assets/ui`. The only change was removing the black background.
 | icons/staff.png | crescent-staff | Delapouite | https://game-icons.net/1x1/delapouite/crescent-staff.html |
 | icons/long-bow.png | high-shot | Lorc | https://game-icons.net/1x1/lorc/high-shot.html |
 | icons/torch.png | primitive-torch | Delapouite | https://game-icons.net/1x1/delapouite/primitive-torch.html |
+| icons/arrows.png | quiver | Delapouite | https://game-icons.net/1x1/delapouite/quiver.html |
+| icons/crossbow-bolts.png | arrow-cluster | Lorc | https://game-icons.net/1x1/lorc/arrow-cluster.html |
+| icons/backpack.png | backpack | Delapouite | https://game-icons.net/1x1/delapouite/backpack.html |
+| icons/crowbar.png | crowbar | Delapouite | https://game-icons.net/1x1/delapouite/crowbar.html |
+| icons/garlic.png | garlic | Delapouite | https://game-icons.net/1x1/delapouite/garlic.html |
+| icons/grappling-hook.png | grapple | Lorc | https://game-icons.net/1x1/lorc/grapple.html |
+| icons/hammer.png | claw-hammer | Lorc | https://game-icons.net/1x1/lorc/claw-hammer.html |
+| icons/holy-symbol.png | gothic-cross | Lorc | https://game-icons.net/1x1/lorc/gothic-cross.html |
+| icons/holy-water.png | holy-water | Delapouite | https://game-icons.net/1x1/delapouite/holy-water.html |
+| icons/iron-spikes.png | nails | Lorc | https://game-icons.net/1x1/lorc/nails.html |
+| icons/lantern.png | old-lantern | Delapouite | https://game-icons.net/1x1/delapouite/old-lantern.html |
+| icons/mirror.png | mirror-mirror | Lorc | https://game-icons.net/1x1/lorc/mirror-mirror.html |
+| icons/oil.png | round-bottom-flask | Lorc | https://game-icons.net/1x1/lorc/round-bottom-flask.html |
+| icons/pole.png | wood-stick | Delapouite | https://game-icons.net/1x1/delapouite/wood-stick.html |
+| icons/iron-rations.png | meat | Lorc | https://game-icons.net/1x1/lorc/meat.html |
+| icons/standard-rations.png | sliced-bread | Lorc | https://game-icons.net/1x1/lorc/sliced-bread.html |
+| icons/rope.png | rope-coil | Delapouite | https://game-icons.net/1x1/delapouite/rope-coil.html |
+| icons/large-sack.png | powder-bag | Delapouite | https://game-icons.net/1x1/delapouite/powder-bag.html |
+| icons/small-sack.png | swap-bag | Lorc | https://game-icons.net/1x1/lorc/swap-bag.html |
+| icons/stakes-and-mallet.png | stake-hammer | Delapouite | https://game-icons.net/1x1/delapouite/stake-hammer.html |
+| icons/thieves-tools.png | lock-picking | Delapouite | https://game-icons.net/1x1/delapouite/lock-picking.html |
+| icons/tinder-box.png | flint-spark | Delapouite | https://game-icons.net/1x1/delapouite/flint-spark.html |
+| icons/waterskin.png | waterskin | Delapouite | https://game-icons.net/1x1/delapouite/waterskin.html |
+| icons/wine.png | wine-bottle | Delapouite | https://game-icons.net/1x1/delapouite/wine-bottle.html |
+| icons/wolfsbane.png | herbs-bundle | Delapouite | https://game-icons.net/1x1/delapouite/herbs-bundle.html |
+| icons/coins.png | two-coins | Delapouite | https://game-icons.net/1x1/delapouite/two-coins.html |
+| icons/gem.png | cut-diamond | Lorc | https://game-icons.net/1x1/lorc/cut-diamond.html |
+| icons/jewelry.png | gem-necklace | Lorc | https://game-icons.net/1x1/lorc/gem-necklace.html |
+| icons/potion.png | standing-potion | Lorc | https://game-icons.net/1x1/lorc/standing-potion.html |
+| icons/scroll.png | scroll-unfurled | Lorc | https://game-icons.net/1x1/lorc/scroll-unfurled.html |
+| icons/wand.png | crystal-wand | Lorc | https://game-icons.net/1x1/lorc/crystal-wand.html |
+| icons/rod.png | winged-scepter | Delapouite | https://game-icons.net/1x1/delapouite/winged-scepter.html |
+
+## Weapon trait icons
+
+These are in `assets/traits`. The only changes were removing the black background and making the drawing black.
+
+| Picture (in the assets folder) | Original icon | Artist | Link |
+|---|---|---|---|
+| traits/off-hand.png | crossed-sabres | Lorc | https://game-icons.net/1x1/lorc/crossed-sabres.html |
+| traits/light.png | feather | Lorc | https://game-icons.net/1x1/lorc/feather.html |
+| traits/versatile.png | back-forth | Lorc | https://game-icons.net/1x1/lorc/back-forth.html |
+| traits/disengage.png | return-arrow | Lorc | https://game-icons.net/1x1/lorc/return-arrow.html |
+| traits/flammable.png | small-fire | Lorc | https://game-icons.net/1x1/lorc/small-fire.html |
+| traits/tall.png | body-height | Delapouite | https://game-icons.net/1x1/delapouite/body-height.html |
+| traits/puncture.png | pierced-body | Lorc | https://game-icons.net/1x1/lorc/pierced-body.html |
+| traits/penetrate.png | arrows-shield | Lorc | https://game-icons.net/1x1/lorc/arrows-shield.html |
+| traits/reach.png | arrowhead | Lorc | https://game-icons.net/1x1/lorc/arrowhead.html |
+| traits/chop.png | wood-axe | Lorc | https://game-icons.net/1x1/lorc/wood-axe.html |
+| traits/cleave.png | spinning-sword | Lorc | https://game-icons.net/1x1/lorc/spinning-sword.html |
+| traits/crush.png | cracked-helm | Lorc | https://game-icons.net/1x1/lorc/cracked-helm.html |
