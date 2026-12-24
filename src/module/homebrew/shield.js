@@ -3,6 +3,21 @@
  *
  * A shield gives +1 DEF just for being equipped. Raising it gives 2 more until the start of the character's next turn.
  */
+import { heldShield } from "./hands";
+import { hasTalent } from "./rules";
+
+/**
+ * Shield Bash needs a shield in hand. Warn the player if there isn't one.
+ *
+ * @param {Item} item - The ability being used
+ * @returns {boolean} - Is the shield missing?
+ */
+export const stopWithoutShield = (item) => {
+  if (item.actor?.type !== "character" || !hasTalent([item], "shield-bash") || heldShield(item.actor.items))
+    return false;
+  ui.notifications.warn(game.i18n.format("OSE.homebrew.shield.needed", { item: item.name }));
+  return true;
+};
 
 /**
  * Raise the shield, or lower it again.

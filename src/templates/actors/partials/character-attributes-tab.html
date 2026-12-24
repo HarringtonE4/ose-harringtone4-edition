@@ -47,6 +47,7 @@
   <div class="ink-ready{{#if r.itemId}} item-entry{{/if}}" data-item-id="{{r.itemId}}">
     <img class="ink-tile" draggable="false" src="{{r.img}}" alt="" />
     <span><b>{{r.name}}</b><small>{{localize r.status}}</small></span>
+    {{#if r.slam}}<a class="ink-button" data-action="shieldSlam" data-tooltip="OSE.homebrew.shield.slamHint">{{localize "OSE.homebrew.shield.slamButton"}}</a>{{/if}}
     {{#if r.button}}<a class="ink-button{{#if r.active}} active{{/if}}" data-action="{{r.action}}"{{#if r.hint}} data-tooltip="{{r.hint}}"{{/if}}>{{localize r.button}}</a>{{/if}}
   </div>
   {{/each}}

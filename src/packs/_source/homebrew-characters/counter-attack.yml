@@ -15,7 +15,7 @@ system:
   blindroll: false
   description: <p>If an enemy critically misses you (a natural 1, or a total of 1 or less), you get a free attack or reload action with your weapon.</p>
   tags: []
-  feat: ''
+  feat: counter-attack
 effects: []
 folder: UiYSateXJojF8YMb
 sort: 500000

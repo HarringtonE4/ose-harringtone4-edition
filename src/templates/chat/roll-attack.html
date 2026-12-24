@@ -43,6 +43,13 @@
             {{#each notes as |note|}}
             <div class="roll-result ose-attack-note">{{note}}</div>
             {{/each}}
+            {{#if slam}}
+            <div class="card-buttons">
+                <button data-action="save" data-save="paralysis">
+                    {{localize 'OSE.saves.paralysis.long'}} - {{localize "OSE.spells.Save"}}
+                </button>
+            </div>
+            {{/if}}
             {{#if assassination}}
             <div class="card-buttons">
                 <button data-action="save" data-save="death">
@@ -58,6 +65,9 @@
             </div>
             {{/if}}
             {{/if}}
+            {{#each reactions as |note|}}
+            <div class="roll-result ose-attack-note">{{note}}</div>
+            {{/each}}
         </div>
     </div>
 </div>

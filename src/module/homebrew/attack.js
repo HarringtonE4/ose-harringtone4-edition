@@ -1,8 +1,9 @@
 /**
  * @file Homebrew: what the attack window offers, and what each weapon does when it hits.
  */
-import { heldIn, heldWeapons, offhandPenalty, weaponDamage } from "./hands";
-import { BACKSTAB, DUAL_WIELD, hasTalent, rangeBonus, UNARMED_DAMAGE } from "./rules";
+import { deadlyDice } from "./deadly-weapon";
+import { gripPenalty, heldIn, heldShield, heldWeapons, offhandPenalty, weaponDamage } from "./hands";
+import { BACKSTAB, DUAL_WIELD, hasTalent, rangeBonus, SHIELD_SLAM, UNARMED_DAMAGE } from "./rules";
 import { signed } from "./sheet-view";
 import { hasTrait, PENETRATE_DR } from "./traits";
 
@@ -26,7 +27,35 @@ export const attackWeapon = (name, weapon, dmg) => ({
   cleave: hasTrait(weapon, "Cleave"),
   disengage: hasTrait(weapon, "Disengage"),
   flammable: hasTrait(weapon, "Flammable"),
+  slam: !!weapon?.slam,
 });
+
+/**
+ * Shield Slam: the character's shield, used as a weapon.
+ *
+ * @param {Actor} actor - The character
+ * @returns {object | null} - Something that attacks like a weapon, or nothing without the feat or a shield in hand
+ */
+export const slamWeapon = (actor) => {
+  const shield = actor?.type === "character" && hasTalent(actor.items, "shield-slam") && heldShield(actor.items);
+  if (!shield) return null;
+  return {
+    _id: shield.id,
+    id: shield.id,
+    name: game.i18n.localize("OSE.homebrew.shield.slam"),
+    img: shield.img,
+    system: {
+      ...SHIELD_SLAM,
+      slam: true,
+      melee: true,
+      missile: false,
+      bonus: 0,
+      tags: [],
+      equipped: true,
+      held: "off",
+    },
+  };
+};
 
 /**
  * Two weapons used as one: their damage is added up, and the attack has the traits of both.
@@ -51,31 +80,37 @@ export const combineWeapons = (main, off) => {
     cleave: either("cleave"),
     disengage: either("disengage"),
     flammable: either("flammable"),
+    slam: either("slam"),
   };
 };
 
 /**
- * What a character's hands add to an attack: the off-hand weapon for a dual-wield attack,
- * or the choice between one and two hands for a versatile weapon.
+ * What a character's hands add to an attack: the off-hand weapon (or the shield, for a slam) for a dual-wield attack,
+ * the choice between one and two hands for a versatile weapon, or the penalty for also holding a shield.
  *
  * @param {Actor} actor - The attacker
  * @param {Item | undefined} item - The weapon being used
  * @param {string} type - "melee", "missile" or "attack"
  * @param {boolean} [ignoreBonus] - Is a weapon's own bonus left out of damage?
- * @returns {{ offhand: object | null, versatile: { one: string, two: string } | null }}
+ * @returns {{ offhand: object | null, versatile: { one: string, two: string } | null, grip: number }}
  */
 export const attackHands = (actor, item, type, ignoreBonus = false) => {
-  const none = { offhand: null, versatile: null };
+  const none = { offhand: null, versatile: null, grip: 0 };
   if (actor?.type !== "character" || !item) return none;
+  none.grip = gripPenalty(actor.items, item.system);
   const hand = heldIn(item.system);
+  const deadly = (name, dice) => deadlyDice(actor.items, name, dice);
   if (hand === "two" && hasTrait(item.system, "Versatile") && item.system.damageTwo)
-    return { ...none, versatile: { one: item.system.damage, two: item.system.damageTwo } };
-  const { off } = hand === "main" ? heldWeapons(actor.items) : {};
+    return {
+      ...none,
+      versatile: { one: deadly(item.name, item.system.damage), two: deadly(item.name, item.system.damageTwo) },
+    };
+  const off = hand === "main" ? (heldWeapons(actor.items).off ?? slamWeapon(actor)) : undefined;
   // Both weapons attack the same target, so they're both swung or both thrown
   if (!off || off.id === item.id || !(type === "missile" ? off.system.missile : off.system.melee)) return none;
   const bonus = Number(off.system.bonus) || 0;
   const feat = hasTalent(actor.items, "dual-wield") ? DUAL_WIELD : { attack: 0, damage: 0 };
-  const dmg = [weaponDamage(off.system), ignoreBonus ? 0 : bonus, feat.damage].filter(Boolean);
+  const dmg = [deadly(off.name, weaponDamage(off.system)), ignoreBonus ? 0 : bonus, feat.damage].filter(Boolean);
   // The attack roll uses the better of the two weapons' own bonuses. The main weapon's is already in it.
   const better = Math.max(0, bonus - (Number(item.system.bonus) || 0));
   return {
@@ -83,6 +118,8 @@ export const attackHands = (actor, item, type, ignoreBonus = false) => {
     offhand: {
       ...attackWeapon(off.name, off.system, dmg),
       id: off.id,
+      // Slamming with the shield as well is a choice, so it doesn't start ticked
+      optional: !!off.system.slam,
       attack: better + feat.attack - offhandPenalty(off.system, item.system),
     },
   };
@@ -94,12 +131,13 @@ export const attackHands = (actor, item, type, ignoreBonus = false) => {
  * @param {Actor} actor - The attacker
  * @param {object | undefined} weapon - The weapon's system data
  * @param {string} type - "melee", "missile" or "attack"
- * @param {{ offhand: object | null, versatile: object | null }} hands - From attackHands
+ * @param {{ offhand: object | null, versatile: object | null, grip: number }} hands - From attackHands
  * @returns {object}
  */
-export const attackChoices = (actor, weapon, type, { offhand, versatile }) => ({
+export const attackChoices = (actor, weapon, type, { offhand, versatile, grip }) => ({
   range: type === "missile" || (type === "attack" && !!weapon?.missile),
-  offhand: offhand && { name: offhand.name, attack: signed(offhand.attack) },
+  offhand: offhand && { name: offhand.name, attack: signed(offhand.attack), ticked: !offhand.optional },
+  grip: grip ? signed(-grip) : "",
   versatile,
   lit: hasTrait(weapon, "Flammable") || !!offhand?.flammable,
   backstab: hasTalent(actor?.items, "back-stab"),
@@ -111,25 +149,39 @@ export const attackChoices = (actor, weapon, type, { offhand, versatile }) => ({
  *
  * @param {HTMLFormElement | null} form - The window's form, if it was shown
  * @param {object | null} [offhand] - From attackHands
+ * @param {number} [grip] - From attackHands
  * @returns {{ bonuses: number[], offhand: boolean, oneHand: boolean, lit: boolean, backstab: boolean, assassination: boolean }}
  */
-export const readChoices = (form, offhand = null) => {
+export const readChoices = (form, offhand = null, grip = 0) => {
   const ticked = (name) => !!form?.[name]?.checked;
-  const useOffhand = !!offhand && (!form || ticked("offhand"));
+  const useOffhand = !!offhand && (form ? ticked("offhand") : !offhand.optional);
+  const oneHand = !!form?.twoHands && !ticked("twoHands");
   const backstab = ticked("backstab");
   const assassination = ticked("assassination");
   return {
     bonuses: [
       rangeBonus(ticked("rangeClose"), ticked("rangeLong")),
       useOffhand ? offhand.attack : 0,
+      oneHand ? 0 : -grip,
       backstab || assassination ? BACKSTAB.attack : 0,
     ].filter(Boolean),
     offhand: useOffhand,
-    oneHand: !!form?.twoHands && !ticked("twoHands"),
+    oneHand,
     lit: ticked("lit"),
     backstab,
     assassination,
   };
+};
+
+/**
+ * Shield Slam: attack with just the shield.
+ *
+ * @param {Actor} actor - The character
+ * @param {{ skipDialog?: boolean }} [options]
+ */
+export const attackWithShield = (actor, options = {}) => {
+  const item = slamWeapon(actor);
+  if (item) return actor.targetAttack({ item, roll: { slam: true } }, "melee", options);
 };
 
 /**
@@ -142,6 +194,7 @@ export const attackWithHeld = async (actor, options = {}) => {
   const { main, off } = heldWeapons(actor.items);
   const weapon = main ?? off;
   if (weapon) return weapon.rollWeapon(options);
+  if (slamWeapon(actor)) return attackWithShield(actor, options);
   const unarmed = await foundry.applications.api.DialogV2.confirm({
     window: { title: game.i18n.localize("OSE.homebrew.unarmed.title") },
     content: `<p>${game.i18n.format("OSE.homebrew.unarmed.ask", { damage: String(UNARMED_DAMAGE) })}</p>`,

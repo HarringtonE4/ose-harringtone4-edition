@@ -82,7 +82,7 @@ In the same compendium. Based on OSE's classes, as a starting point to modify. (
 | Class | Who | Armor | Weapons | Abilities (level) |
 |---|---|---|---|---|
 | Cleric | Any race | Any | Any melee | Divine Magic, Turn Undead; Stronghold (9) |
-| Fighter | Any race | Any | Any | Stronghold |
+| Fighter | Any race | Any | Any | Stronghold, and the Opportunity Attack feat |
 | Magic-User | Any race | None | One-handed melee, or a staff | Arcane Magic, Magical Research; Stronghold (11) |
 | Thief | Any race | Leather, no shield | Any | Back-Stab, seven thief skills; Read Languages (4), Scroll Use (10) |
 | Paladin | Any race | Any | Any | Divine Magic; Disease Immunity (2), Smite Unholy (3), Lay on Hands (4), Stronghold (9) |
@@ -132,11 +132,20 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 | Feat | What it does | Automatic? |
 |---|---|---|
 | Armor Specialization (Plate, Chain or Leather) | That kind of armor weighs 25% less while worn | Yes |
-| Dual Wield | +1 to the attack roll and +1 to the total damage of a dual-wield attack | Yes |
-| Counter Attack | When an enemy critically misses you (natural 1, or a total of 1 or less), get a free attack or reload | No |
+| Dual Wield | +2 to the attack roll of a dual-wield attack | Yes |
+| Counter Attack | When an enemy critically misses you (natural 1, or a total of 1 or less), get a free attack or reload | Reminder |
 | Deadly Critical | Critical hits roll twice as many extra dice | Yes |
 | Overwatch | Hold an attack until someone enters your weapon's range. Lost if you take damage or are moved by force | No |
 | Spring Attack | Move 5 feet and attack as a single action | No |
+| Opportunity Attack | If a creature moves while in your range, make a free attack against it. Once per round for each time you have the feat. Fighters get this at level 1 | No |
+| Shield Bash | When an enemy critically misses you with a melee attack, bash them with your shield for 1d4 damage (no attack roll) | Reminder; click the feat to roll the damage |
+| Shield Deflect | When an enemy critically misses you with a missile attack, deflect it into any creature next to you. It hits automatically for its normal damage | Reminder, with the damage |
+| Shield Grip | Use a weapon in both hands while holding a shield, with -2 to those attacks. Or carry something in the shield hand, without being able to attack with it | Yes |
+| Shield Slam | A melee attack with your shield: 1d4 damage, and on a Hit or Critical the target makes a Fort save or is stunned for its next turn. Can be part of a dual-wield attack (penalty of 4) | Yes, except the stun |
+| Deadly Weapon | Attacks with one kind of weapon use a damage die one size bigger, up to a d12. The weapon is picked when the feat is added, and is in the feat's name | Yes |
+| Keen Weapon | A natural 19 that hits is a critical. (A Graze stays a Graze) | Yes |
+
+- **Reminders** show on the attacker's chat card after a critical miss, if the target has the feat (and a shield, for the shield feats) and was targeted.
 
 ## Ability score checks
 
@@ -457,6 +466,7 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - Encumbrance default ("complete"): `encumbranceOption` in `settings.ts`
 - Attack window checkboxes: `src/module/homebrew/attack.js`, `roll-dialog.html`; card reminders in `attack-notes.js`; damage rolled in `sendAttackRoll` in `helpers-dice.js` and passed along in the card's `data-parts`
 - The Short Bow's file is still named `Bow_...yml`
+- Shield feats: `heldShield` and `gripPenalty` in `hands.js`, `slamWeapon` in `attack.js` (the shield stays armor and is treated as a weapon only for the attack), `reactionNotes` in `attack-notes.js`. Deadly Weapon: `deadly-weapon.js`. Keen Weapon: `digestAttackResult` in `helpers-dice.js`
 - Automatic feats: the `feat` field on abilities (`armor-plate`, `armor-chain`, `armor-leather`, `deadly-critical`, `dual-wield`, `back-stab`, `assassination`, `small-creature`); `armorWeightSaved` and `criticalDice` in `rules.js`
 - Monster mana: `mana` in `data-model-monster.js`, inputs in `monster-attributes-tab.html`
 - Races, classes and abilities compendium: `src/packs/_source/homebrew-characters/*.yml`. Ability links look like `Compendium.ose-harringtone4.homebrew-characters.Item.<_id>`, so never change an `_id`.
@@ -474,7 +484,8 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - Compendium source: `src/packs/_source/homebrew-gear/` (compiled automatically by `npm run build` since the icons update, so the files in `src/packs/homebrew-gear/` don't need uploading)
 - Item icons: `assets/icons/*.png`; starter pictures: `assets/default/*.png`, chosen in `defaultIcons` in `src/module/item/entity.ts`
 - Release recipe: `.github/workflows/release.yml` (renames to `ose-harringtone4`; must not run sed on `dist/packs`). On GitHub since 0.4.0.
-- Eric uploads through the GitHub website only (no GitHub Desktop) and installs in Foundry from the manifest link `https://github.com/HarringtonE4/ose-harringtone4-edition/releases/latest/download/system.json`. Updates = upload, then publish a new release with a higher plain version number (first release: 0.4.0). Before making changes, compare the repository with these notes: an upload can get missed.
+- **Updating GitHub:** since December 24, 2026 Claude can push to `main` directly. When Eric says "push an update", push it and publish the release; never push before he says so. He then updates in Foundry. Before that, he uploaded zip files through the website, and he can still do that if access breaks.
+- Eric installs in Foundry from the manifest link `https://github.com/HarringtonE4/ose-harringtone4-edition/releases/latest/download/system.json`. Updates = upload, then publish a new release with a higher plain version number (first release: 0.4.0). Before making changes, compare the repository with these notes: an upload can get missed.
 - All user-facing text: `src/lang/en.json`, keys starting `OSE.homebrew.`
 - These lists (changes, fix later, item icons) live in the repository root and as docs in the "OSE HarringtonE4 Ed." Claude project; keep each pair of copies the same.
 - Automatic checks: only `*.unit.test.ts` files remain (run with `npm test`); the in-Foundry Quench tests and `src/e2e` were removed.

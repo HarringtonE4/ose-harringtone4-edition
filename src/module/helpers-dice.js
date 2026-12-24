@@ -4,7 +4,7 @@
 import OSE from "./config";
 import { getRollMode, getRollModes } from "./helpers-message-mode";
 import { combineWeapons, readChoices } from "./homebrew/attack";
-import { attackNotes } from "./homebrew/attack-notes";
+import { attackNotes, reactionNotes } from "./homebrew/attack-notes";
 import { spendShot } from "./homebrew/reload";
 import {
   assassinationEffect,
@@ -13,6 +13,7 @@ import {
   criticalDice,
   DAMAGE_TYPES,
   grazeDamage,
+  hasTalent,
   isRangedAttack,
   TORCH_FIRE,
   UNARMED_DAMAGE,
@@ -225,10 +226,14 @@ const OseDice = {
     const def = Number(ranged ? (defense?.missile ?? defense?.value) : defense?.value) || 0;
     const total = roll.total - def;
     const natural = roll.dice?.[0]?.total;
-    const outcome = attackOutcome(total, natural);
+    // Keen Weapon: a natural 19 that hits is a critical (a Graze isn't a hit)
+    const rolledOutcome = attackOutcome(total, natural);
+    const keen = natural === 19 && rolledOutcome === "hit" && hasTalent(data.actor?.items, "keen-weapon");
+    const outcome = keen ? "crit" : rolledOutcome;
     let maths = `${total}`;
     if (def) maths = `${roll.total} ${def > 0 ? "−" : "+"} ${Math.abs(def)} DEF = ${total}`;
     if (natural === 20) maths += `, ${game.i18n.localize("OSE.homebrew.attack.natural20")}`;
+    if (keen) maths += `, ${game.i18n.localize("OSE.homebrew.attack.keen")}`;
     if (!victim) maths += `, ${game.i18n.localize("OSE.homebrew.attack.noTarget")}`;
     return {
       outcome,
@@ -295,7 +300,7 @@ const OseDice = {
     if (form?.bonus.value) parts.push(form.bonus.value);
 
     // Homebrew: range, off-hand weapon, Back-Stab and so on, ticked in the attack window
-    const choices = readChoices(form, data.roll.offhand);
+    const choices = readChoices(form, data.roll.offhand, data.roll.grip);
     parts.push(...choices.bonuses);
     const main = data.roll.weapon ?? { name: "", type: data.roll.damageType ?? "" };
     let weapon = { ...main, dmg: [...data.roll.dmg] };
@@ -384,6 +389,10 @@ const OseDice = {
       parts: JSON.stringify(damageParts),
     };
     templateData.notes = attackNotes(weapon, { ...choices, assassination }, result, roll.total);
+    // A deflected missile does its normal damage to someone else
+    const normalDamage = [Math.max(0, dmgRoll.total), typeLabel(damageType)].filter((v) => v !== "").join(" ");
+    templateData.reactions = reactionNotes(result, isRangedAttack(data.roll.type, data.item?.system), normalDamage);
+    templateData.slam = weapon.slam && ["hit", "crit"].includes(result.outcome);
     templateData.assassination = ["save", "unknown"].includes(assassination);
 
     templateData.rollOSE = await roll.render();

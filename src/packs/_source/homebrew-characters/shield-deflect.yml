@@ -1,0 +1,25 @@
+_id: ap6kPzYKNXuVfbQD
+name: Shield Deflect
+type: ability
+img: systems/ose-harringtone4/assets/icons/shield-deflect.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Shield feat
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>When an enemy critically misses you with a missile attack, you can deflect it into any creature who is adjacent to you. It hits automatically and does its normal damage.</p><p>You must be holding a shield.</p>
+  tags: []
+  feat: shield-deflect
+effects: []
+folder: UiYSateXJojF8YMb
+sort: 1100000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!ap6kPzYKNXuVfbQD'

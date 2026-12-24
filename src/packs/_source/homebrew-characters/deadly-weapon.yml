@@ -1,0 +1,25 @@
+_id: UkGHynA2X83dE4fG
+name: Deadly Weapon
+type: ability
+img: systems/ose-harringtone4/assets/icons/deadly-weapon.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Weapon feat
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>Pick a kind of weapon, such as Axe, Great Sword or Dagger. Your attacks with it use a damage die one size bigger (a d4 becomes a d6, a d10 becomes a d12), up to a d12.</p><p>The weapon you picked is in this feat's name. To change it, change the name, for example to Deadly Weapon (Axe).</p>
+  tags: []
+  feat: deadly-weapon
+effects: []
+folder: UiYSateXJojF8YMb
+sort: 1400000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!UkGHynA2X83dE4fG'

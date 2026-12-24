@@ -1,0 +1,25 @@
+_id: zz7LVZLgzwuZF6mp
+name: Shield Grip
+type: ability
+img: systems/ose-harringtone4/assets/icons/shield-grip.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Shield feat
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>You are able to use your shield hand to hold a two-handed weapon, with -2 to all attacks made this way. The attack window takes it off by itself.</p><p>Or you can hold an item in your shield hand, but you can't attack with it.</p>
+  tags: []
+  feat: shield-grip
+effects: []
+folder: UiYSateXJojF8YMb
+sort: 1200000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!zz7LVZLgzwuZF6mp'

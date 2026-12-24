@@ -1,0 +1,25 @@
+_id: Ucr6293zei03Spsw
+name: Shield Bash
+type: ability
+img: systems/ose-harringtone4/assets/icons/shield-bash.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Shield feat
+  roll: 1d4
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>When an enemy critically misses you with a melee attack, you can immediately bash them with your shield for 1d4 damage.</p><p>Click this feat to roll the damage. You must be holding a shield.</p>
+  tags: []
+  feat: shield-bash
+effects: []
+folder: UiYSateXJojF8YMb
+sort: 1000000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!Ucr6293zei03Spsw'

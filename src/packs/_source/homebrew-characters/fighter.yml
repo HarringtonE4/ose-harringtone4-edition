@@ -209,6 +209,9 @@ system:
   - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.4d9LXqkR97ivgs2q
     level: 1
     target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.BeiPVoQd8suayg8q
+    level: 1
+    target: ''
   armourText: Any, including shields
   weaponsText: Any
 effects: []

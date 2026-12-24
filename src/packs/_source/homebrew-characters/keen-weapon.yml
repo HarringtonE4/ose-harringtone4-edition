@@ -1,0 +1,25 @@
+_id: wN2TtPxBeKPtgq4b
+name: Keen Weapon
+type: ability
+img: systems/ose-harringtone4/assets/icons/keen-weapon.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Weapon feat
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>If you roll a natural 19 on an attack and it hits, it's a critical hit. The attack card does this by itself.</p>
+  tags: []
+  feat: keen-weapon
+effects: []
+folder: UiYSateXJojF8YMb
+sort: 1500000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!wN2TtPxBeKPtgq4b'

@@ -2,7 +2,7 @@
 
 Every item that needs a picture, and which one it has. Claude updates this list as icons are chosen, added to the game, or new items are made.
 
-**Last updated:** December 23, 2026
+**Last updated:** December 24, 2026
 
 **Where the icons come from:** https://game-icons.net
 
@@ -14,7 +14,7 @@ Every item that needs a picture, and which one it has. Claude updates this list 
 - **Done:** the icon is in the game files.
 - **Needs an icon:** nothing picked yet.
 
-**Progress:** 120 done, 16 waiting for the item to be made
+**Progress:** 127 done, 16 waiting for the item to be made
 
 ---
 
@@ -156,6 +156,13 @@ Black drawings with no background, shown on the Gear tab. (Melee, Missile, Two-h
 | Deadly Critical | Feat | skull-crack | Lorc | Done |
 | Overwatch | Feat | crosshair | Delapouite | Done |
 | Spring Attack | Feat | bouncing-sword | Lorc | Done |
+| Opportunity Attack | Feat | quick-slash | Lorc | Done |
+| Shield Bash | Feat | shield-bash | Delapouite | Done |
+| Shield Deflect | Feat | shield-reflect | Lorc | Done |
+| Shield Grip | Feat | attached-shield | Delapouite | Done |
+| Shield Slam | Feat | shield-impact | Delapouite | Done |
+| Deadly Weapon | Feat | sword-brandish | Delapouite | Done |
+| Keen Weapon | Feat | shining-sword | Lorc | Done |
 
 ## Starter pictures
 

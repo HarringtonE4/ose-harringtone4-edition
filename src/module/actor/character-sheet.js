@@ -10,9 +10,9 @@ import OseCharacterCreator from "../dialog/character-creation";
 import OseCharacterGpCost from "../dialog/character-gp-cost";
 import OseCharacterModifiers from "../dialog/character-modifiers";
 import skipRollDialogCheck from "../helpers-behaviour";
-import { attackWithHeld } from "../homebrew/attack";
+import { attackWithHeld, attackWithShield, slamWeapon } from "../homebrew/attack";
 import { findFocus, magicKinds } from "../homebrew/focus";
-import { handButtons, heldIn, holdWeapon } from "../homebrew/hands";
+import { handButtons, heldIn, heldShield, holdWeapon } from "../homebrew/hands";
 import { reloadWeapon, shots } from "../homebrew/reload";
 import { restCharacter } from "../homebrew/rest";
 import { barPercent, signed, sizeFor, sortSpells } from "../homebrew/sheet-view";
@@ -46,6 +46,7 @@ export default class OseActorSheetCharacter extends OseActorSheet {
       resetTitle: OseActorSheetCharacter._onResetTitle,
       rest: OseActorSheetCharacter._onRest,
       raiseShield: OseActorSheetCharacter._onRaiseShield,
+      shieldSlam: OseActorSheetCharacter._onShieldSlam,
       holdWeapon: OseActorSheetCharacter._onHoldWeapon,
       attack: OseActorSheetCharacter._onAttack,
       reload: OseActorSheetCharacter._onReload,
@@ -189,7 +190,7 @@ export default class OseActorSheetCharacter extends OseActorSheet {
     const { items, system } = this.actor;
     const say = "OSE.homebrew.ready";
     const rows = [];
-    const shield = items.find((i) => i.type === "armor" && i.system.type === "shield" && i.system.equipped);
+    const shield = heldShield(items);
     if (shield) {
       const { raised } = system.def;
       rows.push({
@@ -201,6 +202,7 @@ export default class OseActorSheetCharacter extends OseActorSheet {
         action: "raiseShield",
         hint: "OSE.homebrew.shield.hint",
         active: raised,
+        slam: !!slamWeapon(this.actor),
       });
     }
     for (const kind of magicKinds(items)) {
@@ -538,6 +540,10 @@ export default class OseActorSheetCharacter extends OseActorSheet {
   }
 
   // Homebrew: the Raise Shield action
+  static _onShieldSlam(event) {
+    if (this.isEditable) return attackWithShield(this.actor, { skipDialog: skipRollDialogCheck(event) });
+  }
+
   static _onRaiseShield() {
     if (this.isEditable) return toggleShield(this.actor);
   }

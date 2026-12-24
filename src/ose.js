@@ -23,6 +23,7 @@ import handlebarsHelpers from "./module/helpers-handlebars";
 import * as macros from "./module/helpers-macros";
 import * as party from "./module/helpers-party";
 import * as treasure from "./module/helpers-treasure";
+import { askDeadlyWeapon } from "./module/homebrew/deadly-weapon";
 import { lowerAllShields, lowerShieldOnTurn } from "./module/homebrew/shield";
 import { activateDeathSaveButtons, checkZeroHp, rememberHp } from "./module/homebrew/zero-hp";
 import { ITEM_DATA_MODELS } from "./module/item/data-models";
@@ -188,6 +189,7 @@ Hooks.on("renderChatMessageHTML", activateDeathSaveButtons);
 
 // Homebrew: a raised shield comes down at the start of the character's next turn
 Hooks.on("updateCombat", lowerShieldOnTurn);
+Hooks.on("createItem", askDeadlyWeapon);
 Hooks.on("deleteCombat", lowerAllShields);
 
 /**

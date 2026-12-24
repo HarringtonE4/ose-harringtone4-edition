@@ -288,13 +288,20 @@ const ATTACK_TALENTS = {
   assassination: /^assassination\b/i,
   "dual-wield": /^dual[- ]wield\b/i,
   "small-creature": /^small creature\b/i,
+  "counter-attack": /^counter[- ]attack\b/i,
+  "shield-bash": /^shield bash\b/i,
+  "shield-deflect": /^shield deflect\b/i,
+  "shield-grip": /^shield grip\b/i,
+  "shield-slam": /^shield slam\b/i,
+  "deadly-weapon": /^deadly weapon\b/i,
+  "keen-weapon": /^keen weapon\b/i,
 };
 
 /**
  * Does this actor have an ability or feat that changes attacks?
  *
  * @param {Iterable<{ type: string, name: string, system: { feat?: string } }>} items - The actor's items
- * @param {"back-stab" | "assassination" | "dual-wield" | "small-creature"} talent - Which one
+ * @param {keyof ATTACK_TALENTS} talent - Which one
  * @returns {boolean}
  */
 export const hasTalent = (items, talent) =>
@@ -303,8 +310,14 @@ export const hasTalent = (items, talent) =>
       type === "ability" && (system?.feat === talent || ATTACK_TALENTS[talent].test(name ?? "")),
   );
 
-/** Dual Wield: added to the attack roll and the damage of a dual-wield attack. */
-export const DUAL_WIELD = { attack: 1, damage: 1 };
+/** Dual Wield: added to the attack roll (and the damage) of a dual-wield attack. */
+export const DUAL_WIELD = { attack: 2, damage: 0 };
+
+/** Shield Grip: taken off attacks with a weapon held in both hands while also holding a shield. */
+export const SHIELD_GRIP_PENALTY = 2;
+
+/** Shield Slam: what the shield does as a weapon. */
+export const SHIELD_SLAM = { damage: "1d4", damageType: "bludgeoning" };
 
 /** Damage from an unarmed attack. */
 export const UNARMED_DAMAGE = 1;

@@ -13,7 +13,7 @@ system:
   noTableLink: false
   exploration: ''
   blindroll: false
-  description: <p>When you make a dual-wield attack (one attack with a weapon in each hand), you get +1 to the attack roll and +1 to the total damage.</p><p>The attack window adds both by itself.</p>
+  description: <p>When you make a dual-wield attack (one attack with a weapon in each hand), you get +2 to the attack roll.</p><p>The attack window adds it by itself.</p>
   tags: []
   feat: dual-wield
 effects: []

@@ -4,6 +4,7 @@
  * "main", "off" or "two". A weapon that isn't equipped isn't held at all.
  */
 import { isFocus } from "./focus";
+import { hasTalent, SHIELD_GRIP_PENALTY } from "./rules";
 import { hasTrait, OFFHAND_PENALTY, OFFHAND_REDUCTION } from "./traits";
 
 /**
@@ -50,8 +51,22 @@ export const offhandPenalty = (off, main) => {
   return Math.max(0, OFFHAND_PENALTY - OFFHAND_REDUCTION * reductions);
 };
 
+const isShield = (i) => i.type === "armor" && i.system.type === "shield";
+
+/** The shield a character is holding, if any. */
+export const heldShield = (items) => [...(items ?? [])].find((i) => isShield(i) && i.system.equipped);
+
 /**
- * The weapons a character is holding.
+ * Shield Grip: the penalty for attacking with a weapon in both hands while one of them also holds a shield.
+ *
+ * @param {Iterable<Item>} items - Everything the character has
+ * @param {object} weapon - The weapon's system data
+ * @returns {number}
+ */
+export const gripPenalty = (items, weapon) => (heldIn(weapon) === "two" && heldShield(items) ? SHIELD_GRIP_PENALTY : 0);
+
+/**
+ * The weapons a character can attack with. (With Shield Grip, a weapon in the shield hand is only being carried.)
  *
  * @param {Iterable<Item>} items - Everything the character has
  * @returns {{ main: Item | undefined, off: Item | undefined }} - A weapon in both hands is the main one
@@ -59,11 +74,11 @@ export const offhandPenalty = (off, main) => {
 export const heldWeapons = (items) => {
   const weapons = [...(items ?? [])].filter((i) => i.type === "weapon");
   const held = (...hands) => weapons.find((w) => hands.includes(heldIn(w.system)));
-  return { main: held("main", "two"), off: held("off") };
+  return { main: held("main", "two"), off: heldShield(items) ? undefined : held("off") };
 };
 
 /** Things that aren't weapons, but are held in the off hand: shields and spell books. */
-const isOffhandGear = (i) => (i.type === "armor" && i.system.type === "shield") || isFocus(i, "arcane");
+const isOffhandGear = (i) => isShield(i) || isFocus(i, "arcane");
 
 /** Holding something one way means putting away whatever was in those hands. */
 const CLASHES = { main: ["main", "two"], off: ["off", "two"], two: ["main", "off", "two"] };
@@ -78,11 +93,13 @@ const CLASHES = { main: ["main", "two"], off: ["off", "two"], two: ["main", "off
  */
 export const holdUpdates = (items, id, hand) => {
   const weapon = items.find((i) => i.id === id);
+  // Shield Grip: the shield stays on when its hand is needed for something else
+  const grip = hasTalent(items, "shield-grip");
   if (heldIn(weapon.system) === hand) return [{ _id: id, "system.equipped": false, "system.held": "" }];
   const putAway = items.filter((i) => {
     if (i.id === id || !i.system.equipped) return false;
     if (i.type === "weapon") return CLASHES[hand].includes(heldIn(i.system));
-    return isOffhandGear(i) && hand !== "main";
+    return isOffhandGear(i) && hand !== "main" && !(grip && isShield(i));
   });
   return [
     { _id: id, "system.equipped": true, "system.held": hand },
@@ -98,11 +115,15 @@ export const holdUpdates = (items, id, hand) => {
  * @returns {Record<string, unknown>[]} - Item updates
  */
 export const offhandGearUpdates = (items, id) => {
-  const equip = !items.find((i) => i.id === id).system.equipped;
+  const item = items.find((i) => i.id === id);
+  const equip = !item.system.equipped;
+  const grip = hasTalent(items, "shield-grip");
   const updates = [{ _id: id, "system.equipped": equip }];
   if (!equip) return updates;
   for (const i of items) {
     if (i.id === id || !i.system.equipped) continue;
+    // Shield Grip: a shield shares its hand with one other thing
+    if (grip && isShield(i) !== isShield(item)) continue;
     if (i.type === "weapon" && ["off", "two"].includes(heldIn(i.system)))
       updates.push({ _id: i.id, "system.equipped": false, "system.held": "" });
     if (isOffhandGear(i)) updates.push({ _id: i.id, "system.equipped": false });

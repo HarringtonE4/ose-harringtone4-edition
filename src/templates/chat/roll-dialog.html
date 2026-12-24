@@ -26,9 +26,9 @@
     {{#if choices.offhand}}
     <div class="form-group">
         <label>{{localize "OSE.homebrew.choice.offhand" weapon=choices.offhand.name attack=choices.offhand.attack}}</label>
-        <input type="checkbox" name="offhand" checked />
+        <input type="checkbox" name="offhand" {{#if choices.offhand.ticked}}checked{{/if}} />
     </div>
-    <p class="hint">{{localize "OSE.homebrew.choice.offhandHint"}}</p>
+    <p class="hint">{{#if choices.offhand.ticked}}{{localize "OSE.homebrew.choice.offhandHint"}}{{else}}{{localize "OSE.homebrew.choice.slamHint"}}{{/if}}</p>
     {{/if}}
     {{#if choices.versatile}}
     <div class="form-group">
@@ -36,6 +36,9 @@
         <input type="checkbox" name="twoHands" checked />
     </div>
     <p class="hint">{{localize "OSE.homebrew.choice.twoHandsHint" one=choices.versatile.one}}</p>
+    {{/if}}
+    {{#if choices.grip}}
+    <p class="hint">{{localize "OSE.homebrew.choice.grip" attack=choices.grip}}</p>
     {{/if}}
     {{#if choices.lit}}
     <div class="form-group">

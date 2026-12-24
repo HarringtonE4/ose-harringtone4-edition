@@ -7,6 +7,7 @@ import { getRollMode } from "../helpers-message-mode";
 import OseTags from "../helpers-tags";
 import { stopWithoutFocus } from "../homebrew/focus";
 import { spellManaCost } from "../homebrew/rules";
+import { stopWithoutShield } from "../homebrew/shield";
 import { traitsHtml } from "../homebrew/traits";
 import type OseDataModelClass from "./data-model-class";
 import type OseDataModelRace from "./data-model-race";
@@ -211,6 +212,7 @@ export default class OseItem extends Item {
     }
     // Homebrew: a Cleric's and Paladin's abilities need a holy symbol
     if (this.type === "ability" && stopWithoutFocus(this)) return;
+    if (stopWithoutShield(this)) return;
     if (this.type === "spell" && !this.actor && /@casterLevel\b/.test(itemData.roll)) {
       ui.notifications.warn(
         game.i18n.format("OSE.error.casterLevelNoActor", { name: this.name, formula: itemData.roll }),

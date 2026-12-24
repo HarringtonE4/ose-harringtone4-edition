@@ -1,5 +1,8 @@
-import { describe, expect, it } from "vitest";
-import { attackHands, attackWeapon, combineWeapons, readChoices } from "../attack";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import OseDice from "../../helpers-dice";
+import { attackHands, attackWeapon, combineWeapons, readChoices, slamWeapon } from "../attack";
+import { reactionNotes } from "../attack-notes";
+import { biggerDice, deadlyDice } from "../deadly-weapon";
 import { handOptions, heldIn, holdUpdates, offhandGearUpdates, offhandPenalty, weaponDamage } from "../hands";
 import { shots } from "../reload";
 import { rangeBonus, reduceDamage } from "../rules";
@@ -74,9 +77,9 @@ describe("dual-wield attacks", () => {
   const off = (extra = {}) => dagger("dagger", { equipped: true, held: "off", melee: true, damage: "1d4", ...extra });
   const hands = (a: Actor, item: object, type = "melee") => attackHands(a, item as Item, type);
 
-  it("adds the Dual Wield feat once to the attack and once to the damage", () => {
+  it("adds 2 to the attack with the Dual Wield feat", () => {
     expect(hands(actor(main, off()), main).offhand).toMatchObject({ attack: -2, dmg: ["1d4"] });
-    expect(hands(actor(main, off(), feat), main).offhand).toMatchObject({ attack: -1, dmg: ["1d4", 1] });
+    expect(hands(actor(main, off(), feat), main).offhand).toMatchObject({ attack: 0, dmg: ["1d4"] });
   });
 
   it("uses the better of the two weapons' bonuses for the attack", () => {
@@ -90,13 +93,115 @@ describe("dual-wield attacks", () => {
 
   it("offers one or two hands for a versatile weapon held in both", () => {
     const longSword = sword({ equipped: true, held: "two" });
-    expect(hands(actor(longSword), longSword)).toEqual({ offhand: null, versatile: { one: "1d6", two: "1d8" } });
+    expect(hands(actor(longSword), longSword)).toEqual({
+      offhand: null,
+      versatile: { one: "1d6", two: "1d8" },
+      grip: 0,
+    });
   });
 
   it("has the traits of both weapons, without making a trait stronger", () => {
     const [a, d] = [attackWeapon("Axe", axe("a").system, ["1d8"]), attackWeapon("Dagger", dagger("d").system, ["1d4"])];
     expect(combineWeapons(a, d)).toMatchObject({ name: "Axe + Dagger", dmg: ["1d8", "1d4"], chop: 1, puncture: true });
     expect(combineWeapons(a, a).chop).toBe(1);
+  });
+});
+
+describe("shield and weapon feats", () => {
+  const talent = (name: string, feat = "") => ({ id: name, type: "ability", name, system: { feat } });
+  const grip = talent("Shield Grip", "shield-grip") as unknown as ReturnType<typeof gear>;
+  const slam = talent("Shield Slam", "shield-slam");
+  const character = (...items: object[]) => ({ type: "character", items }) as unknown as Actor;
+  const held = (hand: string, extra = {}) => ({ equipped: true, held: hand, melee: true, ...extra });
+  const worn = () => ({ ...shield({ equipped: true }), name: "Shield" });
+  const hands = (a: Actor, item: object, type = "melee") => attackHands(a, item as Item, type);
+  beforeEach(() => {
+    vi.stubGlobal("game", { i18n: { localize: () => "Shield Slam", format: (key: string) => key } });
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("Shield Grip keeps the shield when both hands hold a weapon, for -2", () => {
+    const items = [maul(), shield({ equipped: true }), grip];
+    expect(applied(items, holdUpdates(items, "maul", "two"))).toEqual(["maul:two", "shield:worn"]);
+    const attack = hands(character(...items), items[0]);
+    expect(attack.grip).toBe(2);
+    expect(readChoices(null, null, attack.grip).bonuses).toEqual([-2]);
+    // A versatile weapon swung in one hand has no penalty
+    const one = { twoHands: { checked: false } } as unknown as HTMLFormElement;
+    expect(readChoices(one, null, attack.grip).bonuses).toEqual([]);
+  });
+
+  it("Shield Grip works when the shield is picked up second, and still allows only one other thing", () => {
+    const items = [dagger("dagger", held("off")), shield(), maul(), grip];
+    expect(applied(items, offhandGearUpdates(items, "shield"))).toEqual(["dagger:off", "shield:worn"]);
+    expect(applied(items, holdUpdates(items, "maul", "two"))).toEqual(["shield:worn", "maul:two"]);
+  });
+
+  it("can't attack with a weapon in the shield hand", () => {
+    const main = axe("axe", { ...held("main"), name: "Axe" });
+    expect(hands(character(main, dagger("d", held("off")), worn(), grip), main).offhand).toBeNull();
+  });
+
+  it("Shield Slam can join a melee attack, but only if it's ticked", () => {
+    const main = axe("axe", held("main"));
+    const { offhand } = hands(character(main, worn(), slam), main);
+    expect(offhand).toMatchObject({ name: "Shield Slam", attack: -4, dmg: ["1d4"], slam: true, optional: true });
+    expect(readChoices(null, offhand).offhand).toBe(false);
+    expect(readChoices({ offhand: { checked: true } } as unknown as HTMLFormElement, offhand).bonuses).toEqual([-4]);
+    expect(hands(character(main, worn(), slam), main, "missile").offhand).toBeNull();
+    expect(hands(character(main, worn()), main).offhand).toBeNull();
+    const big = maul(held("two"));
+    expect(hands(character(big, worn(), slam, grip), big).offhand).toBeNull();
+    expect(slamWeapon(character(slam))).toBeNull();
+  });
+
+  it("Deadly Weapon makes the die bigger, up to a d12, for the weapon picked", () => {
+    expect(["1d4", "1d10", "1d12", "2d6 + 1"].map(biggerDice)).toEqual(["1d6", "1d12", "1d12", "2d8 + 1"]);
+    const feat = [talent("Deadly Weapon (Axe)", "deadly-weapon")] as unknown as Item[];
+    expect(["Axe", "Axe +1", "Battle Axe", "Dagger"].map((name) => deadlyDice(feat, name, "1d8"))).toEqual([
+      "1d10",
+      "1d10",
+      "1d8",
+      "1d8",
+    ]);
+    const unpicked = [talent("Deadly Weapon", "deadly-weapon")] as unknown as Item[];
+    expect(deadlyDice(unpicked, "Axe", "1d8")).toBe("1d8");
+  });
+
+  it("reminds the target what they can do after a critical miss", () => {
+    const feats = ["Counter Attack", "Shield Bash", "Shield Deflect"].map((n) => talent(n));
+    const missed = (outcome: string, ...items: object[]) => ({ outcome, victim: { name: "Pip", actor: { items } } });
+    expect(reactionNotes(missed("critMiss", ...feats, worn()), false)).toEqual([
+      "OSE.homebrew.note.counterAttack",
+      "OSE.homebrew.note.shieldBash",
+    ]);
+    expect(reactionNotes(missed("critMiss", ...feats, worn()), true)).toEqual([
+      "OSE.homebrew.note.counterAttack",
+      "OSE.homebrew.note.shieldDeflect",
+    ]);
+    expect(reactionNotes(missed("critMiss", ...feats), true)).toEqual(["OSE.homebrew.note.counterAttack"]);
+    expect(reactionNotes(missed("miss", ...feats, worn()), false)).toEqual([]);
+  });
+});
+
+describe("Keen Weapon", () => {
+  beforeEach(() => {
+    vi.stubGlobal("game", { i18n: { localize: (key: string) => key } });
+  });
+  afterEach(() => vi.unstubAllGlobals());
+  const roll = (total: number, natural: number, def: number, items: object[]) =>
+    OseDice.digestAttackResult(
+      { actor: { items }, roll: { type: "melee", target: { actor: { system: { def: { value: def } } } } } },
+      { total, dice: [{ total: natural }] },
+    ).outcome;
+  const keen = [{ type: "ability", name: "Keen Weapon", system: { feat: "keen-weapon" } }];
+
+  it("turns a natural 19 that hits into a critical", () => {
+    expect(roll(19, 19, 0, keen)).toBe("crit");
+    expect(roll(19, 19, 0, [])).toBe("hit");
+    expect(roll(18, 18, 0, keen)).toBe("hit");
+    // 19 - 8 = 11, a Graze
+    expect(roll(19, 19, 8, keen)).toBe("graze");
   });
 });
 

@@ -4,7 +4,8 @@
 import { readChanges } from "../classes/effects";
 import { withoutOverrides } from "../effects/form-overrides";
 import skipRollDialogCheck from "../helpers-behaviour";
-import { attackHands } from "../homebrew/attack";
+import { attackHands, slamWeapon } from "../homebrew/attack";
+import { deadlyDice } from "../homebrew/deadly-weapon";
 import { heldWeapons } from "../homebrew/hands";
 import { baseRateFromEncounter, encounterRate } from "../homebrew/rules";
 import { signed, weaponNumbers } from "../homebrew/sheet-view";
@@ -179,12 +180,21 @@ export default class OseActorSheet extends HandlebarsApplicationMixin(ActorSheet
         monster: this.actor.type !== "character",
         ascending: game.settings.get(scope, "ascendingAC"),
         ignoreBonus: this.#ignoreBonus,
+        ...this.#feats(item),
       }),
       traits: weaponTraits(item.system)
         // (each trait stays on one line, so a range never breaks in the middle)
         .map((t) => t.name.replaceAll(" ", "\u00a0").replaceAll("-", "\u2060-\u2060"))
         .join(", "),
       damageType: type ? game.i18n.localize(type) : "",
+    };
+  }
+
+  // Homebrew: what Shield Grip and Deadly Weapon change about a weapon's numbers
+  #feats(item) {
+    return {
+      grip: attackHands(this.actor, item, "melee").grip,
+      deadly: (dice) => deadlyDice(this.actor.items, item.name, dice),
     };
   }
 
@@ -199,9 +209,13 @@ export default class OseActorSheet extends HandlebarsApplicationMixin(ActorSheet
   // Homebrew: what the Attack button on a character's Combat tab says.
   _attackView() {
     const { main, off } = heldWeapons(this.actor.items);
-    const weapon = main ?? off;
+    const weapon = main ?? off ?? slamWeapon(this.actor);
     if (!weapon) return { name: game.i18n.localize("OSE.homebrew.unarmed.name"), attack: "", damage: "" };
-    const offhand = (type) => attackHands(this.actor, weapon, type, this.#ignoreBonus).offhand;
+    // (a shield slam on top of a weapon is a choice, so it isn't counted here)
+    const offhand = (type) => {
+      const hand = attackHands(this.actor, weapon, type, this.#ignoreBonus).offhand;
+      return hand?.optional ? null : hand;
+    };
     const ways = { melee: offhand("melee"), missile: offhand("missile") };
     return {
       name: main && off ? `${main.name} + ${off.name}` : weapon.name,
@@ -209,6 +223,7 @@ export default class OseActorSheet extends HandlebarsApplicationMixin(ActorSheet
         ascending: game.settings.get(game.system.id, "ascendingAC"),
         ignoreBonus: this.#ignoreBonus,
         offhand: ways,
+        ...this.#feats(weapon),
       }),
     };
   }

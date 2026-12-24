@@ -157,3 +157,10 @@ These are in `assets/traits`. The only changes were removing the black backgroun
 | traits/chop.png | wood-axe | Lorc | https://game-icons.net/1x1/lorc/wood-axe.html |
 | traits/cleave.png | spinning-sword | Lorc | https://game-icons.net/1x1/lorc/spinning-sword.html |
 | traits/crush.png | cracked-helm | Lorc | https://game-icons.net/1x1/lorc/cracked-helm.html |
+| icons/opportunity-attack.png | quick-slash | Lorc | https://game-icons.net/1x1/lorc/quick-slash.html |
+| icons/shield-bash.png | shield-bash | Delapouite | https://game-icons.net/1x1/delapouite/shield-bash.html |
+| icons/shield-deflect.png | shield-reflect | Lorc | https://game-icons.net/1x1/lorc/shield-reflect.html |
+| icons/shield-grip.png | attached-shield | Delapouite | https://game-icons.net/1x1/delapouite/attached-shield.html |
+| icons/shield-slam.png | shield-impact | Delapouite | https://game-icons.net/1x1/delapouite/shield-impact.html |
+| icons/deadly-weapon.png | sword-brandish | Delapouite | https://game-icons.net/1x1/delapouite/sword-brandish.html |
+| icons/keen-weapon.png | shining-sword | Lorc | https://game-icons.net/1x1/lorc/shining-sword.html |

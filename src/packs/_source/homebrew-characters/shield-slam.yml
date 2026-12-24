@@ -1,0 +1,25 @@
+_id: WrWSiiXecHXhDP2C
+name: Shield Slam
+type: ability
+img: systems/ose-harringtone4/assets/icons/shield-slam.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Shield feat
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: '<p>You make a melee attack with your shield. If you hit, you deal 1d4 damage, and your target must succeed on a Fort save or be stunned for its next turn.</p><p>This can be part of a dual-wield attack, with the normal penalty of 4: tick it in the attack window. To use only the shield, click Slam on the Combat tab.</p>'
+  tags: []
+  feat: shield-slam
+effects: []
+folder: UiYSateXJojF8YMb
+sort: 1300000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!WrWSiiXecHXhDP2C'

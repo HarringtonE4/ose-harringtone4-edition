@@ -15,7 +15,7 @@ export const OFFHAND_REDUCTION = 2;
 export const PENETRATE_DR = 2;
 
 export const WEAPON_TRAITS = {
-  "Two-handed": "Requires both hands; the character cannot use a shield.",
+  "Two-handed": "Requires both hands; the character cannot use a shield (unless they have the Shield Grip feat).",
   "Off-hand":
     "Can be held in the off hand for a dual-wield attack: one attack roll with a penalty of 4, that adds up both weapons' damage and has both weapons' traits.",
   Light: "Reduces the penalty of a dual-wield attack by 2. This stacks, so two Light weapons have no penalty.",

@@ -57,15 +57,17 @@ const damageText = (damage, bonus) => {
  * @param {boolean} [options.ascending] - Is the attack bonus (not THAC0) in use?
  * @param {{ melee?: object | null, missile?: object | null }} [options.offhand] - The off-hand weapon in each kind of attack (from attackHands)
  * @param {boolean} [options.ignoreBonus] - Is the weapon's own bonus left out of damage?
+ * @param {number} [options.grip] - The penalty for also holding a shield (from attackHands)
+ * @param {(dice: string) => string} [options.deadly] - Makes the damage dice bigger (Deadly Weapon)
  * @returns {{ attack: string, damage: string }} - A weapon used both ways shows melee, then missile
  */
 export const weaponNumbers = (
   actor,
   weapon,
-  { monster = false, ascending = true, ignoreBonus = false, offhand = {} } = {},
+  { monster = false, ascending = true, ignoreBonus = false, offhand = {}, grip = 0, deadly = (dice) => dice } = {},
 ) => {
-  const dice = weaponDamage(weapon);
-  const base = ascending ? num(actor.thac0?.bba) : 19 - num(actor.thac0?.value ?? 19);
+  const dice = deadly(weaponDamage(weapon));
+  const base = (ascending ? num(actor.thac0?.bba) : 19 - num(actor.thac0?.value ?? 19)) - grip;
   const own = num(weapon.bonus);
   const kept = ignoreBonus ? 0 : own;
   if (monster) return { attack: signed(base + own), damage: damageText(dice, kept) };

@@ -1,0 +1,25 @@
+_id: BeiPVoQd8suayg8q
+name: Opportunity Attack
+type: ability
+img: systems/ose-harringtone4/assets/icons/opportunity-attack.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Weapon feat
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>If a creature moves while in range of you, you can immediately make a free attack against that target.</p><p>You can do this once per round. If you have this feat more than once, you can do it that many times per round.</p><p>Fighters get this feat at level 1.</p>
+  tags: []
+  feat: ''
+effects: []
+folder: UiYSateXJojF8YMb
+sort: 900000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!BeiPVoQd8suayg8q'

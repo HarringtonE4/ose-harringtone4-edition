@@ -21,8 +21,9 @@ import skipRollDialogCheck from "../helpers-behaviour";
 import OseDice from "../helpers-dice";
 import { archetypeScores } from "../homebrew/archetypes";
 import { attackChoices, attackHands, attackWeapon } from "../homebrew/attack";
+import { deadlyDice } from "../homebrew/deadly-weapon";
 import { addFocus } from "../homebrew/focus";
-import { weaponDamage } from "../homebrew/hands";
+import { heldIn, heldShield, weaponDamage } from "../homebrew/hands";
 import { stopIfEmpty } from "../homebrew/reload";
 import { DEATH_SAVE_TARGET, reduceDamage, SAVE_MODIFIERS, saveModifier, UNARMED_DAMAGE } from "../homebrew/rules";
 import OseItem from "../item/entity";
@@ -926,7 +927,12 @@ export default class OseActor extends Actor {
 
   async targetAttack(data, type, options) {
     // Homebrew: a character's empty crossbow has to be reloaded first
-    const weapon = this.type === "character" ? this.items.get(data.item?._id) : undefined;
+    const weapon = this.type === "character" && !data.roll.slam ? this.items.get(data.item?._id) : undefined;
+    // Shield Grip: a weapon in the shield hand is only being carried
+    if (weapon && heldIn(weapon.system) === "off" && heldShield(this.items)) {
+      ui.notifications.warn(game.i18n.format("OSE.homebrew.shield.handBusy", { weapon: weapon.name }));
+      return;
+    }
     const isEmpty = () => {
       if (!weapon) return false;
       const { offhand } = attackHands(this, weapon, type);
@@ -972,7 +978,8 @@ export default class OseActor extends Actor {
         });
 
     // Homebrew: a versatile weapon's damage depends on how it's held
-    const weapon = attData.item ? (this.items?.get?.(attData.item._id) ?? attData.item) : undefined;
+    const weapon =
+      attData.item && !attData.roll.slam ? (this.items?.get?.(attData.item._id) ?? attData.item) : attData.item;
     // Global and per-actor flag to leave a weapon's bonus out of damage
     const ignoreBonus =
       game.settings.get(game.system.id, "ignoreAttackBonusOnDamageRoll") || !!this.system.config?.ignoreBonusDamage;
@@ -980,7 +987,9 @@ export default class OseActor extends Actor {
 
     const dmgParts = removeFalsyElements([
       // Weapon damage roll value
-      unarmed ? `${UNARMED_DAMAGE}` : ((weapon && weaponDamage(weapon.system ?? {})) ?? "1d6"),
+      unarmed
+        ? `${UNARMED_DAMAGE}`
+        : ((weapon && deadlyDice(this.items, weapon.name, weaponDamage(weapon.system ?? {}))) ?? "1d6"),
     ]);
 
     // Weapon Damage Bonus
@@ -1032,6 +1041,7 @@ export default class OseActor extends Actor {
         ),
         offhand: hands.offhand,
         versatile: hands.versatile,
+        grip: hands.grip,
         choices: attackChoices(this, attData.item?.system, options.type, hands),
       },
     };
