@@ -1,0 +1,25 @@
+_id: Ttf0DfVP97dMGvyq
+name: Growth of Plants
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/growth-of-plants.png
+system:
+  lvl: 4
+  class: Magic-User
+  castAs: ''
+  duration: Permanent
+  range: 120 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Normal plants grow wildly over an area of up to 3,000 square feet (such as 100 × 30 feet), tangling into a thorny jungle. Only very large creatures can push through.</p>
+  tags: []
+effects: []
+folder: KuuYNTGHjuCt1TcA
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!Ttf0DfVP97dMGvyq'

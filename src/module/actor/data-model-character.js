@@ -272,6 +272,8 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
         .sort((a, b) => Number(a) - Number(b))
         .map((lvl) => ({
           lvl,
+          // Homebrew: the class table says how many spells of each tier a character knows. Cantrips are extra
+          known: list.filter((s) => String(s.system.lvl) === lvl && !s.system.cantrip).length,
           slots:
             lvl === "0"
               ? { used: 0, ...slots[lvl], max: this.spells.slots[0]?.max ?? 0 }

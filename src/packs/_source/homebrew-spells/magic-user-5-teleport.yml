@@ -1,0 +1,25 @@
+_id: 2unSQbUoZnbXcQet
+name: Teleport
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/teleport.png
+system:
+  lvl: 5
+  class: Magic-User
+  castAs: ''
+  duration: Instant
+  range: 10 feet
+  roll: 1d100
+  save: spell
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>You or another creature, with everything it carries, instantly travels any distance to a place you know. It must be open space at ground level. An unwilling target can make a Will save to avoid it.</p><p>There’s a risk. The roll is 1d100, compared with how well you know the place:</p><table><thead><tr><th>You know it</th><th>Safe</th><th>Too high</th><th>Too low</th></tr></thead><tbody><tr><td>A little</td><td>1–50</td><td>51–75</td><td>76–100</td></tr><tr><td>Fairly well</td><td>1–80</td><td>81–90</td><td>91–100</td></tr><tr><td>Exactly</td><td>1–95</td><td>96–99</td><td>100</td></tr></tbody></table><ul><li><strong>Too high:</strong> arrives 1d10 × 10 feet up and falls, or dies if something solid is there.</li><li><strong>Too low:</strong> arrives in the ground and dies.</li></ul><p>“A little” means you’ve been there once or twice, seen it by magic or heard of it. “Fairly well” means you’ve been there often, or watched it by magic for weeks. “Exactly” means you’ve studied it in person.</p>
+  tags: []
+effects: []
+folder: t0CvtVv8u2Fg9796
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!2unSQbUoZnbXcQet'

@@ -1,0 +1,25 @@
+_id: Adi3PzcVCBR1ibQJ
+name: Barkskin
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/barkskin.png
+system:
+  lvl: 2
+  class: Druid
+  castAs: ''
+  duration: 1 turn per level
+  range: You or a creature you touch
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: '<p>The target’s skin turns as tough as bark: +1 DEF, and +1 to saves except against magic. Add these by hand.</p>'
+  tags: []
+effects: []
+folder: Ag5bA8gu32tb9fWR
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!Adi3PzcVCBR1ibQJ'

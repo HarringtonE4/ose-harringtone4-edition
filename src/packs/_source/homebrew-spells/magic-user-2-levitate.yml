@@ -1,0 +1,25 @@
+_id: Sba6riQwLvUMx6uW
+name: Levitate
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/levitate.png
+system:
+  lvl: 2
+  class: Magic-User
+  castAs: ''
+  duration: 6 turns, +1 per level
+  range: You
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>You float up or down as you wish, up to 20 feet a round. To move sideways, push against something solid. You can carry a normal load.</p>
+  tags: []
+effects: []
+folder: C09GxSHNPsLsBtay
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!Sba6riQwLvUMx6uW'

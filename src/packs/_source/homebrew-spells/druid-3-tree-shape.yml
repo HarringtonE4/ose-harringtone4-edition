@@ -1,0 +1,25 @@
+_id: sgkXgKr2U8TjFbZq
+name: Tree Shape
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/tree-shape.png
+system:
+  lvl: 3
+  class: Druid
+  castAs: ''
+  duration: 6 turns, +1 per level
+  range: You
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>You and your gear turn into a tree, living or dead, that looks real even up close. You can still see and hear, and can change back whenever you like.</p>
+  tags: []
+effects: []
+folder: PYoab63SKFBfKDYP
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!sgkXgKr2U8TjFbZq'

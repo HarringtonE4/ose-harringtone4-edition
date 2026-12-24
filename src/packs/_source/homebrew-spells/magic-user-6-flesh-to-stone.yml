@@ -1,0 +1,25 @@
+_id: xdRk8Kyg5b0RKFeY
+name: Flesh to Stone
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/flesh-to-stone.png
+system:
+  lvl: 6
+  class: Magic-User
+  castAs: ''
+  duration: Permanent
+  range: 120 feet
+  roll: ''
+  save: paralysis
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>On a failed Fort save, one creature turns into a statue, along with everything it’s carrying.</p><p><em>The reversed form of Stone to Flesh. Anyone who knows Stone to Flesh can cast this too.</em></p>
+  tags: []
+effects: []
+folder: vMRpUJUM568GEjRj
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!xdRk8Kyg5b0RKFeY'

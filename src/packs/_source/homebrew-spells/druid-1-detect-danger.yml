@@ -1,0 +1,25 @@
+_id: LyyKsaxb4i7K4Rgz
+name: Detect Danger
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/detect-danger.png
+system:
+  lvl: 1
+  class: Druid
+  castAs: ''
+  duration: 6 turns outdoors, 3 turns elsewhere
+  range: 5 feet per level
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Concentrate to learn whether something is dangerous to you, now or possibly later.</p><ul><li>A 10 × 10 foot area takes a turn.</li><li>A creature or a small object takes a round. Bigger objects take longer.</li></ul>
+  tags: []
+effects: []
+folder: 9H1etL3X06gNX6dp
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!LyyKsaxb4i7K4Rgz'

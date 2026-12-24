@@ -1,0 +1,25 @@
+_id: q3gYQPSMTGGBAz1o
+name: Knock
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/knock.png
+system:
+  lvl: 2
+  class: Magic-User
+  castAs: ''
+  duration: 1 round
+  range: 60 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Opens something stuck, barred or locked, such as a door or a chest. It opens doors held by Hold Portal or Wizard Lock, and secret doors that you know about.</p>
+  tags: []
+effects: []
+folder: C09GxSHNPsLsBtay
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!q3gYQPSMTGGBAz1o'

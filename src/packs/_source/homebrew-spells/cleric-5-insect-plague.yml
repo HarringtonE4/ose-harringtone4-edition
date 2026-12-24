@@ -1,0 +1,25 @@
+_id: 4gSWcwMdFTGYy6Xm
+name: Insect Plague
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/insect-plague.png
+system:
+  lvl: 5
+  class: Cleric
+  castAs: ''
+  duration: Concentration, up to 1 day
+  range: 480 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>A swarm of flying insects, 60 feet across, appears. It only works above ground.</p><ul><li>While it’s in range, you can move it 20 feet a round.</li><li>It’s hard to see inside the swarm.</li><li>Creatures of 2 Hit Dice or fewer are driven away.</li><li>If you move or lose concentration, it ends.</li></ul>
+  tags: []
+effects: []
+folder: iRbqanBMFDepAnev
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!4gSWcwMdFTGYy6Xm'

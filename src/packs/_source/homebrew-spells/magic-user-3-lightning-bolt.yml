@@ -1,0 +1,25 @@
+_id: rypcwFWMJHE4qRV6
+name: Lightning Bolt
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/lightning-bolt.png
+system:
+  lvl: 3
+  class: Magic-User
+  castAs: ''
+  duration: Instant
+  range: 180 feet
+  roll: (@casterLevel)d6
+  save: breath
+  damageType: magic
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Lightning strikes in a line 60 feet long and 5 feet wide. Everyone in it takes 1d6 damage per level. A successful Reflex save halves it.</p><p>If it hits something solid before its full length, it bounces back toward you for the rest.</p>
+  tags: []
+effects: []
+folder: HWrh418UKat9ChFz
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!rypcwFWMJHE4qRV6'

@@ -1,0 +1,25 @@
+_id: DKZGz3p1J4ZMXany
+name: Lower Water
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/lower-water.png
+system:
+  lvl: 6
+  class: Magic-User
+  castAs: ''
+  duration: 10 turns
+  range: 240 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Halves the depth of water over an area of up to 10,000 square feet.</p>
+  tags: []
+effects: []
+folder: vMRpUJUM568GEjRj
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!DKZGz3p1J4ZMXany'

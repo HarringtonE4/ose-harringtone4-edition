@@ -1,0 +1,25 @@
+_id: HmUiWkw6DGLEK4zy
+name: Death Spell
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/death-spell.png
+system:
+  lvl: 6
+  class: Magic-User
+  castAs: ''
+  duration: Instant
+  range: 240 feet
+  roll: 4d8
+  save: death
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Creatures in a 60-foot cube make a Death save or die at once. The roll is how many Hit Dice you affect in all. Undead, and creatures with more than 7 Hit Dice, aren’t affected.</p>
+  tags: []
+effects: []
+folder: vMRpUJUM568GEjRj
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!HmUiWkw6DGLEK4zy'

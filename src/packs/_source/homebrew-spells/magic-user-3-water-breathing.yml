@@ -1,0 +1,25 @@
+_id: tnxgXs1yWyw9N6k8
+name: Water Breathing
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/water-breathing.png
+system:
+  lvl: 3
+  class: Magic-User
+  castAs: ''
+  duration: 1 day
+  range: 30 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>The target can breathe underwater, and can still breathe air. It doesn’t make them a better swimmer.</p>
+  tags: []
+effects: []
+folder: HWrh418UKat9ChFz
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!tnxgXs1yWyw9N6k8'

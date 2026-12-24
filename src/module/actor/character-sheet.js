@@ -15,6 +15,7 @@ import { findFocus, magicKinds } from "../homebrew/focus";
 import { handButtons, heldIn, heldShield, holdWeapon } from "../homebrew/hands";
 import { reloadWeapon, shots } from "../homebrew/reload";
 import { restCharacter } from "../homebrew/rest";
+import { spellManaCost } from "../homebrew/rules";
 import { barPercent, signed, sizeFor, sortSpells } from "../homebrew/sheet-view";
 import { toggleShield } from "../homebrew/shield";
 import { convertSingleActor } from "../migration/convert-actor";
@@ -179,7 +180,7 @@ export default class OseActorSheetCharacter extends OseActorSheet {
       spells: system.spells.enabled
         ? sortSpells(this.actor.items.filter((i) => i.type === "spell" && !i.system.containerId)).map((item) => ({
             item,
-            cost: Number(item.system.lvl) || 0,
+            cost: spellManaCost(item.system),
           }))
         : null,
     };

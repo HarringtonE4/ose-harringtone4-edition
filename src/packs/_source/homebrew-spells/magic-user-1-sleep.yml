@@ -1,0 +1,25 @@
+_id: u5wJTg83zyvRqk9t
+name: Sleep
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/sleep.png
+system:
+  lvl: 1
+  class: Magic-User
+  castAs: ''
+  duration: 4d4 turns
+  range: 240 feet
+  roll: 2d8
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Puts creatures into a magical sleep, with no save. Undead aren’t affected. Choose one:</p><ul><li>One creature with 4+1 Hit Dice.</li><li>Several creatures with 4 Hit Dice or fewer. The roll is how many Hit Dice you affect in all.</li></ul><p>The weakest fall asleep first. Ignore bonuses to Hit Dice (3+2 counts as 3), and count anything below 1 as 1. Hit Dice left over that aren’t enough for the next creature are wasted.</p><p>Sleepers can be killed at once with a blade. A slap or a wound wakes them.</p>
+  tags: []
+effects: []
+folder: 3Hdx5mEWhFdzbTK6
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!u5wJTg83zyvRqk9t'

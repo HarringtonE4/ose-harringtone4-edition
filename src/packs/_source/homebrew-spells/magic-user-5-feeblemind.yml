@@ -1,0 +1,25 @@
+_id: RoogvKDJscjcMSce
+name: Feeblemind
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/feeblemind.png
+system:
+  lvl: 5
+  class: Magic-User
+  castAs: ''
+  duration: Permanent
+  range: 240 feet
+  roll: ''
+  save: spell
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>One arcane caster makes a Will save with a -4 penalty. If it fails, they can’t think clearly or cast spells.</p>
+  tags: []
+effects: []
+folder: t0CvtVv8u2Fg9796
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!RoogvKDJscjcMSce'

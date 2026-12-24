@@ -1,0 +1,25 @@
+_id: KmrK9JG7yPy3gUQE
+name: Web
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/web.png
+system:
+  lvl: 2
+  class: Magic-User
+  castAs: ''
+  duration: 48 turns
+  range: 10 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: '<p>Sticky strands fill a 10-foot cube. Creatures inside are stuck and can’t move. How long it takes to break free depends on strength:</p><ul><li>Normal strength: 2d4 turns</li><li>Strength raised above 18 by magic: 4 rounds</li><li>As strong as a giant: 2 rounds</li></ul><p>Fire burns the web away in 2 rounds, and does 1d6 damage to everyone stuck in it.</p>'
+  tags: []
+effects: []
+folder: C09GxSHNPsLsBtay
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!KmrK9JG7yPy3gUQE'

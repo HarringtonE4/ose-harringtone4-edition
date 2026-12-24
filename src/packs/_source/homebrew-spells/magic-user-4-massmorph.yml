@@ -1,0 +1,25 @@
+_id: 36aGAhvSNFs53MBB
+name: Massmorph
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/massmorph.png
+system:
+  lvl: 4
+  class: Magic-User
+  castAs: ''
+  duration: Permanent
+  range: 240 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>A group of human-sized creatures in an area 240 feet across looks like a small wood or orchard, even to someone walking among them. Anyone who leaves the area looks normal again. You can end it whenever you like.</p>
+  tags: []
+effects: []
+folder: KuuYNTGHjuCt1TcA
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!36aGAhvSNFs53MBB'

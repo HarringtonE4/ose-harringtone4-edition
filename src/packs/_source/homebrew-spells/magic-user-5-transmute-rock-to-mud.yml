@@ -1,0 +1,25 @@
+_id: Bt1n5Jg3NRKzMU7a
+name: Transmute Rock to Mud
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/transmute-rock-to-mud.png
+system:
+  lvl: 5
+  class: Magic-User
+  castAs: ''
+  duration: 3d6 days
+  range: 120 feet
+  roll: 3d6
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Turns up to 3,000 square feet of rock into mud 10 feet deep. Creatures move through it at a tenth of their speed. The roll is how many days it lasts.</p><p><strong>Reversed (Transmute Mud to Rock):</strong> turns up to the same amount of mud into rock, permanently.</p>
+  tags: []
+effects: []
+folder: t0CvtVv8u2Fg9796
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!Bt1n5Jg3NRKzMU7a'

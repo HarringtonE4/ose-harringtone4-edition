@@ -1,0 +1,25 @@
+_id: dd02oaEkgMqv9t1K
+name: Call Lightning
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/call-lightning.png
+system:
+  lvl: 3
+  class: Druid
+  castAs: ''
+  duration: 1 turn per level
+  range: 360 feet
+  roll: 8d6
+  save: breath
+  damageType: magic
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>While there are storm clouds overhead, you can call down one lightning strike each turn, at a point you choose. Everyone within 10 feet of it takes 8d6 damage. A successful Reflex save halves it.</p><p>If the storm passes, the spell ends. For strikes after the first, roll 8d6 by hand so you don’t pay mana again.</p>
+  tags: []
+effects: []
+folder: PYoab63SKFBfKDYP
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!dd02oaEkgMqv9t1K'

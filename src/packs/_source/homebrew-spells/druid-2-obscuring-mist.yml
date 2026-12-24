@@ -1,0 +1,25 @@
+_id: PN5rDz3Ex9WdgfVA
+name: Obscuring Mist
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/obscuring-mist.png
+system:
+  lvl: 2
+  class: Druid
+  castAs: ''
+  duration: 1 turn per level
+  range: 10 feet per level around you
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: true
+  memorized: 0
+  cast: 0
+  description: <p>Mist rises 10 feet high around you, blocking normal sight and infravision. You can see faintly through it, and so can creatures that see invisible things. Strong wind cuts the duration to a quarter.</p><p>In this game it’s also the free primal cantrip “Fog Cloud”.</p>
+  tags: []
+effects: []
+folder: Ag5bA8gu32tb9fWR
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!PN5rDz3Ex9WdgfVA'

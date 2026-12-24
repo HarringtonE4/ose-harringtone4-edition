@@ -1,0 +1,25 @@
+_id: StvR3dbEj6eB2yZj
+name: Protection from Poison
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/protection-from-poison.png
+system:
+  lvl: 3
+  class: Druid
+  castAs: ''
+  duration: 1 turn per level
+  range: You or a creature you touch
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Poisonous bites and gases can’t hurt the target, and they get +4 to saves against poisonous breath.</p><p>It also ends any poison already in them, and revives someone who died of poison in the last 10 rounds.</p>
+  tags: []
+effects: []
+folder: PYoab63SKFBfKDYP
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!StvR3dbEj6eB2yZj'

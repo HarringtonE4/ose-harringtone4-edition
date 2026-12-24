@@ -1,0 +1,25 @@
+_id: wVC3GgZeSuv8LPH2
+name: Clairvoyance
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/clairvoyance.png
+system:
+  lvl: 3
+  class: Magic-User
+  castAs: ''
+  duration: 12 turns
+  range: 60 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Concentrate in one direction for a turn, and you then see through the eyes of a creature that way. You can stay with it or switch to another.</p><p>A thin sheet of lead or 2 feet of rock blocks it.</p>
+  tags: []
+effects: []
+folder: HWrh418UKat9ChFz
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!wVC3GgZeSuv8LPH2'

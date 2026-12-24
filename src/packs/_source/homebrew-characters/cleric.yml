@@ -404,8 +404,14 @@ system:
   - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.sTZjh2MU4a8YXrhj
     level: 1
     target: ''
-  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.4d9LXqkR97ivgs2q
-    level: 9
+  - uuid: Compendium.ose-harringtone4.homebrew-spells.Item.oHmD0tTN46DnQawf
+    level: 1
+    target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-spells.Item.bL1HDiCHTYR7VwGe
+    level: 1
+    target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-spells.Item.svB1WS6sCmfAZ8az
+    level: 1
     target: ''
   maxSpellLevel: 5
   weapons:

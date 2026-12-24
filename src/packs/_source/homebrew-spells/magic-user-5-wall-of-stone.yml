@@ -1,0 +1,25 @@
+_id: FPYRbwqcvbWJKmY0
+name: Wall of Stone
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/wall-of-stone.png
+system:
+  lvl: 5
+  class: Magic-User
+  castAs: ''
+  duration: Permanent
+  range: 60 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>A wall of solid rock appears, in any shape, using up to 1,000 cubic feet (such as 50 feet long, 10 high and 2 thick). It must rest on something solid, and can’t appear where something already is.</p>
+  tags: []
+effects: []
+folder: t0CvtVv8u2Fg9796
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!FPYRbwqcvbWJKmY0'

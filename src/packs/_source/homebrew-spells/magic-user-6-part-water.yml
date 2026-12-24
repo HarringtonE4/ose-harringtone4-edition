@@ -1,0 +1,25 @@
+_id: dMN73uyNcreh1Di9
+name: Part Water
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/part-water.png
+system:
+  lvl: 6
+  class: Magic-User
+  castAs: ''
+  duration: 6 turns
+  range: 120 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Opens a path through water, 10 feet wide and up to 120 feet long. You can end it early.</p>
+  tags: []
+effects: []
+folder: vMRpUJUM568GEjRj
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!dMN73uyNcreh1Di9'

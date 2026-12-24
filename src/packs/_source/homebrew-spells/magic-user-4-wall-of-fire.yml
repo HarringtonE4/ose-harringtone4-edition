@@ -1,0 +1,25 @@
+_id: LfKnkbzgUHfVZ5Dj
+name: Wall of Fire
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/wall-of-fire.png
+system:
+  lvl: 4
+  class: Magic-User
+  castAs: ''
+  duration: Concentration
+  range: 60 feet
+  roll: 1d6
+  save: ''
+  damageType: fire
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>A wall of violet fire that can’t be seen through appears. The wall can be any shape and size up to 1,200 square feet, such as a straight line or a protective ring. It can’t appear where something already is, and it lasts while you concentrate and don’t move.</p><ul><li>Monsters with fewer than 4 Hit Dice can’t pass.</li><li>Anything else takes 1d6 damage going through. Undead and creatures of cold take double.</li></ul>
+  tags: []
+effects: []
+folder: KuuYNTGHjuCt1TcA
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!LfKnkbzgUHfVZ5Dj'

@@ -1,0 +1,25 @@
+_id: pxQuZqQ1MTzQumLA
+name: Projected Image
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/projected-image.png
+system:
+  lvl: 6
+  class: Magic-User
+  castAs: ''
+  duration: 6 turns
+  range: 240 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>An exact copy of you appears. Spells you cast seem to come from it, though you still need to see your targets.</p><p>Spells and missiles don’t seem to harm it, but it vanishes if it’s touched or hit in melee.</p>
+  tags: []
+effects: []
+folder: vMRpUJUM568GEjRj
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!pxQuZqQ1MTzQumLA'

@@ -1,0 +1,25 @@
+_id: PWot2URy3bFwLysT
+name: Remove Curse
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/remove-curse.png
+system:
+  lvl: 3
+  class: Cleric
+  castAs: ''
+  duration: Instant
+  range: You or a creature you touch
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Ends one curse on a creature. It may let someone get rid of a cursed item.</p>
+  tags: []
+effects: []
+folder: zmqPAkSW0kVoWUKC
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!PWot2URy3bFwLysT'

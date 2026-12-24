@@ -1,0 +1,25 @@
+_id: 96GS4Wd0EJ3esrzx
+name: Wall of Ice
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/wall-of-ice.png
+system:
+  lvl: 4
+  class: Magic-User
+  castAs: ''
+  duration: 12 turns
+  range: 120 feet
+  roll: 1d6
+  save: ''
+  damageType: magic
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>A wall of clear ice appears. The wall can be any shape and size up to 1,200 square feet, such as a straight line or a protective ring. It must rest on something solid, and can’t appear where something already is.</p><ul><li>Monsters with fewer than 4 Hit Dice can’t pass.</li><li>Anything else can break through, but takes 1d6 damage. Creatures of fire take double.</li></ul>
+  tags: []
+effects: []
+folder: KuuYNTGHjuCt1TcA
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!96GS4Wd0EJ3esrzx'

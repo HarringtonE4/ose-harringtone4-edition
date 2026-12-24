@@ -1,0 +1,25 @@
+_id: UAYDwKpoCKqgVxBK
+name: Entangle
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/entangle.png
+system:
+  lvl: 1
+  class: Druid
+  castAs: ''
+  duration: 1 turn
+  range: 80 feet
+  roll: ''
+  save: breath
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Plants in a 20-foot radius twist around everyone inside. Each creature makes a Reflex save:</p><ul><li><strong>Fails:</strong> it’s stuck and can’t move.</li><li><strong>Succeeds:</strong> it can move through the area at half speed.</li></ul>
+  tags: []
+effects: []
+folder: 9H1etL3X06gNX6dp
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!UAYDwKpoCKqgVxBK'

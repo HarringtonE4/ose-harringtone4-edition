@@ -1,0 +1,25 @@
+_id: B3sj8dvqTtarcGWi
+name: Raise Dead
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/raise-dead.png
+system:
+  lvl: 5
+  class: Cleric
+  castAs: ''
+  duration: Instant
+  range: 120 feet
+  roll: ''
+  save: spell
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Choose one:</p><ul><li><strong>Bring back the dead:</strong> a person who died no more than 4 days ago for each level you have above 7.</li><li><strong>Destroy an undead monster</strong> that fails a Will save.</li></ul><p>Someone brought back needs two weeks of bed rest, and magic can’t shorten it. Until then they have 1 HP, move at half speed, and can’t carry heavy things, attack, cast spells or use class abilities.</p>
+  tags: []
+effects: []
+folder: iRbqanBMFDepAnev
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!B3sj8dvqTtarcGWi'

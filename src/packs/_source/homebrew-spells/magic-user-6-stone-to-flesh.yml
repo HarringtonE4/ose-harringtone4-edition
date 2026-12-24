@@ -1,0 +1,25 @@
+_id: JRTHcfTHcfbsSWSz
+name: Stone to Flesh
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/stone-to-flesh.png
+system:
+  lvl: 6
+  class: Magic-User
+  castAs: ''
+  duration: Permanent
+  range: 120 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Turns stone into living flesh. Mostly used to restore someone turned to stone, along with their gear.</p>
+  tags: []
+effects: []
+folder: vMRpUJUM568GEjRj
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!JRTHcfTHcfbsSWSz'

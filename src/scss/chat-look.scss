@@ -112,6 +112,29 @@
     font-style: normal;
     font-weight: 600;
   }
+  // Lists and tables in descriptions, such as spells
+  .card-content ul {
+    margin: 6px 0;
+    padding-left: 18px;
+    list-style: disc;
+  }
+  .card-content table {
+    margin: 6px 0;
+    border: 1px solid var(--ink);
+    border-collapse: collapse;
+    background: none;
+    font-size: 13px;
+    th,
+    td {
+      padding: 2px 6px;
+      border: 1px solid var(--ink);
+      text-align: center;
+    }
+    th {
+      background: var(--ink);
+      color: #fff;
+    }
+  }
   .chat-details,
   .roll-result {
     font-size: 14px;

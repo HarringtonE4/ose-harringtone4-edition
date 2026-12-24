@@ -1,0 +1,25 @@
+_id: 5zdWyBPZzs7gBB4Y
+name: Disintegrate
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/disintegrate.png
+system:
+  lvl: 6
+  class: Magic-User
+  castAs: ''
+  duration: Instant
+  range: 60 feet
+  roll: ''
+  save: death
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>One non-magical creature or object is destroyed forever, such as a tree, a ship or 10 feet of wall. A creature can make a Death save to avoid it.</p>
+  tags: []
+effects: []
+folder: vMRpUJUM568GEjRj
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!5zdWyBPZzs7gBB4Y'

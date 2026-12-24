@@ -122,7 +122,8 @@ describe("characterMaxMana", () => {
 
 describe("spellManaCost", () => {
   it("costs the spell level, cantrips are free", () => {
-    expect([0, 1, 3, null].map(spellManaCost)).toEqual([0, 1, 3, 0]);
+    expect([0, 1, 3, null].map((lvl) => spellManaCost({ lvl }))).toEqual([0, 1, 3, 0]);
+    expect(spellManaCost({ lvl: 1, cantrip: true })).toBe(0);
   });
 });
 

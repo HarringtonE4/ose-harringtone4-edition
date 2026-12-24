@@ -19,11 +19,12 @@ export default class OseDataModelSpell extends foundry.abstract.TypeDataModel<an
   declare memorized: number | null;
   declare cast: number | null;
   declare damageType: string;
+  declare cantrip: boolean;
   declare description: string;
   declare tags: ItemTag[];
 
   static defineSchema() {
-    const { StringField, NumberField, ArrayField, ObjectField } = foundry.data.fields;
+    const { StringField, NumberField, ArrayField, ObjectField, BooleanField } = foundry.data.fields;
     return {
       save: new StringField(),
       lvl: new NumberField({ integer: true, min: 0 }),
@@ -36,6 +37,8 @@ export default class OseDataModelSpell extends foundry.abstract.TypeDataModel<an
       cast: new NumberField({ min: 0 }),
       // Homebrew: magic, holy, necrotic... decides armor and wound charts
       damageType: new StringField({ initial: "" }),
+      // Homebrew: free to cast for this class, whatever its level
+      cantrip: new BooleanField({ initial: false }),
       description: new StringField(),
       tags: new ArrayField(new ObjectField()),
     };

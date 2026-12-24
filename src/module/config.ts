@@ -154,6 +154,7 @@ export const OSE = {
     magic: "OSE.homebrew.damage.magic",
     holy: "OSE.homebrew.damage.holy",
     necrotic: "OSE.homebrew.damage.necrotic",
+    fire: "OSE.homebrew.damage.fire",
   } as Record<string, string>,
   /** Armour category names, as localization keys, keyed by category. */
   armor: {
@@ -179,7 +180,7 @@ export const OSE = {
     white: "OSE.colors.white",
   },
   /** Spell lists a class can cast from, as named on spells. Content modules can add their own. */
-  spellLists: ["Cleric", "Magic-User"],
+  spellLists: ["Cleric", "Druid", "Magic-User"],
   /** Rules journal pages sheets link to, set by content modules: a page UUID with an optional `#heading` anchor. */
   rulesReferences: {} as Record<string, string>,
   /** The languages a character may know, as display names. */

@@ -1,0 +1,25 @@
+_id: rtWMhgXwwtvPqisg
+name: Conjure Elemental
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/conjure-elemental.png
+system:
+  lvl: 5
+  class: Magic-User
+  castAs: ''
+  duration: Until dismissed or killed
+  range: 240 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Calls an elemental of air, earth, fire or water to obey you. You need a large amount of that element, and can call only one of each kind per day.</p><ul><li>Commanding it takes concentration. If you’re disturbed or move faster than half speed, you lose control for good, and it tries to kill you and anyone in its way.</li><li>While in control, you can send it home. Dispel Magic and Dispel Evil also do that.</li></ul><p><strong>Any elemental:</strong> 16 Hit Dice, 72 HP, +11 to attack, 3d8 damage, morale 10. Only magic can hurt it. It has no DR or DEF.</p><ul><li><strong>Air:</strong> flies at 120. +1d8 damage to flying creatures, and sweeps aside those under 2 Hit Dice (Death save).</li><li><strong>Earth:</strong> Move 20. +1d8 damage to creatures on the ground. Can’t cross water wider than its height (16 feet).</li><li><strong>Fire:</strong> Move 40. +1d8 damage to creatures of cold. Can’t cross water wider than itself (16 feet).</li><li><strong>Water:</strong> Move 20, or swims at 60. +1d8 damage to creatures in water. Must stay within 60 feet of water.</li></ul>
+  tags: []
+effects: []
+folder: t0CvtVv8u2Fg9796
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!rtWMhgXwwtvPqisg'

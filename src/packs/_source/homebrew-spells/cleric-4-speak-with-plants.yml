@@ -1,0 +1,25 @@
+_id: gdWfN2wijfAbPngu
+name: Speak with Plants
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/speak-with-plants.png
+system:
+  lvl: 4
+  class: Cleric
+  castAs: ''
+  duration: 3 turns
+  range: 30 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>You can talk with plants and plant monsters. Normal plants answer questions and may do simple favors that they’re able to, such as clearing a path for your party.</p>
+  tags: []
+effects: []
+folder: ydeemC4M0AC2rExg
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!gdWfN2wijfAbPngu'

@@ -1,0 +1,25 @@
+_id: xtnezz46YbRcn8c7
+name: Dimension Door
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/dimension-door.png
+system:
+  lvl: 4
+  class: Magic-User
+  castAs: ''
+  duration: 1 round
+  range: 10 feet
+  roll: ''
+  save: spell
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>You or another creature instantly moves up to 360 feet. Name a place you know, or give directions such as 120 feet north and 80 feet up.</p><p>If something solid is already there, the spell fails. An unwilling target can make a Will save to avoid it.</p>
+  tags: []
+effects: []
+folder: KuuYNTGHjuCt1TcA
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!xtnezz46YbRcn8c7'

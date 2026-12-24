@@ -1,0 +1,25 @@
+_id: Fj1tFFi4Nq8mPSah
+name: Continual Light
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/continual-light.png
+system:
+  lvl: 3
+  class: Cleric
+  castAs: ''
+  duration: Permanent
+  range: 120 feet
+  roll: ''
+  save: spell
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <ul><li><strong>Make light:</strong> light as bright as day fills a 30-foot radius. Cast it on an object and the light moves with it.</li><li><strong>Blind a creature:</strong> cast it on the eyes. On a failed Will save the target is blind for as long as the spell lasts and can’t attack.</li></ul><p>You can only have one Continual Light active at a time, whichever way you use it. Casting it again ends the last one.</p><p>Creatures that fight worse in daylight are affected. It can also cancel Continual Darkness.</p>
+  tags: []
+effects: []
+folder: zmqPAkSW0kVoWUKC
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!Fj1tFFi4Nq8mPSah'

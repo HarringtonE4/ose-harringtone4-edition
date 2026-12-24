@@ -1,0 +1,25 @@
+_id: UEN7qABo3QJZhp4t
+name: Cause Disease
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/cause-disease.png
+system:
+  lvl: 3
+  class: Cleric
+  castAs: ''
+  duration: Until cured
+  range: 30 feet
+  roll: 2d12
+  save: spell
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>On a failed Will save, the target catches a terrible disease.</p><ul><li>It dies in 2d12 days (that’s the roll).</li><li>-2 to attack rolls.</li><li>Natural healing takes twice as long, and magical healing doesn’t work.</li><li>Cure Disease ends it.</li></ul><p><em>The reversed form of Cure Disease. Anyone who knows Cure Disease can cast this too.</em></p>
+  tags: []
+effects: []
+folder: zmqPAkSW0kVoWUKC
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!UEN7qABo3QJZhp4t'

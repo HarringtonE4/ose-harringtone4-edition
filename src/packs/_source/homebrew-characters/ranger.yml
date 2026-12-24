@@ -262,8 +262,17 @@ system:
   - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.1WNiSWyNdWovA9Dm
     level: 8
     target: ''
-  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.yWn8wazdjhvCKEuB
-    level: 10
+  - uuid: Compendium.ose-harringtone4.homebrew-spells.Item.5p2Fjm3N8FwLe4wh
+    level: 8
+    target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-spells.Item.ZwjkdXSj2pt2rcNs
+    level: 8
+    target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-spells.Item.FLRjQJxXbj2QLn1t
+    level: 8
+    target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-spells.Item.PN5rDz3Ex9WdgfVA
+    level: 8
     target: ''
   armour:
   - leather

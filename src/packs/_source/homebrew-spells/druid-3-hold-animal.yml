@@ -1,0 +1,25 @@
+_id: NY7PNmXmvc7DtWG8
+name: Hold Animal
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/hold-animal.png
+system:
+  lvl: 3
+  class: Druid
+  castAs: ''
+  duration: 1 turn per level
+  range: 180 feet
+  roll: ''
+  save: spell
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Paralyzes normal or giant animals that fail a Will save. You can target up to 1 Hit Die of animals per level.</p><p>It doesn’t work on fantastic creatures, intelligent animals, or animals that are summoned or controlled by magic.</p>
+  tags: []
+effects: []
+folder: PYoab63SKFBfKDYP
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!NY7PNmXmvc7DtWG8'

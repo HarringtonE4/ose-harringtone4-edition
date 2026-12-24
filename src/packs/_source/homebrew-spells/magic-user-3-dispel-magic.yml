@@ -1,0 +1,25 @@
+_id: g7fPUSueTVapnp7T
+name: Dispel Magic
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/dispel-magic.png
+system:
+  lvl: 3
+  class: Magic-User
+  castAs: ''
+  duration: Instant
+  range: 120 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Ends all lasting spells in a 20-foot cube. For each level a spell’s caster is above you, there’s a 5% chance that it stays. Magic items aren’t affected.</p>
+  tags: []
+effects: []
+folder: HWrh418UKat9ChFz
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!g7fPUSueTVapnp7T'

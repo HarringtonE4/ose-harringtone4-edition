@@ -1,0 +1,25 @@
+_id: WqJscWbfWfLQCxAu
+name: Wizard Lock
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/wizard-lock.png
+system:
+  lvl: 2
+  class: Magic-User
+  castAs: ''
+  duration: Permanent
+  range: 10 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Magically locks a door, or anything else with a lock. These get past it without ending the spell:</p><ul><li>You</li><li>A Knock spell</li><li>A magic-using character at least 3 levels higher than you</li></ul>
+  tags: []
+effects: []
+folder: C09GxSHNPsLsBtay
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!WqJscWbfWfLQCxAu'

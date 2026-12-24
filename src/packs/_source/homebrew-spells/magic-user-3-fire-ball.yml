@@ -1,0 +1,25 @@
+_id: qT5rxezVpukeRwFg
+name: Fire Ball
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/fire-ball.png
+system:
+  lvl: 3
+  class: Magic-User
+  castAs: ''
+  duration: Instant
+  range: 240 feet
+  roll: (@casterLevel)d6
+  save: breath
+  damageType: fire
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>A streak of flame bursts into a ball of fire with a 20-foot radius. Everyone inside takes 1d6 damage per level. A successful Reflex save halves it.</p>
+  tags: []
+effects: []
+folder: HWrh418UKat9ChFz
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!qT5rxezVpukeRwFg'

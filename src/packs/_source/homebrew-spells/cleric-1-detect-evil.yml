@@ -1,0 +1,25 @@
+_id: oHmD0tTN46DnQawf
+name: Detect Evil
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/detect-evil.png
+system:
+  lvl: 1
+  class: Cleric
+  castAs: ''
+  duration: 6 turns
+  range: 120 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: true
+  memorized: 0
+  cast: 0
+  description: <p>Creatures that mean harm, and objects enchanted for evil, glow with magic. You sense only that there is ill intent, not what anyone is thinking.</p><p>The DM decides what counts as evil. Something merely dangerous, like a trap, doesn’t.</p>
+  tags: []
+effects: []
+folder: JPrT0MZjXfpburC2
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!oHmD0tTN46DnQawf'

@@ -1,0 +1,25 @@
+_id: k0TYJXiu6FQHVvsH
+name: Invisible Stalker
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/invisible-stalker.png
+system:
+  lvl: 6
+  class: Magic-User
+  castAs: ''
+  duration: One mission
+  range: Beside you
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Summons an invisible, clever creature that must carry out one mission for you. Word it carefully. Unless the job is quick and easy, it will twist your meaning. It keeps going until it succeeds or is destroyed. Dispel Evil sends it home.</p><ul><li>8 Hit Dice, 36 HP, Move 40</li><li>+7 to attack, 4d4 damage</li><li>Morale 12</li><li>Never loses a trail</li><li>Surprises on 1–5 on a d6, unless the target can detect invisible things</li></ul><p>It has no DR or DEF.</p>
+  tags: []
+effects: []
+folder: vMRpUJUM568GEjRj
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!k0TYJXiu6FQHVvsH'

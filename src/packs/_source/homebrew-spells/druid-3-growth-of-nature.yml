@@ -1,0 +1,25 @@
+_id: d9ddYrRauXR8gMW8
+name: Growth of Nature
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/growth-of-nature.png
+system:
+  lvl: 3
+  class: Druid
+  castAs: ''
+  duration: 12 turns (animals) or permanent (plants)
+  range: 120 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Choose one:</p><p><strong>Animal.</strong> One normal animal, or a giant version of one, doubles in size and strength. Its attacks do double damage and it can carry twice as much. It doesn’t work on intelligent animals or fantastic monsters.</p><p><strong>Plants.</strong> Normal plants grow wildly over an area of up to 3,000 square feet (such as 100 × 30 feet), tangling into a thorny jungle. Only very large creatures can push through.</p>
+  tags: []
+effects: []
+folder: PYoab63SKFBfKDYP
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!d9ddYrRauXR8gMW8'

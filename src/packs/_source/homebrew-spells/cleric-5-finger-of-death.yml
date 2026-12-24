@@ -1,0 +1,25 @@
+_id: 44SwFshKBXcahEss
+name: Finger of Death
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/finger-of-death.png
+system:
+  lvl: 5
+  class: Cleric
+  castAs: ''
+  duration: Instant
+  range: 120 feet
+  roll: ''
+  save: death
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>One target dies at once if it fails a Death save. Casting it is a chaotic act. Lawful casters only use it in desperate need.</p><p><em>The reversed form of Raise Dead. Anyone who knows Raise Dead can cast this too.</em></p>
+  tags: []
+effects: []
+folder: iRbqanBMFDepAnev
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!44SwFshKBXcahEss'

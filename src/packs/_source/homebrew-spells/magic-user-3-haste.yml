@@ -1,0 +1,25 @@
+_id: VmftFZRZzEruDfXt
+name: Haste
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/haste.png
+system:
+  lvl: 3
+  class: Magic-User
+  castAs: ''
+  duration: 3 turns
+  range: 240 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Up to 24 creatures in an area 60 feet across move at double speed and make twice as many attacks. They can’t cast more spells, or use wands and similar items more often.</p>
+  tags: []
+effects: []
+folder: HWrh418UKat9ChFz
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!VmftFZRZzEruDfXt'

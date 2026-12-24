@@ -1,0 +1,25 @@
+_id: fVfUnjoa0SdjUHcG
+name: ESP
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/esp.png
+system:
+  lvl: 2
+  class: Magic-User
+  castAs: ''
+  duration: 12 turns
+  range: 60 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Concentrate in one direction for a turn, and you can then sense the thoughts of living creatures that way. You understand them even without sharing a language.</p><ul><li>If there are several creatures, their thoughts blur together. Spend another turn to pick out one.</li><li>A thin sheet of lead or 2 feet of rock blocks it.</li></ul>
+  tags: []
+effects: []
+folder: C09GxSHNPsLsBtay
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!fVfUnjoa0SdjUHcG'

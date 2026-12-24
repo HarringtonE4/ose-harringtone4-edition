@@ -1,0 +1,25 @@
+_id: VwD7Szbuoa1ywcWH
+name: Hold Monster
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/hold-monster.png
+system:
+  lvl: 5
+  class: Magic-User
+  castAs: ''
+  duration: 6 turns, +1 per level
+  range: 120 feet
+  roll: 1d4
+  save: spell
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Paralyzes creatures that fail a Will save. Aim it one of two ways:</p><ul><li><strong>One target:</strong> it saves with a -2 penalty.</li><li><strong>A group:</strong> 1d4 of its members must save. The roll below is for this.</li></ul><p>It works on any creature except undead.</p>
+  tags: []
+effects: []
+folder: t0CvtVv8u2Fg9796
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!VwD7Szbuoa1ywcWH'

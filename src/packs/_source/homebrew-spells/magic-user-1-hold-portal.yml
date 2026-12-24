@@ -1,0 +1,25 @@
+_id: YS1cs4U4T5C1kZpp
+name: Hold Portal
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/hold-portal.png
+system:
+  lvl: 1
+  class: Magic-User
+  castAs: ''
+  duration: 2d6 turns
+  range: 10 feet
+  roll: 2d6
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Magic holds a door, gate or window shut. The roll is how many turns it lasts.</p><ul><li>Knock opens it at once.</li><li>A creature with at least 3 more Hit Dice than you can force it open with a round of effort.</li></ul>
+  tags: []
+effects: []
+folder: 3Hdx5mEWhFdzbTK6
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!YS1cs4U4T5C1kZpp'

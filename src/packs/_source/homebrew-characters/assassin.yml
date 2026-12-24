@@ -299,9 +299,6 @@ system:
   - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.YVmLSGRNYHqFJ8Cm
     level: 1
     target: ''
-  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.mSCV9boWu2rg4PEm
-    level: 12
-    target: ''
   armour:
   - leather
   - shield

@@ -1,0 +1,25 @@
+_id: zoFHd93smKdiuQAm
+name: Locate Plant or Animal
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/locate-plant-or-animal.png
+system:
+  lvl: 1
+  class: Druid
+  castAs: ''
+  duration: 6 turns
+  range: 120 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>You sense which direction a normal plant or animal is in, but not how far away. Choose the nearest one of a kind you name, or one particular plant or animal that you can picture clearly.</p>
+  tags: []
+effects: []
+folder: 9H1etL3X06gNX6dp
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!zoFHd93smKdiuQAm'

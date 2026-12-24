@@ -1,0 +1,25 @@
+_id: zQEaihF3kB5otoqR
+name: Wizard Eye
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/wizard-eye.png
+system:
+  lvl: 4
+  class: Magic-User
+  castAs: ''
+  duration: 6 turns
+  range: 240 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>You create an invisible, floating eye. Concentrate to see through it, with normal sight and infravision. It moves up to 120 feet a turn and can fit through a gap 1 inch wide, but not through solid things.</p>
+  tags: []
+effects: []
+folder: KuuYNTGHjuCt1TcA
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!zQEaihF3kB5otoqR'

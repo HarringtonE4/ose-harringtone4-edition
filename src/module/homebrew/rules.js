@@ -146,12 +146,13 @@ export const characterMaxMana = (level, intMod, bonus = 0) =>
   Math.max(0, (Number(level) || 0) + (Number(intMod) || 0) + (Number(bonus) || 0));
 
 /**
- * A spell costs mana equal to its level. Level 0 spells (cantrips) are free.
+ * A spell costs mana equal to its tier (called "level" in OSE, and `lvl` in the code).
+ * Cantrips (spells marked as one, and tier 0 spells) are free.
  *
- * @param {number | null | undefined} level - The spell's level
+ * @param {{ lvl?: number | null, cantrip?: boolean }} spell - The spell's system data
  * @returns {number}
  */
-export const spellManaCost = (level) => Math.max(0, Number(level) || 0);
+export const spellManaCost = (spell) => (spell?.cantrip ? 0 : Math.max(0, Number(spell?.lvl) || 0));
 
 /**
  * What a rest gives back, in HP or in mana: 1 per character level.

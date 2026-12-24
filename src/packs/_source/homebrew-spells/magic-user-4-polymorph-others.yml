@@ -1,0 +1,25 @@
+_id: hkkmqU8524izN8Uf
+name: Polymorph Others
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/polymorph-others.png
+system:
+  lvl: 4
+  class: Magic-User
+  castAs: ''
+  duration: Permanent
+  range: 60 feet
+  roll: ''
+  save: spell
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Turns a living creature into another kind of creature. An unwilling target can make a Will save to avoid it.</p><ul><li>It fails if the new form has more than twice the target’s Hit Dice.</li><li>The target keeps its HP, but gains everything else about the new form, including its powers, habits and intelligence.</li><li>You can’t copy a particular individual.</li><li>If it dies, it turns back.</li></ul>
+  tags: []
+effects: []
+folder: KuuYNTGHjuCt1TcA
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!hkkmqU8524izN8Uf'

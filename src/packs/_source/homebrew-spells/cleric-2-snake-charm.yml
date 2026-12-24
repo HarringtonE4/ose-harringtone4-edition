@@ -1,0 +1,25 @@
+_id: yhr7qx3vd5Yx9Krz
+name: Snake Charm
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/snake-charm.png
+system:
+  lvl: 2
+  class: Cleric
+  castAs: ''
+  duration: 1d4+1 rounds or turns
+  range: 60 feet
+  roll: 1d4 + 1
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: '<p>Snakes rear up and sway instead of attacking. You can affect Hit Dice of snakes up to your level.</p><p>The roll is how long it lasts: rounds if the snakes were already attacking, or turns if they weren’t.</p>'
+  tags: []
+effects: []
+folder: er80TDJhFf7vzjM1
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!yhr7qx3vd5Yx9Krz'

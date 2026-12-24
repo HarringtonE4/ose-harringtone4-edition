@@ -1,0 +1,25 @@
+_id: KkBa10KQsB74EimH
+name: Mirror Image
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/mirror-image.png
+system:
+  lvl: 2
+  class: Magic-User
+  castAs: ''
+  duration: 6 turns
+  range: You
+  roll: 1d4
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Copies of you appear, and look and act exactly as you do. The roll is how many. Each attack against you destroys one copy instead, even if it misses.</p>
+  tags: []
+effects: []
+folder: C09GxSHNPsLsBtay
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!KkBa10KQsB74EimH'

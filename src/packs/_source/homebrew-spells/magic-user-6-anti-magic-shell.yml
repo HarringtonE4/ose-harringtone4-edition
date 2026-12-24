@@ -1,0 +1,25 @@
+_id: Mhav2RHx4j6wFVeD
+name: Anti-Magic Shell
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/anti-magic-shell.png
+system:
+  lvl: 6
+  class: Magic-User
+  castAs: ''
+  duration: 12 turns
+  range: You
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>A barrier around you stops all spells and their effects, from outside and from inside. You can end it early.</p>
+  tags: []
+effects: []
+folder: vMRpUJUM568GEjRj
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!Mhav2RHx4j6wFVeD'

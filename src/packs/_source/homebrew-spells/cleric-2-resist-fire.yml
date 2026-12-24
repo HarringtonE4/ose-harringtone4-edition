@@ -1,0 +1,25 @@
+_id: LmkMqW3eKTqQHLrC
+name: Resist Fire
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/resist-fire.png
+system:
+  lvl: 2
+  class: Cleric
+  castAs: ''
+  duration: 2 turns
+  range: 30 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Protects one creature from fire.</p><ul><li>Normal heat and fire don’t hurt it.</li><li>+2 to saves against fire magic and fire breath.</li><li>Fire damage is 1 lower for each die rolled (each die still does at least 1).</li></ul>
+  tags: []
+effects: []
+folder: er80TDJhFf7vzjM1
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!LmkMqW3eKTqQHLrC'

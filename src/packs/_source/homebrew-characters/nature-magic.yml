@@ -13,11 +13,11 @@ system:
   noTableLink: false
   exploration: ''
   blindroll: false
-  description: <p>You cast spells from the druid spell list. Each spell costs mana equal to its level.</p>
+  description: <p>You cast spells from the druid spell list. Each spell costs mana equal to its tier. The ones marked as cantrips are free.</p>
   tags: []
 effects: []
 folder: a10RbF27JLTjcjb8
-sort: 2800000
+sort: 2700000
 ownership:
   default: 0
 flags: {}

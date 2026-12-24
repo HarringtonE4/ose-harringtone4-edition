@@ -1,0 +1,25 @@
+_id: UHL0aK4gfuq0w6Xf
+name: Find Traps
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/find-traps.png
+system:
+  lvl: 2
+  class: Cleric
+  castAs: ''
+  duration: 2 turns
+  range: 30 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Trapped objects and places in range glow blue, whether the trap is mechanical or magical. You don’t learn how the trap works or how to disarm it.</p>
+  tags: []
+effects: []
+folder: er80TDJhFf7vzjM1
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!UHL0aK4gfuq0w6Xf'

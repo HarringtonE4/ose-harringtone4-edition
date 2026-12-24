@@ -1,0 +1,25 @@
+_id: i72mBmFAneLiyur8
+name: Purify Food and Water
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/purify-food-and-water.png
+system:
+  lvl: 1
+  class: Cleric
+  castAs: ''
+  duration: Permanent
+  range: 10 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Makes rotten, poisoned or otherwise spoiled food and water safe. Choose one:</p><ul><li>6 quarts of drink</li><li>One day of rations</li><li>Enough fresh food for 12 people</li></ul>
+  tags: []
+effects: []
+folder: JPrT0MZjXfpburC2
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!i72mBmFAneLiyur8'

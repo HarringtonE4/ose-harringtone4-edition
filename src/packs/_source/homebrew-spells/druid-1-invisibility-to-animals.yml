@@ -1,0 +1,25 @@
+_id: 42CixGAA8MGcWFew
+name: Invisibility to Animals
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/invisibility-to-animals.png
+system:
+  lvl: 1
+  class: Druid
+  castAs: ''
+  duration: 1 turn
+  range: You or a creature you touch
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Normal animals can’t see, hear or smell the target, who can walk among them unnoticed.</p>
+  tags: []
+effects: []
+folder: 9H1etL3X06gNX6dp
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!42CixGAA8MGcWFew'

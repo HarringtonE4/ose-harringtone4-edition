@@ -1,0 +1,25 @@
+_id: Pre1um58GUT6kBYA
+name: Striking
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/striking.png
+system:
+  lvl: 3
+  class: Cleric
+  castAs: ''
+  duration: 1 turn
+  range: 30 feet
+  roll: 1d6
+  save: ''
+  damageType: magic
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>One weapon does 1d6 more damage, and can hurt monsters that only magic weapons can harm. The roll is the extra damage.</p>
+  tags: []
+effects: []
+folder: zmqPAkSW0kVoWUKC
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!Pre1um58GUT6kBYA'

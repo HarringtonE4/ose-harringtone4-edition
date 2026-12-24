@@ -1,0 +1,25 @@
+_id: W4GzvDBL3jbRzcpo
+name: Pass-Wall
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/pass-wall.png
+system:
+  lvl: 5
+  class: Magic-User
+  castAs: ''
+  duration: 3 turns
+  range: 30 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Opens a hole 5 feet wide and up to 10 feet deep through solid rock or stone.</p>
+  tags: []
+effects: []
+folder: t0CvtVv8u2Fg9796
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!W4GzvDBL3jbRzcpo'

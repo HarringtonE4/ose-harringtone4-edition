@@ -1,0 +1,25 @@
+_id: sN1Q22fTgMzMd9in
+name: Floating Disc
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/floating-disc.png
+system:
+  lvl: 1
+  class: Magic-User
+  castAs: ''
+  duration: 6 turns
+  range: 6 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>A round, slightly bowl-shaped disc of force, 3 feet across, floats along behind you at waist height. It carries up to 5,000 coins of weight.</p><p>When the spell ends, everything on it falls.</p>
+  tags: []
+effects: []
+folder: 3Hdx5mEWhFdzbTK6
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!sN1Q22fTgMzMd9in'

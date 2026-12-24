@@ -1,0 +1,25 @@
+_id: aUy15hyAfc5SH1y6
+name: Hold Person
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/hold-person.png
+system:
+  lvl: 2
+  class: Cleric
+  castAs: ''
+  duration: 9 turns
+  range: 180 feet
+  roll: 1d4
+  save: spell
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Paralyzes creatures that fail a Will save. Aim it one of two ways:</p><ul><li><strong>One target:</strong> it saves with a -2 penalty.</li><li><strong>A group:</strong> 1d4 of its members must save. The roll below is for this.</li></ul><p>It only works on people and human-like creatures, not on undead or anything above 4+1 Hit Dice.</p>
+  tags: []
+effects: []
+folder: er80TDJhFf7vzjM1
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!aUy15hyAfc5SH1y6'

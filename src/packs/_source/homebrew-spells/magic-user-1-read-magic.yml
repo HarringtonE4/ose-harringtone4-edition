@@ -1,0 +1,25 @@
+_id: e8MDsjydLRQBzy8m
+name: Read Magic
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/read-magic.png
+system:
+  lvl: 1
+  class: Magic-User
+  castAs: ''
+  duration: 1 turn
+  range: You
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: true
+  memorized: 0
+  cast: 0
+  description: '<p>You can make sense of arcane magical writing.</p><ul><li><strong>Scrolls:</strong> you understand a scroll of arcane spells, and can use it any time afterward.</li><li><strong>Spell books: you understand a spell book written by another arcane caster.</strong></li><li><strong>Inscriptions:</strong> you understand magical words and runes on objects or surfaces.</li></ul><p>Once you’ve read something this way, you can always read it again without the spell.</p><p>In this game it also lets you write arcane magic.</p>'
+  tags: []
+effects: []
+folder: 3Hdx5mEWhFdzbTK6
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!e8MDsjydLRQBzy8m'

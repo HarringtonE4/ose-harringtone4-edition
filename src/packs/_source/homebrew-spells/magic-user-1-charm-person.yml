@@ -1,0 +1,25 @@
+_id: kKqMwMsbL1siKuPe
+name: Charm Person
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/charm-person.png
+system:
+  lvl: 1
+  class: Magic-User
+  castAs: ''
+  duration: One day or more
+  range: 120 feet
+  roll: ''
+  save: spell
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: '<p>Charms one person who fails a Will save. It doesn’t work on undead, or on human-like creatures with more than 4+1 Hit Dice.</p><p>While charmed, a creature thinks of you as a trusted friend and will help defend you. If you share a language, it follows your orders, but it can ignore ones that go against its nature, and it never obeys an order that is clearly suicidal.</p><p>It lasts until a later save works. How often the creature gets a new Will save depends on its INT: 3–8 once a month, 9–12 once a week, 13–18 once a day.</p>'
+  tags: []
+effects: []
+folder: 3Hdx5mEWhFdzbTK6
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!kKqMwMsbL1siKuPe'

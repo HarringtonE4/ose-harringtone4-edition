@@ -1,0 +1,25 @@
+_id: bXU87hVp3fGf67vT
+name: Heat Metal
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/heat-metal.png
+system:
+  lvl: 2
+  class: Druid
+  castAs: ''
+  duration: 7 rounds
+  range: 30 feet
+  roll: ''
+  save: spell
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: '<p>Metal that creatures are wearing or holding heats up, then cools. You affect one human-sized target for every 2 levels.</p><ul><li><strong>Rounds 1 and 7:</strong> uncomfortable to touch.</li><li><strong>Rounds 2 and 6:</strong> 1d3 damage.</li><li><strong>Rounds 3 and 5:</strong> 1d6 damage, and it sets fire to things that can burn.</li><li><strong>Round 4:</strong> as round 3, and a Will save or be injured (see below).</li></ul><p>A failed save depends on where the metal touches. Hand or foot: can’t be used for 2d4 days. Body: half speed, and no fighting, spells or hard work, for 1d4 days. Head: unconscious for 1d4 turns.</p><p>Dropping the metal, or putting it in water or snow, stops the harm. Creatures immune to fire aren’t hurt.</p>'
+  tags: []
+effects: []
+folder: Ag5bA8gu32tb9fWR
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!bXU87hVp3fGf67vT'

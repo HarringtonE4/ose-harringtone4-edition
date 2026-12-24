@@ -1,0 +1,25 @@
+_id: fcDfJBH32TCmQ3Wq
+name: Neutralize Poison
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/neutralize-poison.png
+system:
+  lvl: 4
+  class: Cleric
+  castAs: ''
+  duration: Instant
+  range: You, or a creature or object you touch
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Ends the effects of poison on someone, or removes poison from an object. It revives a character who died of poison in the last 10 rounds.</p>
+  tags: []
+effects: []
+folder: ydeemC4M0AC2rExg
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!fcDfJBH32TCmQ3Wq'

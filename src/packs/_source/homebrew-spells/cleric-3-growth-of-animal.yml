@@ -1,0 +1,25 @@
+_id: S1V3eC7rG0fND29J
+name: Growth of Animal
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/growth-of-animal.png
+system:
+  lvl: 3
+  class: Cleric
+  castAs: ''
+  duration: 12 turns
+  range: 120 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>One normal animal, or a giant version of one, doubles in size and strength. Its attacks do double damage and it can carry twice as much. It doesn’t work on intelligent animals or fantastic monsters.</p>
+  tags: []
+effects: []
+folder: zmqPAkSW0kVoWUKC
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!S1V3eC7rG0fND29J'

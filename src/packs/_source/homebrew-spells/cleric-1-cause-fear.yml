@@ -1,0 +1,25 @@
+_id: whApAv4oQJU5iHEq
+name: Cause Fear
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/cause-fear.png
+system:
+  lvl: 1
+  class: Cleric
+  castAs: ''
+  duration: 2 turns
+  range: 120 feet
+  roll: ''
+  save: spell
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>On a failed Will save, the target runs away for the duration.</p><p><em>The reversed form of Remove Fear. Anyone who knows Remove Fear can cast this too.</em></p>
+  tags: []
+effects: []
+folder: JPrT0MZjXfpburC2
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!whApAv4oQJU5iHEq'

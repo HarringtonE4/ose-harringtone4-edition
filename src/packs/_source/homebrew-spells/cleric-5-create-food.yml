@@ -1,0 +1,25 @@
+_id: dYoR1YxEoTqN4mHG
+name: Create Food
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/create-food.png
+system:
+  lvl: 5
+  class: Cleric
+  castAs: ''
+  duration: Permanent
+  range: Beside you
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Creates enough food for 12 people and 12 mounts for a day. For each level you have above 8, it feeds 12 more people and mounts.</p>
+  tags: []
+effects: []
+folder: iRbqanBMFDepAnev
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!dYoR1YxEoTqN4mHG'

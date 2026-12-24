@@ -1,0 +1,25 @@
+_id: rC2Zq26UTW4cbRYt
+name: Cure Disease
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/cure-disease.png
+system:
+  lvl: 3
+  class: Cleric
+  castAs: ''
+  duration: Instant
+  range: 30 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Cures any disease, even a magical one. It can instead kill a green slime at once.</p>
+  tags: []
+effects: []
+folder: zmqPAkSW0kVoWUKC
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!rC2Zq26UTW4cbRYt'

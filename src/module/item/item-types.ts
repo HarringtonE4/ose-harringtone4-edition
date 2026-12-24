@@ -177,6 +177,8 @@ export interface SpellItemData extends NonPhysicalItemData {
   cast: number | null;
   /** Homebrew: magic, holy, necrotic... (a key of CONFIG.OSE.damage_types) */
   damageType: string;
+  /** Homebrew: free to cast. */
+  cantrip: boolean;
 }
 
 /** A class: rule tables plus the character's progress in it. */

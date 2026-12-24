@@ -1,0 +1,25 @@
+_id: LDyTN7g4hsi73XLP
+name: Quest
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/quest.png
+system:
+  lvl: 5
+  class: Cleric
+  castAs: ''
+  duration: Until finished
+  range: 30 feet
+  roll: ''
+  save: spell
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>You order someone to carry out a task, such as rescuing a prisoner or fetching an item. It can’t be clearly suicidal. A Will save avoids it.</p><p>If they refuse, they’re cursed (see Curse; the DM decides how) until they take it up. The spell ends when the task is done.</p><p>To end someone else’s Quest, cast this in reverse. If its caster was a higher level than you, there’s a 5% chance of failure for each level of difference.</p>
+  tags: []
+effects: []
+folder: iRbqanBMFDepAnev
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!LDyTN7g4hsi73XLP'

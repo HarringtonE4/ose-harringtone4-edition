@@ -1,0 +1,25 @@
+_id: v3UTN1rFNWtTEbPx
+name: Curse
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/curse.png
+system:
+  lvl: 3
+  class: Cleric
+  castAs: ''
+  duration: Permanent
+  range: Touch
+  roll: ''
+  save: spell
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>On a failed Will save, the target suffers a curse. You describe what it does. At its worst it can be one of these:</p><ul><li>-2 to all saves</li><li>-4 to attack rolls</li><li>One ability score is halved</li></ul><p>A creature can have several curses if each does something different. The DM has the last word, and may turn a curse that is too strong back on you.</p><p><em>The reversed form of Remove Curse. Anyone who knows Remove Curse can cast this too.</em></p>
+  tags: []
+effects: []
+folder: zmqPAkSW0kVoWUKC
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!v3UTN1rFNWtTEbPx'

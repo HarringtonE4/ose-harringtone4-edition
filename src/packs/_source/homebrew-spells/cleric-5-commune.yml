@@ -1,0 +1,25 @@
+_id: pFU2mDoEp4XcFPPj
+name: Commune
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/commune.png
+system:
+  lvl: 5
+  class: Cleric
+  castAs: ''
+  duration: 3 turns
+  range: You
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>You ask your deity three questions, and each gets a yes or no answer. Once a year you can ask six.</p><p>You can cast this once a week, or once a month if the DM thinks it’s used too much.</p>
+  tags: []
+effects: []
+folder: iRbqanBMFDepAnev
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!pFU2mDoEp4XcFPPj'

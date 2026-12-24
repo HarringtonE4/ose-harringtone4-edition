@@ -1,0 +1,25 @@
+_id: 5C3vS80WUrpD3sAc
+name: Contact Higher Plane
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/contact-higher-plane.png
+system:
+  lvl: 5
+  class: Magic-User
+  castAs: ''
+  duration: One conversation
+  range: You
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>You ask a powerful being from another plane some yes or no questions. Pick a plane from 3 to 12. You get that many questions. Higher planes know more, but are more dangerous.</p><p>For each question, the being may not know the answer, or may lie. You can’t tell. You can cast this once a week at most.</p><table><thead><tr><th>Plane</th><th>Doesn’t know</th><th>Tells the truth</th><th>Insanity</th></tr></thead><tbody><tr><td>3</td><td>75%</td><td>50%</td><td>5%</td></tr><tr><td>4</td><td>70%</td><td>55%</td><td>10%</td></tr><tr><td>5</td><td>65%</td><td>60%</td><td>15%</td></tr><tr><td>6</td><td>60%</td><td>65%</td><td>20%</td></tr><tr><td>7</td><td>50%</td><td>70%</td><td>25%</td></tr><tr><td>8</td><td>40%</td><td>75%</td><td>30%</td></tr><tr><td>9</td><td>30%</td><td>80%</td><td>35%</td></tr><tr><td>10</td><td>20%</td><td>85%</td><td>40%</td></tr><tr><td>11</td><td>10%</td><td>90%</td><td>45%</td></tr><tr><td>12</td><td>5%</td><td>95%</td><td>50%</td></tr></tbody></table><p>The last column is your chance of going insane, 5% lower for each level you have above 11. It takes as many weeks to recover as the plane’s number.</p>
+  tags: []
+effects: []
+folder: t0CvtVv8u2Fg9796
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!5C3vS80WUrpD3sAc'

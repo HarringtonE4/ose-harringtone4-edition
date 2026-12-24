@@ -1,0 +1,25 @@
+_id: AeHePhAzN5ndu5ZU
+name: Slow Poison
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/slow-poison.png
+system:
+  lvl: 2
+  class: Druid
+  castAs: ''
+  duration: 1 hour per level
+  range: You or a creature you touch
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Slows poison in the target to 1 damage per turn, and it can’t take their last HP. When the spell ends, the poison takes full effect.</p><ul><li>It revives someone killed by poison no more than 1 turn per level ago, but they die again when the spell ends.</li><li>For poison from a plant or animal, you have a 10% chance per level to know a herb that cures it. Finding it takes a turn in the wild, or you may be able to buy it in town.</li></ul>
+  tags: []
+effects: []
+folder: Ag5bA8gu32tb9fWR
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!AeHePhAzN5ndu5ZU'

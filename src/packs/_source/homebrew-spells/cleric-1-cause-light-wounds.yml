@@ -1,0 +1,25 @@
+_id: PoGM6eoyQvTVSptN
+name: Cause Light Wounds
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/cause-light-wounds.png
+system:
+  lvl: 1
+  class: Cleric
+  castAs: ''
+  duration: Instant
+  range: Touch
+  roll: 1d6 + 1
+  save: ''
+  damageType: necrotic
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Your touch deals the damage rolled. In a fight, you need to hit with a melee attack first.</p><p><em>The reversed form of Cure Light Wounds. Anyone who knows Cure Light Wounds can cast this too.</em></p>
+  tags: []
+effects: []
+folder: JPrT0MZjXfpburC2
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!PoGM6eoyQvTVSptN'

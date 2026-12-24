@@ -1,0 +1,25 @@
+_id: 0tbSjkQ9cYtnX4bM
+name: Predict Weather
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/predict-weather.png
+system:
+  lvl: 1
+  class: Druid
+  castAs: ''
+  duration: Instant
+  range: 1 mile across per level
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>You know what the weather in range will be for the next 12 hours.</p>
+  tags: []
+effects: []
+folder: 9H1etL3X06gNX6dp
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!0tbSjkQ9cYtnX4bM'

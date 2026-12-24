@@ -1,0 +1,25 @@
+_id: bL1HDiCHTYR7VwGe
+name: Remove Fear
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/remove-fear.png
+system:
+  lvl: 1
+  class: Cleric
+  castAs: ''
+  duration: 2 turns
+  range: You or a creature you touch
+  roll: ''
+  save: spell
+  damageType: ''
+  cantrip: true
+  memorized: 0
+  cast: 0
+  description: <p>Calms the target. If magic is causing the fear, they make a Will save to shake it off, with a bonus equal to your level.</p>
+  tags: []
+effects: []
+folder: JPrT0MZjXfpburC2
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!bL1HDiCHTYR7VwGe'

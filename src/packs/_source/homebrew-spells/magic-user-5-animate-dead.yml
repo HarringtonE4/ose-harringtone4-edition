@@ -1,0 +1,25 @@
+_id: E15KaMivHN3BhNxq
+name: Animate Dead
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/animate-dead.png
+system:
+  lvl: 5
+  class: Magic-User
+  castAs: ''
+  duration: Permanent
+  range: 60 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Turns bodies or bones into zombies or skeletons that obey you. They have none of the abilities they had in life. They last until destroyed, or until someone casts Dispel Magic on them.</p><p>You can animate Hit Dice up to your level.</p><ul><li><strong>Skeletons</strong> have the Hit Dice the creature had in life.</li><li><strong>Zombies</strong> have one more than that.</li><li>Class levels don’t count. A dead level 5 fighter becomes a zombie with 2 Hit Dice.</li></ul><p>They have no DR or DEF.</p>
+  tags: []
+effects: []
+folder: t0CvtVv8u2Fg9796
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!E15KaMivHN3BhNxq'

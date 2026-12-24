@@ -1,0 +1,25 @@
+_id: akdckk4yX9291USj
+name: Dispel Evil
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/dispel-evil.png
+system:
+  lvl: 5
+  class: Cleric
+  castAs: ''
+  duration: Concentration, up to 1 turn, or instant
+  range: 30 feet
+  roll: ''
+  save: spell
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Choose one:</p><ul><li><strong>Ward:</strong> stay still and concentrate. Enchanted or undead monsters that come in range are banished or destroyed. A Will save avoids that, but the monster still flees.</li><li><strong>One monster:</strong> the same, against one target at once. It saves with a -2 penalty.</li><li><strong>Break a curse:</strong> frees someone from the hold of a cursed item.</li></ul>
+  tags: []
+effects: []
+folder: iRbqanBMFDepAnev
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!akdckk4yX9291USj'

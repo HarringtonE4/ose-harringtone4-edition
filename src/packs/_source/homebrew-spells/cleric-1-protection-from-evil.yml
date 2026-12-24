@@ -1,0 +1,25 @@
+_id: 75YkJV2H4NZvdYMx
+name: Protection from Evil
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/protection-from-evil.png
+system:
+  lvl: 1
+  class: Cleric
+  castAs: ''
+  duration: 12 turns
+  range: You
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Protects you from creatures of a different alignment.</p><ul><li>You have +1 to saves against those creatures.</li><li>Those creatures have -1 to attack rolls against anyone protected.</li><li>Magical, built or summoned creatures can’t attack in melee at all, though they can still use ranged attacks. This part ends if someone protected fights one of them in melee.</li></ul>
+  tags: []
+effects: []
+folder: JPrT0MZjXfpburC2
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!75YkJV2H4NZvdYMx'

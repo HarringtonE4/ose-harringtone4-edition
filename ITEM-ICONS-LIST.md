@@ -14,7 +14,7 @@ Every item that needs a picture, and which one it has. Claude updates this list 
 - **Done:** the icon is in the game files.
 - **Needs an icon:** nothing picked yet.
 
-**Progress:** 127 done, 16 waiting for the item to be made
+**Progress:** 251 done, 4 waiting for the item to be made
 
 ---
 
@@ -118,7 +118,6 @@ Black drawings with no background, shown on the Gear tab. (Melee, Missile, Two-h
 | Divine Magic | Ability | prayer | Lorc | Done |
 | Arcane Magic | Ability | wizard-staff | Lorc | Done |
 | Magical Research | Ability | scroll-quill | Delapouite | Done |
-| Stronghold | Ability | castle | Delapouite | Done |
 | Back-Stab | Ability | backstab | Lorc | Done |
 | Climb Sheer Surfaces | Ability | mountain-climbing | Caro Asercion | Done |
 | Find or Remove Treasure Traps | Ability | box-trap | Skoll | Done |
@@ -145,11 +144,9 @@ Black drawings with no background, shown on the Gear tab. (Melee, Missile, Two-h
 | Pursuit | Ability | sprint | Lorc | Done |
 | Limited Possessions | Ability | knapsack | Lorc | Done |
 | Nature Magic | Ability | oak-leaf | Delapouite | Done |
-| Followers | Ability | backup | Lorc | Done |
 | Assassination | Ability | bloody-sword | Lorc | Done |
 | Disguise | Ability | domino-mask | Lorc | Done |
 | Poison | Ability | poison-bottle | Lorc | Done |
-| Assassins Guild | Ability | robber-mask | Delapouite | Done |
 | Armor Specialization | Feat | armor-upgrade | Delapouite | Done |
 | Dual Wield | Feat | crossed-sabres | Lorc | Done |
 | Counter Attack | Feat | sword-clash | Lorc | Done |
@@ -163,6 +160,10 @@ Black drawings with no background, shown on the Gear tab. (Melee, Missile, Two-h
 | Shield Slam | Feat | shield-impact | Delapouite | Done |
 | Deadly Weapon | Feat | sword-brandish | Delapouite | Done |
 | Keen Weapon | Feat | shining-sword | Lorc | Done |
+
+## Spells
+
+All 127 spells have their own icon (Done). Their names and artists are listed in `assets/icons/CREDITS.md`, on the lines starting with `icons/spells/`.
 
 ## Starter pictures
 
@@ -183,9 +184,6 @@ The picture Foundry gives a brand-new item before you choose one for it.
 
 | Item | Status |
 |---|---|
-| Arcane cantrips: Read/Write Arcane Magic, Read Languages, Light, Detect Magic | Need icons |
-| Divine cantrips: Read/Write Divine Magic, Turn Undead (can use the class ability's icon), Remove Fear, Detect Evil | Need icons |
-| Primal cantrips: Read/Write Primal Magic, Animal Friendship, Talk to Animals, Fog Cloud | Need icons |
 | Occult cantrips: Read/Write Occult Magic, Hypnotism, Illusion, Detect Illusion | Need icons |
 
 ## Things to remember

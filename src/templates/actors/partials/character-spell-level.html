@@ -1,8 +1,9 @@
   <div data-action="toggleCategory" class="item-category-title flexrow">
     <div class="category-caret"><i class="fas fa-caret-down"></i></div>
     {{#if (eq lvl "0")}}<img class="ink-icon" src="{{asset '/ui/candle-flame.svg'}}" alt="" />{{else}}<img class="ink-icon" src="{{asset '/ui/spell-book.svg'}}" alt="" />{{/if}}
-    <div class="category-name">{{#if (eq lvl "0")}}{{localize "OSE.homebrew.sheet.cantrips"}}{{else}}{{localize "OSE.homebrew.sheet.level" level=lvl}}{{/if}}</div>
-    {{!-- Homebrew: casting costs mana equal to the spell level; cantrips are free --}}
+    <div class="category-name">{{#if (eq lvl "0")}}{{localize "OSE.homebrew.sheet.cantrips"}}{{else}}{{localize "OSE.homebrew.sheet.tier" tier=lvl}}{{/if}}</div>
+    {{!-- Homebrew: casting costs mana equal to the spell's tier; cantrips are free --}}
+    {{#if knownMax}}<div class="ose-spells-known" data-tooltip="OSE.homebrew.sheet.spellsKnownHint">{{localize "OSE.homebrew.sheet.spellsKnown" known=known max=knownMax}}</div>{{/if}}
     <div class="field-long ose-mana-cost">
       {{#unless (eq lvl "0")}}{{localize "OSE.homebrew.sheet.mana" cost=lvl}}{{/unless}}
     </div>

@@ -264,8 +264,17 @@ system:
   - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.TxQs1CpfztimG2yM
     level: 1
     target: ''
-  - uuid: Compendium.ose-harringtone4.homebrew-characters.Item.4d9LXqkR97ivgs2q
-    level: 9
+  - uuid: Compendium.ose-harringtone4.homebrew-spells.Item.wMNKdjY8TL3AWQPU
+    level: 1
+    target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-spells.Item.VymxhMiH5TiG0akM
+    level: 1
+    target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-spells.Item.mMYiouNC2XmFb9m7
+    level: 1
+    target: ''
+  - uuid: Compendium.ose-harringtone4.homebrew-spells.Item.e8MDsjydLRQBzy8m
+    level: 1
     target: ''
   maxSpellLevel: 6
   armourText: Any, including shields

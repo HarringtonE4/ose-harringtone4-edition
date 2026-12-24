@@ -1,0 +1,25 @@
+_id: dLvyM4cjxcWB9PpB
+name: Shield
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/shield.png
+system:
+  lvl: 1
+  class: Magic-User
+  castAs: ''
+  duration: 2 turns
+  range: You
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>An invisible field of force protects you.</p><ul><li>+4 DEF against ranged attacks</li><li>+2 DEF against other attacks</li></ul><p>Add these by hand.</p>
+  tags: []
+effects: []
+folder: 3Hdx5mEWhFdzbTK6
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!dLvyM4cjxcWB9PpB'

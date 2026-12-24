@@ -5,7 +5,7 @@
 import { monsterCasterLevel } from "../classes/spells";
 import OSE from "../config";
 import { archetypeOptions } from "../homebrew/archetypes";
-import { monsterHitDiceCount } from "../homebrew/rules";
+import { monsterHitDiceCount, spellManaCost } from "../homebrew/rules";
 import { sizeFor, sortSpells } from "../homebrew/sheet-view";
 import OseActorSheet from "./actor-sheet";
 import { addTreasureTable, removeTreasureTable, treasureSummary } from "./treasure-links";
@@ -91,7 +91,7 @@ export default class OseActorSheetMonster extends OseActorSheet {
       spells: this.actor.system.spells.enabled
         ? sortSpells(this.actor.items.filter((i) => i.type === "spell" && !i.system.containerId)).map((item) => ({
             item,
-            cost: Number(item.system.lvl) || 0,
+            cost: spellManaCost(item.system),
           }))
         : null,
     };

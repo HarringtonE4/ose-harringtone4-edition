@@ -1,0 +1,25 @@
+_id: 0AYBeRvn0WZK3KqK
+name: Create Water
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/create-water.png
+system:
+  lvl: 4
+  class: Cleric
+  castAs: ''
+  duration: Permanent
+  range: Touch
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: '<p>Clean water pours from the ground or a wall: about 50 gallons, enough for 12 people and 12 mounts for a day.</p><p>For each level you have above 8, it supplies 12 more people and mounts.</p>'
+  tags: []
+effects: []
+folder: ydeemC4M0AC2rExg
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!0AYBeRvn0WZK3KqK'

@@ -13,11 +13,11 @@ system:
   noTableLink: false
   exploration: ''
   blindroll: false
-  description: <p>Read from a scroll, and roll 1d20 + INT modifier. If the result is equal to the spell's level or higher, it is successful. Otherwise, the scroll is lost.</p>
+  description: <p>Read from a scroll, and roll 1d20 + INT modifier. If the result is equal to the spell's tier or higher, it is successful. Otherwise, the scroll is lost.</p>
   tags: []
 effects: []
 folder: a10RbF27JLTjcjb8
-sort: 3400000
+sort: 3100000
 ownership:
   default: 0
 flags: {}

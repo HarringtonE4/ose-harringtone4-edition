@@ -1,0 +1,25 @@
+_id: ushEB6yiQNBxbdMR
+name: Know Alignment
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/know-alignment.png
+system:
+  lvl: 2
+  class: Cleric
+  castAs: ''
+  duration: 1 round
+  range: 10 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>You learn the alignment of one creature, object or place in range. Most objects and places have none, but magic items and holy places might.</p>
+  tags: []
+effects: []
+folder: er80TDJhFf7vzjM1
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!ushEB6yiQNBxbdMR'

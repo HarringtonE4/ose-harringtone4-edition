@@ -1,0 +1,25 @@
+_id: cXHvzWyoANxAbFDJ
+name: Reincarnation
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/reincarnation.png
+system:
+  lvl: 6
+  class: Magic-User
+  castAs: ''
+  duration: Permanent
+  range: Beside you
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Brings a dead character back in a new body that appears beside you. The DM decides, or rolls for, what they come back as:</p><ul><li><strong>A person of some class:</strong> level 1d6, but no higher than they were. They gain levels in the new class as normal.</li><li><strong>A monster</strong> of the same alignment and at least some intelligence, with no more Hit Dice than their old level (6 at most). It can’t gain levels.</li></ul>
+  tags: []
+effects: []
+folder: vMRpUJUM568GEjRj
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!cXHvzWyoANxAbFDJ'

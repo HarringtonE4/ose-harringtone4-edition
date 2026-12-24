@@ -1,0 +1,25 @@
+_id: A1uVnqZihCQhnwh8
+name: Protection from Normal Missiles
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/protection-from-normal-missiles.png
+system:
+  lvl: 3
+  class: Magic-User
+  castAs: ''
+  duration: 12 turns
+  range: 30 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Small, non-magical missiles can’t hurt one creature. It doesn’t stop thrown boulders or magic arrows.</p>
+  tags: []
+effects: []
+folder: HWrh418UKat9ChFz
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!A1uVnqZihCQhnwh8'

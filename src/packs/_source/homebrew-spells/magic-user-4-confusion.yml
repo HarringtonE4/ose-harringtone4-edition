@@ -1,0 +1,25 @@
+_id: GJbMsPw6jecKK5eb
+name: Confusion
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/confusion.png
+system:
+  lvl: 4
+  class: Magic-User
+  castAs: ''
+  duration: 12 rounds
+  range: 120 feet
+  roll: 3d6
+  save: spell
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Creatures within 60 feet of each other lose control of what they do. The first roll is how many. Each round, roll 2d6 for each of them:</p><ul><li><strong>2–5:</strong> attacks your group</li><li><strong>6–8:</strong> does nothing</li><li><strong>9–12:</strong> attacks its own group</li></ul><p>A creature with 2+1 Hit Dice or more makes a Will save each round to act normally that round. Weaker ones get no save.</p>
+  tags: []
+effects: []
+folder: KuuYNTGHjuCt1TcA
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!GJbMsPw6jecKK5eb'

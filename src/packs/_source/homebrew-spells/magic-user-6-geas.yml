@@ -1,0 +1,25 @@
+_id: bZ4gYS0w8jsyUEXG
+name: Geas
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/geas.png
+system:
+  lvl: 6
+  class: Magic-User
+  castAs: ''
+  duration: Permanent
+  range: 30 feet
+  roll: ''
+  save: spell
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>You command someone to do something, or never to do something, such as bringing you an item or keeping a secret. A Will save avoids it.</p><p>If they disobey, they suffer penalties that grow and can finally kill them, such as worse attacks, lower ability scores or being unable to cast spells. The DM decides.</p><p>The command can’t be impossible or deadly. If it is, the geas falls on you.</p><p>To end someone else’s Geas, cast this in reverse. If its caster was a higher level than you, there’s a 5% chance of failure for each level of difference.</p>
+  tags: []
+effects: []
+folder: vMRpUJUM568GEjRj
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!bZ4gYS0w8jsyUEXG'

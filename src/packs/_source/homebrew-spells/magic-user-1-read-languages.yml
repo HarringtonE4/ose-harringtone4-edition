@@ -1,0 +1,25 @@
+_id: mMYiouNC2XmFb9m7
+name: Read Languages
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/read-languages.png
+system:
+  lvl: 1
+  class: Magic-User
+  castAs: ''
+  duration: 2 turns
+  range: You
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: true
+  memorized: 0
+  cast: 0
+  description: <p>You can read any language, code, map or other written instructions. You don’t learn to speak anything new.</p>
+  tags: []
+effects: []
+folder: 3Hdx5mEWhFdzbTK6
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!mMYiouNC2XmFb9m7'

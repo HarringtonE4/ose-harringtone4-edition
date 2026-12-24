@@ -1,0 +1,25 @@
+_id: NN9UiSM7Vnq0ZZ3S
+name: Produce Flame
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/produce-flame.png
+system:
+  lvl: 2
+  class: Druid
+  castAs: ''
+  duration: 2 turns per level
+  range: You
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>A flame burns in your palm without hurting you. It lights a 30-foot radius and sets fire to things you touch with it that can burn. You can put it out and bring it back as you wish.</p><p>You can throw it up to 30 feet, which ends the spell, though fires it starts keep burning.</p>
+  tags: []
+effects: []
+folder: Ag5bA8gu32tb9fWR
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!NN9UiSM7Vnq0ZZ3S'

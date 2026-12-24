@@ -1,0 +1,25 @@
+_id: oAmaBCnyWQ2o07m6
+name: Locate Object
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/locate-object.png
+system:
+  lvl: 2
+  class: Magic-User
+  castAs: ''
+  duration: 2 turns
+  range: 60 feet, +10 per level
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>You sense which direction an object is in, but not how far away. Choose one:</p><ul><li>The nearest object of a general kind, such as a stairway or an altar.</li><li>One particular object that you know well enough to picture.</li></ul><p>It can’t find creatures.</p>
+  tags: []
+effects: []
+folder: C09GxSHNPsLsBtay
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!oAmaBCnyWQ2o07m6'

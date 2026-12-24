@@ -278,7 +278,7 @@ export default class OseItem extends Item {
     // biome-ignore lint/suspicious/noExplicitAny: the actor's system data isn't typed here
     const caster = this.actor as any;
     if (caster) {
-      const cost = spellManaCost(itemData.lvl);
+      const cost = spellManaCost(itemData);
       const mana = caster.system.mana?.value ?? 0;
       if (config.consume && cost > mana) {
         ui.notifications.warn(

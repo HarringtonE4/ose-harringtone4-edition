@@ -1,0 +1,25 @@
+_id: xSnkw0VJLxwy6GDU
+name: Speak with Animals
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/speak-with-animals.png
+system:
+  lvl: 2
+  class: Cleric
+  castAs: ''
+  duration: 6 turns
+  range: 30 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>For the duration, you can ask questions of one kind of animal in range and understand the answers. It works on normal animals and giant versions of them.</p><p>It doesn’t make them friendlier (the DM may roll a reaction), but a friendly animal might do you a favor.</p>
+  tags: []
+effects: []
+folder: er80TDJhFf7vzjM1
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!xSnkw0VJLxwy6GDU'

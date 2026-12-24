@@ -1,0 +1,25 @@
+_id: mbShAeTUdvzjNrBF
+name: Faerie Fire
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/faerie-fire.png
+system:
+  lvl: 1
+  class: Druid
+  castAs: ''
+  duration: 1 turn
+  range: 60 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Harmless green flames outline targets that you can see or sense. Invisible targets become visible, and in dim light attacks against them get +2.</p><p>You can affect one human-sized target. From level 5 it’s two, or one up to 10 feet tall. From level 10 it’s three, or one up to 15 feet. From level 14 it’s four, or one up to 20 feet.</p>
+  tags: []
+effects: []
+folder: 9H1etL3X06gNX6dp
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!mbShAeTUdvzjNrBF'

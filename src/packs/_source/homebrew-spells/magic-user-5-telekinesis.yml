@@ -1,0 +1,25 @@
+_id: aCCcbnkoUpBUepLA
+name: Telekinesis
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/telekinesis.png
+system:
+  lvl: 5
+  class: Magic-User
+  castAs: ''
+  duration: Concentration, up to 6 rounds
+  range: 120 feet
+  roll: ''
+  save: spell
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>You move objects or creatures with your mind, in any direction, up to 20 feet a round. You can move up to 200 coins of weight per level.</p><p>A creature can make a Will save to resist. If you lose concentration, the target falls.</p>
+  tags: []
+effects: []
+folder: t0CvtVv8u2Fg9796
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!aCCcbnkoUpBUepLA'

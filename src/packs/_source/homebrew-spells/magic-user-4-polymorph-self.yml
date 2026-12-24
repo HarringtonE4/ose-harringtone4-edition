@@ -1,0 +1,25 @@
+_id: VfPHVreLhhyr95FL
+name: Polymorph Self
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/polymorph-self.png
+system:
+  lvl: 4
+  class: Magic-User
+  castAs: ''
+  duration: 6 turns, +1 per level
+  range: You
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>You turn into another creature, with no more Hit Dice than your level.</p><ul><li>You keep your own INT, HP, saves and attack bonus.</li><li>You gain what its body can do, such as its strength, attacks and movement.</li><li>You don’t gain its other powers, such as immunities or breath attacks.</li><li>You can’t cast spells in this form, or copy a particular individual.</li><li>If you die, you turn back.</li></ul>
+  tags: []
+effects: []
+folder: KuuYNTGHjuCt1TcA
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!VfPHVreLhhyr95FL'

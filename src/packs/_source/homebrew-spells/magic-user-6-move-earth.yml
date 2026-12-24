@@ -1,0 +1,25 @@
+_id: EGseVoFrmGDP7ezF
+name: Move Earth
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/move-earth.png
+system:
+  lvl: 6
+  class: Magic-User
+  castAs: ''
+  duration: 6 turns
+  range: 240 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>You move earth, but not stone, around as you wish, at up to 60 feet a turn. You can also dig down as far as the range.</p>
+  tags: []
+effects: []
+folder: vMRpUJUM568GEjRj
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!EGseVoFrmGDP7ezF'

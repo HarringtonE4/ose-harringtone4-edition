@@ -1,0 +1,25 @@
+_id: X3mj1MNMrGkok82Y
+name: Control Weather
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/control-weather.png
+system:
+  lvl: 6
+  class: Magic-User
+  castAs: ''
+  duration: Concentration
+  range: 240 yards around you
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: '<p>While you concentrate without moving, you change the weather around you. It only works outdoors.</p><ul><li><strong>Calm:</strong> clears bad weather, though mud stays.</li><li><strong>Extreme heat:</strong> dries snow and mud. Half speed.</li><li><strong>Fog:</strong> can’t see past 20 feet. Half speed, and the DM may have people get lost.</li><li><strong>High winds:</strong> half speed, no flying or ranged attacks. Ships going with the wind are half again as fast. Sand can cut sight to 20 feet.</li><li><strong>Rain:</strong> -2 to ranged attacks. After 3 turns, mud halves speed.</li><li><strong>Snow:</strong> can’t see past 20 feet. Half speed. Water may freeze, and mud follows the thaw.</li><li><strong>Tornado:</strong> moves 120 feet a round where you send it, and can attack: 12 Hit Dice, 54 HP, +9 to attack, 2d8 damage (+1d8 to flying creatures). Only magic can hurt it. Creatures under 2 Hit Dice are swept aside (Death save). A ship caught in it has a 75% chance of taking 12 hull damage.</li></ul>'
+  tags: []
+effects: []
+folder: vMRpUJUM568GEjRj
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!X3mj1MNMrGkok82Y'

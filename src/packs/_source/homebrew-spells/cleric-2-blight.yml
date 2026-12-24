@@ -1,0 +1,25 @@
+_id: ZJEJarY5j0gw1Kon
+name: Blight
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/blight.png
+system:
+  lvl: 2
+  class: Cleric
+  castAs: ''
+  duration: 6 turns
+  range: 60 feet
+  roll: ''
+  save: spell
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Enemies in a 20-foot square get -1 to attack rolls, damage and morale. A Will save avoids it.</p><p><em>The reversed form of Bless. Anyone who knows Bless can cast this too.</em></p>
+  tags: []
+effects: []
+folder: er80TDJhFf7vzjM1
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!ZJEJarY5j0gw1Kon'

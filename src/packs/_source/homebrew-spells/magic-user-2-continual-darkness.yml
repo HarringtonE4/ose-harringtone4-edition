@@ -1,0 +1,25 @@
+_id: EcJqnH2RbUQJdFAo
+name: Continual Darkness
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/continual-darkness.png
+system:
+  lvl: 2
+  class: Magic-User
+  castAs: ''
+  duration: Permanent
+  range: 120 feet
+  roll: ''
+  save: spell
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <ul><li><strong>Make darkness:</strong> magical blackness that blocks both normal sight and infravision, and that lights can’t brighten, fills a 30-foot radius.</li><li><strong>Blind a creature:</strong> on a failed Will save the target is blind for as long as the spell lasts and can’t attack.</li></ul><p>You can only have one Continual Darkness active at a time, whichever way you use it. Casting it again ends the last one.</p><p>It can also cancel Continual Light.</p><p><em>The reversed form of Continual Light. Anyone who knows Continual Light can cast this too.</em></p>
+  tags: []
+effects: []
+folder: C09GxSHNPsLsBtay
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!EcJqnH2RbUQJdFAo'

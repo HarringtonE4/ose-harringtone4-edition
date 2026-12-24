@@ -1,0 +1,25 @@
+_id: bC7GS5NjeRqw74iQ
+name: Charm Monster
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/charm-monster.png
+system:
+  lvl: 4
+  class: Magic-User
+  castAs: ''
+  duration: One day or more
+  range: 120 feet
+  roll: 3d6
+  save: spell
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: '<p>Charms one creature with more than 3 Hit Dice, or several with 3 or fewer (the roll is how many). Each makes a Will save to avoid it. It doesn’t work on undead.</p><p>While charmed, a creature thinks of you as a trusted friend and will help defend you. If you share a language, it follows your orders, but it can ignore ones that go against its nature, and it never obeys an order that is clearly suicidal.</p><p>It lasts until a later save works. How often the creature gets a new Will save depends on its INT: 3–8 once a month, 9–12 once a week, 13–18 once a day.</p>'
+  tags: []
+effects: []
+folder: KuuYNTGHjuCt1TcA
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!bC7GS5NjeRqw74iQ'

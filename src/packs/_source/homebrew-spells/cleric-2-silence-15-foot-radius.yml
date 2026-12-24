@@ -1,0 +1,25 @@
+_id: 8Dfs4botGBiFAi9D
+name: Silence 15-Foot Radius
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/silence-15-foot-radius.png
+system:
+  lvl: 2
+  class: Cleric
+  castAs: ''
+  duration: 12 turns
+  range: 180 feet
+  roll: ''
+  save: spell
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>No sound can be made in a 15-foot radius, so nobody inside can talk or cast spells. They can still hear noise from outside.</p><p>If you cast it on a creature, it makes a Will save. If it fails, the silence moves with it. If it succeeds, the silence stays where it is.</p>
+  tags: []
+effects: []
+folder: er80TDJhFf7vzjM1
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!8Dfs4botGBiFAi9D'

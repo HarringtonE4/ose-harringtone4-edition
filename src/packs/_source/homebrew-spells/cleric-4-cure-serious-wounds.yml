@@ -1,0 +1,25 @@
+_id: aCzqyoHQ9Cs17abH
+name: Cure Serious Wounds
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/cure-serious-wounds.png
+system:
+  lvl: 4
+  class: Cleric
+  castAs: ''
+  duration: Instant
+  range: You or a creature you touch
+  roll: 2d6 + 2
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Heals the target, up to their normal maximum HP, by the amount rolled.</p>
+  tags: []
+effects: []
+folder: ydeemC4M0AC2rExg
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!aCzqyoHQ9Cs17abH'

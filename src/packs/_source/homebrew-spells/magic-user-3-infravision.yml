@@ -1,0 +1,25 @@
+_id: gQ6hP6BBuFEPx0CS
+name: Infravision
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/infravision.png
+system:
+  lvl: 3
+  class: Magic-User
+  castAs: ''
+  duration: 1 day
+  range: You or a creature you touch
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>The target can see 60 feet in the dark.</p>
+  tags: []
+effects: []
+folder: HWrh418UKat9ChFz
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!gQ6hP6BBuFEPx0CS'

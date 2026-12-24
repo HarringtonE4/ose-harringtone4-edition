@@ -1,0 +1,25 @@
+_id: FXW8ZFcbEWVzvBah
+name: Magic Jar
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/magic-jar.png
+system:
+  lvl: 5
+  class: Magic-User
+  castAs: ''
+  duration: Special
+  range: You
+  roll: ''
+  save: spell
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: '<p>Your body falls into a trance, and your life force moves into an object within 30 feet: the magic jar.</p><p><strong>From the jar</strong>, you can try to take over the body of a creature within 120 feet. If it makes a Will save, you must wait a turn before trying that creature again. If it fails, you control its body, but can’t make it cast spells. You can go back to your own body whenever you like, which ends the spell.</p><ul><li><strong>The body you took is killed:</strong> you go back to the jar. Dispel Evil also does this.</li><li><strong>The jar is destroyed while you’re in it:</strong> you die.</li><li><strong>The jar is destroyed while you’re in another body:</strong> you’re trapped there.</li><li><strong>Your own body is destroyed:</strong> you’re stuck wherever you are.</li></ul>'
+  tags: []
+effects: []
+folder: t0CvtVv8u2Fg9796
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!FXW8ZFcbEWVzvBah'

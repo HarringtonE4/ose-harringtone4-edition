@@ -1,0 +1,25 @@
+_id: o3vDBzZwPAHmMgQS
+name: Hallucinatory Terrain
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/hallucinatory-terrain.png
+system:
+  lvl: 4
+  class: Magic-User
+  castAs: ''
+  duration: Until touched
+  range: 240 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>You create the illusion of a landscape feature, such as a hill or a marsh, or hide a real one. All of it must be in range. It ends when an intelligent creature touches it.</p>
+  tags: []
+effects: []
+folder: KuuYNTGHjuCt1TcA
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!o3vDBzZwPAHmMgQS'

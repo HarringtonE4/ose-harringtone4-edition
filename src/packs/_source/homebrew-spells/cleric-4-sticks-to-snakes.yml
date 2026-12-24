@@ -1,0 +1,25 @@
+_id: 2hsNRFALsTJV8QNF
+name: Sticks to Snakes
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/sticks-to-snakes.png
+system:
+  lvl: 4
+  class: Cleric
+  castAs: ''
+  duration: 6 turns
+  range: 120 feet
+  roll: 2d8
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: '<p>Sticks turn into snakes that obey you. The roll is how many. Each has a 50% chance of being poisonous, and turns back into a stick when killed or when the spell ends.</p><ul><li>1 Hit Die, 4 HP, Move 30</li><li>Bite: +0 to attack, 1d4 damage</li><li>Morale 7</li></ul><p>They have no DR or DEF.</p>'
+  tags: []
+effects: []
+folder: ydeemC4M0AC2rExg
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!2hsNRFALsTJV8QNF'

@@ -1,0 +1,25 @@
+_id: 5zu6Y4f3LZu5zvaA
+name: Ventriloquism
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/ventriloquism.png
+system:
+  lvl: 1
+  class: Magic-User
+  castAs: ''
+  duration: 2 turns
+  range: 60 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Your voice seems to come from anywhere you like in range, such as a statue or an animal.</p>
+  tags: []
+effects: []
+folder: 3Hdx5mEWhFdzbTK6
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!5zu6Y4f3LZu5zvaA'

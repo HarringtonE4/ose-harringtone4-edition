@@ -1,0 +1,25 @@
+_id: JnrJ35sfqteWd71h
+name: Phantasmal Force
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/phantasmal-force.png
+system:
+  lvl: 2
+  class: Magic-User
+  castAs: ''
+  duration: Concentration
+  range: 240 feet
+  roll: ''
+  save: spell
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>You create an illusion in a 20-foot cube. Choose one:</p><ul><li><strong>A monster</strong> that seems to attack as you direct. It has 0 DEF and vanishes if it’s hit.</li><li><strong>An attack</strong>, such as a falling ceiling. Targets who make a Will save aren’t affected.</li><li><strong>A scene</strong> that changes how the area looks. It vanishes if touched.</li></ul><p>The harm isn’t real. Someone who seems to die is only unconscious, and someone turned to stone is only paralyzed, for 1d4 turns.</p><p>Moving or losing concentration ends it. The DM may give targets a bonus to their save if you’ve never seen the thing you’re copying.</p>
+  tags: []
+effects: []
+folder: C09GxSHNPsLsBtay
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!JnrJ35sfqteWd71h'

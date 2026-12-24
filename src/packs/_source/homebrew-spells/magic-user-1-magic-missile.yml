@@ -1,0 +1,25 @@
+_id: qb2J7gcuTTSru0xH
+name: Magic Missile
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/magic-missile.png
+system:
+  lvl: 1
+  class: Magic-User
+  castAs: ''
+  duration: 1 turn
+  range: 150 feet
+  roll: (max(1, 1 + 2 * floor((@casterLevel - 1) / 5)))d6 + max(1, 1 + 2 * floor((@casterLevel - 1) / 5))
+  save: ''
+  damageType: magic
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: '<p>A glowing dart hits a target you can see. It never misses, and there’s no save. Each dart does 1d6+1 damage, and the roll adds up all of them.</p><p>You get 2 more darts for every 5 levels: 3 darts at levels 6–10, 5 at levels 11–15. You can split them between targets.</p>'
+  tags: []
+effects: []
+folder: 3Hdx5mEWhFdzbTK6
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!qb2J7gcuTTSru0xH'

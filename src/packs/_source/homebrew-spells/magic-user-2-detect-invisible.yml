@@ -1,0 +1,25 @@
+_id: NZxy9bHhuZLgonMY
+name: Detect Invisible
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/detect-invisible.png
+system:
+  lvl: 2
+  class: Magic-User
+  castAs: ''
+  duration: 6 turns
+  range: 10 feet per level
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>You can see invisible creatures and objects in range.</p>
+  tags: []
+effects: []
+folder: C09GxSHNPsLsBtay
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!NZxy9bHhuZLgonMY'

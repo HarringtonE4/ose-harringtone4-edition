@@ -1,0 +1,25 @@
+_id: oTXvv47VRiWAZuW9
+name: Protection from Evil 10-Foot Radius
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/protection-from-evil-10-foot-radius.png
+system:
+  lvl: 4
+  class: Cleric
+  castAs: ''
+  duration: 12 turns
+  range: 10 feet around you
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Protects you and all allies within 10 feet from creatures of a different alignment.</p><ul><li>You all have +1 to saves against those creatures.</li><li>Those creatures have -1 to attack rolls against anyone protected.</li><li>Magical, built or summoned creatures can’t attack in melee at all, though they can still use ranged attacks. This part ends if someone protected fights one of them in melee.</li></ul>
+  tags: []
+effects: []
+folder: ydeemC4M0AC2rExg
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!oTXvv47VRiWAZuW9'

@@ -1,0 +1,25 @@
+_id: ex33GTdufxxBZjVo
+name: Invisibility 10-Foot Radius
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/invisibility-10-foot-radius.png
+system:
+  lvl: 3
+  class: Magic-User
+  castAs: ''
+  duration: Permanent until broken
+  range: 120 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>A creature you choose, and everyone within 10 feet of it, turns invisible with all their gear. The area moves with the creature you chose.</p><ul><li>Anyone who goes more than 10 feet away becomes visible.</li><li>Anyone who comes in later isn’t affected.</li><li>Attacking or casting a spell ends it for that person.</li><li>Lights they carry still shine.</li></ul>
+  tags: []
+effects: []
+folder: HWrh418UKat9ChFz
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!ex33GTdufxxBZjVo'

@@ -1,0 +1,25 @@
+_id: PYqXYvAvfMwHFd6B
+name: Cloudkill
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/cloudkill.png
+system:
+  lvl: 5
+  class: Magic-User
+  castAs: ''
+  duration: 6 turns
+  range: 30 feet
+  roll: ''
+  save: death
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Poisonous fog pours from your fingers and fills an area 30 feet across. It drifts 20 feet a round, with the wind or away from you, and sinks into low places and down holes.</p><ul><li>Everyone in it takes 1 damage each round.</li><li>Creatures with fewer than 5 Hit Dice also make a Death save each round, or die.</li></ul>
+  tags: []
+effects: []
+folder: t0CvtVv8u2Fg9796
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!PYqXYvAvfMwHFd6B'

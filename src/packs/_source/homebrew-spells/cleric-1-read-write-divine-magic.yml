@@ -1,0 +1,25 @@
+_id: svB1WS6sCmfAZ8az
+name: Read/Write Divine Magic
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/read-write-divine-magic.png
+system:
+  lvl: 1
+  class: Cleric
+  castAs: ''
+  duration: 1 turn
+  range: You
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: true
+  memorized: 0
+  cast: 0
+  description: '<p>You can make sense of divine magical writing.</p><ul><li><strong>Scrolls:</strong> you understand a scroll of divine spells, and can use it any time afterward.</li><li><strong>Holy books: you understand magical prayers written by someone else.</strong></li><li><strong>Inscriptions:</strong> you understand magical words and runes on objects or surfaces.</li></ul><p>Once you’ve read something this way, you can always read it again without the spell.</p><p>In this game it also lets you write divine magic.</p>'
+  tags: []
+effects: []
+folder: JPrT0MZjXfpburC2
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!svB1WS6sCmfAZ8az'

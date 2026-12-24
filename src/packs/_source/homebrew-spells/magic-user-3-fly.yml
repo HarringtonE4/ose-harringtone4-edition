@@ -1,0 +1,25 @@
+_id: 5cittA3SR823ZAZB
+name: Fly
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/fly.png
+system:
+  lvl: 3
+  class: Magic-User
+  castAs: ''
+  duration: 1d6 turns, +1 per level
+  range: You or a creature you touch
+  roll: 1d6 + @casterLevel
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>The target can fly in any direction at a speed of 120, and can hover. The roll is how many turns it lasts.</p>
+  tags: []
+effects: []
+folder: HWrh418UKat9ChFz
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!5cittA3SR823ZAZB'

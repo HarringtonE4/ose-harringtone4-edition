@@ -1,0 +1,25 @@
+_id: rmCdDKeu6wsNngPH
+name: Warp Wood
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/warp-wood.png
+system:
+  lvl: 2
+  class: Druid
+  castAs: ''
+  duration: Permanent
+  range: 240 feet
+  roll: ''
+  save: spell
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Wooden objects bend and become useless. You affect one arrow-sized object per level. A spear, javelin or wand counts as 2, and a bow, club or staff as 4.</p><ul><li>A magic weapon has a 10% chance per plus to be unaffected.</li><li>If someone is holding a magic object, they can also make a Will save to protect it.</li></ul>
+  tags: []
+effects: []
+folder: Ag5bA8gu32tb9fWR
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!rmCdDKeu6wsNngPH'

@@ -26,7 +26,7 @@
   <div class="spell-pool" data-spell-pool="{{pool.key}}">
     <div class="item-category-title flexrow spell-pool-title"><div class="category-name">{{localize "OSE.spells.PoolTitle" name=pool.name}}</div></div>
     {{#each pool.levels as |group|}}
-    {{> (path "/templates/actors/partials/character-spell-level.html") lvl=group.lvl spells=group.spells used=group.slots.used max=group.slots.max maxEditable=(eq group.lvl "0")}}
+    {{> (path "/templates/actors/partials/character-spell-level.html") lvl=group.lvl spells=group.spells used=group.slots.used max=group.slots.max maxEditable=(eq group.lvl "0") known=group.known knownMax=group.slots.max}}
     {{/each}}
   </div>
   {{/each}}

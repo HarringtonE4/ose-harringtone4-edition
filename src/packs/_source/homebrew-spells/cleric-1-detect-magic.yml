@@ -1,0 +1,25 @@
+_id: ZiXNQ6CKrwYezTUK
+name: Detect Magic
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/detect-magic.png
+system:
+  lvl: 1
+  class: Cleric
+  castAs: ''
+  duration: 2 turns
+  range: 60 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Enchanted objects, places and creatures in range glow, whether the magic on them is lasting or temporary.</p>
+  tags: []
+effects: []
+folder: JPrT0MZjXfpburC2
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!ZiXNQ6CKrwYezTUK'

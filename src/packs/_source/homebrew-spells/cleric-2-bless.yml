@@ -1,0 +1,25 @@
+_id: BJKE3f9YWLbExLhc
+name: Bless
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/bless.png
+system:
+  lvl: 2
+  class: Cleric
+  castAs: ''
+  duration: 6 turns
+  range: 60 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Allies in a 20-foot square who aren’t in melee yet get +1 to attack rolls, damage and morale.</p><p>It can also be part of a ritual to purify or consecrate something, if the DM agrees.</p>
+  tags: []
+effects: []
+folder: er80TDJhFf7vzjM1
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!BJKE3f9YWLbExLhc'

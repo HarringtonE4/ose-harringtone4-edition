@@ -13,7 +13,7 @@ system:
   noTableLink: false
   exploration: ''
   blindroll: false
-  description: <p>You cast arcane spells by reading them from your spell book, which you must be holding (it takes up your off hand). Each spell costs mana equal to its level.</p>
+  description: <p>You cast arcane spells by reading them from your spell book, which you must be holding (it takes up your off hand). Each spell costs mana equal to its tier. The ones marked as cantrips are free.</p>
   tags: []
   feat: arcane-magic
 effects: []

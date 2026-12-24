@@ -1,0 +1,25 @@
+_id: bCV9jXAcCJdbQCxJ
+name: Resist Cold
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/resist-cold.png
+system:
+  lvl: 1
+  class: Cleric
+  castAs: ''
+  duration: 6 turns
+  range: 30 feet
+  roll: ''
+  save: ''
+  damageType: ''
+  cantrip: false
+  memorized: 0
+  cast: 0
+  description: <p>Protects every creature in range from cold.</p><ul><li>Normal freezing weather doesn’t hurt them.</li><li>+2 to saves against cold magic and cold breath.</li><li>Cold damage is 1 lower for each die rolled (each die still does at least 1).</li></ul>
+  tags: []
+effects: []
+folder: JPrT0MZjXfpburC2
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!bCV9jXAcCJdbQCxJ'

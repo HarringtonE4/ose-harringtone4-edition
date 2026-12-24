@@ -81,15 +81,16 @@ In the same compendium. Based on OSE's classes, as a starting point to modify. (
 
 | Class | Who | Armor | Weapons | Abilities (level) |
 |---|---|---|---|---|
-| Cleric | Any race | Any | Any melee | Divine Magic, Turn Undead; Stronghold (9) |
-| Fighter | Any race | Any | Any | Stronghold, and the Opportunity Attack feat |
-| Magic-User | Any race | None | One-handed melee, or a staff | Arcane Magic, Magical Research; Stronghold (11) |
+| Cleric | Any race | Any | Any melee | Divine Magic, Turn Undead |
+| Fighter | Any race | Any | Any | The Opportunity Attack feat |
+| Magic-User | Any race | None | One-handed melee, or a staff | Arcane Magic, Magical Research |
 | Thief | Any race | Leather, no shield | Any | Back-Stab, seven thief skills; Read Languages (4), Scroll Use (10) |
-| Paladin | Any race | Any | Any | Divine Magic; Disease Immunity (2), Smite Unholy (3), Lay on Hands (4), Stronghold (9) |
-| Ranger | Any race | Leather, chain, shields | Any | Tracking, Awareness, Foraging and Hunting, Pursuit, Limited Possessions; Nature Magic (8), Followers (10) |
-| Spellblade | Elf only | Any | Any | Arcane Magic; Stronghold (9) |
-| Assassin | Halfling only | Leather, shields | Any | Assassination, Poison, Disguise, four thief skills; Assassins Guild (12) |
+| Paladin | Any race | Any | Any | Divine Magic; Disease Immunity (2), Smite Unholy (3), Lay on Hands (4) |
+| Ranger | Any race | Leather, chain, shields | Any | Tracking, Awareness, Foraging and Hunting, Pursuit, Limited Possessions; Nature Magic (8) |
+| Spellblade | Elf only | Any | Any | Arcane Magic |
+| Assassin | Halfling only | Leather, shields | Any | Assassination, Poison, Disguise, four thief skills |
 
+- **Taken out of the game:** Stronghold, Followers and Assassins Guild. No class gets them.
 - **Race-only classes:** the sheet refuses the class unless the character already has that race. Change this under "Only for races" in the class window.
 - **Gaining a level changes nothing by itself** except the level number, plus the things that count it (maximum mana, and what a rest gives back). Everything else comes from the class's own list of what it gets at each level. HP and saves don't go up.
 - **No attack bonus from levels:** every class starts and stays at +0. Feats, items and effects can add to it. (Monsters still get theirs from Hit Dice.)
@@ -121,9 +122,9 @@ In the same compendium. Based on OSE's classes, as a starting point to modify. (
 | Ranger: hunting | 14 or higher |
 
   - Pick Pockets: the victim notices if the roll misses by 5 or more, or is a natural 1.
-  - Scroll Use: roll 1d20 + INT modifier. The spell's level or higher works; otherwise the scroll is lost.
+  - Scroll Use: roll 1d20 + INT modifier. The spell's tier or higher works; otherwise the scroll is lost.
 - Armor and weapon limits show a warning but never block.
-- The Hit Dice, save numbers and spell slots inside the class windows don't affect characters in this version, except that having spell slots is what makes a class a spellcaster.
+- The Hit Dice and save numbers inside the class windows don't affect characters in this version. The numbers under the spell tiers are how many spells the class knows, and having any is what makes a class a spellcaster.
 
 ## Feats
 
@@ -294,10 +295,32 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 
 - Characters have **mana** instead of spell slots. **Maximum mana = level + INT modifier** (never below 0). Example: level 3 with INT 15 (+1) = 4 mana. With more than one class, the highest level counts.
 - **Items and effects can change maximum mana** through an effect called "Maximum mana bonus" (`system.mana.bonus`).
-- Casters can cast **any spell they know**, at any character level, paying mana equal to the spell's level. No daily preparing/memorizing.
-- **Cantrips (level 0 spells) are free.**
+- **Spell levels are called "tiers"**, so they aren't confused with character levels. A tier 2 spell is what the rulebook calls a 2nd level spell.
+- Casters can cast **any spell they know**, as often as they have mana for, paying mana equal to the spell's tier. No daily preparing/memorizing.
+- **How many spells a character knows** comes from the rulebook's spell tables (might change later). Each tier on the Spells tab shows a count, like "2 of 3 known". Cantrips don't count. The game shows the limit but doesn't stop anyone from going over it.
+  - Clerics know one tier 1 spell at level 1, where the rulebook gives none. Spellblades use the Magic-User's table.
+- **Cantrips are free.** They stay tier 1, but have "Free (cantrip)" ticked in the spell's window. Classes get theirs automatically:
+
+| Class | Free spells |
+|---|---|
+| Magic-User, Spellblade (level 1) | Detect Magic, Light, Read Languages, Read Magic |
+| Cleric (level 1) | Detect Evil, Read/Write Divine Magic, Remove Fear |
+| Ranger (level 8) | Animal Friendship, Obscuring Mist (for Fog Cloud), Read/Write Primal Magic, Speak with Animals |
+
+- A spell can be a cantrip for one class and not another: Light is free for a Magic-User, but costs a Cleric 1 mana. Reversed forms (Darkness, Cause Fear) are never free.
 - **Monsters use the same mana system.** The DM types in their mana and maximum on the Combat tab and drags on their spells. Giving a monster a spell makes its Spells section appear.
 - Design goal: spellcasters rely more on magic items (scrolls, wands, staves).
+
+## Spells
+
+- The **"Homebrew Spells"** compendium has a folder for each class, sorted by tier: 34 Cleric spells, 72 Magic-User spells (also for Spellblades), and the 22 Druid spells of tiers 1 to 3 (for Rangers). Drag one onto a character. Descriptions are reworded; ranges, durations and dice come from the rulebooks.
+- **Saves:** Will, except **Reflex** for spells you dodge (Fire Ball, Lightning Bolt, Call Lightning, Entangle), **Fort** for Flesh to Stone, and **Death** for the ones that kill (Finger of Death, Cloudkill, Death Spell, Disintegrate).
+- **Reversed spells** that attack someone are separate entries (Cause Light Wounds, Darkness, Curse and so on), so each has its own dice and save button.
+- Two new spells: **Read/Write Divine Magic** and **Read/Write Primal Magic**. Read Magic also lets the caster write arcane magic.
+- Armor class doesn't exist here, so **Shield** gives +4 DEF against ranged attacks and +2 against others, and **Barkskin** gives +1 DEF. Added by hand.
+- **Summoned creatures** have no DR or DEF for now.
+- **Light, Darkness, Continual Light and Continual Darkness:** a caster can only have one of each active at a time, and casting it again ends the last one. Blindness lasts as long as the spell does. Light and Darkness last 1 hour.
+- A turn is 10 minutes, as in the rulebooks.
 
 ## Rest, food and healing
 
@@ -477,6 +500,7 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - 0 HP card and wound chart buttons: `src/module/homebrew/zero-hp.js`; hooks registered in `src/ose.js`
 - Attack roll and chat card: `src/module/actor/entity.js` (`rollAttack`, `applyDamage`), `src/module/helpers-dice.js` (`digestAttackResult`, `sendAttackRoll`), `src/templates/chat/roll-attack.html`, `src/module/helpers-chat.ts`
 - DR and mana on actors: `src/module/actor/data-model-character.js`, `data-model-monster.js`; sheets in `src/templates/actors/partials/`
+- Spells: `src/packs/_source/homebrew-spells/*.yml`, pictures in `assets/icons/spells/`. Free ones have `cantrip: true`; cost is `spellManaCost` in `rules.js`. Classes give cantrips through their ability list. A tier is still called `lvl` in the code; spells known come from `spellSlots` in each class file, and are counted in `spellPools` in `data-model-character.js`
 - Mana spending: `src/module/item/entity.ts` (`spendSpell`). Maximum: `characterMaxMana` in `rules.js`. Effect list: `src/module/effects/effect-keys.ts`
 - Monster armor: total DR in `prepareDerivedData` of `data-model-monster.js` (`dr.natural`, `dr.armor`, `dr.value`); put on automatically by `_preCreate` in `src/module/item/entity.ts`
 - Saves: `src/module/config.ts` (`saves_long` keeps a hidden `wand` entry so class tables line up), `src/lang/en.json`
@@ -484,7 +508,7 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - Compendium source: `src/packs/_source/homebrew-gear/` (compiled automatically by `npm run build` since the icons update, so the files in `src/packs/homebrew-gear/` don't need uploading)
 - Item icons: `assets/icons/*.png`; starter pictures: `assets/default/*.png`, chosen in `defaultIcons` in `src/module/item/entity.ts`
 - Release recipe: `.github/workflows/release.yml` (renames to `ose-harringtone4`; must not run sed on `dist/packs`). On GitHub since 0.4.0.
-- **Updating GitHub:** since December 24, 2026 Claude can push to `main` directly. When Eric says "push an update", push it and publish the release; never push before he says so. He then updates in Foundry. Before that, he uploaded zip files through the website, and he can still do that if access breaks.
+- **Updating GitHub:** since December 24, 2026 Claude can push to `main` directly. When Eric says "push an update", push it, then give him a link to publish the release himself (GitHub refuses releases from Claude); never push before he says so. He then updates in Foundry. Before that, he uploaded zip files through the website, and he can still do that if access breaks.
 - Eric installs in Foundry from the manifest link `https://github.com/HarringtonE4/ose-harringtone4-edition/releases/latest/download/system.json`. Updates = upload, then publish a new release with a higher plain version number (first release: 0.4.0). Before making changes, compare the repository with these notes: an upload can get missed.
 - All user-facing text: `src/lang/en.json`, keys starting `OSE.homebrew.`
 - These lists (changes, fix later, item icons) live in the repository root and as docs in the "OSE HarringtonE4 Ed." Claude project; keep each pair of copies the same.

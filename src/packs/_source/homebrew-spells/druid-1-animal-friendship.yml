@@ -1,0 +1,25 @@
+_id: 5p2Fjm3N8FwLe4wh
+name: Animal Friendship
+type: spell
+img: systems/ose-harringtone4/assets/icons/spells/animal-friendship.png
+system:
+  lvl: 1
+  class: Druid
+  castAs: ''
+  duration: Permanent
+  range: 10 feet
+  roll: ''
+  save: spell
+  damageType: ''
+  cantrip: true
+  memorized: 0
+  cast: 0
+  description: <p>Offer food to a neutral animal of animal intelligence. On a failed Will save it waits quietly while you spend 6 turns on a bonding ritual. After that, it follows you and won’t hurt you.</p><ul><li>In the first three months, leaving it alone for more than three days ends the bond.</li><li>In those months you can teach it up to six simple tricks, taking a week each.</li><li>You can have up to 2 Hit Dice of animal friends per level.</li></ul>
+  tags: []
+effects: []
+folder: 9H1etL3X06gNX6dp
+sort: 0
+ownership:
+  default: 0
+flags: {}
+_key: '!items!5p2Fjm3N8FwLe4wh'

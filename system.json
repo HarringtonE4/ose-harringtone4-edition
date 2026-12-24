@@ -63,6 +63,16 @@
       }
     },
     {
+      "name": "homebrew-spells",
+      "label": "Homebrew Spells",
+      "path": "dist/packs/homebrew-spells",
+      "type": "Item",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
       "name": "homebrew-wound-charts",
       "label": "Homebrew Wound Charts",
       "path": "dist/packs/homebrew-wound-charts",
@@ -77,7 +87,7 @@
     {
       "name": "Old-School Essentials",
       "sorting": "m",
-      "packs": ["homebrew-gear", "homebrew-characters", "homebrew-wound-charts"]
+      "packs": ["homebrew-gear", "homebrew-characters", "homebrew-spells", "homebrew-wound-charts"]
     }
   ],
   "languages": [
