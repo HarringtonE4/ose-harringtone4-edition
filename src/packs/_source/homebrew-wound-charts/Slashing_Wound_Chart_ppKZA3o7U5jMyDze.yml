@@ -1,0 +1,254 @@
+_id: ppKZA3o7U5jMyDze
+name: Slashing Wound Chart
+img: icons/svg/sword.svg
+description: ''
+results:
+- _id: NJbaJWYaXb1oEeS7
+  type: text
+  name: ''
+  description: Head sliced off (Instant Death)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 1
+  - 1
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ppKZA3o7U5jMyDze.NJbaJWYaXb1oEeS7'
+- _id: I3GsUXoor50bDwa5
+  type: text
+  name: ''
+  description: Sliced Carotid Artery, Lose 1 STR per minute until death
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 2
+  - 2
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ppKZA3o7U5jMyDze.I3GsUXoor50bDwa5'
+- _id: vO8dx5t5lktELNAy
+  type: text
+  name: ''
+  description: Intestines lacerated, can no longer gain nourishment from food. Die in days equal to CON
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 3
+  - 3
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ppKZA3o7U5jMyDze.vO8dx5t5lktELNAy'
+- _id: 0jAsJnDte0iCWHGK
+  type: text
+  name: ''
+  description: Severed Spine, lower body paralyzed
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 4
+  - 4
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ppKZA3o7U5jMyDze.0jAsJnDte0iCWHGK'
+- _id: pErg1kQB1zHzmoyQ
+  type: text
+  name: ''
+  description: Sliced off Hand (Hand lost)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 5
+  - 5
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ppKZA3o7U5jMyDze.pErg1kQB1zHzmoyQ'
+- _id: Tb2tkWjdSKHKU69k
+  type: text
+  name: ''
+  description: Sliced off foot (Foot lost)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 6
+  - 6
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ppKZA3o7U5jMyDze.Tb2tkWjdSKHKU69k'
+- _id: c3jabL1WgNyyh9dQ
+  type: text
+  name: ''
+  description: Deep slice on face (Lose 1d2 CHA)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 7
+  - 7
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ppKZA3o7U5jMyDze.c3jabL1WgNyyh9dQ'
+- _id: c11SSXFCTLgmYugv
+  type: text
+  name: ''
+  description: Sliced Hamstring (Permanent loss of 10 Movement)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 8
+  - 8
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ppKZA3o7U5jMyDze.c11SSXFCTLgmYugv'
+- _id: JoL6pqtYzjFejQSP
+  type: text
+  name: ''
+  description: Sliced off Fingers (Lose 1d5 fingers) roll for each. Losing thumb -1 DEX, losing 2 other fingers -1 Dex
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 9
+  - 9
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ppKZA3o7U5jMyDze.JoL6pqtYzjFejQSP'
+- _id: 8OvIi6wBQQyIjscI
+  type: text
+  name: ''
+  description: Leg slash and resulting scar, limit mobility. -1 DEX
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 10
+  - 10
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ppKZA3o7U5jMyDze.8OvIi6wBQQyIjscI'
+- _id: AKqi0iCpoeBM5C9Q
+  type: text
+  name: ''
+  description: Nerve damage on hand. Lose -1 DEX
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 11
+  - 11
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ppKZA3o7U5jMyDze.AKqi0iCpoeBM5C9Q'
+- _id: koUx7eHzAhTipFC1
+  type: text
+  name: ''
+  description: Deep abdominal wound. Max HP reduced by 1d4 (Min 1) until extended rest
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 12
+  - 12
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ppKZA3o7U5jMyDze.koUx7eHzAhTipFC1'
+- _id: sFdoeN4xkpI0lndo
+  type: text
+  name: ''
+  description: Infected chest wound (Roll on disease chart)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 13
+  - 13
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ppKZA3o7U5jMyDze.sFdoeN4xkpI0lndo'
+- _id: QFu5tOqB8dDIg3If
+  type: text
+  name: ''
+  description: Ruptured Achilles (1/2 speed until extended rest)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 14
+  - 14
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ppKZA3o7U5jMyDze.QFu5tOqB8dDIg3If'
+- _id: bkhG1BBoRjUy50CU
+  type: text
+  name: ''
+  description: Scalp Filleted (Hair won’t grow back)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 15
+  - 15
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ppKZA3o7U5jMyDze.bkhG1BBoRjUy50CU'
+- _id: GRn4bGd7RhxgTPMi
+  type: text
+  name: ''
+  description: Chest armor sundered/Destroyed (Armor unusable)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 16
+  - 16
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ppKZA3o7U5jMyDze.GRn4bGd7RhxgTPMi'
+- _id: 9sEpqVo2e9M9Fw6V
+  type: text
+  name: ''
+  description: Armor strap sliced (Armor falls off, strap must be repaired)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 17
+  - 17
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ppKZA3o7U5jMyDze.9sEpqVo2e9M9Fw6V'
+- _id: WmakAlQSmDgNTnIB
+  type: text
+  name: ''
+  description: Backpack sliced open, and items fall to ground
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 18
+  - 18
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ppKZA3o7U5jMyDze.WmakAlQSmDgNTnIB'
+- _id: QHJaqbOU9BbXOtk9
+  type: text
+  name: ''
+  description: Coinpurse punctured and coins spill onto ground
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 19
+  - 19
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ppKZA3o7U5jMyDze.QHJaqbOU9BbXOtk9'
+- _id: G8SYqtyFW8xTHWL8
+  type: text
+  name: ''
+  description: Near miss, As you dodged, you lost your balance and the attack sliced skin, but looked worse than it was. (Prone, but return to 1 HP)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 20
+  - 20
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ppKZA3o7U5jMyDze.G8SYqtyFW8xTHWL8'
+formula: 1d20
+replacement: true
+displayRoll: true
+folder: null
+sort: 100000
+ownership:
+  default: 0
+flags: {}
+_key: '!tables!ppKZA3o7U5jMyDze'

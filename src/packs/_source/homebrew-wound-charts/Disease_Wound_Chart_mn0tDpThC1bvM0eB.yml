@@ -1,0 +1,254 @@
+_id: mn0tDpThC1bvM0eB
+name: Disease Wound Chart
+img: icons/svg/biohazard.svg
+description: ''
+results:
+- _id: wzsgOsznQAmRbYDF
+  type: text
+  name: ''
+  description: 'Wasting Sickness: Intelligence score decreases by 1 every 24 hours. For every 2 lost, only one is returned on curing this disease.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 1
+  - 1
+  drawn: false
+  flags: {}
+  _key: '!tables.results!mn0tDpThC1bvM0eB.wzsgOsznQAmRbYDF'
+- _id: qEXHsS5bkoFdLCXb
+  type: text
+  name: ''
+  description: 'Bulimia: Unable to eat food until disease cured.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 2
+  - 2
+  drawn: false
+  flags: {}
+  _key: '!tables.results!mn0tDpThC1bvM0eB.qEXHsS5bkoFdLCXb'
+- _id: dLgRRO4KPTSMQauu
+  type: text
+  name: ''
+  description: 'Creeping Cough: Coughing fit every few waking minutes until disease cured.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 3
+  - 3
+  drawn: false
+  flags: {}
+  _key: '!tables.results!mn0tDpThC1bvM0eB.dLgRRO4KPTSMQauu'
+- _id: kHmBwCWHiqJPIGmj
+  type: text
+  name: ''
+  description: 'Ennui: Rests must take twice as long to gain its effects. Until disease cured.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 4
+  - 4
+  drawn: false
+  flags: {}
+  _key: '!tables.results!mn0tDpThC1bvM0eB.kHmBwCWHiqJPIGmj'
+- _id: EmNy7CSbchxeoFY8
+  type: text
+  name: ''
+  description: 'Hemophilia: Slashing or Piercing damage also causes 1hp of bleeding damage at the start of each turn until a constitution save is made.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 5
+  - 5
+  drawn: false
+  flags: {}
+  _key: '!tables.results!mn0tDpThC1bvM0eB.EmNy7CSbchxeoFY8'
+- _id: 2A2kGI9JeBFjk0NN
+  type: text
+  name: ''
+  description: 'Light Blindness: Blinded when within 10 feet of a bright light source. Until disease cured.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 6
+  - 6
+  drawn: false
+  flags: {}
+  _key: '!tables.results!mn0tDpThC1bvM0eB.2A2kGI9JeBFjk0NN'
+- _id: ehdXbuwQztpwDn5o
+  type: text
+  name: ''
+  description: 'Scurvy: Sickened condition from bleeding gums, until disease cured.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 7
+  - 7
+  drawn: false
+  flags: {}
+  _key: '!tables.results!mn0tDpThC1bvM0eB.ehdXbuwQztpwDn5o'
+- _id: 2RwFO34eIZPjlPdK
+  type: text
+  name: ''
+  description: 'The shakes: Disadvantage on Dex checks and saves until disease cured.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 8
+  - 8
+  drawn: false
+  flags: {}
+  _key: '!tables.results!mn0tDpThC1bvM0eB.2RwFO34eIZPjlPdK'
+- _id: sSSeUASgFYWdxxdJ
+  type: text
+  name: ''
+  description: 'Bubble Guts: Each long rest requires spending an hour indisposed, until disease cured.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 9
+  - 9
+  drawn: false
+  flags: {}
+  _key: '!tables.results!mn0tDpThC1bvM0eB.sSSeUASgFYWdxxdJ'
+- _id: X0LAQXabDGYb9zIU
+  type: text
+  name: ''
+  description: 'Tapeworm: Long rests require 2 rations to satiate the hunger. Until disease cured.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 10
+  - 10
+  drawn: false
+  flags: {}
+  _key: '!tables.results!mn0tDpThC1bvM0eB.X0LAQXabDGYb9zIU'
+- _id: ezlhQY7zbhIeS9Ai
+  type: text
+  name: ''
+  description: 'Bad Humors: Healing reduced by 1/2 until cured of disease.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 11
+  - 11
+  drawn: false
+  flags: {}
+  _key: '!tables.results!mn0tDpThC1bvM0eB.ezlhQY7zbhIeS9Ai'
+- _id: c8M7Y5rV43nQLklx
+  type: text
+  name: ''
+  description: 'The Ague: Physical damage taken AND caused is increased by 1d8, until disease cured.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 12
+  - 12
+  drawn: false
+  flags: {}
+  _key: '!tables.results!mn0tDpThC1bvM0eB.c8M7Y5rV43nQLklx'
+- _id: RR5UZe3gKIl80ZyB
+  type: text
+  name: ''
+  description: 'Brittle: Must roll twice on all wound chart rolls. Until disease cured.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 13
+  - 13
+  drawn: false
+  flags: {}
+  _key: '!tables.results!mn0tDpThC1bvM0eB.RR5UZe3gKIl80ZyB'
+- _id: tR6Zciu4dyAZgpvy
+  type: text
+  name: ''
+  description: 'The Runs: Random encounters are twice as likely (due to the smell running down your leg). Until disease cured.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 14
+  - 14
+  drawn: false
+  flags: {}
+  _key: '!tables.results!mn0tDpThC1bvM0eB.tR6Zciu4dyAZgpvy'
+- _id: 7M2ODhfWoIc7WZY1
+  type: text
+  name: ''
+  description: 'The Worries: All skill checks have disadvantage except for perception which has advantage. Until disease cured.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 15
+  - 15
+  drawn: false
+  flags: {}
+  _key: '!tables.results!mn0tDpThC1bvM0eB.7M2ODhfWoIc7WZY1'
+- _id: HPqpmMb5eHf3GMDV
+  type: text
+  name: ''
+  description: 'Syphilis: Physical Damage is reduced by 50%. Until disease cured.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 16
+  - 16
+  drawn: false
+  flags: {}
+  _key: '!tables.results!mn0tDpThC1bvM0eB.HPqpmMb5eHf3GMDV'
+- _id: TnnJVJF3OV15VwaC
+  type: text
+  name: ''
+  description: 'Grey Rot: Your sweat rots through the clothes you wear, causing all natural fibers to disintegrate in 24 hours (unless disease cured)'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 17
+  - 17
+  drawn: false
+  flags: {}
+  _key: '!tables.results!mn0tDpThC1bvM0eB.TnnJVJF3OV15VwaC'
+- _id: YAT0ZGHgtUQ3n56G
+  type: text
+  name: ''
+  description: 'The Fits: Speed INCREASED by 10, all attacks have disadvantage.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 18
+  - 18
+  drawn: false
+  flags: {}
+  _key: '!tables.results!mn0tDpThC1bvM0eB.YAT0ZGHgtUQ3n56G'
+- _id: uWkZ4dWNXJNPrGXw
+  type: text
+  name: ''
+  description: 'Lemon Disease: Liquid tastes acidic and tart and must drink twice as much water to gain its effects. Until cured'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 19
+  - 19
+  drawn: false
+  flags: {}
+  _key: '!tables.results!mn0tDpThC1bvM0eB.uWkZ4dWNXJNPrGXw'
+- _id: DxqbRb8fvv62hYo7
+  type: text
+  name: ''
+  description: 'Sweatlodge: You profusely sweat, but otherwise no ill effects. Until Cured'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 20
+  - 20
+  drawn: false
+  flags: {}
+  _key: '!tables.results!mn0tDpThC1bvM0eB.DxqbRb8fvv62hYo7'
+formula: 1d20
+replacement: true
+displayRoll: true
+folder: null
+sort: 600000
+ownership:
+  default: 0
+flags: {}
+_key: '!tables!mn0tDpThC1bvM0eB'

@@ -19,7 +19,7 @@ Ideas and fixes Eric has decided to save for later. Claude adds to this list as 
   - 2 offensive actions: Move (up to encounter speed), Attack, Charge (move at least 10 feet in a straight line, then attack), Reload, Brace (set a weapon against a charge), Cast Spell, Search (find and grab an item in the world or backpack), Raise Shield (deflect extra attacks), Interact (grab an item from the backpack, drink a potion, open or close a door, etc.).
   - 1 defensive action (more with levels): Raise Shield (also deflects ranged), Dodge (must move 5 feet), Parry (no movement).
   - The rules for each still need writing.
-- **Wound charts.** Eric has the contents for the six charts (Slashing, Piercing, Bludgeoning, Corruption, Madness, Disease). They'll become Foundry Roll Tables.
+- **Poison damage type.** The Poison Wound Chart is in the compendium, but no damage type or button uses it yet. (Madness 20, "Nightmares", is Eric's to change in the game.)
 - **Cantrip spells** (free to cast):
   - Arcane: Read/Write Arcane Magic, Read Languages, Light, Detect Magic
   - Divine: Read/Write Divine Magic, Turn Undead, Remove Fear, Detect Evil
@@ -37,7 +37,7 @@ Ideas and fixes Eric has decided to save for later. Claude adds to this list as 
 
 ## Tidying up
 
-- **Match the rest to the Bold ink look:** item windows, pop-up windows, chat cards and the party sheet still have the old style.
+- **Match the rest to the chat card look:** item windows, pop-up windows and the party sheet still have the old style.
 - **Spell pictures:** spells all show the same book until each gets its own icon.
 - The armor sheet still shows the old AC boxes, and the party sheet still lists AC. Neither does anything now.
 - Old OSE settings that no longer matter for characters (e.g. Advanced Hit Dice, re-rolling low hit dice) could be hidden.

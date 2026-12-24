@@ -1,0 +1,254 @@
+_id: ZkBHwuxWadrrdpyq
+name: Madness Wound Chart
+img: icons/svg/stoned.svg
+description: ''
+results:
+- _id: eyO5DrfPxVnQJ3fu
+  type: text
+  name: ''
+  description: 'Possessed: The character believes they are someone else (Re-roll all Mental Scores - Keep track of old ones if you plan on reversing)'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 1
+  - 1
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ZkBHwuxWadrrdpyq.eyO5DrfPxVnQJ3fu'
+- _id: Wa7DFxED4JGtqd5R
+  type: text
+  name: ''
+  description: 'Schizophrenia: You are not who you thought you were (Re-roll all personality characteristics, ideal/flaw/bond. - Keep track of old ones if you plan on reversing)'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 2
+  - 2
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ZkBHwuxWadrrdpyq.Wa7DFxED4JGtqd5R'
+- _id: Tdyx2OtGofnsFNjd
+  type: text
+  name: ''
+  description: 'Reticent: Reluctant to share thought or feelings, and when you do, you tend to whisper and be very unauthoritative'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 3
+  - 3
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ZkBHwuxWadrrdpyq.Tdyx2OtGofnsFNjd'
+- _id: CXaHtJeepa5ZoNHA
+  type: text
+  name: ''
+  description: 'Stress Eater: Must eat 2 rations before a rest to gain its benefits'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 4
+  - 4
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ZkBHwuxWadrrdpyq.CXaHtJeepa5ZoNHA'
+- _id: k2SNPoISesU6v4rl
+  type: text
+  name: ''
+  description: 'Bound to the bottle: Must now drink alcohol instead of water to gain effects of a short rest'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 5
+  - 5
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ZkBHwuxWadrrdpyq.k2SNPoISesU6v4rl'
+- _id: SalWf349fdCyvgcK
+  type: text
+  name: ''
+  description: 'Cannibalism: Must eat humanoid meat to gain the effects of a long rest'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 6
+  - 6
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ZkBHwuxWadrrdpyq.SalWf349fdCyvgcK'
+- _id: mT01SdQLXEyaFWQM
+  type: text
+  name: ''
+  description: 'Servitude: The character considers that the closest/chosen has saved their life, and they owe them a life debt- until paid back'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 7
+  - 7
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ZkBHwuxWadrrdpyq.mT01SdQLXEyaFWQM'
+- _id: 5kjYm1CeFT7QfgXS
+  type: text
+  name: ''
+  description: 'Nearsightedness: Dim Vision is reduced to 30 feet'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 8
+  - 8
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ZkBHwuxWadrrdpyq.5kjYm1CeFT7QfgXS'
+- _id: ev4UrOrlQ5Xt6LLi
+  type: text
+  name: ''
+  description: 'Amnesia: Character doesn''t remember anything after last full rest'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 9
+  - 9
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ZkBHwuxWadrrdpyq.ev4UrOrlQ5Xt6LLi'
+- _id: 9xqsAgCeoNRwOqw4
+  type: text
+  name: ''
+  description: 'Resigned to die: Death saves have disadvantage'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 10
+  - 10
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ZkBHwuxWadrrdpyq.9xqsAgCeoNRwOqw4'
+- _id: YKsCiviVH7Ofwtkw
+  type: text
+  name: ''
+  description: 'Scaredy-cat: The character is afraid of the dark and will not, maintain watch, or enter into a dark room without a source of light.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 11
+  - 11
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ZkBHwuxWadrrdpyq.YKsCiviVH7Ofwtkw'
+- _id: oOcAIMQv9Zh3elgp
+  type: text
+  name: ''
+  description: The character cannot understand anything anyone is saying, all words are translated to demonic in his head.
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 12
+  - 12
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ZkBHwuxWadrrdpyq.oOcAIMQv9Zh3elgp'
+- _id: ue0LqvhHodwAigqm
+  type: text
+  name: ''
+  description: 'Let’s wait and see: Always acts last in initiative'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 13
+  - 13
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ZkBHwuxWadrrdpyq.ue0LqvhHodwAigqm'
+- _id: RMoqH1vtheNR90I4
+  type: text
+  name: ''
+  description: 'Aphasia: Can no longer read or write'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 14
+  - 14
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ZkBHwuxWadrrdpyq.RMoqH1vtheNR90I4'
+- _id: JJpP9SiT5UqCjLMG
+  type: text
+  name: ''
+  description: 'Night blindness: Can only see in bright light'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 15
+  - 15
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ZkBHwuxWadrrdpyq.JJpP9SiT5UqCjLMG'
+- _id: jrEWoMYpmUiAnpLE
+  type: text
+  name: ''
+  description: 'Tunnel-vision: Eye-sight cone is reduced to 90 degrees'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 16
+  - 16
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ZkBHwuxWadrrdpyq.jrEWoMYpmUiAnpLE'
+- _id: XALizeu1FARsUoVq
+  type: text
+  name: ''
+  description: 'Night Terrors: Does not gain hit points back during a rest.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 17
+  - 17
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ZkBHwuxWadrrdpyq.XALizeu1FARsUoVq'
+- _id: wcsQgGCc7JTnFxpQ
+  type: text
+  name: ''
+  description: 'Animalistic: The character believes they are an animal, and crawls/slithers/flaps arms to move.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 18
+  - 18
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ZkBHwuxWadrrdpyq.wcsQgGCc7JTnFxpQ'
+- _id: 2oHOxmz7c3ToN7ND
+  type: text
+  name: ''
+  description: 'Cowering: Anytime the character takes damage, they fall prone into the fetal position.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 19
+  - 19
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ZkBHwuxWadrrdpyq.2oHOxmz7c3ToN7ND'
+- _id: WURNr28B3qCFKTyX
+  type: text
+  name: ''
+  description: 'Nightmares:'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 20
+  - 20
+  drawn: false
+  flags: {}
+  _key: '!tables.results!ZkBHwuxWadrrdpyq.WURNr28B3qCFKTyX'
+formula: 1d20
+replacement: true
+displayRoll: true
+folder: null
+sort: 500000
+ownership:
+  default: 0
+flags: {}
+_key: '!tables!ZkBHwuxWadrrdpyq'

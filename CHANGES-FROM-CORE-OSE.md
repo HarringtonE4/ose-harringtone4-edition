@@ -137,10 +137,10 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 - **Monsters' Move is typed in**, and encumbrance doesn't affect it.
 - **Overland movement** is no longer shown; it will use separate, party-based rules.
 
-## Character and monster sheets: the "Bold ink" look
+## Character and monster sheets: the chat card look
 
 - Both sheets are **black and white and wider**: a black panel on the left that always shows, and tabs on the right. (Characters open at 880 × 720, monsters at 820 × 720.)
-- **Worn look:** the black and white areas have the speckled, worn texture of the old sheets.
+- **Matches the cards in chat:** parchment pages, speckled black title bars with rounded corners and a thin light edge, and a round portrait.
 - **Shapes:** HP is a heart, mana a drop, DR a shield, DEF a pennant, a monster's Hit Dice a die, and ability scores are diamonds. The mana drop only shows for spellcasters.
 - **Clicking:** click a diamond or a save to roll it. Click the number inside a diamond to change it.
 - **Combat tab (characters):** one **Attack** button, the weapons being held, rows for a shield (Raise Shield), spell book and holy symbol, and every spell with its mana cost. Click a spell to cast it; right-click a row for more choices.
@@ -151,7 +151,7 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 - **Morale** is a button above Reaction, with its number beside it. A monster's **attack bonus** is at the top of its Combat tab.
 - When melee and thrown/missile numbers are different, both show: melee first.
 - The Gear tab shows **DR and Crit DR** for armor instead of Armor Class.
-- **Lettering:** Barlow and Big Shoulders Display, two free fonts (licences in `assets/fonts`).
+- **Lettering:** Amiri for titles and Signika for everything else, the same as Foundry's chat cards.
 
 ## Other rolls — unchanged for now
 
@@ -245,7 +245,7 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 - Weapons and spells have a Damage Type: Slashing, Piercing, Bludgeoning, Slashing or Piercing, Magic, Holy, Necrotic.
 - Armor does **not** reduce Magic, Holy, Necrotic or Fire damage.
 
-## 0 HP and wound charts (charts not written yet)
+## 0 HP and wound charts
 
 - When a character drops to 0 HP, a chat card asks for a **Save vs Death** (1d20, no modifiers, 10+).
 - If the save succeeds, the character rolls on a wound chart based on the damage type:
@@ -261,7 +261,8 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 | Fire | Corruption Wound Chart |
 
 - **After a successful save they are unconscious until healed.** On a **natural 20** they are at 1 HP instead, with no wound, but still prone. A failed save is left to the DM. The card's save button sets this by itself, and healing wakes them up.
-- The card's buttons look for Foundry Roll Tables with exactly those names.
+- The charts are in the **"Homebrew Wound Charts"** compendium, and the card's buttons roll on them. To change one, import it into the world and keep its name: the world's copy is used first.
+- Slashing, Piercing, Bludgeoning, Madness and Disease roll 1d20, Corruption 1d32, Poison 1d50. The **Poison** chart is in the compendium, but no damage type uses it yet.
 - Monsters at 0 HP don't get the save.
 
 ## Magic: mana instead of spell slots
@@ -326,6 +327,7 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 ### Weights (in coins)
 
 - **Every item counts its own weight.** (Core OSE counts all adventuring gear together as 80 coins.) This is the "Complete" choice in the Encumbrance setting, which is now the usual one.
+- **Taken out of the game:** Garlic, Iron Rations, Sack (large), Stakes and Mallet, Wine, Wolfsbane.
 - Weights can be changed in Eric's sheet: https://claude.ai/artifact/Jq5BrZPABXtx9TCkjjYuBS
 
 | Item | Weight |
@@ -356,7 +358,6 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 | Backpack | 0 |
 | Spell Book | 30 |
 | Crowbar | 30 |
-| Garlic | 1 |
 | Grappling Hook | 20 |
 | Hammer (small) | 10 |
 | Holy Symbol | 5 |
@@ -366,17 +367,12 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 | Mirror (small, steel) | 5 |
 | Oil (1 flask) | 10 |
 | Pole (10 feet) | 40 |
-| Iron Rations (1 day) | 10 |
 | Standard Rations (1 day) | 10 |
 | Rope (50 feet) | 50 |
-| Sack (large) | 0 |
 | Sack (small) | 0 |
-| Stakes (3) and Mallet | 20 |
 | Thieves' Tools | 10 |
 | Tinder Box | 5 |
 | Waterskin | 20 |
-| Wine (2 pints) | 20 |
-| Wolfsbane (1 bunch) | 1 |
 | Coins (copper, silver, electrum, gold, platinum) | 1 |
 | Gem | 1 |
 | Jewelry (1 piece) | 10 |
@@ -422,6 +418,8 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - Max HP, DEF, save bonuses for characters: `prepareDerivedData` in `src/module/actor/data-model-character.js`; monster DR/DEF/scores in `data-model-monster.js`
 - Sheets: shared look in `src/scss/actor-base.scss` (colours are `--ink` and `--paper` at the top), extras in `character.scss` and `monster.scss`, fonts in `fonts.scss`. Black panels: `character-side-panel.html`, `monster-side-panel.html`. Combat tabs: `character-attributes-tab.html`, `monster-attributes-tab.html` (tab id is still `attributes`). Numbers shown: `src/module/homebrew/sheet-view.js`, `#inkContext` in `character-sheet.js`, `_weaponView` in `actor-sheet.js`. Never put two boxes with the same `name` on one sheet. Design mockup: https://claude.ai/artifact/CXHAVaecmVDSVjaeyiGatC
 - Movement number: `ink-move` in the side panels. Characters: `CHARACTER_MOVE` in `rules.js`, `speed.base` and `prepareDerivedData` in `data-model-character.js`. Monsters: typed-in rate converted to `movement.base` (×3) in `_processFormData` of `actor-sheet.js`. Exploration skills row removed from `character-abilities-tab.html` (data still exists).
+- Chat card look: `src/scss/chat-look.scss`, loaded last in `src/ose.scss`; it sits on top of `actor-base.scss` (deleting its line there brings the "Bold ink" look back). Parchment: `assets/parchment.png`
+- Wound charts: `src/packs/_source/homebrew-wound-charts/*.yml`, found by `findWoundChart` in `zero-hp.js`
 - Worn look: `--worn-ink` (`assets/back.png`) and `--worn-paper` (`assets/paper.png`) at the top of `actor-base.scss`
 - Archetypes: `src/module/homebrew/archetypes.js`; window in `monster-sheet.js` `generateSave`; scores saved by `generateSave` in `entity.js`
 - Races: fields `move`, `slowedFrom`, `missileAttack`, `missileDefense`, `saveBonuses` in `src/module/item/data-model-race.ts` (which also converts races from 0.7.0); applied in `prepareBaseData` and `prepareDerivedData` of `data-model-character.js`; encumbrance maths `slowMarks`, `loadedSpeed` in `rules.js`
@@ -453,10 +451,11 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - Mana spending: `src/module/item/entity.ts` (`spendSpell`). Maximum: `characterMaxMana` in `rules.js`. Effect list: `src/module/effects/effect-keys.ts`
 - Monster armor: total DR in `prepareDerivedData` of `data-model-monster.js` (`dr.natural`, `dr.armor`, `dr.value`); put on automatically by `_preCreate` in `src/module/item/entity.ts`
 - Saves: `src/module/config.ts` (`saves_long` keeps a hidden `wand` entry so class tables line up), `src/lang/en.json`
+- Items taken out of the game are listed in `REMOVED` in `tools/packs.mjs`, because website uploads can't delete their files
 - Compendium source: `src/packs/_source/homebrew-gear/` (compiled automatically by `npm run build` since the icons update, so the files in `src/packs/homebrew-gear/` don't need uploading)
 - Item icons: `assets/icons/*.png`; starter pictures: `assets/default/*.png`, chosen in `defaultIcons` in `src/module/item/entity.ts`
 - Release recipe: `.github/workflows/release.yml` (renames to `ose-harringtone4`; must not run sed on `dist/packs`). On GitHub since 0.4.0.
 - Eric uploads through the GitHub website only (no GitHub Desktop) and installs in Foundry from the manifest link `https://github.com/HarringtonE4/ose-harringtone4-edition/releases/latest/download/system.json`. Updates = upload, then publish a new release with a higher plain version number (first release: 0.4.0). Before making changes, compare the repository with these notes: an upload can get missed.
 - All user-facing text: `src/lang/en.json`, keys starting `OSE.homebrew.`
-- These lists (changes, fix later, item icons) live in the repository root and as docs in the "VTT Game" Claude project; keep each pair of copies the same.
+- These lists (changes, fix later, item icons) live in the repository root and as docs in the "OSE HarringtonE4 Ed." Claude project; keep each pair of copies the same.
 - Automatic checks: only `*.unit.test.ts` files remain (run with `npm test`); the in-Foundry Quench tests and `src/e2e` were removed.

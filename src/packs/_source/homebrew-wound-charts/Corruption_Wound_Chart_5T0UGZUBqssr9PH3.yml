@@ -1,0 +1,398 @@
+_id: 5T0UGZUBqssr9PH3
+name: Corruption Wound Chart
+img: icons/svg/poison.svg
+description: ''
+results:
+- _id: Sfkz5d0vVYV1ndSV
+  type: text
+  name: ''
+  description: Character develops horrid pustules on his face. These pustules do not heal and impose a -1 penalty to CHA.
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 1
+  - 1
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.Sfkz5d0vVYV1ndSV'
+- _id: LXO7aTsjIlALkelY
+  type: text
+  name: ''
+  description: 'Character’s skin on one random portion of his body appears to melt. Like wax, it flows and reforms into odd puddles and shapes. This is an ongoing, constant motion. Determine location [[1d6]]: (1) face; (2) arms; (3) legs; (4) torso; (5) hands; (6) feet.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 2
+  - 2
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.LXO7aTsjIlALkelY'
+- _id: aK6Q4y6XMixmPhTo
+  type: text
+  name: ''
+  description: One of the character’s legs grows [[1d6]] inches. Character now walks with an odd gait.
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 3
+  - 3
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.aK6Q4y6XMixmPhTo'
+- _id: pTYta9qVgr5WOjTi
+  type: text
+  name: ''
+  description: 'Eyes affected. [[1d4]]: (1) eyes glow with unearthly color; (2) eyes gain light sensitivity (-1 to all rolls in daylight); (3) Eyes change to that of a beast (Wolf/Owl/Cat/Lizard) and gains infravision (sees heat signatures at range of 100’); (4) eyes become large and unblinking, like a fish'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 4
+  - 4
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.pTYta9qVgr5WOjTi'
+- _id: 52RM6rf5k5JyZInH
+  type: text
+  name: ''
+  description: Character develops painful lesions on his chest and legs and open sores on his hands and feet that do not heal.
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 5
+  - 5
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.52RM6rf5k5JyZInH'
+- _id: bxoubBzNSmZXSxaI
+  type: text
+  name: ''
+  description: 'Ears mutate. [[1d5]]: (1) ears become pointed; (2) ears fall off (character still hears normally); (3) ears enlarge and look like an elephant’s; (4) ears elongate and look like a donkey’s (character also gains braying laugh); (5) ears shrivel and fold back.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 6
+  - 6
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.bxoubBzNSmZXSxaI'
+- _id: 5Lblk4WD2HEx1Hbo
+  type: text
+  name: ''
+  description: Chills. Character shakes constantly and cannot remain quiet due to chattering teeth.
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 7
+  - 7
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.5Lblk4WD2HEx1Hbo'
+- _id: Gao1jcawqjAS2Swi
+  type: text
+  name: ''
+  description: Character’s facial appearance is permanently disfigured according to the magic that was summoned. If fire magic was used, his eyebrows are scorched and his skin glows red; if cold magic was used, his skin is pasty white and his lips are blue. If ambiguous magic was used, his appearance grows gaunt and he permanently loses 5 pounds.
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 8
+  - 8
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.Gao1jcawqjAS2Swi'
+- _id: cO39yDVYHSVGRuri
+  type: text
+  name: ''
+  description: 'Character’s hair is suffused with dark energy. Roll [[1d4]]: (1) hair turns bone white; (2) hair turns pitch black; (3) hair falls out completely; (4) hair sticks straight up.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 9
+  - 9
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.cO39yDVYHSVGRuri'
+- _id: 2dIEQPnwqklr2frA
+  type: text
+  name: ''
+  description: Febrile. Character slowly weakens over 1d4 months, suffering a -1 penalty to Strength for each month.
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 10
+  - 10
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.2dIEQPnwqklr2frA'
+- _id: SnUX5NcgcgsanaoW
+  type: text
+  name: ''
+  description: A duplicate of the character’s face grows on his back. It looks just like his normal face. The eyes, nose, and mouth can be operated independently.
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 11
+  - 11
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.SnUX5NcgcgsanaoW'
+- _id: gceb5jUJCX2KCKun
+  type: text
+  name: ''
+  description: Consumption. Character’s body feeds on its own mass. Character loses 2d10 pounds in one month and suffers a -1 penalty to CON.
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 12
+  - 12
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.gceb5jUJCX2KCKun'
+- _id: RaVIjsD1PkOJEaLc
+  type: text
+  name: ''
+  description: Corpulence. Character gains [[6d12]] pounds in one night. The weight gain imposes a -1 penalty to DEX, and the character’s speed is reduced by 5’.
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 13
+  - 13
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.RaVIjsD1PkOJEaLc'
+- _id: oh4XQlRDnz98UvHt
+  type: text
+  name: ''
+  description: Character crackles with energy of a type associated with the spell they were hit by. The energy could manifest as flames, lightning, cold waves, etc.
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 14
+  - 14
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.oh4XQlRDnz98UvHt'
+- _id: Q0HGCai1xIFyK87f
+  type: text
+  name: ''
+  description: Character’s height changes by [[1d20-1d20]] inches. There is no change in weight; the character’s body grows thin and tall or short and fat.
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 15
+  - 15
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.Q0HGCai1xIFyK87f'
+- _id: 7qV7IJbcqMxhC186
+  type: text
+  name: ''
+  description: 'Demonic taint. Roll [[1d3]]: (1) character’s fingers elongate into claws, and he gains an attack for 1d6 damage; (2) character’s feet transform into cloven hoofs; (3) character’s legs become goat-like.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 16
+  - 16
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.7qV7IJbcqMxhC186'
+- _id: vEO60xO2IXg6NU7m
+  type: text
+  name: ''
+  description: 'Character’s skin changes to an unearthly shade. Roll [[1d10]]: (1) albino; (2) pitch black; (3) clear; (4) shimmering quality; (5) deep blue; (6) malevolent yellow; (7) ashen and pallid; (8) texture and color of fishy scales; (9) thick bear-like fur; (10) reptilian scales.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 17
+  - 17
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.vEO60xO2IXg6NU7m'
+- _id: WkfwMDTS0TiXWWC4
+  type: text
+  name: ''
+  description: Small horns grow on the character’s forehead. This appears as a ridge-like, simian forehead for the first month; then buds for the second month; goat horns after the third month; and finally, bull horns after six months.
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 18
+  - 18
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.WkfwMDTS0TiXWWC4'
+- _id: 5ju4SkRp2BgzmNUi
+  type: text
+  name: ''
+  description: Character’s tongue forks and his nostrils narrow to slits. The character is able to smell with his tongue like a snake.
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 19
+  - 19
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.5ju4SkRp2BgzmNUi'
+- _id: bu3dbZmmtvTFS25V
+  type: text
+  name: ''
+  description: Decay. Character’s flesh falls off in zombie-like chunks. Character loses 1d4 hp per day. Only magical healing can stave off the decay.
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 20
+  - 20
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.bu3dbZmmtvTFS25V'
+- _id: qzMfKH5sLCiVRlDA
+  type: text
+  name: ''
+  description: 'Character’s head becomes bestial in a painful overnight transformation. Roll [[1d6]]: (1) snake; (2) goat; (3) bull; (4) rat; (5) insect; (6) fish.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 21
+  - 21
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.qzMfKH5sLCiVRlDA'
+- _id: OCqidj2YRgc8CtlH
+  type: text
+  name: ''
+  description: Character’s limbs are replaced by suckered tentacles. One limb is replaced at random each month for four months. At the end of four months, it is impossible to hide the character’s inhuman nature.
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 22
+  - 22
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.OCqidj2YRgc8CtlH'
+- _id: OmJ5pEiDWZsViv0s
+  type: text
+  name: ''
+  description: Small tentacles grow around the character’s mouth and ears. The tentacles are maggot-sized at first, but grow at rate of 1” per month to a mature length of 12”.
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 23
+  - 23
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.OmJ5pEiDWZsViv0s'
+- _id: OvNofz2PuYfv0eqN
+  type: text
+  name: ''
+  description: 'Third eye. Roll [[1d4]] for location: (1) middle of forehead; (2) palm of hand; (3) chest; (4) back of head.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 24
+  - 24
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.OvNofz2PuYfv0eqN'
+- _id: duijmG0KScVos9Hx
+  type: text
+  name: ''
+  description: Fingers on one hand fuse while the thumb enlarges. After one week, the hand has transformed into a crab claw. Character gains a natural attack for 1d6 damage and can no longer grasp normal weapons and objects.
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 25
+  - 25
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.duijmG0KScVos9Hx'
+- _id: K2bBkhQ6BFmHFP23
+  type: text
+  name: ''
+  description: 'Character grows a tail over [[1d7]] days. Roll [[1d6]]: (1) scorpion tail that can attack for 1d4 damage plus poison (Fort save, 10 or higher, or target loses 1d4 Str permanently); (2) scaly snake tail; (3) forked demon tail (grants +1 DEX); (4) fleshy tail ending in a useable third hand; (5) fused cartilaginous links ending in spiked stump that can attack for 1d6 damage; (6) bushy horse’s tail.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 26
+  - 26
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.K2bBkhQ6BFmHFP23'
+- _id: GCLf2omMpkYjPwK4
+  type: text
+  name: ''
+  description: Character grows scales across his entire body and gains +1 DR.
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 27
+  - 27
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.GCLf2omMpkYjPwK4'
+- _id: Cu4UeDtUSDvD4KMe
+  type: text
+  name: ''
+  description: Character grows a beak in place of his mouth. Transformation starts as a puckering of the lips that slowly turns into a full-fledged bird or squid beak over the next [[1d12]] Days. Character gains a bite attack for 1d3 damage.
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 28
+  - 28
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.Cu4UeDtUSDvD4KMe'
+- _id: vrf7EIUekF9En2VY
+  type: text
+  name: ''
+  description: Character grows gills and can breathe underwater
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 29
+  - 29
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.vrf7EIUekF9En2VY'
+- _id: Z9IZpxYS2paBmZ4T
+  type: text
+  name: ''
+  description: Character’s bones become flexible and can move with grace, gaining +1 DEX but also losing -1 CON
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 30
+  - 30
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.Z9IZpxYS2paBmZ4T'
+- _id: AEkXLAFlmRwaqsrp
+  type: text
+  name: ''
+  description: Character’s skull and brain expand and can not fit normal helmets. Gaining +1 INT but lose -1 CHA due to the size change
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 31
+  - 31
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.AEkXLAFlmRwaqsrp'
+- _id: Rt3OsGWXa0IFk3sO
+  type: text
+  name: ''
+  description: Character’s legs grow hairy and twisted, becoming like goat legs. Can no longer wear boots or armor on his legs (-1 Defense). However, the legs allow the character to move with incredible speed, adding 30’ to his base movement rate (10’ to combat movement).
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 32
+  - 32
+  drawn: false
+  flags: {}
+  _key: '!tables.results!5T0UGZUBqssr9PH3.Rt3OsGWXa0IFk3sO'
+formula: 1d32
+replacement: true
+displayRoll: true
+folder: null
+sort: 400000
+ownership:
+  default: 0
+flags: {}
+_key: '!tables!5T0UGZUBqssr9PH3'

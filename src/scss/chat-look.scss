@@ -1,0 +1,182 @@
+// Homebrew: makes the character and monster sheets look like the cards in chat.
+// Parchment pages, speckled black bars with rounded corners and a thin light edge, and Foundry's own lettering:
+// Amiri for the titles, Signika for everything else.
+// This goes on top of actor-base.scss. Remove its line in ose.scss to get the "bold ink" look back.
+
+@mixin bar {
+  // The black picture has tiny gaps in it, and the parchment color shows through them as speckles
+  background: var(--paper) var(--worn-ink);
+  border: 1px solid #000;
+  border-radius: 3px;
+  box-shadow: 0 0 2px #fff inset;
+  color: #fff;
+}
+@mixin box {
+  background: rgba(0, 0, 0, 0.1);
+  border: 1px solid #999;
+  border-radius: 3px;
+  box-shadow: 0 0 2px #fff inset;
+  color: var(--ink);
+}
+
+// The class is written twice so these rules win over the ones in character.scss and monster.scss
+.ose.sheet.actor.actor {
+  --ink: #191813;
+  --title-font: Amiri, "Palatino Linotype", serif;
+  --paper: #dddacc;
+  --worn-paper: url("../assets/parchment.png");
+  --chat-font: Signika, "Palatino Linotype", sans-serif;
+  --ink-heavy: Signika, "Palatino Linotype", sans-serif;
+
+  .window-content {
+    font-family: var(--chat-font);
+    gap: 8px;
+    padding: 8px;
+  }
+
+  /* The panel on the left */
+  .ink-side {
+    @include bar;
+    background-color: #262626; // no speckles behind the numbers
+    padding: 16px;
+    flex-basis: 272px;
+  }
+  .window-content .ink-save {
+    background: var(--paper) var(--worn-paper);
+    border: 1px solid #000;
+    border-radius: 3px;
+    box-shadow: 0 0 2px #fff inset;
+  }
+  .ink-shape path {
+    stroke-width: 3;
+  }
+  .ink-diamond .ink-diamond-name {
+    top: 18px;
+    font-size: 11px;
+    line-height: 12px;
+  }
+  .ink-button {
+    border-width: 1px;
+    border-radius: 3px;
+  }
+
+  /* The name, like the title of a chat card */
+  .ink-main {
+    gap: 8px;
+  }
+  .ink-header {
+    @include bar;
+    padding: 10px 14px;
+    .ink-bar {
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 3px;
+      background: rgba(0, 0, 0, 0.4);
+      > div {
+        background: var(--paper);
+      }
+    }
+  }
+  .ink-portrait {
+    order: 2;
+    overflow: hidden;
+    width: 92px;
+    height: 92px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    .profile-img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+  .window-content h1.ink-name input:not([type="checkbox"]) {
+    height: 46px;
+    margin: 0;
+    font: 700 34px/46px var(--title-font);
+  }
+  .window-content h1.ink-name.small input:not([type="checkbox"]) {
+    font-size: 27px;
+  }
+  .window-content h1.ink-name.tiny input:not([type="checkbox"]) {
+    font-size: 20px;
+  }
+
+  .ink-tabs {
+    padding: 0;
+    gap: 4px;
+    background: none;
+    .item {
+      @include box;
+      height: 30px;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 28px;
+      &:hover {
+        background: rgba(0, 0, 0, 0.2);
+      }
+      &.active {
+        @include bar;
+      }
+    }
+  }
+  .ink-body .tab {
+    padding: 2px 6px 10px 2px;
+  }
+
+  /* Section titles are black bars */
+  .ink-heading,
+  .item-category-title {
+    @include bar;
+    padding: 4px 10px;
+    h2,
+    .category-name {
+      font: 700 18px/28px var(--title-font);
+    }
+    .ink-icon {
+      filter: invert(1);
+    }
+  }
+  .item-category-title {
+    margin-top: 2px;
+  }
+  .ink-weapon-head,
+  .item-entry .item-header,
+  .ink-ready,
+  .ink-weapon-row,
+  .item-description {
+    border-color: rgba(0, 0, 0, 0.3);
+  }
+  .item-entry .item-header .item-name {
+    font: 600 15px/20px var(--chat-font);
+  }
+  .ink-tile,
+  .item-image {
+    border-radius: 3px;
+  }
+  .item-description .tag {
+    border-radius: 3px;
+  }
+
+  /* Buttons, like the ones on a chat card */
+  .window-content .ink-attack-button {
+    @include bar;
+    padding: 10px 14px;
+    font-weight: 400;
+    b {
+      font: 700 26px/32px var(--title-font);
+    }
+    &:hover,
+    &:focus-visible {
+      background: #44191a;
+      color: #fff;
+    }
+  }
+  .window-content .ink-ready .ink-button,
+  .window-content .ink-shots a {
+    @include box;
+    font-weight: 400;
+    &.active,
+    &:hover {
+      @include bar;
+    }
+  }
+}

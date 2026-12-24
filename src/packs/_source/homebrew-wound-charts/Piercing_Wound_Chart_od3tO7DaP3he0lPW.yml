@@ -1,0 +1,254 @@
+_id: od3tO7DaP3he0lPW
+name: Piercing Wound Chart
+img: icons/svg/terror.svg
+description: ''
+results:
+- _id: vH8leNiAxKEPD0Eg
+  type: text
+  name: ''
+  description: Temple Punctured (Instant Death)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 1
+  - 1
+  drawn: false
+  flags: {}
+  _key: '!tables.results!od3tO7DaP3he0lPW.vH8leNiAxKEPD0Eg'
+- _id: ZkKZVhvrxbjoVmFM
+  type: text
+  name: ''
+  description: Punctured Heart, lose 1 CON per minute until death
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 2
+  - 2
+  drawn: false
+  flags: {}
+  _key: '!tables.results!od3tO7DaP3he0lPW.ZkKZVhvrxbjoVmFM'
+- _id: pLQW4K0CLfDLd3xB
+  type: text
+  name: ''
+  description: Punctured Lungs, can no longer breathe. Asphyxiate in minutes equal to CON/2
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 3
+  - 3
+  drawn: false
+  flags: {}
+  _key: '!tables.results!od3tO7DaP3he0lPW.pLQW4K0CLfDLd3xB'
+- _id: vHaCxU8NyUdcWKXB
+  type: text
+  name: ''
+  description: Stomach punctured and destroyed, can no longer eat/drink. Die in days equal to CON/2
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 4
+  - 4
+  drawn: false
+  flags: {}
+  _key: '!tables.results!od3tO7DaP3he0lPW.vHaCxU8NyUdcWKXB'
+- _id: NCQ1o5nEm6YxXbke
+  type: text
+  name: ''
+  description: Voicebox Pierced (Lose 1d4 CHA, and can no longer talk)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 5
+  - 5
+  drawn: false
+  flags: {}
+  _key: '!tables.results!od3tO7DaP3he0lPW.NCQ1o5nEm6YxXbke'
+- _id: NHsiXV3MnxMtoHAn
+  type: text
+  name: ''
+  description: Pierced Eye (Blind in Eye)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 6
+  - 6
+  drawn: false
+  flags: {}
+  _key: '!tables.results!od3tO7DaP3he0lPW.NHsiXV3MnxMtoHAn'
+- _id: zKpv9YJJdOlN5589
+  type: text
+  name: ''
+  description: Thigh Punctured (Lose 10 Movement)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 7
+  - 7
+  drawn: false
+  flags: {}
+  _key: '!tables.results!od3tO7DaP3he0lPW.zKpv9YJJdOlN5589'
+- _id: RKGOe4sL6zN2ZKBr
+  type: text
+  name: ''
+  description: Stabbed in the mouth (tongue bifurcated, talk with lisp)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 8
+  - 8
+  drawn: false
+  flags: {}
+  _key: '!tables.results!od3tO7DaP3he0lPW.RKGOe4sL6zN2ZKBr'
+- _id: Eb5onyazOPqZWlGj
+  type: text
+  name: ''
+  description: Punctured Eardrum (Deaf in that ear)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 9
+  - 9
+  drawn: false
+  flags: {}
+  _key: '!tables.results!od3tO7DaP3he0lPW.Eb5onyazOPqZWlGj'
+- _id: NjhOyVSoIbDjPqlG
+  type: text
+  name: ''
+  description: Internal bleeding (Max HP reduced by 3d4, can’t go below 1, regain 1 max HP per long rest)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 10
+  - 10
+  drawn: false
+  flags: {}
+  _key: '!tables.results!od3tO7DaP3he0lPW.NjhOyVSoIbDjPqlG'
+- _id: lJjPHFJFbVJ3MMgQ
+  type: text
+  name: ''
+  description: Punctured Liver (1/2 max HP until extended rest)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 11
+  - 11
+  drawn: false
+  flags: {}
+  _key: '!tables.results!od3tO7DaP3he0lPW.lJjPHFJFbVJ3MMgQ'
+- _id: Uc3G08HGx4mfaYwO
+  type: text
+  name: ''
+  description: Wound punctures intestine causing sepsis. Roll 1d4 times on the disease chart
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 12
+  - 12
+  drawn: false
+  flags: {}
+  _key: '!tables.results!od3tO7DaP3he0lPW.Uc3G08HGx4mfaYwO'
+- _id: iMJ80wKsonLFcmei
+  type: text
+  name: ''
+  description: Groin Strike. Sterile and uncontrolled urination during sleep
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 13
+  - 13
+  drawn: false
+  flags: {}
+  _key: '!tables.results!od3tO7DaP3he0lPW.iMJ80wKsonLFcmei'
+- _id: qAFM3M9XdLv21lqf
+  type: text
+  name: ''
+  description: Neuralgia. Constant pain from nerve damage. Lose 1HP per hour of walking. Can be "numbed" with healing, (1 hour/each point of healing)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 14
+  - 14
+  drawn: false
+  flags: {}
+  _key: '!tables.results!od3tO7DaP3he0lPW.qAFM3M9XdLv21lqf'
+- _id: Dr43W8c0cgFU2xEG
+  type: text
+  name: ''
+  description: Kidney Strike. Painful urination. Each long rest must roll a CON save or scream in pain from urination
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 15
+  - 15
+  drawn: false
+  flags: {}
+  _key: '!tables.results!od3tO7DaP3he0lPW.Dr43W8c0cgFU2xEG'
+- _id: 02hr68hp1Je94TRO
+  type: text
+  name: ''
+  description: Armor damaged, armor loses 1 AC
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 16
+  - 16
+  drawn: false
+  flags: {}
+  _key: '!tables.results!od3tO7DaP3he0lPW.02hr68hp1Je94TRO'
+- _id: X0HKE6QbSHvL1Gv9
+  type: text
+  name: ''
+  description: Waterskin pierced and water lost.
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 17
+  - 17
+  drawn: false
+  flags: {}
+  _key: '!tables.results!od3tO7DaP3he0lPW.X0HKE6QbSHvL1Gv9'
+- _id: i1pn8i7KhGdtBgZ3
+  type: text
+  name: ''
+  description: Item in inventory destroyed. Roll randomly
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 18
+  - 18
+  drawn: false
+  flags: {}
+  _key: '!tables.results!od3tO7DaP3he0lPW.i1pn8i7KhGdtBgZ3'
+- _id: NKDQ42bSxQsR3Pcj
+  type: text
+  name: ''
+  description: Gut strike causes you to soil yourself. Terrible smell, and -3 CHA until cleaned/washed
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 19
+  - 19
+  drawn: false
+  flags: {}
+  _key: '!tables.results!od3tO7DaP3he0lPW.NKDQ42bSxQsR3Pcj'
+- _id: 1oyg9jdu5bmMn8Ao
+  type: text
+  name: ''
+  description: Near miss, that stab actually hit your food tin and was blocked from vital damage, but still knocked you down (Prone, but return to 1 HP)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 20
+  - 20
+  drawn: false
+  flags: {}
+  _key: '!tables.results!od3tO7DaP3he0lPW.1oyg9jdu5bmMn8Ao'
+formula: 1d20
+replacement: true
+displayRoll: true
+folder: null
+sort: 200000
+ownership:
+  default: 0
+flags: {}
+_key: '!tables!od3tO7DaP3he0lPW'

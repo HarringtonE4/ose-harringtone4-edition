@@ -1,0 +1,614 @@
+_id: 0oW2Ai6C9hx2EAmG
+name: Poison Wound Chart
+img: icons/svg/blood.svg
+description: Effect of poison in the system. Character may not immediately know effects.
+results:
+- _id: 6oi9x2kgbl7wxwga
+  type: text
+  name: ''
+  description: 'Adjusted by Constitution score: the victim will die in a number of rounds (or hours, or days) equal to a die roll plus his Constitution score.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 1
+  - 1
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.6oi9x2kgbl7wxwga'
+- _id: v8c8p96787lobe83
+  type: text
+  name: ''
+  description: 'Adjusted by level: the victim will die in a number of rounds (or hours, or days) equal to a die roll plus his level of experience.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 2
+  - 2
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.v8c8p96787lobe83'
+- _id: bxqy06vmidsvcmd6
+  type: text
+  name: ''
+  description: 'Attribute Erosion (lethal): particular attribute is reduced by 1 point per minute, with death occurring at 0; saving throw completely negates effect; attribute loss is permanent unless restored by magic'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 3
+  - 3
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.bxqy06vmidsvcmd6'
+- _id: br7t74w6in7yodl3
+  type: text
+  name: ''
+  description: 'Attribute Erosion (lethal): particular attribute is reduced by 1 point per minute, with death occurring at 0; saving throw completely negates effect; attribute loss is not permanent if poison effects are reversed'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 4
+  - 4
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.br7t74w6in7yodl3'
+- _id: alxcwc2o1gc092wr
+  type: text
+  name: ''
+  description: 'Attribute Erosion (lethal): particular attribute is reduced by 1 point per hour, with death occurring at 0; saving throw completely negates effect; attribute loss is permanent unless restored by magic'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 5
+  - 5
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.alxcwc2o1gc092wr'
+- _id: 8zuagjxco9cf2g2k
+  type: text
+  name: ''
+  description: 'Attribute Erosion (lethal): particular attribute is reduced by 1 point per hour, with death occurring at 0; saving throw completely negates effect; attribute loss is not permanent if poison effects are reversed'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 6
+  - 6
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.8zuagjxco9cf2g2k'
+- _id: 9jwepg5crscknvqa
+  type: text
+  name: ''
+  description: 'Damage (lethal quantity): causes hit point damage each hour for a predetermined number of days; saving throw avoids effects completely'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 7
+  - 7
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.9jwepg5crscknvqa'
+- _id: k4u6sgrq99cco9k6
+  type: text
+  name: ''
+  description: 'Damage (lethal quantity): causes hit point damage each hour for a predetermined number of days; successful saving throw reduces but does not eliminate damage'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 8
+  - 8
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.k4u6sgrq99cco9k6'
+- _id: ty1xf8atiklgwdsv
+  type: text
+  name: ''
+  description: 'Damage (lethal quantity): causes hit point damage each hour for a predetermined number of days; successful saving throw means that damage is only inflicted once'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 9
+  - 9
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.ty1xf8atiklgwdsv'
+- _id: g7d2hr87l4d8vabi
+  type: text
+  name: ''
+  description: 'Damage (lethal quantity): causes hit point damage each minute for a predetermined number of minutes; saving throw avoids effects completely'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 10
+  - 10
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.g7d2hr87l4d8vabi'
+- _id: tcqiuz10j1o139ga
+  type: text
+  name: ''
+  description: 'Damage (lethal quantity): causes hit point damage each minute for a predetermined number of hours; saving throw avoids effects completely'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 11
+  - 11
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.tcqiuz10j1o139ga'
+- _id: ttfs2t2nojpa3q06
+  type: text
+  name: ''
+  description: 'Damage (lethal quantity): causes hit point damage each minute for a predetermined number of minutes; successful saving throw reduces but does not eliminate damage'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 12
+  - 12
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.ttfs2t2nojpa3q06'
+- _id: ity9ecltdtic09gd
+  type: text
+  name: ''
+  description: 'Damage (lethal quantity): causes hit point damage each minute for a predetermined number of hours; successful saving throw reduces but does not eliminate damage'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 13
+  - 13
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.ity9ecltdtic09gd'
+- _id: hlst7tk4sndxyw4z
+  type: text
+  name: ''
+  description: 'Damage (lethal quantity): causes hit point damage each minute for a predetermined number of minutes; successful saving throw means that damage is only inflicted once'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 14
+  - 14
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.hlst7tk4sndxyw4z'
+- _id: wq8xygocwdlfipqs
+  type: text
+  name: ''
+  description: 'Damage (lethal quantity): causes hit point damage each minute for a predetermined number of hours; successful saving throw means that damage is only inflicted once'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 15
+  - 15
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.wq8xygocwdlfipqs'
+- _id: i9wbo8xxchmgzqci
+  type: text
+  name: ''
+  description: 'Damage (lethal quantity): causes hit point damage each round for a predetermined number of rounds; saving throw avoids effects completely'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 16
+  - 16
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.i9wbo8xxchmgzqci'
+- _id: obqmylh80ek88x67
+  type: text
+  name: ''
+  description: 'Damage (lethal quantity): causes hit point damage each round for a predetermined number of rounds; successful saving throw reduces but does not eliminate damage'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 17
+  - 17
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.obqmylh80ek88x67'
+- _id: 7bu09rdf1o3ph0vu
+  type: text
+  name: ''
+  description: 'Damage (lethal quantity): causes hit point damage each round for a predetermined number of rounds; successful saving throw means that damage is only inflicted once'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 18
+  - 18
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.7bu09rdf1o3ph0vu'
+- _id: u7wc2w4s2295trih
+  type: text
+  name: ''
+  description: 'Damage (lethal quantity): causes hit point damage each round, forever; saving throw avoids effects completely'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 19
+  - 19
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.u7wc2w4s2295trih'
+- _id: 6cuwak1wg3dknlr2
+  type: text
+  name: ''
+  description: 'Damage (lethal quantity): causes hit point damage each round, forever; successful saving throw reduces but does not eliminate damage'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 20
+  - 20
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.6cuwak1wg3dknlr2'
+- _id: t07pn9nb2iqe1izs
+  type: text
+  name: ''
+  description: 'Damage (lethal quantity): causes hit point damage each round, forever; successful saving throw means that damage is only inflicted once'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 21
+  - 21
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.t07pn9nb2iqe1izs'
+- _id: 3j1p8zhiz0w12uva
+  type: text
+  name: ''
+  description: 'Damage from activity: failed saving throw means the character takes a certain number of hit points damage per hour, but physical exertion (moving, fighting, spell casting) causes additional damage per combat round.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 22
+  - 22
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.3j1p8zhiz0w12uva'
+- _id: mn8std8gcwol2sgd
+  type: text
+  name: ''
+  description: 'Damage from activity: failed saving throw means the character takes a certain number of hit points damage per hour, but physical exertion (moving, fighting, spell casting) requires an additional saving throw to avoid instant death.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 23
+  - 23
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.mn8std8gcwol2sgd'
+- _id: 591nqxamd73677n7
+  type: text
+  name: ''
+  description: 'Damage from spell casting: failed saving throw means the character takes a certain number of hit points damage per hour (eventually lethal, but very slow), but also takes hit point damage whenever he casts a spell (probably dependent on the power of the spell). None of the damage caused by spell casting can be healed unless the poison is removed from the system.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 24
+  - 24
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.591nqxamd73677n7'
+- _id: sjp0k923f7ilfv0n
+  type: text
+  name: ''
+  description: 'Experience Point Erosion (lethal): failed saving throw means that character loses a particular number of experience points every hour until reaching 0 (death). The more lethal the poison, the higher the number of experience points lost each hour. Experience point loss is permanent unless restored.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 25
+  - 25
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.sjp0k923f7ilfv0n'
+- _id: 8554zkch14y1jw35
+  type: text
+  name: ''
+  description: 'Experience Point Erosion (lethal): failed saving throw means that character loses a particular number of experience points every hour until reaching 0 (death). The more lethal the poison, the higher the number of experience points lost each hour. Experience points return (at some rate) if the poison is neutralized.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 26
+  - 26
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.8554zkch14y1jw35'
+- _id: 5uvofc5nbs7lkcyo
+  type: text
+  name: ''
+  description: 'Internal damage (ability score based): if the victim fails a saving throw, he suffers internal damage and must make a “check” against his constitution score every time he suffers damage from another source. Failing the check (rolling higher than the ability score on a d20) indicates that the damage caused by the poison causes death (from a weakened artery, stomach lining, etc).'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 27
+  - 27
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.5uvofc5nbs7lkcyo'
+- _id: cjwdc42mkvymbj0v
+  type: text
+  name: ''
+  description: 'Internal damage (increasing): if the victim fails a saving throw, he suffers internal damage and has a 10% chance of dying when he next takes damage from a wound, spell, fall, or other source of hit point damage. The next wound has a 15% chance of killing him, the next wound a 20% chance, and so on. (A stronger poison might have a higher initial chance of death or cumulate at more than 5% per wounding).'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 28
+  - 28
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.cjwdc42mkvymbj0v'
+- _id: 2z93px89qrtzog85
+  type: text
+  name: ''
+  description: 'Internal damage (lethal): if the victim fails a saving throw, he suffers internal damage and has a 10% chance of dying each time he takes damage from a wound, spell, fall, or other source of hit point damage. (A stronger poison might have a higher chance of death).'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 29
+  - 29
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.2z93px89qrtzog85'
+- _id: gq7d6lmnam5o79ez
+  type: text
+  name: ''
+  description: 'Internal damage (saving throw/level based - progressive): if the victim fails a saving throw, he suffers internal damage and must make a saving throw every time he suffers damage from another source. Failing the saving throw indicates that the damage caused by the poison causes death (from a weakened artery, stomach lining, etc). Each saving throw has a cumulative –1 penalty.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 30
+  - 30
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.gq7d6lmnam5o79ez'
+- _id: nfylqm17oaeb33w8
+  type: text
+  name: ''
+  description: 'Internal damage (saving throw/level based): if the victim fails a saving throw, he suffers internal damage and must make a saving throw every time he suffers damage from another source. Failing the saving throw indicates that the damage caused by the poison causes death (from a weakened artery, stomach lining, etc).'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 31
+  - 31
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.nfylqm17oaeb33w8'
+- _id: b56wd3oylq69aqcy
+  type: text
+  name: ''
+  description: 'Lethal (don’t eat): failed saving throw means the character has a 25% chance of dying every time he eats'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 32
+  - 32
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.b56wd3oylq69aqcy'
+- _id: inzzntefx5yl0axq
+  type: text
+  name: ''
+  description: 'Lethal (don’t eat): failed saving throw means the character will die the next time he eats food'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 33
+  - 33
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.inzzntefx5yl0axq'
+- _id: y7vfkcw1aq9nn8km
+  type: text
+  name: ''
+  description: 'Lethal (don’t sleep): failed saving throw means the character has a 25% chance of dying whenever he sleeps unless the poison is reversed.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 34
+  - 34
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.y7vfkcw1aq9nn8km'
+- _id: cusvhocxc0qrzjjl
+  type: text
+  name: ''
+  description: 'Lethal (don’t sleep): failed saving throw means the character will succumb to the poison and die when he next sleeps.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 35
+  - 35
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.cusvhocxc0qrzjjl'
+- _id: liv9g8y5bkr69sdb
+  type: text
+  name: ''
+  description: 'Lethal (stay out of the sun): failed saving throw means the character takes damage from sunlight (some number of points per hour’s exposure) and those hit points cannot be healed unless the poison itself is removed from the system.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 36
+  - 36
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.liv9g8y5bkr69sdb'
+- _id: qg6j8koparhtzl1p
+  type: text
+  name: ''
+  description: 'Lethal, delayed by level: failed saving throw means that the character will die in a number of combat rounds equal to his level.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 37
+  - 37
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.qg6j8koparhtzl1p'
+- _id: twaasayirrifobod
+  type: text
+  name: ''
+  description: 'Lethal, delayed by level: failed saving throw means that the character will die in a number of hours equal to his level.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 38
+  - 38
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.twaasayirrifobod'
+- _id: 9f17rpsivrdlid6u
+  type: text
+  name: ''
+  description: 'Lethal, delayed: failed saving throw means death in a certain number of combat rounds'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 39
+  - 39
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.9f17rpsivrdlid6u'
+- _id: zmxqxq71epr0ngok
+  type: text
+  name: ''
+  description: 'Lethal, delayed: failed saving throw means death in a certain number of hours'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 40
+  - 40
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.zmxqxq71epr0ngok'
+- _id: 3ws37niqzgakrhgv
+  type: text
+  name: ''
+  description: 'Lethal, delayed: failed saving throw means death in a random number of combat rounds'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 41
+  - 41
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.3ws37niqzgakrhgv'
+- _id: p9fes7hhsogvir92
+  type: text
+  name: ''
+  description: 'Lethal, delayed: failed saving throw means death in a random number of hours'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 42
+  - 42
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.p9fes7hhsogvir92'
+- _id: gg2m2vvior0ukjef
+  type: text
+  name: ''
+  description: 'Lethal: Instant death; saving throw avoids effects completely'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 43
+  - 43
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.gg2m2vvior0ukjef'
+- _id: v9aoev7i4sqrj7ax
+  type: text
+  name: ''
+  description: 'Lethal: Instant death; successful saving throw means damage but not death'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 44
+  - 44
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.v9aoev7i4sqrj7ax'
+- _id: lm61gqmn55nfgkes
+  type: text
+  name: ''
+  description: 'Level Erosion (lethal): failed saving throw means that the character loses a level and continues to lose more levels (perhaps one per day) until reaching 0 (death). Level loss is permanent unless the levels are restored. Note: levels tend to be associated with life force, so this sort of poison would likely be associated with the undead, planes of shadow, or other such supernatural forces. Mere loss of memory would be better addressed with a poison that erodes experience points rather than experience levels'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 45
+  - 45
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.lm61gqmn55nfgkes'
+- _id: 5r0ccanu6klp4d1p
+  type: text
+  name: ''
+  description: 'Level Erosion (lethal): failed saving throw means that the character loses a level and continues to lose more levels (perhaps one per day) until reaching 0 (death). Levels are regained (at some rate) if the poison is neutralized.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 46
+  - 46
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.5r0ccanu6klp4d1p'
+- _id: uckupqar94jszvml
+  type: text
+  name: ''
+  description: 'Percentile chance of death (eroding): Each hour, the victim has a percentage chance of dying instantly (the percentile chance corresponding to the strength of the poison). The percentile chance increases each hour. Example: if the victim fails a saving throw, he has a 10% chance of dying immediately; if he survives, he must make a check every subsequent hour, with the first check at 15%, the second check at 20%, etc.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 47
+  - 47
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.uckupqar94jszvml'
+- _id: 9udrhhcpnia0lzu2
+  type: text
+  name: ''
+  description: 'Percentile chance of death: Each hour, the victim has a percentage chance of dying instantly (the percentile chance corresponding to the strength of the poison).'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 48
+  - 48
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.9udrhhcpnia0lzu2'
+- _id: tf0datjwzjs1q2k1
+  type: text
+  name: ''
+  description: 'Saving throw checks (eroding): a failed saving throw means the character starts the process of dying, but can stave it off for a while – each hour, the character must make a saving throw or die instantly. Also, each hour, a cumulative –1 penalty is added to that die roll.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 49
+  - 49
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.tf0datjwzjs1q2k1'
+- _id: 0pqwumxf1zp5pcn5
+  type: text
+  name: ''
+  description: 'Saving throw checks: a failed saving throw means the character starts the process of dying, but can stave it off for a while – each hour, the character must make a saving throw or die instantly.'
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 50
+  - 50
+  drawn: false
+  flags: {}
+  _key: '!tables.results!0oW2Ai6C9hx2EAmG.0pqwumxf1zp5pcn5'
+formula: 1d50
+replacement: true
+displayRoll: true
+folder: null
+sort: 700000
+ownership:
+  default: 0
+flags: {}
+_key: '!tables!0oW2Ai6C9hx2EAmG'

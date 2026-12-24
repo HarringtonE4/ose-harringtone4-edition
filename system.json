@@ -61,13 +61,23 @@
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       }
+    },
+    {
+      "name": "homebrew-wound-charts",
+      "label": "Homebrew Wound Charts",
+      "path": "dist/packs/homebrew-wound-charts",
+      "type": "RollTable",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
     }
   ],
   "packFolders": [
     {
       "name": "Old-School Essentials",
       "sorting": "m",
-      "packs": ["homebrew-gear", "homebrew-characters"]
+      "packs": ["homebrew-gear", "homebrew-characters", "homebrew-wound-charts"]
     }
   ],
   "languages": [

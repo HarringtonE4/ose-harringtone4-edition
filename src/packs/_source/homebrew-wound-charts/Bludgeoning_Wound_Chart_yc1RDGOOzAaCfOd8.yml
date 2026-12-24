@@ -1,0 +1,254 @@
+_id: yc1RDGOOzAaCfOd8
+name: Bludgeoning Wound Chart
+img: icons/svg/unconscious.svg
+description: ''
+results:
+- _id: Mqohz3cRHiAZsivF
+  type: text
+  name: ''
+  description: Skull crushed in (Instant death)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 1
+  - 1
+  drawn: false
+  flags: {}
+  _key: '!tables.results!yc1RDGOOzAaCfOd8.Mqohz3cRHiAZsivF'
+- _id: fITIjUv7GqFK7u8D
+  type: text
+  name: ''
+  description: Brain Hemorrhage, lose 1 INT per minute until death
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 2
+  - 2
+  drawn: false
+  flags: {}
+  _key: '!tables.results!yc1RDGOOzAaCfOd8.fITIjUv7GqFK7u8D'
+- _id: hGnrdQS2zuzzLgfc
+  type: text
+  name: ''
+  description: Ruptured Spleen, lose 1 CON per hour until death
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 3
+  - 3
+  drawn: false
+  flags: {}
+  _key: '!tables.results!yc1RDGOOzAaCfOd8.hGnrdQS2zuzzLgfc'
+- _id: ELd72xhetgxrb3Wy
+  type: text
+  name: ''
+  description: Brain Damage (Lose 1d4 INT, and lose one language per INT lost)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 4
+  - 4
+  drawn: false
+  flags: {}
+  _key: '!tables.results!yc1RDGOOzAaCfOd8.ELd72xhetgxrb3Wy'
+- _id: Y9kTSD9R7OjXilu4
+  type: text
+  name: ''
+  description: Crushed Throat (Can only whisper)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 5
+  - 5
+  drawn: false
+  flags: {}
+  _key: '!tables.results!yc1RDGOOzAaCfOd8.Y9kTSD9R7OjXilu4'
+- _id: 3mXPS8KWgGifoyED
+  type: text
+  name: ''
+  description: Concussion (Lose 1d2 WIS)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 6
+  - 6
+  drawn: false
+  flags: {}
+  _key: '!tables.results!yc1RDGOOzAaCfOd8.3mXPS8KWgGifoyED'
+- _id: ensjFxO2G4K9YO5U
+  type: text
+  name: ''
+  description: Pelvis Smashed. Can't walk for 1d4 weeks.
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 7
+  - 7
+  drawn: false
+  flags: {}
+  _key: '!tables.results!yc1RDGOOzAaCfOd8.ensjFxO2G4K9YO5U'
+- _id: fCeQK0aJfbT8J6Qr
+  type: text
+  name: ''
+  description: Kneecap Smashed (Lose 10 Movement)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 8
+  - 8
+  drawn: false
+  flags: {}
+  _key: '!tables.results!yc1RDGOOzAaCfOd8.fCeQK0aJfbT8J6Qr'
+- _id: 1gOlGTj8rN5HuxAP
+  type: text
+  name: ''
+  description: Crushed nose (Can't smell, mouth breather)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 9
+  - 9
+  drawn: false
+  flags: {}
+  _key: '!tables.results!yc1RDGOOzAaCfOd8.1gOlGTj8rN5HuxAP'
+- _id: aeLmYtp2VZ1HqhJu
+  type: text
+  name: ''
+  description: Shattered Jawbone (Can't Eat solid Food)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 10
+  - 10
+  drawn: false
+  flags: {}
+  _key: '!tables.results!yc1RDGOOzAaCfOd8.aeLmYtp2VZ1HqhJu'
+- _id: f8gDWCtHvxJNr7GF
+  type: text
+  name: ''
+  description: Shattered Femur (1/2 speed for 3d4 days)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 11
+  - 11
+  drawn: false
+  flags: {}
+  _key: '!tables.results!yc1RDGOOzAaCfOd8.f8gDWCtHvxJNr7GF'
+- _id: J9v4cdjcAsR7bTVt
+  type: text
+  name: ''
+  description: Cracked Humerus, Arm (1/2 max strength until extended rest)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 12
+  - 12
+  drawn: false
+  flags: {}
+  _key: '!tables.results!yc1RDGOOzAaCfOd8.J9v4cdjcAsR7bTVt'
+- _id: 2TXlgQNqPNija1R2
+  type: text
+  name: ''
+  description: Face smashed (D10 Teeth lost)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 13
+  - 13
+  drawn: false
+  flags: {}
+  _key: '!tables.results!yc1RDGOOzAaCfOd8.2TXlgQNqPNija1R2'
+- _id: XvBJUYepSvgW0IMc
+  type: text
+  name: ''
+  description: Knocked unconscious (Unconscious for 1d4 hours)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 14
+  - 14
+  drawn: false
+  flags: {}
+  _key: '!tables.results!yc1RDGOOzAaCfOd8.XvBJUYepSvgW0IMc'
+- _id: GR1IX0JjiMtAIfKm
+  type: text
+  name: ''
+  description: Severe Tinnitus (Deaf for d100 hours)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 15
+  - 15
+  drawn: false
+  flags: {}
+  _key: '!tables.results!yc1RDGOOzAaCfOd8.GR1IX0JjiMtAIfKm'
+- _id: gaNEl0euHnZTcpGl
+  type: text
+  name: ''
+  description: Weapon Shattered (Weapon Unusable and Unrepairable)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 16
+  - 16
+  drawn: false
+  flags: {}
+  _key: '!tables.results!yc1RDGOOzAaCfOd8.gaNEl0euHnZTcpGl'
+- _id: HSsW1z3EBFknvYpp
+  type: text
+  name: ''
+  description: Weapon damaged, weapon is now -1 attack and -1 damage until repaired (50% Cost)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 17
+  - 17
+  drawn: false
+  flags: {}
+  _key: '!tables.results!yc1RDGOOzAaCfOd8.HSsW1z3EBFknvYpp'
+- _id: 6ckKWAt9TXRuXyfB
+  type: text
+  name: ''
+  description: Potion or other vial was smashed in your backpack.
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 18
+  - 18
+  drawn: false
+  flags: {}
+  _key: '!tables.results!yc1RDGOOzAaCfOd8.6ckKWAt9TXRuXyfB'
+- _id: Ppch55i2QqnsYHyE
+  type: text
+  name: ''
+  description: Weapon knocked from hand (5x1d10 feet away)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 19
+  - 19
+  drawn: false
+  flags: {}
+  _key: '!tables.results!yc1RDGOOzAaCfOd8.Ppch55i2QqnsYHyE'
+- _id: IapbZcLuaB1YWfbt
+  type: text
+  name: ''
+  description: Near miss, that last hit knocked you off balance and left a bruise, but wasn't as bad as it looked. (Prone, but return to 1 HP)
+  img: icons/svg/d20-black.svg
+  weight: 1
+  range:
+  - 20
+  - 20
+  drawn: false
+  flags: {}
+  _key: '!tables.results!yc1RDGOOzAaCfOd8.IapbZcLuaB1YWfbt'
+formula: 1d20
+replacement: true
+displayRoll: true
+folder: null
+sort: 300000
+ownership:
+  default: 0
+flags: {}
+_key: '!tables!yc1RDGOOzAaCfOd8'

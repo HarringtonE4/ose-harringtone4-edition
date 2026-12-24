@@ -8,8 +8,8 @@
  *
  * They are then unconscious until healed. On a natural 20 they are at 1 HP instead, with no wound, but still prone.
  *
- * The wound charts are ordinary Foundry Roll Tables. Name them exactly like
- * "Slashing Wound Chart" and the buttons on the card will find them.
+ * The wound charts are ordinary Foundry Roll Tables, kept in the "Homebrew Wound Charts" compendium.
+ * A table with the same name in the world's Rollable Tables tab is used instead, so a DM can make their own version.
  */
 import { DAMAGE_TYPES, DEATH_SAVE_TARGET, deathSaveOutcome, woundChartName, woundChartsFor } from "./rules";
 
@@ -101,6 +101,20 @@ export async function postDeathSaveCard(actor, damageType = "") {
 }
 
 /**
+ * Find a wound chart by name: first in the world, then in the compendium.
+ *
+ * @param {string} name - Such as "Slashing Wound Chart"
+ * @returns {Promise<RollTable|null>}
+ */
+export async function findWoundChart(name) {
+  const own = game.tables.getName(name);
+  if (own) return own;
+  const pack = game.packs.get(`${game.system.id}.homebrew-wound-charts`);
+  const entry = pack?.index.getName(name);
+  return entry ? await pack.getDocument(entry._id) : null;
+}
+
+/**
  * Make the buttons on the card work. (Foundry hook "renderChatMessageHTML")
  */
 export const activateDeathSaveButtons = (_message, html) => {
@@ -122,7 +136,7 @@ export const activateDeathSaveButtons = (_message, html) => {
       }
 
       if (button.dataset.homebrewAction === "woundChart") {
-        const table = game.tables.getName(button.dataset.chart);
+        const table = await findWoundChart(button.dataset.chart);
         if (!table) {
           ui.notifications.warn(game.i18n.format("OSE.homebrew.death.noTable", { name: button.dataset.chart }));
           return;

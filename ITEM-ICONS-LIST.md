@@ -14,7 +14,7 @@ Every item that needs a picture, and which one it has. Claude updates this list 
 - **Done:** the icon is in the game files.
 - **Needs an icon:** nothing picked yet.
 
-**Progress:** 126 done, 16 waiting for the item to be made
+**Progress:** 120 done, 16 waiting for the item to be made
 
 ---
 
@@ -58,7 +58,6 @@ Every item that needs a picture, and which one it has. Claude updates this list 
 | Backpack | backpack | Delapouite | Done |
 | Spell Book | open-book | Lorc | Done |
 | Crowbar | crowbar | Delapouite | Done |
-| Garlic | garlic | Delapouite | Done |
 | Grappling Hook | grapple | Lorc | Done |
 | Hammer (small) | claw-hammer | Lorc | Done |
 | Holy Symbol | gothic-cross | Lorc | Done |
@@ -68,17 +67,12 @@ Every item that needs a picture, and which one it has. Claude updates this list 
 | Mirror (small, steel) | mirror-mirror | Lorc | Done |
 | Oil (1 flask) | round-bottom-flask | Lorc | Done |
 | Pole (10 feet) | wood-stick | Delapouite | Done |
-| Iron Rations (1 day) | meat | Lorc | Done |
 | Standard Rations (1 day) | sliced-bread | Lorc | Done |
 | Rope (50 feet) | rope-coil | Delapouite | Done |
-| Sack (large) | powder-bag | Delapouite | Done |
 | Sack (small) | swap-bag | Lorc | Done |
-| Stakes (3) and Mallet | stake-hammer | Delapouite | Done |
 | Thieves' Tools | lock-picking | Delapouite | Done |
 | Tinder Box | flint-spark | Delapouite | Done |
 | Waterskin | waterskin | Delapouite | Done |
-| Wine (2 pints) | wine-bottle | Delapouite | Done |
-| Wolfsbane (1 bunch) | herbs-bundle | Delapouite | Done |
 | Coins (all five kinds) | two-coins | Delapouite | Done |
 | Gem | cut-diamond | Lorc | Done |
 | Jewelry (1 piece) | gem-necklace | Lorc | Done |
@@ -199,4 +193,4 @@ The picture Foundry gives a brand-new item before you choose one for it.
 - Weapon trait pictures: `assets/traits/<trait>.png`, chosen in `src/module/homebrew/traits.js`.
 - Starter pictures: `assets/default/*.png`, chosen in `defaultIcons` in `src/module/item/entity.ts`.
 - Add every new icon to `assets/icons/CREDITS.md`.
-- This list lives in the repository root as `ITEM-ICONS-LIST.md` and in the "VTT Game" Claude project; keep both copies the same.
+- This list lives in the repository root as `ITEM-ICONS-LIST.md` and in the "OSE HarringtonE4 Ed." Claude project; keep both copies the same.
