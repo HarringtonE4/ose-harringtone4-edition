@@ -64,8 +64,9 @@ const registerSettings = () => {
     type: String,
     config: true,
     requiresReload: true,
-    choices: Object.values(CONFIG.OSE.encumbranceOptions).reduce((obj, enc) => {
-      obj[enc.type] = enc.localizedLabel;
+    // OSE's "basic" and "detailed" aren't offered, because they ignore the weight of adventuring gear
+    choices: (["complete", "itembased", "disabled"] as const).reduce((obj, key) => {
+      obj[key] = CONFIG.OSE.encumbranceOptions[key].localizedLabel;
       return obj;
     }, {}) as SettingConfig<EncumbranceOption>["choices"],
   });

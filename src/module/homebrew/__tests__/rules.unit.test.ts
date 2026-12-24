@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import OseDataModelCharacterEncumbranceDetailed from "../../actor/data-model-classes/data-model-character-encumbrance-detailed";
 import OseDataModelCharacterMove from "../../actor/data-model-classes/data-model-character-move";
 import {
+  actorLevel,
   armorReduces,
+  assassinationEffect,
   attackOutcome,
   baseRateFromEncounter,
   baseRateFromMove,
@@ -40,6 +42,8 @@ describe("attackOutcome", () => {
 describe("critical misses and Back-Stab", () => {
   it("is a critical miss on a natural 1 or a total of 1 or less", () => {
     expect(attackOutcome(9, 1)).toBe("critMiss");
+    expect(attackOutcome(14, 20)).toBe("crit");
+    expect(attackOutcome(20, 11)).toBe("crit");
     expect(attackOutcome(1, 3)).toBe("critMiss");
     expect(attackOutcome(-2, 2)).toBe("critMiss");
     expect(attackOutcome(2, 2)).toBe("miss");
@@ -212,5 +216,23 @@ describe("deathSaveOutcome", () => {
       deathSaveOutcome(10, 10),
       deathSaveOutcome(9, 9),
     ]).toEqual(["awake", "unconscious", "unconscious", "failed"]);
+  });
+});
+
+describe("assassination", () => {
+  const character = (level: number) => ({ type: "character", system: { details: { level } } }) as unknown as Actor;
+  const monster = (hd: string) => ({ type: "monster", system: { hp: { hd } } }) as unknown as Actor;
+
+  it("compares levels and Hit Dice", () => {
+    expect([character(3), monster("4d8+1"), monster("2"), undefined].map((a) => actorLevel(a as Actor))).toEqual([
+      3, 4, 2, 0,
+    ]);
+  });
+
+  it("calls for a save up to your level, and doubles the damage above it", () => {
+    expect(assassinationEffect(character(4), monster("4d8+1"))).toBe("save");
+    expect(assassinationEffect(character(4), monster("5d8"))).toBe("double");
+    expect(assassinationEffect(character(4), character(5))).toBe("double");
+    expect(assassinationEffect(character(4), undefined)).toBe("unknown");
   });
 });

@@ -41,6 +41,15 @@ export type InventoryItemTag = keyof OseConfig["tags"];
 /** A tag's stored value: the localization key it is saved as, e.g. `OSE.items.Blunt`. */
 export type InventoryItemTagValue = OseConfig["tags"][InventoryItemTag];
 
+/**
+ * Homebrew: every item counts its own weight. OSE's "basic" and "detailed" ways ignore the weight of
+ * adventuring gear, so a world that still has one of them saved uses "complete" instead.
+ */
+export const encumbranceVariant = (): EncumbranceOption => {
+  const saved = game.settings.get(game.system.id, "encumbranceOption") as EncumbranceOption;
+  return ["basic", "detailed"].includes(saved) ? "complete" : saved;
+};
+
 /** An encumbrance-scheme key: `basic`, `detailed`, `complete`, `disabled`, or `itembased`. */
 export type EncumbranceOption = keyof OseConfig["encumbranceOptions"];
 
@@ -65,8 +74,7 @@ export const OSE = {
    * its data-model class. Falls back to the disabled scheme if unset.
    */
   get encumbrance() {
-    const variant = game.settings.get(game.system.id, "encumbranceOption") as keyof typeof OSE.encumbranceOptions;
-    return this.encumbranceOptions[variant] || this.encumbranceOptions.disabled;
+    return this.encumbranceOptions[encumbranceVariant()] || this.encumbranceOptions.disabled;
   },
   /** Character class definitions, grouped by rules setting (e.g. classic fantasy). */
   classes: {

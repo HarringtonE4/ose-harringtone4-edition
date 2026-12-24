@@ -13,7 +13,7 @@ system:
   noTableLink: false
   exploration: ''
   blindroll: false
-  description: <p>When you attack a person or humanoid from behind who doesn't know you're there, you get +4 to the attack roll. On a Hit or Critical, the target makes a Save vs Death, changed by the AS number on your Assassin Skills table. If the save fails, they die at once. If it succeeds, they take normal damage.</p><p>This works on people of any level and on humanoid monsters of up to 4+1 Hit Dice, but not on creatures that aren't alive.</p><p>Tick Assassination in the attack window, and the attack card adds the +4 and a button for the save.</p>
+  description: <p>When you attack a person or humanoid from behind who doesn't know you're there, you get +4 to the attack roll. On a Hit or Critical, the target makes a Save vs Death. If the save fails, they die at once. If it succeeds, they take normal damage.</p><p>This works on people up to your level or Hit Dice, but not on creatures that aren't alive. If the target is higher level/hit dice, this attack deals double damage instead.</p><p>Tick Assassination in the attack window, and the +4 is added for you. If you have a target picked, the attack card also works out whether they make the save or take double damage.</p>
   tags: []
   feat: assassination
 effects: []

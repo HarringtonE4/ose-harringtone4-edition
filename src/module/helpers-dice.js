@@ -7,6 +7,7 @@ import { combineWeapons, readChoices } from "./homebrew/attack";
 import { attackNotes } from "./homebrew/attack-notes";
 import { spendShot } from "./homebrew/reload";
 import {
+  assassinationEffect,
   attackOutcome,
   BACKSTAB,
   criticalDice,
@@ -214,7 +215,7 @@ const OseDice = {
    */
   digestAttackResult(data, roll) {
     // Homebrew: the d20 total (with bonuses) decides the result.
-    // Natural 1 or a total of 1 or less: Critical Miss. Otherwise 2-6 Miss, 7-12 Graze (half damage), 13-19 Hit, 20+ Critical (damage dice rolled twice).
+    // Natural 20: Critical. Natural 1 or a total of 1 or less: Critical Miss. Otherwise 2-6 Miss, 7-12 Graze (half damage), 13-19 Hit, 20+ Critical (damage dice rolled twice).
     // Armor doesn't change the chance to hit; it reduces damage when it's applied.
     // The target's DEF (a character's DEX modifier) is subtracted from the attack total.
     const victim = data.roll.target || null;
@@ -223,9 +224,11 @@ const OseDice = {
     const ranged = isRangedAttack(data.roll.type, data.item?.system);
     const def = Number(ranged ? (defense?.missile ?? defense?.value) : defense?.value) || 0;
     const total = roll.total - def;
-    const outcome = attackOutcome(total, roll.dice?.[0]?.total);
+    const natural = roll.dice?.[0]?.total;
+    const outcome = attackOutcome(total, natural);
     let maths = `${total}`;
     if (def) maths = `${roll.total} ${def > 0 ? "−" : "+"} ${Math.abs(def)} DEF = ${total}`;
+    if (natural === 20) maths += `, ${game.i18n.localize("OSE.homebrew.attack.natural20")}`;
     if (!victim) maths += `, ${game.i18n.localize("OSE.homebrew.attack.noTarget")}`;
     return {
       outcome,
@@ -341,7 +344,12 @@ const OseDice = {
       : "";
     const critRoll = critFormula ? new Roll(critFormula) : null;
     await critRoll?.evaluate();
-    const times = choices.backstab ? BACKSTAB.damage : 1;
+    // An assassination that lands calls for a save, or doubles the damage against someone of a higher level
+    const assassination =
+      choices.assassination && ["hit", "crit"].includes(result.outcome)
+        ? assassinationEffect(data.actor, result.victim?.actor)
+        : "";
+    const times = choices.backstab || assassination === "double" ? BACKSTAB.damage : 1;
     const critExtra = (critRoll?.total ?? 0) * times;
     const rolled = dmgRoll.total * times + critExtra;
     const { puncture, penetrate, crush, chop } = weapon;
@@ -375,8 +383,8 @@ const OseDice = {
         .join(", "),
       parts: JSON.stringify(damageParts),
     };
-    templateData.notes = attackNotes(weapon, choices, result, roll.total, data.actor);
-    templateData.assassination = choices.assassination && ["hit", "crit"].includes(result.outcome);
+    templateData.notes = attackNotes(weapon, { ...choices, assassination }, result, roll.total);
+    templateData.assassination = ["save", "unknown"].includes(assassination);
 
     templateData.rollOSE = await roll.render();
     chatData.content = await foundry.applications.handlebars.renderTemplate(template, templateData);

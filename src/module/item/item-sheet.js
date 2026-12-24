@@ -17,6 +17,7 @@ import {
   legendSuggestions,
   renameColumnKeys,
 } from "../classes/tables";
+import { encumbranceVariant } from "../config";
 import { hasTrait, traitsHtml } from "../homebrew/traits";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -180,7 +181,7 @@ export default class OseItemSheet extends HandlebarsApplicationMixin(ItemSheetV2
       owner: item.isOwner,
       config: {
         ...CONFIG.OSE,
-        encumbrance: game.settings.get(game.system.id, "encumbranceOption"),
+        encumbrance: encumbranceVariant(),
       },
       // Homebrew: weapons that do more damage in two hands
       versatile: item.type === "weapon" && hasTrait(item.system, "Versatile"),

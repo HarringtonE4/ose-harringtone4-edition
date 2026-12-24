@@ -1,16 +1,15 @@
 /**
  * @file Reusable getData / _prepareContext slices for actor sheets.
  */
-import OSE from "../config";
+import OSE, { encumbranceVariant } from "../config";
 
 export const prepareSheetConfig = () => ({
   ...CONFIG.OSE,
   ascendingAC: game.settings.get(game.system.id, "ascendingAC"),
   initiative: game.settings.get(game.system.id, "initiative") !== "group",
-  encumbrance: game.settings.get(game.system.id, "encumbranceOption"),
+  encumbrance: encumbranceVariant(),
   encumbranceStrengthMod:
-    game.settings.get(game.system.id, "encumbranceItemStrengthMod") &&
-    game.settings.get(game.system.id, "encumbranceOption") === "itembased",
+    game.settings.get(game.system.id, "encumbranceItemStrengthMod") && encumbranceVariant() === "itembased",
 });
 
 export const prepareEncumbranceTemplate = () =>

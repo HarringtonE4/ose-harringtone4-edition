@@ -13,7 +13,7 @@ system:
   noTableLink: false
   exploration: ''
   blindroll: false
-  description: <p>Steal from someone without them noticing. Add 1 to the number you need for each level the victim has above 5th (from thief level 12, the first 2 of those levels don't count; from level 13, the first 4; at level 14, the first 6). If you fail with a roll in the NT (noticed) column of the Thief Skills table, the victim notices.</p>
+  description: <p>Steal from someone without them noticing. Add 1 to the number you need for each level the victim has above 5th. The victim notices if you miss that number by 5 or more, or roll a natural 1.</p>
   tags: []
 effects: []
 folder: a10RbF27JLTjcjb8

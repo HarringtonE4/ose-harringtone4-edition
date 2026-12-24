@@ -2,13 +2,14 @@
 
 Ideas and fixes Eric has decided to save for later. Claude adds to this list as they come up and moves an item to [CHANGES-FROM-CORE-OSE.md](CHANGES-FROM-CORE-OSE.md) once it's built.
 
-**Last updated:** December 23, 2026
+**Last updated:** December 24, 2026
 
 ---
 
 ## Game rules
 
 - **What each class gets at each level.** A level changes nothing by itself now, so each class needs its own list (for example, a feat for Fighters or a new spell for casters). Fighters get almost nothing from levels until this is written. This also decides how characters get feats.
+- **Thief and Assassin skills by level.** They need the same number at every level for now. Decide whether they should get easier as the character levels up.
 - **Spell save numbers.** What someone has to roll for a Fort, Reflex or Will save against a spell. Right now the DM decides.
 - **Racial ability score bonuses.** An earlier idea: elves get a bonus to DEX. Not added yet. The race window has a Modifiers tab for this.
 - **Sorcerer (human-only class).** A spellcaster with more dangerous ways of casting, with ideas from Dungeon Crawl Classics: a d20 roll to cast, stronger spells on high rolls, backfires or corruption on low ones, hurting yourself to boost a roll. To decide: which parts, and whether it still uses mana.
@@ -37,7 +38,8 @@ Ideas and fixes Eric has decided to save for later. Claude adds to this list as 
 
 ## Tidying up
 
-- **Match the rest to the chat card look:** item windows, pop-up windows and the party sheet still have the old style.
+- **Match the rest to the Bold ink look:** item windows, pop-up windows and the party sheet still have the old style.
+- `assets/parchment.png` on GitHub isn't used any more and can be deleted.
 - **Spell pictures:** spells all show the same book until each gets its own icon.
 - The armor sheet still shows the old AC boxes, and the party sheet still lists AC. Neither does anything now.
 - Old OSE settings that no longer matter for characters (e.g. Advanced Hit Dice, re-rolling low hit dice) could be hidden.

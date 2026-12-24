@@ -46,7 +46,7 @@ const registerFVTTModuleAPIs = () => {
               img: "systems/ose/assets/gold.png",
               system: {
                 quantity: { value: 1, max: null },
-                weight: 0.1,
+                weight: 1,
                 cost: 1,
                 treasure: true,
               },

@@ -31,8 +31,6 @@ system:
   - key: skills
     label: Assassin Skills
     columns:
-    - key: as
-      name: 'Assassination: change to the target''s Save vs Death'
     - key: cs
       name: Climb Sheer Surfaces
     - key: hn
@@ -45,76 +43,62 @@ system:
     - value: '#'
       text: Roll this or higher on 1d20
     rows:
-    - as: –
-      cs: 4
-      hn: 14
-      hs: 19
-      ms: 17
-    - as: –
-      cs: 3
-      hn: 14
-      hs: 18
-      ms: 16
-    - as: –
-      cs: 3
+    - cs: 4
       hn: 11
-      hs: 17
-      ms: 15
-    - as: '-1'
-      cs: 3
-      hn: 11
-      hs: 16
-      ms: 14
-    - as: '-1'
-      cs: 3
-      hn: 11
-      hs: 15
-      ms: 13
-    - as: '-2'
-      cs: 3
-      hn: 11
-      hs: 14
-      ms: 12
-    - as: '-2'
-      cs: 2
-      hn: 8
-      hs: 14
-      ms: 12
-    - as: '-3'
-      cs: 2
-      hn: 8
-      hs: 13
-      ms: 11
-    - as: '-3'
-      cs: 2
-      hn: 8
-      hs: 12
-      ms: 10
-    - as: '-4'
-      cs: 2
-      hn: 8
-      hs: 12
-      ms: 10
-    - as: '-4'
-      cs: 2
-      hn: 4
       hs: 11
-      ms: 9
-    - as: '-5'
-      cs: 2
-      hn: 4
-      hs: 10
-      ms: 8
-    - as: '-5'
-      cs: 2
-      hn: 4
-      hs: 10
-      ms: 8
-    - as: '-6'
-      cs: 2
-      hn: 4
-      hs: 9
-      ms: 7
+      ms: 6
+    - cs: 4
+      hn: 11
+      hs: 11
+      ms: 6
+    - cs: 4
+      hn: 11
+      hs: 11
+      ms: 6
+    - cs: 4
+      hn: 11
+      hs: 11
+      ms: 6
+    - cs: 4
+      hn: 11
+      hs: 11
+      ms: 6
+    - cs: 4
+      hn: 11
+      hs: 11
+      ms: 6
+    - cs: 4
+      hn: 11
+      hs: 11
+      ms: 6
+    - cs: 4
+      hn: 11
+      hs: 11
+      ms: 6
+    - cs: 4
+      hn: 11
+      hs: 11
+      ms: 6
+    - cs: 4
+      hn: 11
+      hs: 11
+      ms: 6
+    - cs: 4
+      hn: 11
+      hs: 11
+      ms: 6
+    - cs: 4
+      hn: 11
+      hs: 11
+      ms: 6
+    - cs: 4
+      hn: 11
+      hs: 11
+      ms: 6
+    - cs: 4
+      hn: 11
+      hs: 11
+      ms: 6
   hitDie: 1d4
   levels:
   - xp: 0

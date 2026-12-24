@@ -45,121 +45,105 @@ system:
       name: Open locks
     - key: pp
       name: Pick pockets
-    - key: nt
-      name: Noticed (when picking pockets)
     rows:
     - cs: 4
-      tr: 19
-      hn: 14
-      hs: 19
-      ms: 17
-      ol: 18
-      pp: 17
-      nt: 1–12
-    - cs: 3
-      tr: 18
-      hn: 14
-      hs: 18
-      ms: 16
-      ol: 17
-      pp: 16
-      nt: 1–10
-    - cs: 3
-      tr: 17
+      tr: 5
       hn: 11
-      hs: 17
-      ms: 15
-      ol: 16
-      pp: 15
-      nt: 1–8
-    - cs: 3
-      tr: 16
-      hn: 11
-      hs: 16
-      ms: 14
-      ol: 15
-      pp: 14
-      nt: 1–6
-    - cs: 3
-      tr: 15
-      hn: 11
-      hs: 15
-      ms: 13
-      ol: 14
-      pp: 13
-      nt: 1–4
-    - cs: 3
-      tr: 13
-      hn: 11
-      hs: 14
-      ms: 12
-      ol: 12
-      pp: 12
-      nt: 1–2
-    - cs: 2
-      tr: 11
-      hn: 8
-      hs: 12
-      ms: 10
+      hs: 11
+      ms: 6
       ol: 10
       pp: 10
-      nt: –
-    - cs: 2
-      tr: 9
-      hn: 8
-      hs: 10
-      ms: 8
-      ol: 8
-      pp: 8
-      nt: –
-    - cs: 2
-      tr: 7
-      hn: 8
-      hs: 8
-      ms: 6
-      ol: 6
-      pp: 6
-      nt: –
-    - cs: 2
+    - cs: 4
       tr: 5
-      hn: 8
-      hs: 6
-      ms: 4
-      ol: 4
-      pp: 4
-      nt: –
-    - cs: 2
-      tr: 3
-      hn: 4
-      hs: 4
-      ms: 2
-      ol: 2
-      pp: 2
-      nt: –
-    - cs: 2
-      tr: 2
-      hn: 4
-      hs: 3
-      ms: 2
-      ol: 2
-      pp: 2
-      nt: –
-    - cs: 2
-      tr: 2
-      hn: 4
-      hs: 2
-      ms: 2
-      ol: 2
-      pp: 2
-      nt: –
-    - cs: 2
-      tr: 2
-      hn: 4
-      hs: 2
-      ms: 2
-      ol: 2
-      pp: 2
-      nt: –
+      hn: 11
+      hs: 11
+      ms: 6
+      ol: 10
+      pp: 10
+    - cs: 4
+      tr: 5
+      hn: 11
+      hs: 11
+      ms: 6
+      ol: 10
+      pp: 10
+    - cs: 4
+      tr: 5
+      hn: 11
+      hs: 11
+      ms: 6
+      ol: 10
+      pp: 10
+    - cs: 4
+      tr: 5
+      hn: 11
+      hs: 11
+      ms: 6
+      ol: 10
+      pp: 10
+    - cs: 4
+      tr: 5
+      hn: 11
+      hs: 11
+      ms: 6
+      ol: 10
+      pp: 10
+    - cs: 4
+      tr: 5
+      hn: 11
+      hs: 11
+      ms: 6
+      ol: 10
+      pp: 10
+    - cs: 4
+      tr: 5
+      hn: 11
+      hs: 11
+      ms: 6
+      ol: 10
+      pp: 10
+    - cs: 4
+      tr: 5
+      hn: 11
+      hs: 11
+      ms: 6
+      ol: 10
+      pp: 10
+    - cs: 4
+      tr: 5
+      hn: 11
+      hs: 11
+      ms: 6
+      ol: 10
+      pp: 10
+    - cs: 4
+      tr: 5
+      hn: 11
+      hs: 11
+      ms: 6
+      ol: 10
+      pp: 10
+    - cs: 4
+      tr: 5
+      hn: 11
+      hs: 11
+      ms: 6
+      ol: 10
+      pp: 10
+    - cs: 4
+      tr: 5
+      hn: 11
+      hs: 11
+      ms: 6
+      ol: 10
+      pp: 10
+    - cs: 4
+      tr: 5
+      hn: 11
+      hs: 11
+      ms: 6
+      ol: 10
+      pp: 10
     legend:
     - value: '#'
       text: Roll this or higher on 1d20

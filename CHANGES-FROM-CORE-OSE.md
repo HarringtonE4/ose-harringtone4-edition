@@ -5,7 +5,7 @@ Everything in Eric's homebrew Old-School Essentials system (Foundry VTT 14) that
 - **System name in Foundry:** Old-School Essentials: HarringtonE4 Edition (ID `ose-harringtone4`)
 - **Based on:** official OSE system 3.7.0 (NecroticGnome/ose-foundry-core)
 - **Repository:** https://github.com/HarringtonE4/ose-harringtone4-edition
-- **Last updated:** December 23, 2026
+- **Last updated:** December 24, 2026
 
 ---
 
@@ -102,10 +102,25 @@ In the same compendium. Based on OSE's classes, as a starting point to modify. (
   - Lay on Hands: once per day, heal one character up to your Charisma score, and cure their diseases and poisons.
 - **Ranger:** OSE's Ranger, with no minimum ability scores. Casts druid spells with mana from level 8, and needs no item to do it.
 - **Spellblade:** any armor and weapons, with a Magic-User's spells. Needs double the Fighter's XP (4,000 for level 2). Can cast in armor.
-- **Assassin:** OSE's Assassin. Assassination makes the target save vs death or die.
-- **Thief, Assassin and Ranger skills roll 1d20, and rolling the number or higher succeeds** (core OSE: a low roll on 1d100, or 1d6). OSE's chances are rounded to the nearest 1 in 20, and a 1 always fails. Example: a 20% chance is 17 or higher.
-  - Pick Pockets: the "NT" column in the skills table shows which failed rolls get the thief noticed.
-  - Read Languages works on 5 or higher.
+- **Assassin:** OSE's Assassin. Assassination makes the target save vs death or die, if they're up to the assassin's level or Hit Dice. Against anyone higher, it does double damage instead. The save isn't changed by the assassin's level.
+  - Disguise: the DM rolls 1d20 for each person who interacts with the assassin, and again each day. On 1 or lower they see through it. Take 1 off the roll for each of these that changes: class, race or sex.
+- **Thief, Assassin and Ranger skills roll 1d20, and rolling the number or higher succeeds** (core OSE: a low roll on 1d100, or 1d6). The Ranger's Tracking uses OSE's chances, rounded to the nearest 1 in 20.
+  - These need the same number at every level:
+
+| Skill | Roll |
+|---|---|
+| Climb Sheer Surfaces | 4 or higher |
+| Hear Noise | 11 or higher |
+| Hide in Shadows | 11 or higher |
+| Move Silently | 6 or higher |
+| Find or Remove Treasure Traps | 5 or higher |
+| Open Locks | 10 or higher |
+| Pick Pockets | 10 or higher (+1 for each level the victim has above 5th) |
+| Read Languages | 5 or higher |
+| Ranger: foraging for food or water | 7 or higher |
+| Ranger: hunting | 14 or higher |
+
+  - Pick Pockets: the victim notices if the roll misses by 5 or more, or is a natural 1.
   - Scroll Use: roll 1d20 + INT modifier. The spell's level or higher works; otherwise the scroll is lost.
 - Armor and weapon limits show a warning but never block.
 - The Hit Dice, save numbers and spell slots inside the class windows don't affect characters in this version, except that having spell slots is what makes a class a spellcaster.
@@ -137,10 +152,11 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 - **Monsters' Move is typed in**, and encumbrance doesn't affect it.
 - **Overland movement** is no longer shown; it will use separate, party-based rules.
 
-## Character and monster sheets: the chat card look
+## Character and monster sheets: the "Bold ink" look
 
 - Both sheets are **black and white and wider**: a black panel on the left that always shows, and tabs on the right. (Characters open at 880 × 720, monsters at 820 × 720.)
-- **Matches the cards in chat:** parchment pages, speckled black title bars with rounded corners and a thin light edge, and a round portrait.
+- **Worn look:** the black and white areas have the speckled, worn texture of the old sheets.
+- **The messages in chat match:** white worn paper, black title bars, square corners and the same lettering. Secret messages are grey. A success is a black strip and a failure a white one.
 - **Shapes:** HP is a heart, mana a drop, DR a shield, DEF a pennant, a monster's Hit Dice a die, and ability scores are diamonds. The mana drop only shows for spellcasters.
 - **Clicking:** click a diamond or a save to roll it. Click the number inside a diamond to change it.
 - **Combat tab (characters):** one **Attack** button, the weapons being held, rows for a shield (Raise Shield), spell book and holy symbol, and every spell with its mana cost. Click a spell to cast it; right-click a row for more choices.
@@ -151,7 +167,7 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 - **Morale** is a button above Reaction, with its number beside it. A monster's **attack bonus** is at the top of its Combat tab.
 - When melee and thrown/missile numbers are different, both show: melee first.
 - The Gear tab shows **DR and Crit DR** for armor instead of Armor Class.
-- **Lettering:** Amiri for titles and Signika for everything else, the same as Foundry's chat cards.
+- **Lettering:** Barlow and Big Shoulders Display, two free fonts (licences in `assets/fonts`).
 
 ## Other rolls — unchanged for now
 
@@ -172,7 +188,7 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 - A weapon that can be swung or thrown asks which one first.
 - **The target's DEF is subtracted** from the attack total (see Defense below). DEF only counts when the target token is targeted before rolling; otherwise the chat card says DEF wasn't used.
 - The target's Armor Class no longer matters. Armor reduces damage instead (see below).
-- Results by total (after DEF). A natural 20 isn't special: the total decides.
+- Results by total (after DEF). **A natural 20 is always a Critical**, whatever the total.
 
 | Total | Result | Damage |
 |---|---|---|
@@ -180,7 +196,7 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 | 2–6 | Miss | None |
 | 7–12 | Graze | Half damage, rounded down, at least 1 |
 | 13–19 | Hit | Normal damage |
-| 20+ | Critical | Damage dice rolled twice |
+| 20+, or a natural 20 | Critical | Damage dice rolled twice |
 
 - **The attack window's checkboxes** (each one only shows when it applies):
 
@@ -191,7 +207,7 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 | Use both hands | A versatile weapon held in both hands | Starts ticked. Untick it to do the one-handed damage |
 | Torch is lit | Torches | +1 fire damage, which armor doesn't reduce |
 | Back-Stab | Anyone with that ability | +4 to the attack, and doubles the weapon damage |
-| Assassination | Anyone with that ability | +4 to the attack. On a Hit or Critical, the card has a Save vs Death button and shows the change to the save |
+| Assassination | Anyone with that ability | +4 to the attack. On a Hit or Critical, the card has a Save vs Death button, or doubles the damage if the target is a higher level or Hit Dice |
 
 - **Reminders:** the attack card shows a note for Chop, Cleave, Disengage and fire.
 - The "Ascending AC" setting is on by default, so sheets show Attack Bonus instead of THAC0.
@@ -285,7 +301,7 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 
 ## Equipment compendium
 
-The "Homebrew Items" compendium has four folders: Weapons, Armor, Adventuring Gear and Treasure. Costs are 0 for now, except coins. Each weapon's description lists its traits, one per line, with what each one does.
+The "Homebrew Items" compendium has four folders: Weapons, Armor, Adventuring Gear and Treasure. Costs are 0 for now, except coins. The gold rolled for a new character goes in as this compendium's Gold Coins. Each weapon's description lists its traits, one per line, with what each one does.
 
 | Weapon | Hands | Damage | Type | Traits |
 |---|---|---|---|---|
@@ -326,7 +342,7 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 
 ### Weights (in coins)
 
-- **Every item counts its own weight.** (Core OSE counts all adventuring gear together as 80 coins.) This is the "Complete" choice in the Encumbrance setting, which is now the usual one.
+- **Every item counts its own weight.** (Core OSE counts all adventuring gear together as 80 coins.) This is the "Complete" choice in the Encumbrance setting. OSE's "Basic" and "Detailed" choices are gone, because they ignore the weight of adventuring gear. A world that used one moves to "Complete" by itself.
 - **Taken out of the game:** Garlic, Iron Rations, Sack (large), Stakes and Mallet, Wine, Wolfsbane.
 - Weights can be changed in Eric's sheet: https://claude.ai/artifact/Jq5BrZPABXtx9TCkjjYuBS
 
@@ -405,7 +421,7 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - Back-Stab can be ticked for melee and ranged attacks, doubles the whole damage total, and also doubles a critical hit's extra dice.
 - A negative CON or INT modifier doesn't make a rest with food worse.
 - Maximum HP is at least 1, even with a very low CON.
-- A 1 always fails a thief skill, even at chances OSE lists as 96% or more.
+- For Assassination, only the main number of a monster's Hit Dice counts (4+1 is 4), and double damage happens on a Hit or Critical, not a Graze.
 - Race save bonuses that name a condition ("Against") aren't added automatically.
 - The "vs Poison" save button was removed along with "vs Magic", since Death has no modifiers.
 
@@ -418,7 +434,10 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - Max HP, DEF, save bonuses for characters: `prepareDerivedData` in `src/module/actor/data-model-character.js`; monster DR/DEF/scores in `data-model-monster.js`
 - Sheets: shared look in `src/scss/actor-base.scss` (colours are `--ink` and `--paper` at the top), extras in `character.scss` and `monster.scss`, fonts in `fonts.scss`. Black panels: `character-side-panel.html`, `monster-side-panel.html`. Combat tabs: `character-attributes-tab.html`, `monster-attributes-tab.html` (tab id is still `attributes`). Numbers shown: `src/module/homebrew/sheet-view.js`, `#inkContext` in `character-sheet.js`, `_weaponView` in `actor-sheet.js`. Never put two boxes with the same `name` on one sheet. Design mockup: https://claude.ai/artifact/CXHAVaecmVDSVjaeyiGatC
 - Movement number: `ink-move` in the side panels. Characters: `CHARACTER_MOVE` in `rules.js`, `speed.base` and `prepareDerivedData` in `data-model-character.js`. Monsters: typed-in rate converted to `movement.base` (×3) in `_processFormData` of `actor-sheet.js`. Exploration skills row removed from `character-abilities-tab.html` (data still exists).
-- Chat card look: `src/scss/chat-look.scss`, loaded last in `src/ose.scss`; it sits on top of `actor-base.scss` (deleting its line there brings the "Bold ink" look back). Parchment: `assets/parchment.png`
+- Chat message look: `src/scss/chat-look.scss`, loaded last in `src/ose.scss`
+- Gold: `src/module/homebrew/gold.js` (rolled gold and the shopping cart). Encumbrance choices: `encumbranceVariant` in `config.ts`
+- Assassination: `assassinationEffect` and `actorLevel` in `rules.js`
+- Thief and Assassin skill numbers are in the `skills` table of each class, the same on every row
 - Wound charts: `src/packs/_source/homebrew-wound-charts/*.yml`, found by `findWoundChart` in `zero-hp.js`
 - Worn look: `--worn-ink` (`assets/back.png`) and `--worn-paper` (`assets/paper.png`) at the top of `actor-base.scss`
 - Archetypes: `src/module/homebrew/archetypes.js`; window in `monster-sheet.js` `generateSave`; scores saved by `generateSave` in `entity.js`

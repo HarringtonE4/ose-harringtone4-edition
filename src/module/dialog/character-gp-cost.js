@@ -1,6 +1,8 @@
 /**
  * @file An application for deducting currency from an actor using the Shopping Cart feature.
  */
+import { findGold } from "../homebrew/gold";
+
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
 
 export default class OseCharacterGpCost extends HandlebarsApplicationMixin(ApplicationV2) {
@@ -63,10 +65,7 @@ export default class OseCharacterGpCost extends HandlebarsApplicationMixin(Appli
     const context = await this._prepareContext();
     const totalCost = context.totalCost;
 
-    // Legacy behaviour used "GP" even for other languages
-    const gp = this.document.items.find(
-      (item) => (item.name === game.i18n.localize("OSE.items.gp.short") || item.name === "GP") && item.system.treasure,
-    );
+    const gp = findGold(this.document.items);
     if (!gp) {
       ui.notifications.error(game.i18n.localize("OSE.error.noGP"));
       return;

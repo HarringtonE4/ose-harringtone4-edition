@@ -13,7 +13,7 @@ system:
   noTableLink: false
   exploration: ''
   blindroll: false
-  description: '<p>Living off the land, roll 1d20: foraging for food works on 14 or higher, and hunting finds prey on 4 or higher.</p>'
+  description: '<p>Living off the land, roll 1d20: foraging for food or water works on 7 or higher, and hunting finds prey on 14 or higher.</p>'
   tags: []
 effects: []
 folder: a10RbF27JLTjcjb8

@@ -7,7 +7,7 @@
 
 /**
  * Attack results on the d20 (after adding bonuses).
- * A natural 1, or a total of 1 or less, is a Critical Miss.
+ * A natural 1, or a total of 1 or less, is a Critical Miss. A natural 20 is always a Critical.
  * Otherwise a total at or above each number gives that result:
  *   2-6 Miss, 7-12 Graze (half damage), 13-19 Hit, 20+ Critical.
  */
@@ -21,6 +21,7 @@ export const ATTACK_RESULTS = { graze: 7, hit: 13, crit: 20 };
  * @returns {"critMiss" | "miss" | "graze" | "hit" | "crit"}
  */
 export const attackOutcome = (total, natural) => {
+  if (natural === 20) return "crit";
   if (natural === 1 || total <= 1) return "critMiss";
   if (total >= ATTACK_RESULTS.crit) return "crit";
   if (total >= ATTACK_RESULTS.hit) return "hit";
@@ -255,6 +256,31 @@ export const isRangedAttack = (type, weapon) =>
 
 /** Back-Stab: added to the attack roll, and all the weapon damage is multiplied. Assassination adds the same to the attack. */
 export const BACKSTAB = { attack: 4, damage: 2 };
+
+/**
+ * How strong is this actor, for comparing a character's level with a monster's Hit Dice?
+ * Only the main number of the Hit Dice counts: 4+1 is 4.
+ *
+ * @param {Actor | undefined} actor - A character or monster
+ * @returns {number}
+ */
+export const actorLevel = (actor) =>
+  actor?.type === "monster"
+    ? Number.parseInt(monsterHitDiceCount(actor.system?.hp?.hd), 10) || 0
+    : Number(actor?.system?.details?.level) || 0;
+
+/**
+ * What an Assassination does when it lands (a Hit or a Critical).
+ *
+ * @param {Actor} actor - The assassin
+ * @param {Actor | undefined} target - The target, if a token was targeted
+ * @returns {"save" | "double" | "unknown"} - A Save vs Death, double damage because the target is a higher level,
+ *   or "unknown" when there's no target to compare with
+ */
+export const assassinationEffect = (actor, target) => {
+  if (!target) return "unknown";
+  return actorLevel(target) > actorLevel(actor) ? "double" : "save";
+};
 
 /** Abilities and feats that change attacks: their setting, and their usual name for copies made before the setting existed. */
 const ATTACK_TALENTS = {

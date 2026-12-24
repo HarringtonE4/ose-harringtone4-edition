@@ -3,6 +3,7 @@
  */
 import OSE from "../config";
 import OseDice from "../helpers-dice";
+import { addGold } from "../homebrew/gold";
 
 const { HandlebarsApplicationMixin, ApplicationV2 } = foundry.applications.api;
 
@@ -176,19 +177,7 @@ export default class OseCharacterCreator extends HandlebarsApplicationMixin(Appl
       speaker,
     });
 
-    // Drop the rolled gold into inventory as a treasure item
-    await this.document.createEmbeddedDocuments("Item", [
-      {
-        name: game.i18n.localize("OSE.items.gp.short"),
-        type: "item",
-        img: `${OSE.assetsPath}/gold.png`,
-        system: {
-          treasure: true,
-          cost: 1,
-          weight: 1,
-          quantity: { value: this.gold },
-        },
-      },
-    ]);
+    // Homebrew: the rolled gold goes in as Gold Coins from the Homebrew Items compendium
+    await addGold(this.document, this.gold);
   }
 }

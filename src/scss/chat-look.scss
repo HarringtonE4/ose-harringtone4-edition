@@ -1,182 +1,236 @@
-// Homebrew: makes the character and monster sheets look like the cards in chat.
-// Parchment pages, speckled black bars with rounded corners and a thin light edge, and Foundry's own lettering:
-// Amiri for the titles, Signika for everything else.
-// This goes on top of actor-base.scss. Remove its line in ose.scss to get the "bold ink" look back.
+// Homebrew: makes the messages in chat look like the "bold ink" character and monster sheets.
+// White worn paper, black speckled title bars, square corners and heavy lettering. The sheets themselves are in actor-base.scss.
 
-@mixin bar {
-  // The black picture has tiny gaps in it, and the parchment color shows through them as speckles
-  background: var(--paper) var(--worn-ink);
-  border: 1px solid #000;
-  border-radius: 3px;
-  box-shadow: 0 0 2px #fff inset;
-  color: #fff;
+@mixin heavy($size, $line) {
+  font: 900 #{$size}/#{$line} "OSE Big Shoulders", "Arial Narrow", Impact, sans-serif;
 }
-@mixin box {
-  background: rgba(0, 0, 0, 0.1);
-  border: 1px solid #999;
-  border-radius: 3px;
-  box-shadow: 0 0 2px #fff inset;
+
+// The class is repeated so these rules win over Foundry's own
+.chat-message.chat-message.chat-message {
+  --ink: #0d0d0d;
+  --paper: #fff;
+  --worn-ink: url("../assets/back.png");
+  --worn-paper: url("../assets/paper.png");
+
+  padding: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper) var(--worn-paper);
   color: var(--ink);
-}
+  font-family: "OSE Barlow", Arial, sans-serif;
+  font-size: 14px;
+  text-shadow: none;
 
-// The class is written twice so these rules win over the ones in character.scss and monster.scss
-.ose.sheet.actor.actor {
-  --ink: #191813;
-  --title-font: Amiri, "Palatino Linotype", serif;
-  --paper: #dddacc;
-  --worn-paper: url("../assets/parchment.png");
-  --chat-font: Signika, "Palatino Linotype", sans-serif;
-  --ink-heavy: Signika, "Palatino Linotype", sans-serif;
-
-  .window-content {
-    font-family: var(--chat-font);
-    gap: 8px;
-    padding: 8px;
+  // Secret messages are grey, so they still stand out
+  &.whisper,
+  &.blind {
+    --paper: #ddd;
+    background: var(--paper);
   }
 
-  /* The panel on the left */
-  .ink-side {
-    @include bar;
-    background-color: #262626; // no speckles behind the numbers
-    padding: 16px;
-    flex-basis: 272px;
-  }
-  .window-content .ink-save {
-    background: var(--paper) var(--worn-paper);
-    border: 1px solid #000;
-    border-radius: 3px;
-    box-shadow: 0 0 2px #fff inset;
-  }
-  .ink-shape path {
-    stroke-width: 3;
-  }
-  .ink-diamond .ink-diamond-name {
-    top: 18px;
-    font-size: 11px;
-    line-height: 12px;
-  }
-  .ink-button {
-    border-width: 1px;
-    border-radius: 3px;
-  }
-
-  /* The name, like the title of a chat card */
-  .ink-main {
-    gap: 8px;
-  }
-  .ink-header {
-    @include bar;
-    padding: 10px 14px;
-    .ink-bar {
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      border-radius: 3px;
-      background: rgba(0, 0, 0, 0.4);
-      > div {
-        background: var(--paper);
-      }
+  .message-header {
+    color: var(--ink);
+    .message-sender {
+      font: 700 14px/20px "OSE Barlow", Arial, sans-serif;
+      color: var(--ink);
+    }
+    .message-metadata,
+    .whisper-to,
+    .flavor-text {
+      color: #444;
     }
   }
-  .ink-portrait {
-    order: 2;
-    overflow: hidden;
-    width: 92px;
-    height: 92px;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    border-radius: 50%;
-    .profile-img {
-      width: 100%;
-      height: 100%;
-    }
-  }
-  .window-content h1.ink-name input:not([type="checkbox"]) {
-    height: 46px;
-    margin: 0;
-    font: 700 34px/46px var(--title-font);
-  }
-  .window-content h1.ink-name.small input:not([type="checkbox"]) {
-    font-size: 27px;
-  }
-  .window-content h1.ink-name.tiny input:not([type="checkbox"]) {
-    font-size: 20px;
-  }
 
-  .ink-tabs {
-    padding: 0;
-    gap: 4px;
+  h1,
+  h2,
+  h3,
+  h4 {
+    border: 0;
+    color: var(--ink);
+    text-shadow: none;
+  }
+  hr {
+    height: 0;
+    border: 0;
+    border-top: 2px solid var(--ink);
     background: none;
-    .item {
-      @include box;
-      height: 30px;
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 28px;
-      &:hover {
-        background: rgba(0, 0, 0, 0.2);
-      }
-      &.active {
-        @include bar;
-      }
-    }
-  }
-  .ink-body .tab {
-    padding: 2px 6px 10px 2px;
   }
 
-  /* Section titles are black bars */
-  .ink-heading,
-  .item-category-title {
-    @include bar;
-    padding: 4px 10px;
-    h2,
-    .category-name {
-      font: 700 18px/28px var(--title-font);
+  /* ---------- Cards ---------- */
+
+  .chat-card {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .chat-header {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    margin: 6px 0 8px;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 0;
+    background: var(--ink) var(--worn-ink);
+    box-shadow: none;
+
+    .chat-title {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+      h2 {
+        padding: 0;
+        color: #fff;
+        @include heavy(23px, 25px);
+      }
     }
-    .ink-icon {
-      filter: invert(1);
+    .chat-item-img,
+    .chat-img {
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      margin: 0;
+      box-sizing: border-box;
+      border: 2px solid #fff;
+      border-radius: 0;
     }
   }
-  .item-category-title {
-    margin-top: 2px;
+  .card-header {
+    align-items: center;
+    padding: 0 0 4px;
+    border: 0;
+    border-bottom: 3px solid var(--ink);
+    h3,
+    h3:hover {
+      color: var(--ink);
+      @include heavy(23px, 36px);
+    }
   }
-  .ink-weapon-head,
-  .item-entry .item-header,
-  .ink-ready,
-  .ink-weapon-row,
-  .item-description {
-    border-color: rgba(0, 0, 0, 0.3);
+  .chat-target {
+    padding: 0 0 4px;
+    border-bottom: 1px solid var(--ink);
+    font-style: normal;
+    font-weight: 600;
   }
-  .item-entry .item-header .item-name {
-    font: 600 15px/20px var(--chat-font);
+  .chat-details,
+  .roll-result {
+    font-size: 14px;
   }
-  .ink-tile,
-  .item-image {
-    border-radius: 3px;
-  }
-  .item-description .tag {
-    border-radius: 3px;
+  .chat-details {
+    padding: 6px 0 4px;
+    text-align: center;
   }
 
-  /* Buttons, like the ones on a chat card */
-  .window-content .ink-attack-button {
-    @include bar;
-    padding: 10px 14px;
-    font-weight: 400;
+  /* Success is black, failure is white with a black edge */
+  .roll-result.roll-success,
+  .roll-result.roll-fail {
+    margin: 6px 0;
+    padding: 4px 8px;
+    border: 2px solid var(--ink);
+    color: var(--ink);
+  }
+  .roll-result.roll-success {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  // The number that gets applied as damage
+  .ose-damage-total {
+    margin-top: 6px;
+    padding: 5px 8px;
+    background: var(--ink);
+    color: #fff;
     b {
-      font: 700 26px/32px var(--title-font);
+      @include heavy(20px, 24px);
     }
-    &:hover,
-    &:focus-visible {
-      background: #44191a;
+  }
+  .ose-attack-note {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--ink);
+    text-align: left;
+  }
+
+  /* ---------- Dice ---------- */
+
+  .dice-roll .dice-formula,
+  .dice-roll .dice-total {
+    margin: 0 0 4px;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--ink);
+    text-align: center;
+  }
+  .dice-roll .dice-formula {
+    padding: 3px;
+    font-size: 13px;
+  }
+  .dice-roll .dice-total {
+    padding: 2px;
+    border-width: 2px;
+    @include heavy(28px, 34px);
+    &.critical {
+      background: var(--ink);
       color: #fff;
     }
   }
-  .window-content .ink-ready .ink-button,
-  .window-content .ink-shots a {
-    @include box;
-    font-weight: 400;
-    &.active,
-    &:hover {
-      @include bar;
+  .dice-tooltip .part-header {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .damage-roll .dice-damage {
+    border-radius: 0;
+    background: var(--paper);
+    box-shadow: none;
+  }
+
+  /* ---------- Buttons ---------- */
+
+  .card-buttons button,
+  .message-content button:not(.dice-damage button) {
+    height: auto;
+    min-height: 34px;
+    margin: 6px 0 0;
+    padding: 4px 10px;
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    background: var(--paper);
+    box-shadow: none;
+    color: var(--ink);
+    font: 700 14px/20px "OSE Barlow", Arial, sans-serif;
+    &:hover,
+    &:focus-visible {
+      background: var(--ink);
+      color: #fff;
     }
+  }
+  .card-footer:not(:has(*)) {
+    display: none;
+  }
+  .card-footer {
+    margin-top: 8px;
+    padding: 6px 0 0;
+    border-top: 1px solid var(--ink);
+    span {
+      border-right: 1px solid var(--ink);
+      font-size: 12px;
+    }
+  }
+
+  /* ---------- Lists: shopping, treasure ---------- */
+
+  .inventory-list .item-category-title {
+    margin: 8px 0 4px;
+    border-bottom: 3px solid var(--ink);
+    @include heavy(19px, 28px);
+  }
+  .tag-list .tag,
+  .inventory-list .item-list .tag-list .tag {
+    border-radius: 0;
+    background: var(--ink);
+    box-shadow: none;
+    color: #fff;
   }
 }
