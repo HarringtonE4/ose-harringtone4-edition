@@ -456,7 +456,7 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - Trait pictures: `assets/traits`, `traitImage` in `traits.js`, shown by `qualities` in `data-model-weapon.ts`
 - Encumbrance default ("complete"): `encumbranceOption` in `settings.ts`
 - Attack window checkboxes: `src/module/homebrew/attack.js`, `roll-dialog.html`; card reminders in `attack-notes.js`; damage rolled in `sendAttackRoll` in `helpers-dice.js` and passed along in the card's `data-parts`
-- The Short Bow's file is still named `Bow_...yml`: website uploads can't delete files, so never rename a compendium file
+- The Short Bow's file is still named `Bow_...yml`
 - Automatic feats: the `feat` field on abilities (`armor-plate`, `armor-chain`, `armor-leather`, `deadly-critical`, `dual-wield`, `back-stab`, `assassination`, `small-creature`); `armorWeightSaved` and `criticalDice` in `rules.js`
 - Monster mana: `mana` in `data-model-monster.js`, inputs in `monster-attributes-tab.html`
 - Races, classes and abilities compendium: `src/packs/_source/homebrew-characters/*.yml`. Ability links look like `Compendium.ose-harringtone4.homebrew-characters.Item.<_id>`, so never change an `_id`.
@@ -470,7 +470,7 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - Mana spending: `src/module/item/entity.ts` (`spendSpell`). Maximum: `characterMaxMana` in `rules.js`. Effect list: `src/module/effects/effect-keys.ts`
 - Monster armor: total DR in `prepareDerivedData` of `data-model-monster.js` (`dr.natural`, `dr.armor`, `dr.value`); put on automatically by `_preCreate` in `src/module/item/entity.ts`
 - Saves: `src/module/config.ts` (`saves_long` keeps a hidden `wand` entry so class tables line up), `src/lang/en.json`
-- Items taken out of the game are listed in `REMOVED` in `tools/packs.mjs`, because website uploads can't delete their files
+- Items taken out of the game: their compendium files are deleted, but their pictures stay in `assets/icons`, because copies on characters still use them
 - Compendium source: `src/packs/_source/homebrew-gear/` (compiled automatically by `npm run build` since the icons update, so the files in `src/packs/homebrew-gear/` don't need uploading)
 - Item icons: `assets/icons/*.png`; starter pictures: `assets/default/*.png`, chosen in `defaultIcons` in `src/module/item/entity.ts`
 - Release recipe: `.github/workflows/release.yml` (renames to `ose-harringtone4`; must not run sed on `dist/packs`). On GitHub since 0.4.0.

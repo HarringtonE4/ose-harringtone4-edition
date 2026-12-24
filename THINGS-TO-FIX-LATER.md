@@ -39,7 +39,6 @@ Ideas and fixes Eric has decided to save for later. Claude adds to this list as 
 ## Tidying up
 
 - **Match the rest to the Bold ink look:** item windows, pop-up windows and the party sheet still have the old style.
-- `assets/parchment.png` on GitHub isn't used any more and can be deleted.
 - **Spell pictures:** spells all show the same book until each gets its own icon.
 - The armor sheet still shows the old AC boxes, and the party sheet still lists AC. Neither does anything now.
 - Old OSE settings that no longer matter for characters (e.g. Advanced Hit Dice, re-rolling low hit dice) could be hidden.
