@@ -21,6 +21,7 @@ export default class OseDataModelClass extends foundry.abstract.TypeDataModel<an
   declare hitDie: string;
   declare advancedHitDie: string;
   declare spellList: string;
+  declare spellAccess: string;
   declare maxSpellLevel: number;
   declare languages: string[];
   declare titles: string[];
@@ -79,6 +80,8 @@ export default class OseDataModelClass extends foundry.abstract.TypeDataModel<an
       hitDie: new StringField({ initial: "1d6" }),
       advancedHitDie: new StringField(),
       spellList: new StringField(),
+      // Homebrew: every spell a deity grants, only what's in a spell book, or (empty) the spell table
+      spellAccess: new StringField(),
       maxSpellLevel: new NumberField({ integer: true, min: 1, initial: 6 }),
       languages: new ArrayField(new StringField()),
       titles: new ArrayField(new StringField()),

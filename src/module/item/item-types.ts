@@ -61,6 +61,8 @@ export interface PhysicalItemData {
 
 export interface MiscItemData extends PhysicalItemData {
   treasure: boolean;
+  /** Homebrew: the spells written in a spell book. */
+  pages: object[];
 
   readonly cumulativeWeight: number;
   readonly cumulativeCost: number;
@@ -192,6 +194,8 @@ export interface ClassItemData {
   hitDie: string;
   advancedHitDie: string;
   spellList: string;
+  /** Homebrew: "deity", "book", or empty to use the spell table. */
+  spellAccess: string;
   maxSpellLevel: number;
   languages: string[];
   titles: string[];

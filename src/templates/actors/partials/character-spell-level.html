@@ -21,13 +21,13 @@
   </div>
   <ol class="item-list">
     {{#each spells as |item|}}
-    <li class="item-entry item draggable" data-item-id="{{item.id}}">
+    <li class="item-entry item draggable{{#if (lookup @root.magic.locks item.id)}} ose-locked{{/if}}" data-item-id="{{item.id}}">
       <div class="item-header flexrow item-rollable">
         <div
           class="item-image" data-action="rollItem"
           style="background-image: url({{item.img}})"
         ></div>
-        <h4 class="item-name" data-action="toggleSummary" data-tooltip="{{item.name}}">{{item.name~}}</h4>
+        <h4 class="item-name" data-action="toggleSummary" data-tooltip="{{#if (lookup @root.magic.locks item.id)}}{{lookup @root.magic.locks item.id}}{{else}}{{item.name}}{{/if}}">{{item.name~}}</h4>
         {{#if @root.owner}}
         <div class="item-controls">
           <a class="item-control item-show" data-action="showItem" data-tooltip="OSE.Show"

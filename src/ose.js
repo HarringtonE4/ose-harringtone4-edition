@@ -25,6 +25,7 @@ import * as party from "./module/helpers-party";
 import * as treasure from "./module/helpers-treasure";
 import { askDeadlyWeapon } from "./module/homebrew/deadly-weapon";
 import { lowerAllShields, lowerShieldOnTurn } from "./module/homebrew/shield";
+import { onCreateItem, onDeleteItem, onUpdateActor, onUpdateItem } from "./module/homebrew/spell-access";
 import { activateDeathSaveButtons, checkZeroHp, rememberHp } from "./module/homebrew/zero-hp";
 import { ITEM_DATA_MODELS } from "./module/item/data-models";
 import OseItem from "./module/item/entity";
@@ -190,6 +191,12 @@ Hooks.on("renderChatMessageHTML", activateDeathSaveButtons);
 // Homebrew: a raised shield comes down at the start of the character's next turn
 Hooks.on("updateCombat", lowerShieldOnTurn);
 Hooks.on("createItem", askDeadlyWeapon);
+
+// Homebrew: spell books carry their spells, and deities grant theirs
+Hooks.on("createItem", onCreateItem);
+Hooks.on("updateItem", onUpdateItem);
+Hooks.on("deleteItem", onDeleteItem);
+Hooks.on("updateActor", onUpdateActor);
 Hooks.on("deleteCombat", lowerAllShields);
 
 /**

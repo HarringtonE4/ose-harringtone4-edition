@@ -8,6 +8,7 @@ import OseTags from "../helpers-tags";
 import { stopWithoutFocus } from "../homebrew/focus";
 import { spellManaCost } from "../homebrew/rules";
 import { stopWithoutShield } from "../homebrew/shield";
+import { stopWhenLocked } from "../homebrew/spell-access";
 import { traitsHtml } from "../homebrew/traits";
 import type OseDataModelClass from "./data-model-class";
 import type OseDataModelRace from "./data-model-race";
@@ -268,7 +269,7 @@ export default class OseItem extends Item {
 
     const itemData = this.system;
     // Homebrew: arcane casters read from a spell book, and divine casters need a holy symbol
-    if (stopWithoutFocus(this)) return;
+    if (stopWhenLocked(this) || stopWithoutFocus(this)) return;
     // Modules can cancel the cast, or keep the spell memorised with consume: false.
     const config = { consume: true };
     if (Hooks.call("ose.preSpendSpell", this, config) === false) return;

@@ -13,7 +13,7 @@ system:
   noTableLink: false
   exploration: ''
   blindroll: false
-  description: <p>You cast arcane spells by reading them from your spell book, which you must be holding (it takes up your off hand). Each spell costs mana equal to its tier. The ones marked as cantrips are free.</p>
+  description: <p>You cast arcane spells by reading them from your spell book, which you must be holding (it takes up your off hand). Each spell costs mana equal to its tier. The ones marked as cantrips are free.</p><p>Except for cantrips, your spells are written in the book. If you lose it, you lose them until you get it back. With another caster's book in hand, you can cast what's inside, up to the tier you've unlocked.</p><p>To add a spell you've found, drag it onto your sheet. Transcribing costs 100 gold and takes 1 day for each tier. Another arcane caster can also do it for you, if you can agree on a price.</p>
   tags: []
   feat: arcane-magic
 effects: []

@@ -97,6 +97,18 @@
         {{/unless}}
       </div>
       <div class="description">
+        {{!-- Homebrew: the spells written in a spell book. Drop a spell here to add it --}}
+        {{#if bookPages}}
+        <div class="ose-book-pages" data-drop="pages">
+          <h3>{{localize "OSE.homebrew.spellbook.inside"}}</h3>
+          <ul>
+            {{#each bookPages.list as |p|}}
+            <li>{{p.name}} <small>{{localize "OSE.homebrew.sheet.tier" tier=p.tier}}</small>{{#if @root.bookPages.removable}} <a data-action="removePage" data-index="{{p.index}}" data-tooltip="OSE.Delete"><i class="fas fa-trash"></i></a>{{/if}}</li>
+            {{/each}}
+          </ul>
+          <p><small>{{localize "OSE.homebrew.spellbook.addHint"}}</small></p>
+        </div>
+        {{/if}}
         {{#if editable}}
         <prose-mirror name="system.description" toggled="true" button="true" value="{{system.description}}">{{{enriched.description}}}</prose-mirror>
         {{else}}

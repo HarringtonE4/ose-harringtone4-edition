@@ -30,6 +30,8 @@ export interface PoolClass {
   spellList: string;
   level: number;
   levels: ClassLevelRow[];
+  /** Homebrew: casts without a spell table. */
+  access?: string;
 }
 
 export interface PoolSpell {
@@ -51,7 +53,8 @@ export interface SpellPool {
 // Explicitly set aside: counts against no pool.
 export const NO_POOL = "none";
 
-const isCaster = (c: PoolClass) => c.levels.some((r) => Object.values(r.spellSlots ?? {}).some((n) => n > 0));
+const isCaster = (c: PoolClass) =>
+  Boolean(c.access) || c.levels.some((r) => Object.values(r.spellSlots ?? {}).some((n) => n > 0));
 
 /** A spell placed in a pool it was not assigned to, so the player can fix the assignment. */
 export interface PoolFallback {

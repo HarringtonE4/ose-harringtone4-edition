@@ -4,7 +4,7 @@ type: item
 img: systems/ose-harringtone4/assets/icons/spell-book.png
 system:
   treasure: false
-  description: <p>Arcane casters read their spells from this. It must be held to cast a spell, and takes up the off hand.</p>
+  description: <p>Arcane casters read their spells from this. It must be held to cast a spell, and takes up the off hand.</p><p>The spells are in the book, not in the caster's head. Whoever has the book has its spells.</p>
   tags: []
   equipped: false
   cost: 0

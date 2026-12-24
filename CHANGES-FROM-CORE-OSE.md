@@ -124,7 +124,7 @@ In the same compendium. Based on OSE's classes, as a starting point to modify. (
   - Pick Pockets: the victim notices if the roll misses by 5 or more, or is a natural 1.
   - Scroll Use: roll 1d20 + INT modifier. The spell's tier or higher works; otherwise the scroll is lost.
 - Armor and weapon limits show a warning but never block.
-- The Hit Dice and save numbers inside the class windows don't affect characters in this version. The numbers under the spell tiers are how many spells the class knows, and having any is what makes a class a spellcaster.
+- The Hit Dice and save numbers inside the class windows don't affect characters in this version. For classes that use a spell table, the numbers under the spell tiers are how many spells the class knows.
 
 ## Feats
 
@@ -297,8 +297,7 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 - **Items and effects can change maximum mana** through an effect called "Maximum mana bonus" (`system.mana.bonus`).
 - **Spell levels are called "tiers"**, so they aren't confused with character levels. A tier 2 spell is what the rulebook calls a 2nd level spell.
 - Casters can cast **any spell they know**, as often as they have mana for, paying mana equal to the spell's tier. No daily preparing/memorizing.
-- **How many spells a character knows** comes from the rulebook's spell tables (might change later). Each tier on the Spells tab shows a count, like "2 of 3 known". Cantrips don't count. The game shows the limit but doesn't stop anyone from going over it.
-  - Clerics know one tier 1 spell at level 1, where the rulebook gives none. Spellblades use the Magic-User's table.
+- **Which spells a character has** depends on the class (see "Learning spells" below).
 - **Cantrips are free.** They stay tier 1, but have "Free (cantrip)" ticked in the spell's window. Classes get theirs automatically:
 
 | Class | Free spells |
@@ -310,6 +309,25 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 - A spell can be a cantrip for one class and not another: Light is free for a Magic-User, but costs a Cleric 1 mana. Reversed forms (Darkness, Cause Fear) are never free.
 - **Monsters use the same mana system.** The DM types in their mana and maximum on the Combat tab and drags on their spells. Giving a monster a spell makes its Spells section appear.
 - Design goal: spellcasters rely more on magic items (scrolls, wands, staves).
+
+## Learning spells
+
+| Class | Where its spells come from |
+|---|---|
+| Cleric | A deity grants every spell on their list, for each tier unlocked. The game adds them by itself |
+| Magic-User | Only what's in their spell book. No limit on how many |
+| Spellblade | What's in their spell book, up to the rulebook's spell table (might change later) |
+| Ranger | The rulebook's spell table (saved for later) |
+
+- **Clerics and Magic-Users have no spell tables.** They unlock a tier at every odd level: tier 1 at level 1, tier 2 at level 3, and so on. Mana is the only limit on casting.
+- **Deities:** picked on the Spells tab. Changing deity or level adds and removes the spells to match.
+  - **Saint Ygg (Lawful Good):** every Cleric spell except the reversed ones that do harm: Blight, Cause Disease, Cause Fear, Cause Light Wounds, Cause Serious Wounds, Continual Darkness, Curse, Darkness and Finger of Death. (Claude's suggestion.)
+- **Spells live in the spell book, not the character.** Give the book away, or lose it, and its spells go too. Anyone can carry a book, but only an arcane caster can read it, while holding it, and only up to the tier they've unlocked. Spells that can't be cast right now are greyed out, and pointing at one says why.
+- **Cantrips** come with the class, so they aren't in any book. The caster still has to hold a spell book to cast them.
+- **Starting out:** one spell of the player's choice at no cost, besides the cantrips. Every other spell has to be found, or transcribed by another caster for gold, a quest or a favor.
+- **Transcribing:** drag a spell onto the character. It costs **100 gold and 1 day per tier** (Claude's suggestion). The game takes the gold, or "No cost" skips it. The days aren't tracked. A tier that isn't unlocked yet can't be written in.
+- **Making a book to find as treasure:** drag spells into a Spell Book's own window in the Items list, then give the book to a character or monster.
+- Any item with "Spell Book" in its name works, so books can have names like "Rival's Spell Book".
 
 ## Spells
 
@@ -500,7 +518,8 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - 0 HP card and wound chart buttons: `src/module/homebrew/zero-hp.js`; hooks registered in `src/ose.js`
 - Attack roll and chat card: `src/module/actor/entity.js` (`rollAttack`, `applyDamage`), `src/module/helpers-dice.js` (`digestAttackResult`, `sendAttackRoll`), `src/templates/chat/roll-attack.html`, `src/module/helpers-chat.ts`
 - DR and mana on actors: `src/module/actor/data-model-character.js`, `data-model-monster.js`; sheets in `src/templates/actors/partials/`
-- Spells: `src/packs/_source/homebrew-spells/*.yml`, pictures in `assets/icons/spells/`. Free ones have `cantrip: true`; cost is `spellManaCost` in `rules.js`. Classes give cantrips through their ability list. A tier is still called `lvl` in the code; spells known come from `spellSlots` in each class file, and are counted in `spellPools` in `data-model-character.js`
+- Spells: `src/packs/_source/homebrew-spells/*.yml`, pictures in `assets/icons/spells/`. Free ones have `cantrip: true`; cost is `spellManaCost` in `rules.js`. Classes give cantrips through their ability list. A tier is still called `lvl` in the code
+- Learning spells: `src/module/homebrew/spell-access.js` (transcribing costs are at the top), and deities in `deities.js`. A class's `spellAccess` is `deity`, `book` or empty (use the table in `spellSlots`). A character's book spells are items flagged with the book's id, and the book keeps copies in `system.pages`
 - Mana spending: `src/module/item/entity.ts` (`spendSpell`). Maximum: `characterMaxMana` in `rules.js`. Effect list: `src/module/effects/effect-keys.ts`
 - Monster armor: total DR in `prepareDerivedData` of `data-model-monster.js` (`dr.natural`, `dr.armor`, `dr.value`); put on automatically by `_preCreate` in `src/module/item/entity.ts`
 - Saves: `src/module/config.ts` (`saves_long` keeps a hidden `wand` entry so class tables line up), `src/lang/en.json`

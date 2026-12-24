@@ -50,6 +50,8 @@
         <input type="text" name="system.advancedHitDie" value="{{system.advancedHitDie}}" list="ose-hit-dice-{{document.id}}" />
         <label data-tooltip="OSE.classes.SpellListHint">{{localize 'OSE.classes.SpellList'}}</label>
         <input type="text" name="system.spellList" value="{{system.spellList}}" list="ose-spell-lists-{{document.id}}" />
+        <label data-tooltip="OSE.homebrew.class.spellAccessHint">{{localize 'OSE.homebrew.class.spellAccess'}}</label>
+        <select name="system.spellAccess">{{selectOptions spellAccessChoices selected=system.spellAccess localize=true}}</select>
         <label data-tooltip="OSE.classes.MaxSpellLevelHint">{{localize 'OSE.classes.MaxSpellLevel'}}</label>
         <input type="number" name="system.maxSpellLevel" value="{{system.maxSpellLevel}}" min="1" />
         <label data-tooltip="OSE.classes.MaxLevelHint">{{localize 'OSE.classes.MaxLevel'}}</label>

@@ -18,6 +18,7 @@ import { restCharacter } from "../homebrew/rest";
 import { spellManaCost } from "../homebrew/rules";
 import { barPercent, signed, sizeFor, sortSpells } from "../homebrew/sheet-view";
 import { toggleShield } from "../homebrew/shield";
+import { spellBooks, spellTabView } from "../homebrew/spell-access";
 import { convertSingleActor } from "../migration/convert-actor";
 import { toggleItemEquipped } from "../sheet/inventory-actions";
 import OseActorSheet from "./actor-sheet";
@@ -139,6 +140,7 @@ export default class OseActorSheetCharacter extends OseActorSheet {
     data.enrichedNotes = await TextEditor.enrichHTML(this.actor.system.details.notes, enrichOptions);
 
     this._prepareClasses(data);
+    data.magic = spellTabView(this.actor);
     data.ink = this.#inkContext(data);
     data.titleStored = !!this.actor._source.system.details.title;
     data.titleCleared = this.actor.flags[game.system.id]?.classTitles === false;
@@ -206,8 +208,12 @@ export default class OseActorSheetCharacter extends OseActorSheet {
         slam: !!slamWeapon(this.actor),
       });
     }
-    for (const kind of magicKinds(items)) {
-      const item = findFocus(items, kind);
+    // Someone can own several spell books, but only wears one holy symbol
+    const tools = magicKinds(items).flatMap((kind) => {
+      const books = kind === "arcane" ? spellBooks(items) : [];
+      return (books.length ? books : [findFocus(items, kind)]).map((item) => ({ kind, item }));
+    });
+    for (const { kind, item } of tools) {
       const equipped = !!item?.system.equipped;
       rows.push({
         itemId: item?.id,
@@ -255,7 +261,7 @@ export default class OseActorSheetCharacter extends OseActorSheet {
     if (data.groupAbilities) this.#groupAbilities(data);
     data.derivedFromClasses = system.derivedFromClasses;
     data.slotsEditable = !system.derivedFromClasses;
-    const pooled = system.spellPools?.length > 1 || system.unallocatedSpells?.length > 0;
+    const pooled = system.spellPools?.length > 0;
     data.spellPools = pooled ? system.spellPools : null;
     data.otherSpellLevels = pooled ? system.otherSpellLevels : [];
     data.warnings = (system.warnings ?? []).map((w) => ({ ...w, text: game.i18n.format(w.message, w.data) }));

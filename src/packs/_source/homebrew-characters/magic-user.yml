@@ -27,6 +27,7 @@ system:
   primeReqs: []
   maxLevel: 14
   spellList: ''
+  spellAccess: book
   tables: []
   hitDie: 1d4
   levels:
@@ -41,8 +42,7 @@ system:
       paralysis: 13
       breath: 16
       spell: 15
-    spellSlots:
-      '1': 1
+    spellSlots: {}
   - xp: 2500
     hd: 2d4
     hdcon: true
@@ -54,8 +54,7 @@ system:
       paralysis: 13
       breath: 16
       spell: 15
-    spellSlots:
-      '1': 2
+    spellSlots: {}
   - xp: 5000
     hd: 3d4
     hdcon: true
@@ -67,9 +66,7 @@ system:
       paralysis: 13
       breath: 16
       spell: 15
-    spellSlots:
-      '1': 2
-      '2': 1
+    spellSlots: {}
   - xp: 10000
     hd: 4d4
     hdcon: true
@@ -81,9 +78,7 @@ system:
       paralysis: 13
       breath: 16
       spell: 15
-    spellSlots:
-      '1': 2
-      '2': 2
+    spellSlots: {}
   - xp: 20000
     hd: 5d4
     hdcon: true
@@ -95,10 +90,7 @@ system:
       paralysis: 13
       breath: 16
       spell: 15
-    spellSlots:
-      '1': 2
-      '2': 2
-      '3': 1
+    spellSlots: {}
   - xp: 40000
     hd: 6d4
     hdcon: true
@@ -110,10 +102,7 @@ system:
       paralysis: 11
       breath: 14
       spell: 12
-    spellSlots:
-      '1': 2
-      '2': 2
-      '3': 2
+    spellSlots: {}
   - xp: 80000
     hd: 7d4
     hdcon: true
@@ -125,11 +114,7 @@ system:
       paralysis: 11
       breath: 14
       spell: 12
-    spellSlots:
-      '1': 3
-      '2': 2
-      '3': 2
-      '4': 1
+    spellSlots: {}
   - xp: 150000
     hd: 8d4
     hdcon: true
@@ -141,11 +126,7 @@ system:
       paralysis: 11
       breath: 14
       spell: 12
-    spellSlots:
-      '1': 3
-      '2': 3
-      '3': 2
-      '4': 2
+    spellSlots: {}
   - xp: 300000
     hd: 9d4
     hdcon: true
@@ -157,12 +138,7 @@ system:
       paralysis: 11
       breath: 14
       spell: 12
-    spellSlots:
-      '1': 3
-      '2': 3
-      '3': 3
-      '4': 2
-      '5': 1
+    spellSlots: {}
   - xp: 450000
     hd: 9d4+1
     hdcon: false
@@ -174,12 +150,7 @@ system:
       paralysis: 11
       breath: 14
       spell: 12
-    spellSlots:
-      '1': 3
-      '2': 3
-      '3': 3
-      '4': 3
-      '5': 2
+    spellSlots: {}
   - xp: 600000
     hd: 9d4+2
     hdcon: false
@@ -191,13 +162,7 @@ system:
       paralysis: 8
       breath: 11
       spell: 8
-    spellSlots:
-      '1': 4
-      '2': 3
-      '3': 3
-      '4': 3
-      '5': 2
-      '6': 1
+    spellSlots: {}
   - xp: 750000
     hd: 9d4+3
     hdcon: false
@@ -209,13 +174,7 @@ system:
       paralysis: 8
       breath: 11
       spell: 8
-    spellSlots:
-      '1': 4
-      '2': 4
-      '3': 3
-      '4': 3
-      '5': 3
-      '6': 2
+    spellSlots: {}
   - xp: 900000
     hd: 9d4+4
     hdcon: false
@@ -227,13 +186,7 @@ system:
       paralysis: 8
       breath: 11
       spell: 8
-    spellSlots:
-      '1': 4
-      '2': 4
-      '3': 4
-      '4': 3
-      '5': 3
-      '6': 3
+    spellSlots: {}
   - xp: 1050000
     hd: 9d4+5
     hdcon: false
@@ -245,13 +198,7 @@ system:
       paralysis: 8
       breath: 11
       spell: 8
-    spellSlots:
-      '1': 4
-      '2': 4
-      '3': 4
-      '4': 4
-      '5': 3
-      '6': 3
+    spellSlots: {}
   description: <p>A student of arcane secrets, weak in a brawl but powerful with spells.</p>
   requirementsText: ''
   languages:

@@ -18,6 +18,8 @@ import {
   renameColumnKeys,
 } from "../classes/tables";
 import { encumbranceVariant } from "../config";
+import { isFocus } from "../homebrew/focus";
+import { isBookSpell, spellsIn, toPage, transcribe } from "../homebrew/spell-access";
 import { hasTrait, traitsHtml } from "../homebrew/traits";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -106,6 +108,7 @@ export default class OseItemSheet extends HandlebarsApplicationMixin(ItemSheetV2
       sortAbilities: OseItemSheet._onSortAbilities,
       openRules: OseItemSheet._onOpenRules,
       copyFormula: OseItemSheet._onCopyFormula,
+      removePage: OseItemSheet._onRemovePage,
     },
   };
 
@@ -195,6 +198,7 @@ export default class OseItemSheet extends HandlebarsApplicationMixin(ItemSheetV2
       },
       ...(["class", "race"].includes(item.type) ? await this.#prepareClassContext() : {}),
       castAsOptions: this.#castAsOptions(),
+      bookPages: this.#bookPages(),
       ...(item.type === "ability" ? await this.#prepareAbilityContext() : {}),
     });
   }
@@ -218,6 +222,34 @@ export default class OseItemSheet extends HandlebarsApplicationMixin(ItemSheetV2
       value: system.effectiveTarget,
       tooltip: game.i18n.format("OSE.abilities.TargetFromExploration", { skill }),
     };
+  }
+
+  // Homebrew: the spells in a spell book. On a character they're taken out on the Spells tab instead.
+  #bookPages() {
+    if (!isFocus(this.item, "arcane")) return null;
+    const onCharacter = this.item.actor?.type === "character";
+    const pages = onCharacter ? spellsIn(this.item.actor.items, this.item.id) : (this.item.system.pages ?? []);
+    return {
+      removable: this.isEditable && !onCharacter,
+      list: pages.map((p, index) => ({ index, name: p.name, tier: p.system.lvl })),
+    };
+  }
+
+  static _onRemovePage(_event, target) {
+    const pages = this.item.system.toObject().pages;
+    pages.splice(Number(target.dataset.index), 1);
+    return this.item.update({ "system.pages": pages });
+  }
+
+  async #onDropPage(event) {
+    event.preventDefault();
+    const data = TextEditor.getDragEventData(event);
+    const spell = data?.type === "Item" ? await fromUuid(data.uuid) : null;
+    if (!spell || !isBookSpell(spell)) return;
+    if (this.item.actor?.type === "character") return transcribe(this.item.actor, spell.toObject(), this.item);
+    const pages = this.item.system.toObject().pages;
+    if (pages.some((p) => p.name === spell.name)) return;
+    return this.item.update({ "system.pages": [...pages, toPage(spell)] });
   }
 
   // Which class's slots an embedded spell uses, when there's a choice.
@@ -262,6 +294,11 @@ export default class OseItemSheet extends HandlebarsApplicationMixin(ItemSheetV2
       editing: this.editing,
       languagesText: system.languages.join(", "),
       languageChoices: ["Alignment", ...CONFIG.OSE.languages],
+      spellAccessChoices: {
+        "": "OSE.homebrew.class.accessTable",
+        book: "OSE.homebrew.class.accessBook",
+        deity: "OSE.homebrew.class.accessDeity",
+      },
       spellListChoices: CONFIG.OSE.spellLists ?? [],
       classKeyChoices: known.classKeys,
       scoreKeys,
@@ -443,6 +480,11 @@ export default class OseItemSheet extends HandlebarsApplicationMixin(ItemSheetV2
     if (dropZone && this.isEditable) {
       dropZone.addEventListener("dragover", (ev) => ev.preventDefault());
       dropZone.addEventListener("drop", (ev) => this.#onDropAbility(ev));
+    }
+    const pages = this.element.querySelector('[data-drop="pages"]');
+    if (pages && this.isEditable) {
+      pages.addEventListener("dragover", (ev) => ev.preventDefault());
+      pages.addEventListener("drop", (ev) => this.#onDropPage(ev));
     }
     for (const input of this.element.querySelectorAll("[data-list-input]")) {
       input.addEventListener("keydown", (ev) => {

@@ -21,6 +21,18 @@
     </div>
     {{/if}}
   </div>
+  {{!-- Homebrew: the deity who grants a Cleric's spells, and the spell books an arcane caster owns --}}
+  {{#if @root.magic.deity}}
+  <label class="ink-ready"><span><b>{{localize "OSE.homebrew.deity.label"}}</b><small>{{localize "OSE.homebrew.deity.hint"}}</small></span>
+    <select name="system.details.deity">{{selectOptions @root.magic.deity.options selected=@root.magic.deity.value}}</select></label>
+  {{/if}}
+  {{#each @root.magic.books as |b|}}
+  <div class="ink-ready item-entry item draggable" data-item-id="{{b.item.id}}" data-tooltip="OSE.homebrew.spellbook.dropHint">
+    <img class="ink-tile" draggable="false" src="{{b.item.img}}" alt="" />
+    <span><b>{{b.item.name}}</b><small>{{b.status}}</small></span>
+    <a class="ink-button{{#if b.held}} active{{/if}}" data-action="toggleEquipped">{{localize b.button}}</a>
+  </div>
+  {{/each}}
   {{#if spellPools}}
   {{#each spellPools as |pool|}}
   <div class="spell-pool" data-spell-pool="{{pool.key}}">

@@ -78,7 +78,9 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
       this.classSpellSlots[lvl] = derived.spellSlots[lvl] ?? 0;
       this.spells[lvl] = { ...(this.spells[lvl] ?? {}), max: this.classSpellSlots[lvl] };
     }
-    if (Object.values(derived.spellSlots).some((n) => n > 0)) this.spells.enabled = true;
+    // Homebrew: Clerics and Magic-Users have no spell table
+    if (Object.values(derived.spellSlots).some((n) => n > 0) || classes.some((c) => c.system.spellAccess))
+      this.spells.enabled = true;
     this.hp.hd = derived.hd;
   }
 
@@ -253,6 +255,7 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
         spellList: c.system.spellList,
         level: c.system.level,
         levels: c.system.levels,
+        access: c.system.spellAccess,
       })),
       spells.map((s) => ({
         id: s.id,

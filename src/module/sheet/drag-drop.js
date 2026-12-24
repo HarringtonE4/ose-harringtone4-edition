@@ -4,6 +4,7 @@
 import { abilityOwner, grantFor, groupedAbility, groupKey, groupOwners, NO_GROUP } from "../classes/ability-groups";
 import { rollsStartingHp } from "../classes/levels";
 import OSE from "../config";
+import { dropOnCharacter, intoBook } from "../homebrew/spell-access";
 
 export const onDragStartItem = (sheet, event) => {
   const li = event.currentTarget;
@@ -70,7 +71,7 @@ export const onDropFolder = async (sheet, event, folder) => {
       const item = fromCompendium ? await fromUuid(entry.uuid) : entry;
       if (!item) return null;
       const itemData = typeof item.toObject === "function" ? item.toObject() : item;
-      return tagDroppedAbility(itemData, item, group);
+      return tagDroppedAbility(intoBook(sheet.actor, itemData), item, group);
     }),
   );
   return onDropItemCreate(sheet, dropped.filter(Boolean));
@@ -81,6 +82,10 @@ export const onDropItem = async (sheet, event, item) => {
   const targetId = event.target.closest(".item")?.dataset?.itemId;
   const targetItem = sheet.actor.items.get(targetId);
   const targetIsContainer = targetItem?.type === "container";
+
+  // Homebrew: spells are written into spell books, and a spell book brings its spells along
+  const magic = dropOnCharacter(sheet.actor, item, targetItem);
+  if (magic) return magic;
 
   const itemData = item.toObject();
 

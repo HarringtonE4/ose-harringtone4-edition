@@ -13,7 +13,7 @@ system:
   noTableLink: false
   exploration: ''
   blindroll: false
-  description: <p>Your power comes from your faith. Your holy symbol must be equipped before you can cast divine spells or use your holy abilities. You wear it, so it doesn't use a hand.</p><p>If your class has divine spells, each one costs mana equal to its tier. The ones marked as cantrips are free.</p><p>If you fall out of favor with your deity, you may be penalized until you make amends.</p>
+  description: <p>Your power comes from your faith. Your holy symbol must be equipped before you can cast divine spells or use your holy abilities. You wear it, so it doesn't use a hand.</p><p>If your class has divine spells, your deity grants all of theirs, up to the tier you've unlocked. Each one costs mana equal to its tier. The ones marked as cantrips are free.</p><p>If you fall out of favor with your deity, you may be penalized until you make amends.</p>
   tags: []
   feat: divine-magic
 effects: []

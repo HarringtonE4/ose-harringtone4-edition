@@ -17,6 +17,7 @@ export default class OseDataModelItem extends foundry.abstract.TypeDataModel<any
   declare quantity: { value: number | null; max: number | null };
   declare weight: number | null;
   declare itemslots: number;
+  declare pages: object[];
 
   static defineSchema() {
     const { SchemaField, StringField, NumberField, BooleanField, ArrayField, ObjectField } = foundry.data.fields;
@@ -33,6 +34,8 @@ export default class OseDataModelItem extends foundry.abstract.TypeDataModel<any
       }),
       weight: new NumberField({ min: 0, initial: 0 }),
       itemslots: new NumberField({ min: 0, initial: 0 }),
+      // Homebrew: the spells written in a spell book
+      pages: new ArrayField(new ObjectField()),
     };
   }
 

@@ -63,7 +63,7 @@
   {{#if ink.spells.length}}
   <ol class="ink-spells">
     {{#each ink.spells as |s|}}
-    <li class="item-entry item draggable" data-item-id="{{s.item.id}}">
+    <li class="item-entry item draggable{{#if (lookup @root.magic.locks s.item.id)}} ose-locked{{/if}}" data-item-id="{{s.item.id}}"{{#if (lookup @root.magic.locks s.item.id)}} data-tooltip="{{lookup @root.magic.locks s.item.id}}"{{/if}}>
       <a class="ink-named item-rollable" data-action="rollItem"><img class="ink-tile" draggable="false" src="{{s.item.img}}" alt="" /><span><b>{{s.item.name}}</b><small>{{#if s.cost}}{{localize "OSE.homebrew.sheet.mana" cost=s.cost}}{{else}}{{localize "OSE.homebrew.sheet.free"}}{{/if}}</small></span></a>
     </li>
     {{/each}}

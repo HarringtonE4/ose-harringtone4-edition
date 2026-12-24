@@ -4,6 +4,7 @@
  */
 import { isFocus } from "../homebrew/focus";
 import { holdWeapon, toggleOffhandGear } from "../homebrew/hands";
+import { intoBook, spellsIn } from "../homebrew/spell-access";
 import { chooseItemType } from "./dialogs";
 
 const getItemFromElement = (sheet, element) => sheet.actor.items.get(element.closest(".item-entry")?.dataset.itemId);
@@ -88,16 +89,21 @@ export const removeItemFromActor = async (actor, item) => {
   return actor.deleteEmbeddedDocuments("Item", [item._id]);
 };
 
-export const promptRemoveItemFromActor = (sheet, item) =>
-  foundry.applications.api.DialogV2.confirm({
+export const promptRemoveItemFromActor = (sheet, item) => {
+  // Homebrew: a spell book takes its spells with it
+  const spells = isFocus(item, "arcane") ? spellsIn(sheet.actor.items, item.id).length : 0;
+  return foundry.applications.api.DialogV2.confirm({
     window: { title: game.i18n.localize("OSE.dialog.deleteItem") },
-    content: game.i18n.format("OSE.dialog.confirmDeleteItem", { name: item.name }),
+    content:
+      game.i18n.format("OSE.dialog.confirmDeleteItem", { name: item.name }) +
+      (spells ? `<p>${game.i18n.format("OSE.homebrew.spellbook.losing", { n: spells })}</p>` : ""),
     yes: {
       default: false,
       callback: () => removeItemFromActor(sheet.actor, item),
     },
     defaultYes: false,
   });
+};
 
 export const createItem = (sheet, target) => {
   const header = target;
@@ -116,6 +122,10 @@ export const createItem = (sheet, target) => {
   }
   const itemData = buildItem(type);
   if (treasure) itemData.system = { treasure: true };
-  if (type === "spell") itemData.system = lvl ? { lvl } : { lvl: 1 };
+  if (type === "spell") {
+    itemData.system = lvl ? { lvl } : { lvl: 1 };
+    // Homebrew: a Magic-User's new spell goes in their book
+    intoBook(sheet.actor, itemData);
+  }
   return sheet.actor.createEmbeddedDocuments("Item", [itemData], {});
 };

@@ -129,6 +129,13 @@
       color: var(--ink);
     }
   }
+  .spells .ink-ready + .spell-pool {
+    margin-top: 14px;
+  }
+  // A spell that can't be cast yet: its book isn't held, or its tier isn't unlocked
+  .ose-locked {
+    opacity: 0.45;
+  }
   .ink-ready {
     display: flex;
     align-items: center;

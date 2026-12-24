@@ -9,10 +9,12 @@ Ideas and fixes Eric has decided to save for later. Claude adds to this list as 
 ## Game rules
 
 - **What each class gets at each level.** A draft is in the "Class Level Plan" page of the Claude project, for Eric to look at more closely. Not built yet.
-- **Clerics and Magic-Users without spell tables.** Not built yet. Both unlock a new spell tier at every odd level, and mana is the only limit on casting.
-  - Clerics can cast every unlocked spell on their list. The list depends on the deity they worship. The deities and their lists still need choosing.
-  - Magic-Users can cast any spell in their spell book, with no limit on how many it holds. They can write in and cast only the tiers they've unlocked. Finding new spells should matter, and spell books should feel like artifacts. How copying works is still to decide.
-  - Until then, the game uses the rulebook's spell tables.
+- **Spell books and deities, what's left** (the main part is built):
+  - More deities, each with their own spells.
+  - Check Claude's numbers for transcribing (100 gold and 1 day per tier) and Saint Ygg's list.
+  - Special spell books with their own powers, such as "fire spells in this book cost 1 less mana".
+  - Scrolls that hold a spell. For now, transcribing from a scroll means the DM hands over the spell and the player removes the scroll.
+- **Ranger spells:** should Rangers get every spell in a tier they unlock, like Clerics? They keep the rulebook's table for now.
 - **Spellblades** stay as they are for now. Whether they're too strong is something to look at later.
 - **More feats.** Fighters will get one every level, so about 15 more ideas are needed. Anyone who gains a feat can pick any of them, for now.
 - **Thief and Assassin skills by level.** They need the same number at every level for now. Decided: an ability called Skill Mastery lets the character pick a skill and need 2 less on the die for it. Not built yet.
