@@ -198,3 +198,21 @@ describe("homebrew save window", () => {
     await pending;
   });
 });
+
+describe("homebrew morale and loyalty", () => {
+  const actor = { type: "monster", system: { details: { morale: 8 }, retainer: { loyalty: 7 } } };
+  const roll = async (kind: "rollMorale" | "rollLoyalty", die: number) => {
+    forcedDie = die;
+    await OseActor.prototype[kind].call(actor);
+    return result();
+  };
+
+  it("adds the score to 2d6, and 14 or higher holds", async () => {
+    expect((await roll("rollMorale", 6)).isSuccess).toBe(true);
+    expect(formulas.at(-1)).toBe("2d6+8");
+    expect(result().target).toBe(14);
+    expect((await roll("rollMorale", 5)).isFailure).toBe(true);
+    expect((await roll("rollLoyalty", 7)).isSuccess).toBe(true);
+    expect((await roll("rollLoyalty", 6)).isFailure).toBe(true);
+  });
+});

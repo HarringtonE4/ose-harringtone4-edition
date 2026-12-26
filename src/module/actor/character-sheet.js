@@ -11,6 +11,7 @@ import OseCharacterGpCost from "../dialog/character-gp-cost";
 import OseCharacterModifiers from "../dialog/character-modifiers";
 import skipRollDialogCheck from "../helpers-behaviour";
 import { attackWithHeld, attackWithShield, slamWeapon } from "../homebrew/attack";
+import { choiceButtons, makeChoice } from "../homebrew/feats";
 import { findFocus, magicKinds } from "../homebrew/focus";
 import { handButtons, heldIn, heldShield, holdWeapon } from "../homebrew/hands";
 import { reloadWeapon, shots } from "../homebrew/reload";
@@ -39,6 +40,7 @@ export default class OseActorSheetCharacter extends OseActorSheet {
       popLang: OseActorSheetCharacter._onPopLang,
       toggleEquipped: OseActorSheetCharacter._onToggleEquipped,
       levelUp: OseActorSheetCharacter._onLevelUp,
+      makeChoice: OseActorSheetCharacter._onMakeChoice,
       convertClass: OseActorSheetCharacter._onConvertClass,
       toggleWarnings: OseActorSheetCharacter._onToggleWarnings,
       toggleClassTables: OseActorSheetCharacter._onToggleClassTables,
@@ -141,6 +143,7 @@ export default class OseActorSheetCharacter extends OseActorSheet {
 
     this._prepareClasses(data);
     data.magic = spellTabView(this.actor);
+    data.choices = this.isEditable ? choiceButtons(this.actor) : [];
     data.ink = this.#inkContext(data);
     data.titleStored = !!this.actor._source.system.details.title;
     data.titleCleared = this.actor.flags[game.system.id]?.classTitles === false;
@@ -464,6 +467,10 @@ export default class OseActorSheetCharacter extends OseActorSheet {
   static _onLevelUp(_event, target) {
     const item = this._getItemFromActor(target);
     if (this.isEditable && item) return this.actor.levelUp(item);
+  }
+
+  static _onMakeChoice(_event, target) {
+    if (this.isEditable) return makeChoice(this.actor, target.dataset.kind);
   }
 
   static async _onConvertClass() {

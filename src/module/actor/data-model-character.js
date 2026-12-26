@@ -17,6 +17,7 @@ import {
   characterMaxMana,
   hasTalent,
   loadedSpeed,
+  PHYSICAL_TRAINING,
   SLOWED_FROM,
   saveModifier,
   shieldDefense,
@@ -119,8 +120,9 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
     this.scores = new OseDataModelCharacterScores(this.scores);
     this.#applyRaceSaveBonuses();
 
-    // Homebrew: maximum HP = CON score + CON modifier (no hit dice for characters)
-    this.hp.max = characterMaxHp(this.scores.con);
+    // Homebrew: maximum HP = CON score + CON modifier (no hit dice for characters), and 2 more with Physical Training
+    const trained = hasTalent(this.parent.items, "physical-training");
+    this.hp.max = characterMaxHp(this.scores.con, trained ? PHYSICAL_TRAINING : 0);
     // Homebrew: DEF comes from a shield (and some races). It is subtracted from attacks against this character
     const shield = getItemsOfActorOfType(this.parent, "armor").some(
       (a) => a.system.equipped && a.system.type === "shield",

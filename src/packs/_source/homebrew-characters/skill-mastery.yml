@@ -1,0 +1,25 @@
+_id: TCa3A7OKgYeJkf42
+name: Skill Mastery
+type: ability
+img: systems/ose-harringtone4/assets/icons/skill-mastery.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Thief
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>Pick one of your class skills. You need 2 less on the die for it.</p><p>Each skill can be picked once.</p>
+  tags: []
+  feat: skill-mastery
+effects: []
+folder: a10RbF27JLTjcjb8
+sort: 3100000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!TCa3A7OKgYeJkf42'

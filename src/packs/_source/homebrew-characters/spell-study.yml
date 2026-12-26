@@ -1,0 +1,25 @@
+_id: y434M67Y9cMD0A51
+name: Spell Study
+type: ability
+img: systems/ose-harringtone4/assets/icons/spell-study.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Magic feat
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>Add a new spell to your spell book, at no cost. Pick any Magic-User spell of a tier you've unlocked.</p><p>You need a spell book. You can take this feat more than once.</p>
+  tags: []
+  feat: spell-study
+effects: []
+folder: UiYSateXJojF8YMb
+sort: 1700000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!y434M67Y9cMD0A51'

@@ -23,7 +23,7 @@ import handlebarsHelpers from "./module/helpers-handlebars";
 import * as macros from "./module/helpers-macros";
 import * as party from "./module/helpers-party";
 import * as treasure from "./module/helpers-treasure";
-import { askDeadlyWeapon } from "./module/homebrew/deadly-weapon";
+import { onFeatAdded } from "./module/homebrew/feats";
 import { lowerAllShields, lowerShieldOnTurn } from "./module/homebrew/shield";
 import {
   onCreateItem,
@@ -198,7 +198,9 @@ Hooks.on("renderChatMessageHTML", activateDeathSaveButtons);
 
 // Homebrew: a raised shield comes down at the start of the character's next turn
 Hooks.on("updateCombat", lowerShieldOnTurn);
-Hooks.on("createItem", askDeadlyWeapon);
+
+// Homebrew: some feats ask which weapon, spell or skill they are for
+Hooks.on("createItem", onFeatAdded);
 
 // Homebrew: spell books carry their spells, and deities grant theirs
 Hooks.on("createItem", onCreateItem);

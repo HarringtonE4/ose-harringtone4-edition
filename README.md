@@ -5,6 +5,8 @@ A private homebrew of the Old-School Essentials game system for Foundry VTT 14, 
 <!-- BEGIN TEXT REQUIRED BY LICENSE -->Requires <strong><em>Old-School Essentials</em></strong> Classic Fantasy or Advanced Fantasy.<!-- END TEXT REQUIRED BY LICENSE -->
 
 - **What's different from the official game:** [CHANGES-FROM-CORE-OSE.md](CHANGES-FROM-CORE-OSE.md)
+- **Every race and its bonuses:** [RACES.md](RACES.md)
+- **Every class, and what it gets at each level:** [CLASSES.md](CLASSES.md)
 - **What's planned for later:** [THINGS-TO-FIX-LATER.md](THINGS-TO-FIX-LATER.md)
 - **Which items have icons:** [ITEM-ICONS-LIST.md](ITEM-ICONS-LIST.md)
 

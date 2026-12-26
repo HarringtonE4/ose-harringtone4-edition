@@ -2,13 +2,13 @@
 
 Ideas and fixes Eric has decided to save for later. Claude adds to this list as they come up and moves an item to [CHANGES-FROM-CORE-OSE.md](CHANGES-FROM-CORE-OSE.md) once it's built.
 
-**Last updated:** December 24, 2026
+**Last updated:** December 26, 2026
 
 ---
 
 ## Game rules
 
-- **What each class gets at each level.** A draft is in the "Class Level Plan" page of the Claude project, for Eric to look at more closely. Not built yet.
+- **What each class gets at each level.** Fighters, Clerics, Magic-Users and Thieves are done (feats and skill levels). Paladins, Rangers, Assassins and Spellblades still have a draft in the "Class Level Plan" page of the Claude project, for Eric to look at more closely.
 - **Spell books and deities, what's left** (the main part is built):
   - More deities, each with their own spells.
   - Check Claude's numbers for transcribing (100 gold and 1 day per tier) and Saint Ygg's list.
@@ -16,12 +16,11 @@ Ideas and fixes Eric has decided to save for later. Claude adds to this list as 
   - Scrolls that hold a spell. For now, transcribing from a scroll means the DM hands over the spell and the player removes the scroll.
 - **Ranger spells:** should Rangers get every spell in a tier they unlock, like Clerics? They keep the rulebook's table for now.
 - **Spellblades** stay as they are for now. Whether they're too strong is something to look at later.
-- **More feats.** Fighters will get one every level, so about 15 more ideas are needed. Anyone who gains a feat can pick any of them, for now.
-- **Thief and Assassin skills by level.** They need the same number at every level for now. Decided: an ability called Skill Mastery lets the character pick a skill and need 2 less on the die for it. Not built yet.
+- **More feats.** Fighters get one every level, and there are 17 so far. Ideas to choose from are in the "Feat Ideas from Pathfinder 2" page of the Claude project. Anyone who gains a feat can pick any of them, for now.
+- **Assassin skills by level.** They need the same number at every level for now. Thieves improve theirs with Skill Mastery, and the draft gives it to Assassins at levels 4 and 8.
 - **Spell save numbers.** What someone has to roll for a Fort, Reflex or Will save against a spell. Right now the DM decides.
 - **Racial ability score bonuses.** An earlier idea: elves get a bonus to DEX. Not added yet. The race window has a Modifiers tab for this.
 - **Sorcerer (human-only class).** A spellcaster with more dangerous ways of casting, with ideas from Dungeon Crawl Classics: a d20 roll to cast, stronger spells on high rolls, backfires or corruption on low ones, hurting yourself to boost a roll. To decide: which parts, and whether it still uses mana.
-- **Morale.** Leave it as it is for now, check later. (Idea: roll high like everything else, either a flipped 2d6 or a d20.)
 - **More monster archetypes** besides Soldier and Caster.
 - **Turn Undead** is a Cleric class ability now, and is also on the divine cantrip list below. Decide which one to keep.
 - **Actions per turn.**

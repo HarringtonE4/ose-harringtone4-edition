@@ -57,7 +57,7 @@
   <div class="ink-save" data-save="breath"><a data-action="rollSave">{{localize "OSE.saves.breath.long"}}</a><input name="system.saves.breath.value" type="text" value="{{system.saves.breath.value}}" placeholder="0" data-dtype="Number" aria-label="{{localize 'OSE.saves.breath.long'}}" /></div>
   <div class="ink-save" data-save="spell"><a data-action="rollSave">{{localize "OSE.saves.spell.long"}}</a><input name="system.saves.spell.value" type="text" value="{{system.saves.spell.value}}" placeholder="0" data-dtype="Number" aria-label="{{localize 'OSE.saves.spell.long'}}" /></div>
   {{#if system.retainer.enabled}}
-  <div class="ink-save ink-wide ability-score" data-stat="lr" data-tooltip="OSE.Loyalty">
+  <div class="ink-save ink-wide ability-score" data-stat="lr" data-tooltip="OSE.homebrew.sheet.loyaltyHint">
     <a data-action="rollAbilityScore">{{localize "OSE.homebrew.sheet.loyalty"}}</a>
     <input name="system.retainer.loyalty" type="text" value="{{system.retainer.loyalty}}" placeholder="0" data-dtype="Number" aria-label="{{localize 'OSE.Loyalty'}}" />
   </div>
@@ -74,7 +74,7 @@
   <div class="ink-buttons">
     {{#if config.morale}}
     <div class="ink-button ink-morale">
-      <a data-action="rollMorale" data-tooltip="OSE.roll.morale">{{localize "OSE.homebrew.sheet.morale"}}</a>
+      <a data-action="rollMorale" data-tooltip="OSE.homebrew.sheet.moraleHint">{{localize "OSE.homebrew.sheet.morale"}}</a>
       <input name="system.details.morale" type="text" value="{{system.details.morale}}" placeholder="0" aria-label="{{localize 'OSE.details.morale'}}" />
     </div>
     {{/if}}

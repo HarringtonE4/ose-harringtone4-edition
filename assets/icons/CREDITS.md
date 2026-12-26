@@ -291,3 +291,6 @@ These are in `assets/traits`. The only changes were removing the black backgroun
 | icons/spells/reincarnation.png | egg-eye | Delapouite | https://game-icons.net/1x1/delapouite/egg-eye.html |
 | icons/spells/stone-to-flesh.png | stone-bust | Delapouite | https://game-icons.net/1x1/delapouite/stone-bust.html |
 | icons/spells/flesh-to-stone.png | colombian-statue | Delapouite | https://game-icons.net/1x1/delapouite/colombian-statue.html |
+| icons/physical-training.png | weight-lifting-up | Delapouite | https://game-icons.net/1x1/delapouite/weight-lifting-up.html |
+| icons/spell-study.png | graduate-cap | Delapouite | https://game-icons.net/1x1/delapouite/graduate-cap.html |
+| icons/skill-mastery.png | upgrade | Delapouite | https://game-icons.net/1x1/delapouite/upgrade.html |

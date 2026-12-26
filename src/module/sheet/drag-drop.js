@@ -1,9 +1,11 @@
 /**
  * @file Shared drag-and-drop handlers used by actor sheets.
  */
+
 import { abilityOwner, grantFor, groupedAbility, groupKey, groupOwners, NO_GROUP } from "../classes/ability-groups";
 import { rollsStartingHp } from "../classes/levels";
 import OSE from "../config";
+import { offerChoices } from "../homebrew/feats";
 import { dropOnCharacter, intoBook } from "../homebrew/spell-access";
 
 export const onDragStartItem = (sheet, event) => {
@@ -159,6 +161,7 @@ export const onDropClass = async (sheet, itemData) => {
     if (!ok) return;
     const cls = await actor.addClass(itemData, { replace: existing });
     if (cls?.system.level === 1) await actor.offerAbilities(cls, 1);
+    if (cls) await offerChoices(actor, cls);
     return cls;
   }
   const start = await promptClassStart(
@@ -167,7 +170,10 @@ export const onDropClass = async (sheet, itemData) => {
   );
   if (!start) return;
   const cls = await actor.addClass(itemData, { level: start.level, rollHp: start.rollHp });
-  if (cls && start.offer) await actor.offerAbilities(cls, start.level, { upTo: true });
+  if (cls && start.offer) {
+    await actor.offerAbilities(cls, start.level, { upTo: true });
+    await offerChoices(actor, cls);
+  }
   return cls;
 };
 

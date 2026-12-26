@@ -42,8 +42,8 @@ export const weaponKind = (name) => {
 export const biggerDice = (dice) =>
   String(dice ?? "").replace(/(\d*)d(4|6|8|10)\b/gi, (_all, count, size) => `${count}d${Number(size) + 2}`);
 
-/** The weapon named in a Deadly Weapon feat, or nothing if none was picked. */
-const chosenWeapon = (feat) => /\(([^)]+)\)/.exec(feat.name)?.[1].trim() ?? "";
+/** What a feat was picked for, from its name: "Axe" in "Deadly Weapon (Axe)". Nothing if it hasn't been picked. */
+export const chosenIn = (feat) => /\(([^)]+)\)/.exec(feat.name)?.[1].trim() ?? "";
 
 /**
  * A weapon's damage dice, made bigger if the character has Deadly Weapon for it.
@@ -56,17 +56,15 @@ const chosenWeapon = (feat) => /\(([^)]+)\)/.exec(feat.name)?.[1].trim() ?? "";
 export const deadlyDice = (items, name, dice) => {
   const kind = weaponKind(name ?? "").toLowerCase();
   const picked = [...(items ?? [])].some(
-    (i) => hasTalent([i], "deadly-weapon") && chosenWeapon(i) && weaponKind(chosenWeapon(i)).toLowerCase() === kind,
+    (i) => hasTalent([i], "deadly-weapon") && chosenIn(i) && weaponKind(chosenIn(i)).toLowerCase() === kind,
   );
   return picked ? biggerDice(dice) : dice;
 };
 
 /**
- * When a character gets the feat, ask which weapon it's for. (Foundry hook "createItem")
+ * Ask which weapon the feat is for. (feats.js calls this when a character gets the feat)
  */
-export const askDeadlyWeapon = async (item, _options, userId) => {
-  if (userId !== game.user.id || item.actor?.type !== "character") return;
-  if (!hasTalent([item], "deadly-weapon") || chosenWeapon(item)) return;
+export const askDeadlyWeapon = async (item) => {
   const own = item.actor.items.filter((i) => i.type === "weapon").map((i) => weaponKind(i.name));
   const kinds = [...new Set([...WEAPON_TYPES, ...own])].sort((a, b) => a.localeCompare(b));
   const options = kinds.map((kind) => {

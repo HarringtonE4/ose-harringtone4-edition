@@ -123,7 +123,7 @@ const OseDice = {
 
       case "above": {
         result.direction = "OSE.roll.direction.orHigher";
-        // SAVING THROWS
+        // SAVING THROWS, MORALE, LOYALTY
         if (roll.total >= result.target) {
           result.isSuccess = true;
         } else {
@@ -135,7 +135,7 @@ const OseDice = {
 
       case "below": {
         result.direction = "OSE.roll.direction.orLower";
-        // MORALE, EXPLORATION
+        // EXPLORATION
         if (roll.total <= result.target) {
           result.isSuccess = true;
         } else {

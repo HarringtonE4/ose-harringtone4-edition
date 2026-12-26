@@ -2,7 +2,7 @@
 
 Every item that needs a picture, and which one it has. Claude updates this list as icons are chosen, added to the game, or new items are made.
 
-**Last updated:** December 24, 2026
+**Last updated:** December 26, 2026
 
 **Where the icons come from:** https://game-icons.net
 
@@ -14,7 +14,7 @@ Every item that needs a picture, and which one it has. Claude updates this list 
 - **Done:** the icon is in the game files.
 - **Needs an icon:** nothing picked yet.
 
-**Progress:** 251 done, 4 waiting for the item to be made
+**Progress:** 254 done, 4 waiting for the item to be made
 
 ---
 
@@ -160,6 +160,9 @@ Black drawings with no background, shown on the Gear tab. (Melee, Missile, Two-h
 | Shield Slam | Feat | shield-impact | Delapouite | Done |
 | Deadly Weapon | Feat | sword-brandish | Delapouite | Done |
 | Keen Weapon | Feat | shining-sword | Lorc | Done |
+| Physical Training | Feat | weight-lifting-up | Delapouite | Done |
+| Spell Study | Feat | graduate-cap | Delapouite | Done |
+| Skill Mastery | Ability | upgrade | Delapouite | Done |
 
 ## Spells
 

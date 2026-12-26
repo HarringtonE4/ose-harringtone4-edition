@@ -147,6 +147,7 @@
       min-width: 0;
     }
   }
+  .window-content .ink-choices .ink-button,
   .window-content .ink-ready .ink-button {
     flex: none;
     min-width: 110px;
@@ -163,6 +164,13 @@
       background: var(--ink);
       color: var(--paper);
     }
+  }
+  // Feats and skills waiting to be chosen, at the top of the Abilities tab
+  .ink-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
   }
   .ink-shots {
     display: flex;
@@ -331,5 +339,28 @@
     .ink-xp.ready .ink-bar {
       animation: none;
     }
+  }
+}
+
+// The window for choosing a feat
+.feat-choices {
+  max-height: 60vh;
+  overflow-y: auto;
+
+  .feat-choice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 4px;
+    border-bottom: 1px solid currentcolor;
+    cursor: pointer;
+  }
+  img {
+    flex: none;
+    width: 36px;
+    height: 36px;
+  }
+  p {
+    margin: 2px 0 0;
   }
 }

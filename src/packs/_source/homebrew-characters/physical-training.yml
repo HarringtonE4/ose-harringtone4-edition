@@ -1,0 +1,25 @@
+_id: kPT2XZhBtZHPzeng
+name: Physical Training
+type: ability
+img: systems/ose-harringtone4/assets/icons/physical-training.png
+system:
+  save: ''
+  pattern: ''
+  requirements: General feat
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>Your maximum HP is 2 higher. The character sheet adds it by itself.</p><p>You can take this feat once.</p>
+  tags: []
+  feat: physical-training
+effects: []
+folder: UiYSateXJojF8YMb
+sort: 1600000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!kPT2XZhBtZHPzeng'

@@ -21,7 +21,7 @@ Everything in Eric's homebrew Old-School Essentials system (Foundry VTT 14) that
 
 ## Hit points
 
-- Characters' **maximum HP = CON score + CON modifier** (a negative modifier lowers it; never below 1). Example: CON 16 (+2) = 18 HP.
+- Characters' **maximum HP = CON score + CON modifier** (a negative modifier lowers it; never below 1). Example: CON 16 (+2) = 18 HP. The Physical Training feat adds 2.
 - Characters have **no Hit Dice**: the HD box is gone from the character sheet, and adding a class or levelling up never rolls HP.
 - Monsters still use Hit Dice as in core.
 
@@ -82,7 +82,7 @@ In the same compendium. Based on OSE's classes, as a starting point to modify. (
 | Class | Who | Armor | Weapons | Abilities (level) |
 |---|---|---|---|---|
 | Cleric | Any race | Any | Any melee | Divine Magic, Turn Undead |
-| Fighter | Any race | Any | Any | The Opportunity Attack feat |
+| Fighter | Any race | Any | Any | The Opportunity Attack feat, and a feat at every level |
 | Magic-User | Any race | None | One-handed melee, or a staff | Arcane Magic, Magical Research |
 | Thief | Any race | Leather, no shield | Any | Back-Stab, seven thief skills; Read Languages (4), Scroll Use (10) |
 | Paladin | Any race | Any | Any | Divine Magic; Disease Immunity (2), Smite Unholy (3), Lay on Hands (4) |
@@ -93,6 +93,18 @@ In the same compendium. Based on OSE's classes, as a starting point to modify. (
 - **Taken out of the game:** Stronghold, Followers and Assassins Guild. No class gets them.
 - **Race-only classes:** the sheet refuses the class unless the character already has that race. Change this under "Only for races" in the class window.
 - **Gaining a level changes nothing by itself** except the level number, plus the things that count it (maximum mana, and what a rest gives back). Everything else comes from the class's own list of what it gets at each level. HP and saves don't go up.
+- **Feats and skill levels:** the levels below let the player choose a feat, or improve a skill. A window opens at each of those levels, and a button at the top of the Abilities tab shows what's still to choose. The game counts the feats a character has, so one dragged on by hand uses up a choice.
+
+| Class | A feat at levels | Improve a skill at levels |
+|---|---|---|
+| Fighter | 1 to 14, every level (Opportunity Attack is free on top) | — |
+| Cleric | 2, 4, 6, 8, 10, 11, 12, 13, 14 (no new tier) | — |
+| Magic-User | 2, 4, 6, 8, 10, 12, 13, 14 (no new tier) | — |
+| Thief | 2, 4, 6, 8, 10, 12, 14 | 3, 5, 7, 9, 11, 13 |
+| Spellblade | None, because its table adds a spell at every level | — |
+| Paladin, Ranger, Assassin | Not decided yet | — |
+
+- **Skill Mastery** is the ability a Thief gets for each improved skill. That skill needs 2 less on the die. Each skill can be picked once.
 - **No attack bonus from levels:** every class starts and stays at +0. Feats, items and effects can add to it. (Monsters still get theirs from Hit Dice.)
 - **No prime requisites.** Ability scores don't change how much XP a character earns. (The class window still has an "XP Bonus %" box to type one in by hand.)
 - **Clerics cast from level 1** (core OSE: level 2).
@@ -106,7 +118,7 @@ In the same compendium. Based on OSE's classes, as a starting point to modify. (
 - **Assassin:** OSE's Assassin. Assassination makes the target save vs death or die, if they're up to the assassin's level or Hit Dice. Against anyone higher, it does double damage instead. The save isn't changed by the assassin's level.
   - Disguise: the DM rolls 1d20 for each person who interacts with the assassin, and again each day. On 1 or lower they see through it. Take 1 off the roll for each of these that changes: class, race or sex.
 - **Thief, Assassin and Ranger skills roll 1d20, and rolling the number or higher succeeds** (core OSE: a low roll on 1d100, or 1d6). The Ranger's Tracking uses OSE's chances, rounded to the nearest 1 in 20.
-  - These need the same number at every level:
+  - These need the same number at every level (a Thief lowers them with Skill Mastery):
 
 | Skill | Roll |
 |---|---|
@@ -128,7 +140,7 @@ In the same compendium. Based on OSE's classes, as a starting point to modify. (
 
 ## Feats
 
-In the "Feats" folder of the same compendium. Drag one onto a character.
+In the "Feats" folder of the same compendium. Choose one with the button on the Abilities tab, or drag one onto a character. Only Opportunity Attack, Deadly Weapon and Spell Study are offered again to someone who has them.
 
 | Feat | What it does | Automatic? |
 |---|---|---|
@@ -145,6 +157,8 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 | Shield Slam | A melee attack with your shield: 1d4 damage, and on a Hit or Critical the target makes a Fort save or is stunned for its next turn. Can be part of a dual-wield attack (penalty of 4) | Yes, except the stun |
 | Deadly Weapon | Attacks with one kind of weapon use a damage die one size bigger, up to a d12. The weapon is picked when the feat is added, and is in the feat's name | Yes |
 | Keen Weapon | A natural 19 that hits is a critical. (A Graze stays a Graze) | Yes |
+| Physical Training | Maximum HP is 2 higher. Once per character | Yes |
+| Spell Study | Write a new spell in your spell book at no cost: any Magic-User spell of an unlocked tier. Can be taken more than once. Only offered to Magic-Users and Spellblades | Yes, it asks which spell |
 
 - **Reminders** show on the attacker's chat card after a critical miss, if the target has the feat (and a shield, for the shield feats) and was targeted.
 
@@ -179,9 +193,11 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 - The Gear tab shows **DR and Crit DR** for armor instead of Armor Class.
 - **Lettering:** Barlow and Big Shoulders Display, two free fonts (licences in `assets/fonts`).
 
-## Other rolls — unchanged for now
+## Morale and loyalty
 
-- Morale still rolls low, as in core.
+- **Rolling high is good.** Roll 2d6 and add the Morale number. **14 or higher** and they keep fighting.
+- The Morale number itself is the same as in the rulebook, and a higher one still means braver. The chances are exactly the same as in core OSE (2d6, equal or under the Morale number).
+- **Loyalty** (hirelings) works the same way.
 
 ## Turn order
 
@@ -460,6 +476,9 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 
 - Damage can be reduced all the way to 0 by armor.
 - A Graze always does at least 1 damage.
+- Physical Training can be taken once per character.
+- Each thief skill can be improved once, and the first skill level comes at level 3.
+- Loyalty rolls high too, to match morale.
 - Great Sword damage type set to Slashing.
 - A dual-wield attack uses the better of the two weapons' own bonuses on the attack roll.
 - An unarmed critical does 2 damage.
@@ -510,7 +529,7 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - Encumbrance default ("complete"): `encumbranceOption` in `settings.ts`
 - Attack window checkboxes: `src/module/homebrew/attack.js`, `roll-dialog.html`; card reminders in `attack-notes.js`; damage rolled in `sendAttackRoll` in `helpers-dice.js` and passed along in the card's `data-parts`
 - The Short Bow's file is still named `Bow_...yml`
-- Shield feats: `heldShield` and `gripPenalty` in `hands.js`, `slamWeapon` in `attack.js` (the shield stays armor and is treated as a weapon only for the attack), `reactionNotes` in `attack-notes.js`. Deadly Weapon: `deadly-weapon.js`. Keen Weapon: `digestAttackResult` in `helpers-dice.js`
+- Shield feats: `heldShield` and `gripPenalty` in `hands.js`, `slamWeapon` in `attack.js` (the shield stays armor and is treated as a weapon only for the attack), `reactionNotes` in `attack-notes.js`. Deadly Weapon: `deadly-weapon.js`. Feat and skill levels, the choosing windows, Spell Study and Skill Mastery (an effect on `system.tables.skills.<column>.current`): `feats.js`; `PHYSICAL_TRAINING`, `SKILL_MASTERY` and `MORALE_TARGET` in `rules.js`. A feat is any ability with "feat" in its Requirements. Keen Weapon: `digestAttackResult` in `helpers-dice.js`
 - Automatic feats: the `feat` field on abilities (`armor-plate`, `armor-chain`, `armor-leather`, `deadly-critical`, `dual-wield`, `back-stab`, `assassination`, `small-creature`); `armorWeightSaved` and `criticalDice` in `rules.js`
 - Monster mana: `mana` in `data-model-monster.js`, inputs in `monster-attributes-tab.html`
 - Races, classes and abilities compendium: `src/packs/_source/homebrew-characters/*.yml`. Ability links look like `Compendium.ose-harringtone4.homebrew-characters.Item.<_id>`, so never change an `_id`.

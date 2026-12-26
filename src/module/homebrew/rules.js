@@ -174,9 +174,23 @@ export const restRecovery = (level, mod, ate) =>
  * Example: CON 16 (+2) = 18 HP. CON 5 (-2) = 3 HP. Never below 1.
  *
  * @param {{ value?: number, mod?: number }} con - The character's CON score
+ * @param {number} [bonus] - Extra HP from feats
  * @returns {number}
  */
-export const characterMaxHp = (con) => Math.max(1, (Number(con?.value) || 0) + (Number(con?.mod) || 0));
+export const characterMaxHp = (con, bonus = 0) =>
+  Math.max(1, (Number(con?.value) || 0) + (Number(con?.mod) || 0)) + bonus;
+
+/** Physical Training: added to maximum HP. Having the feat twice doesn't add more. */
+export const PHYSICAL_TRAINING = 2;
+
+/** Skill Mastery: how much less a skill needs on the die. */
+export const SKILL_MASTERY = 2;
+
+/**
+ * Morale (monsters) and Loyalty (hirelings): roll 2d6 and add the score. This total or higher means they stay.
+ * It gives the same chances as OSE's "roll the score or lower" on 2d6.
+ */
+export const MORALE_TARGET = 14;
 
 /** How far every character moves with one movement action, before encumbrance slows them down. */
 export const CHARACTER_MOVE = 40;
@@ -296,6 +310,9 @@ const ATTACK_TALENTS = {
   "shield-slam": /^shield slam\b/i,
   "deadly-weapon": /^deadly weapon\b/i,
   "keen-weapon": /^keen weapon\b/i,
+  "physical-training": /^physical training\b/i,
+  "spell-study": /^spell study\b/i,
+  "skill-mastery": /^skill mastery\b/i,
 };
 
 /**

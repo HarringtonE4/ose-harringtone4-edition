@@ -22,10 +22,18 @@ import OseDice from "../helpers-dice";
 import { archetypeScores } from "../homebrew/archetypes";
 import { attackChoices, attackHands, attackWeapon } from "../homebrew/attack";
 import { deadlyDice } from "../homebrew/deadly-weapon";
+import { offerChoices } from "../homebrew/feats";
 import { addFocus } from "../homebrew/focus";
 import { heldIn, heldShield, weaponDamage } from "../homebrew/hands";
 import { stopIfEmpty } from "../homebrew/reload";
-import { DEATH_SAVE_TARGET, reduceDamage, SAVE_MODIFIERS, saveModifier, UNARMED_DAMAGE } from "../homebrew/rules";
+import {
+  DEATH_SAVE_TARGET,
+  MORALE_TARGET,
+  reduceDamage,
+  SAVE_MODIFIERS,
+  saveModifier,
+  UNARMED_DAMAGE,
+} from "../homebrew/rules";
 import OseItem from "../item/entity";
 
 /**
@@ -223,6 +231,7 @@ export default class OseActor extends Actor {
     await classItem.update({ "system.level": system.level + 1 });
     await this.postClassChanges(classItem, before, null, { levelUp: true });
     await this.offerAbilities(classItem, classItem.system.level);
+    await offerChoices(this, classItem);
   }
 
   // HP for reaching a level.
@@ -666,16 +675,15 @@ export default class OseActor extends Actor {
     });
   }
 
+  // Homebrew: high is good. 2d6 + the morale score, 14 or higher and they keep fighting
   rollMorale(options = {}) {
-    const actorData = this.system;
-
-    const rollParts = ["2d6"];
+    const rollParts = ["2d6", String(Number(this.system.details.morale) || 0)];
 
     const data = {
       actor: this,
       roll: {
-        type: "below",
-        target: actorData.details.morale,
+        type: "above",
+        target: MORALE_TARGET,
       },
     };
 
@@ -693,15 +701,13 @@ export default class OseActor extends Actor {
 
   rollLoyalty(options = {}) {
     const label = game.i18n.localize("OSE.roll.loyalty");
-    const rollParts = ["2d6"];
-
-    const actorData = this.system;
+    const rollParts = ["2d6", String(Number(this.system.retainer.loyalty) || 0)];
 
     const data = {
       actor: this,
       roll: {
-        type: "below",
-        target: actorData.retainer.loyalty,
+        type: "above",
+        target: MORALE_TARGET,
       },
     };
 
