@@ -10,6 +10,7 @@ import { spellManaCost } from "../homebrew/rules";
 import { stopWithoutShield } from "../homebrew/shield";
 import { stopWhenLocked } from "../homebrew/spell-access";
 import { traitsHtml } from "../homebrew/traits";
+import { turnUndeadNote } from "../homebrew/turn-undead";
 import type OseDataModelClass from "./data-model-class";
 import type OseDataModelRace from "./data-model-race";
 import type { ITEM_DATA_MODELS } from "./data-models";
@@ -250,6 +251,10 @@ export default class OseItem extends Item {
       rollData.description = itemData.description;
       rollData.casterLevel = this.casterLevel;
     }
+
+    // Homebrew: Turn Undead shows what the d20 needs at this Cleric's level
+    const turning = turnUndeadNote(this);
+    if (turning) rollData.description = turning;
 
     // Roll and return
     return OseDice.Roll({

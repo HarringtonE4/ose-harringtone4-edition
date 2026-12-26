@@ -111,6 +111,7 @@ In the same compendium. Based on OSE's classes, as a starting point to modify. (
 - **Clerics cast from level 1** (core OSE: level 2).
 - **Arcane casters (Magic-User, Spellblade) read spells from a spell book.** Adding the class to a character adds a Spell Book (30 coins). It must be held in the off hand to cast.
 - **Clerics and Paladins need a holy symbol equipped** (5 coins). Adding the class adds one. It's worn, so it doesn't use a hand. Without it Clerics can't cast spells, and Turn Undead, Smite Unholy, Sense Unholy, Lay on Hands and Disease Immunity don't work.
+- **Turn Undead** uses 1d20 and no table (core OSE: 2d6 and a table). Compare the undead's Hit Dice with the Cleric's level: lower is always turned, and 4 or more lower is destroyed. The same needs 10 or higher, 1 above needs 15, 2 above needs 20, and any more can't be turned. Then 1d12 Hit Dice of undead are affected, weakest first, at least one creature. The chat card works the numbers out for the Cleric's level.
 - **Paladin:** a holy warrior with no spells, no Divine Magic and no Turn Undead. Same XP as the Cleric.
   - Sense Unholy: while concentrating, feel undead and demons within 60 feet. The DM says what they feel.
   - Smite Unholy: the first time each unholy target (undead or demon) is hit by an attack, it takes 1d6 holy damage. Not again on the same target for 24 hours.
@@ -479,6 +480,7 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 
 - Damage can be reduced all the way to 0 by armor.
 - A Graze always does at least 1 damage.
+- Turn Undead's numbers (10, 15 and 20, destroying at 4 below, and 1d12). 2 Hit Dice undead with a special ability aren't harder to turn any more.
 - Physical Training can be taken once per character. Mana Training can be taken again and again.
 - Maximum mana starts from 1, which is what a level 1 character had before mana stopped rising with level.
 - Each thief skill can be improved once, and the first skill level comes at level 3.
@@ -525,6 +527,7 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - Attack button: `attackWithHeld` in `attack.js`; its text comes from `_attackView` in `actor-sheet.js`. Dual-wield: `attackHands` and `combineWeapons` in `attack.js`; the feat's numbers are `DUAL_WIELD` in `rules.js`
 - Spell books and holy symbols: `src/module/homebrew/focus.js`. Any item with "Spell Book" or "Holy Symbol" in its name counts. Checked in `spendSpell` and `rollFormula` in `src/module/item/entity.ts`; the starting item is added by `addFocus`, called from `addClass` in `entity.js`; rows come from `#readyView` in `character-sheet.js`
 - Prime requisites: `classXpBonus` in `data-model-character.js` ignores them. The `primeReqs` field still exists on classes, but is empty and has no box in the class window
+- Turn Undead: the numbers and the chat card's text are in `src/module/homebrew/turn-undead.js`
 - Turn order: `#rollIndividual` in `src/module/combat/combat.ts`; the setting's default is in `settings.ts`
 - Attack bonus from levels is switched off in `deriveFromClasses`' caller in `data-model-character.js` (`thac0` 19, `bba` 0); its columns are gone from the class window
 - After the Save vs Death: `applyDeathSave` in `zero-hp.js`, `deathSaveOutcome` in `rules.js`

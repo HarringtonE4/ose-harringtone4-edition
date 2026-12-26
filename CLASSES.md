@@ -133,7 +133,7 @@ A warrior of the faith who turns away the undead and casts divine spells.
 
 - **Divine Magic (level 1):** your deity grants every spell on their list, for each tier you've unlocked. You need to wear your holy symbol. The only deity so far is Saint Ygg (Lawful Good).
 - **Free spells (level 1):** Detect Evil, Read/Write Divine Magic, Remove Fear. They cost no mana.
-- **Turn Undead (level 1):** wearing your holy symbol, roll 2d6 to drive undead away. See the table below.
+- **Turn Undead (level 1):** wearing your holy symbol, roll 1d20 to drive undead away. See the table below.
 - **Spells:** a new tier unlocks at every odd level up to 9. A spell costs mana equal to its tier.
 
 **Level by level**
@@ -155,25 +155,18 @@ A warrior of the faith who turns away the undead and casts divine spells.
 | 13 | 600,000 | A feat |
 | 14 | 700,000 | A feat |
 
-**Turn Undead: what to roll on 2d6.** Hit Dice measure how strong a monster is. "2*" means a 2 Hit Dice monster with a special ability.
+**Turn Undead.** Hit Dice measure how strong a monster is. Compare the undead's Hit Dice with your level, then roll 1d20.
 
-| Your level | 1 | 2 | 2* | 3 | 4 | 5 | 6 | 7 to 9 |
-|---|---|---|---|---|---|---|---|---|
-| 1 | 7 | 9 | 11 | – | – | – | – | – |
-| 2 | T | 7 | 9 | 11 | – | – | – | – |
-| 3 | T | T | 7 | 9 | 11 | – | – | – |
-| 4 | D | T | T | 7 | 9 | 11 | – | – |
-| 5 | D | D | T | T | 7 | 9 | 11 | – |
-| 6 | D | D | D | T | T | 7 | 9 | 11 |
-| 7 | D | D | D | D | T | T | 7 | 9 |
-| 8 | D | D | D | D | D | T | T | 7 |
-| 9 | D | D | D | D | D | D | T | T |
-| 10 | D | D | D | D | D | D | D | T |
-| 11 to 14 | D | D | D | D | D | D | D | D |
+| The undead's Hit Dice | What you need |
+|---|---|
+| 4 or more below your level | Always works, and they're destroyed |
+| 1 to 3 below your level | Always works |
+| The same as your level | 10 or higher |
+| 1 above your level | 15 or higher |
+| 2 above your level | 20 |
+| 3 or more above your level | Can't work |
 
-- **A number:** it works if you roll that or higher.
-- **T:** it always works. **D:** it always works, and the undead are destroyed. **–:** it can't work.
-- When it works, roll 2d6 again to see how many Hit Dice of undead are affected, weakest first, and always at least one creature.
+Then roll 1d12. That many Hit Dice of undead are affected, weakest first, and always at least one creature. Turned undead leave if they can, and won't harm or touch you.
 
 ---
 
