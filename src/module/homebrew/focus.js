@@ -2,7 +2,7 @@
  * @file Homebrew: what a character needs before they can use magic.
  *
  * - Arcane casters read their spells from a spell book, held in the off hand.
- * - Divine casters need a holy symbol equipped. It's worn, so it doesn't use a hand.
+ * - Clerics and Paladins need a holy symbol equipped, for divine spells and for holy abilities. It's worn, so it doesn't use a hand.
  *
  * Any item with "Spell Book" or "Holy Symbol" in its name counts, so "Gold Holy Symbol" works too.
  * Monsters don't need either.
@@ -20,7 +20,7 @@ const FOCUS = { arcane: /\bspell ?book\b/i, divine: /\bholy symbol\b/i };
 const MAGIC = { arcane: ["arcane-magic", /^arcane magic\b/i], divine: ["divine-magic", /^divine magic\b/i] };
 
 /** Abilities that only work with a holy symbol. */
-const HOLY_ABILITIES = /^(turn undead|smite unholy|lay on hands|disease immunity)\b/i;
+const HOLY_ABILITIES = /^(turn undead|smite unholy|sense unholy|lay on hands|disease immunity)\b/i;
 
 /** Which class's spells a spell belongs to, for characters with both kinds of magic. */
 const SPELL_CLASSES = { arcane: /magic-user|spellblade|illusionist|arcane/i, divine: /cleric|paladin|divine/i };
@@ -54,6 +54,19 @@ export const magicKinds = (items) =>
     .map(([kind]) => /** @type {"arcane" | "divine"} */ (kind));
 
 /**
+ * The things a character needs for their magic: a spell book ("arcane"), a holy symbol ("divine"), or both.
+ * A Paladin has no magic, but their holy abilities need the symbol.
+ *
+ * @param {Iterable<Item>} items - Everything the character has
+ * @returns {("arcane" | "divine")[]}
+ */
+export const focusKinds = (items) => {
+  const kinds = magicKinds(items);
+  const holy = [...(items ?? [])].some((i) => i.type === "ability" && HOLY_ABILITIES.test(i.name ?? ""));
+  return holy && !kinds.includes("divine") ? [...kinds, "divine"] : kinds;
+};
+
+/**
  * What's missing before a character can cast a spell or use an ability.
  *
  * @param {Item} item - The spell or ability
@@ -84,7 +97,7 @@ export const stopWithoutFocus = (item) => {
 };
 
 /**
- * Arcane classes come with a spell book, and divine classes with a holy symbol. They aren't equipped yet.
+ * Arcane classes come with a spell book, and Clerics and Paladins with a holy symbol. They aren't equipped yet.
  *
  * @param {Actor} actor - The character
  * @param {Item} cls - The class that was just added
@@ -93,8 +106,9 @@ export const addFocus = async (actor, cls) => {
   const names = await Promise.all(
     (cls.system.abilities ?? []).map(async ({ uuid }) => (await fromUuid(uuid).catch(() => null))?.name ?? ""),
   );
+  const needed = focusKinds(names.map((name) => ({ type: "ability", name })));
   for (const [kind, { id, name, weight }] of Object.entries(STARTER)) {
-    if (findFocus(actor.items, kind) || !names.some((n) => MAGIC[kind][1].test(n))) continue;
+    if (findFocus(actor.items, kind) || !needed.includes(kind)) continue;
     const source = await fromUuid(`Compendium.${game.system.id}.homebrew-gear.Item.${id}`).catch(() => null);
     const item = source?.toObject() ?? { name, type: "item", system: { weight } };
     delete item._id;

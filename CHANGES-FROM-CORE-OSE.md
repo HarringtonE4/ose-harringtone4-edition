@@ -85,7 +85,7 @@ In the same compendium. Based on OSE's classes, as a starting point to modify. (
 | Fighter | Any race | Any | Any | The Opportunity Attack feat, and a feat at every level |
 | Magic-User | Any race | None | One-handed melee, or a staff | Arcane Magic, Magical Research |
 | Thief | Any race | Leather, no shield | Any | Back-Stab, seven thief skills; Read Languages (4), Scroll Use (10) |
-| Paladin | Any race | Any | Any | Divine Magic, Smite Unholy; Disease Immunity (2), Lay on Hands (2) |
+| Paladin | Any race | Any | Any | Smite Unholy, Sense Unholy; Disease Immunity (2), Lay on Hands (2) |
 | Ranger | Any race | Leather, shields | Any | Tracking, Awareness, Foraging and Hunting, Pursuit, Limited Possessions; Nature Magic (8) |
 | Spellblade | Elf only | Any | Any | Arcane Magic |
 | Assassin | Halfling only | Leather, shields | Any | Assassination, Poison, Disguise, four thief skills |
@@ -110,8 +110,9 @@ In the same compendium. Based on OSE's classes, as a starting point to modify. (
 - **No prime requisites.** Ability scores don't change how much XP a character earns. (The class window still has an "XP Bonus %" box to type one in by hand.)
 - **Clerics cast from level 1** (core OSE: level 2).
 - **Arcane casters (Magic-User, Spellblade) read spells from a spell book.** Adding the class to a character adds a Spell Book (30 coins). It must be held in the off hand to cast.
-- **Divine casters (Cleric, Paladin) need a holy symbol equipped** (5 coins). Adding the class adds one. It's worn, so it doesn't use a hand. Without it they can't cast spells, and Turn Undead, Smite Unholy, Lay on Hands and Disease Immunity don't work.
-- **Paladin:** a divine caster with no spells and no Turn Undead. Same XP as the Cleric.
+- **Clerics and Paladins need a holy symbol equipped** (5 coins). Adding the class adds one. It's worn, so it doesn't use a hand. Without it Clerics can't cast spells, and Turn Undead, Smite Unholy, Sense Unholy, Lay on Hands and Disease Immunity don't work.
+- **Paladin:** a holy warrior with no spells, no Divine Magic and no Turn Undead. Same XP as the Cleric.
+  - Sense Unholy: while concentrating, feel undead and demons within 60 feet. The DM says what they feel.
   - Smite Unholy: the first time each unholy target (undead or demon) is hit by an attack, it takes 1d6 holy damage. Not again on the same target for 24 hours.
   - Lay on Hands: once per day, heal one character up to your Charisma score, and cure their diseases and poisons.
 - **Ranger:** OSE's Ranger, with no minimum ability scores and no chain armor (core OSE allows it). Casts druid spells with mana from level 8, and needs no item to do it.

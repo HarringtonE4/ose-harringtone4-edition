@@ -295,3 +295,4 @@ These are in `assets/traits`. The only changes were removing the black backgroun
 | icons/spell-study.png | graduate-cap | Delapouite | https://game-icons.net/1x1/delapouite/graduate-cap.html |
 | icons/skill-mastery.png | upgrade | Delapouite | https://game-icons.net/1x1/delapouite/upgrade.html |
 | icons/mana-training.png | embrassed-energy | Lorc | https://game-icons.net/1x1/lorc/embrassed-energy.html |
+| icons/sense-unholy.png | aura | Lorc | https://game-icons.net/1x1/lorc/aura.html |

@@ -86,8 +86,9 @@ A holy warrior who fights evil with weapons instead of spells.
 
 **What the abilities do**
 
-- **Divine Magic (level 1):** your power comes from your faith, so your abilities only work while you wear your holy symbol. Paladins don't cast spells.
+- **Holy symbol:** Paladins don't cast spells, but their abilities only work while they wear their holy symbol. They start with one.
 - **Smite Unholy (level 1):** the first time each undead or demon is hit by an attack, it takes 1d6 holy damage. The same creature can't be hurt by this again for 24 hours.
+- **Sense Unholy (level 1):** while you concentrate, you feel undead and demons within 60 feet.
 - **Disease Immunity (level 2):** you can't catch diseases.
 - **Lay on Hands (level 2):** once per day, heal one character by up to your Charisma score, and cure their diseases and poisons.
 
@@ -95,7 +96,7 @@ A holy warrior who fights evil with weapons instead of spells.
 
 | Level | XP needed | What you get | Ideas, not built |
 |---|---|---|---|
-| 1 | 0 | Divine Magic, Smite Unholy | Sense Unholy |
+| 1 | 0 | Smite Unholy, Sense Unholy | – |
 | 2 | 1,500 | Disease Immunity, Lay on Hands | – |
 | 3 | 3,000 | – | Aura of Courage |
 | 4 | 6,000 | – | – |
@@ -112,7 +113,6 @@ A holy warrior who fights evil with weapons instead of spells.
 
 **What the ideas would do**
 
-- **Sense Unholy:** concentrate to feel undead and demons within 60 feet.
 - **Auras** help you and allies you can see within 60 feet. Only one works at a time.
   - **Courage:** +2 to Will saves, and no magical fear.
   - **Mercy:** +2 to Death saves.

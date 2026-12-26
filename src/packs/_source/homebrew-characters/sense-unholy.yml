@@ -1,0 +1,24 @@
+_id: hGS3J3yGofn8a6wJ
+name: Sense Unholy
+type: ability
+img: systems/ose-harringtone4/assets/icons/sense-unholy.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Paladin
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>While you concentrate, you feel the unholy (undead and demons) within 60 feet of you. The DM tells you what you feel.</p><p>Your holy symbol must be equipped.</p>
+  tags: []
+effects: []
+folder: a10RbF27JLTjcjb8
+sort: 2050000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!hGS3J3yGofn8a6wJ'

@@ -12,7 +12,7 @@ import OseCharacterModifiers from "../dialog/character-modifiers";
 import skipRollDialogCheck from "../helpers-behaviour";
 import { attackWithHeld, attackWithShield, slamWeapon } from "../homebrew/attack";
 import { choiceButtons, makeChoice } from "../homebrew/feats";
-import { findFocus, magicKinds } from "../homebrew/focus";
+import { findFocus, focusKinds } from "../homebrew/focus";
 import { handButtons, heldIn, heldShield, holdWeapon } from "../homebrew/hands";
 import { reloadWeapon, shots } from "../homebrew/reload";
 import { restCharacter } from "../homebrew/rest";
@@ -212,7 +212,7 @@ export default class OseActorSheetCharacter extends OseActorSheet {
       });
     }
     // Someone can own several spell books, but only wears one holy symbol
-    const tools = magicKinds(items).flatMap((kind) => {
+    const tools = focusKinds(items).flatMap((kind) => {
       const books = kind === "arcane" ? spellBooks(items) : [];
       return (books.length ? books : [findFocus(items, kind)]).map((item) => ({ kind, item }));
     });

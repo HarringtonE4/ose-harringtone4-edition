@@ -14,7 +14,7 @@ Every item that needs a picture, and which one it has. Claude updates this list 
 - **Done:** the icon is in the game files.
 - **Needs an icon:** nothing picked yet.
 
-**Progress:** 255 done, 4 waiting for the item to be made
+**Progress:** 256 done, 4 waiting for the item to be made
 
 ---
 
@@ -137,6 +137,7 @@ Black drawings with no background, shown on the Gear tab. (Melee, Missile, Two-h
 | Missile Attack Bonus | Ability | crosshair-arrow | Lorc | Done |
 | Disease Immunity | Ability | virus | Lorc | Done |
 | Smite Unholy | Ability | zeus-sword | Lorc | Done |
+| Sense Unholy | Ability | aura | Lorc | Done |
 | Lay on Hands | Ability | healing | Delapouite | Done |
 | Tracking | Ability | paw-print | Lorc | Done |
 | Awareness | Ability | hunter-eyes | Delapouite | Done |

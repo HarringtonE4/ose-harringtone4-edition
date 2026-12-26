@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { addFocus, magicKinds, missingFocus } from "../focus";
+import { addFocus, focusKinds, magicKinds, missingFocus } from "../focus";
 import { holdUpdates, offhandGearUpdates } from "../hands";
 
 type Thing = { id: string; name: string; type: string; system: Record<string, unknown> };
@@ -30,6 +30,15 @@ describe("spell books and holy symbols", () => {
     expect(uses(thing("Smite Unholy", "ability"), [divine, symbol(false)])).toBe("divine");
     expect(uses(thing("Turn Undead", "ability"), [divine, symbol()])).toBe("");
     expect(uses(thing("Tracking", "ability"), [divine])).toBe("");
+  });
+
+  it("a Paladin's holy abilities need the symbol, without Divine Magic", () => {
+    const paladin = [thing("Smite Unholy", "ability"), thing("Sense Unholy", "ability")];
+    expect(magicKinds(paladin as unknown as Item[])).toEqual([]);
+    expect(focusKinds(paladin as unknown as Item[])).toEqual(["divine"]);
+    expect(focusKinds([arcane] as unknown as Item[])).toEqual(["arcane"]);
+    expect(uses(paladin[1], paladin)).toBe("divine");
+    expect(uses(paladin[1], [...paladin, symbol()])).toBe("");
   });
 
   it("goes by the spell's class when someone has both kinds of magic", () => {
@@ -75,6 +84,7 @@ describe("addFocus", () => {
     expect(await add("Arcane Magic", [book(false)])).toBeUndefined();
     expect(await add("Divine Magic")).toMatchObject({ name: "Holy Symbol", system: { weight: 5 } });
     expect(await add("Divine Magic", [symbol(false)])).toBeUndefined();
+    expect(await add("Smite Unholy")).toMatchObject({ name: "Holy Symbol" });
     expect(await add("Nature Magic")).toBeUndefined();
   });
 });
