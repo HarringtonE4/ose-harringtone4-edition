@@ -46,15 +46,6 @@ const registerSettings = () => {
     config: true,
   });
 
-  game.settings.register(game.system.id, "morale", {
-    name: game.i18n.localize("OSE.Setting.Morale"),
-    hint: game.i18n.localize("OSE.Setting.MoraleHint"),
-    default: false,
-    scope: "world",
-    type: Boolean,
-    config: true,
-  });
-
   game.settings.register(game.system.id, "encumbranceOption", {
     name: game.i18n.localize("OSE.Setting.Encumbrance"),
     hint: game.i18n.localize("OSE.Setting.EncumbranceHint"),
@@ -215,7 +206,6 @@ declare global {
       "ose.initiative": "individual" | "group";
       "ose.rerollInitiative": "keep" | "reset" | "reroll";
       "ose.ascendingAC": boolean;
-      "ose.morale": boolean;
       "ose.encumbranceOption": EncumbranceOption;
       "ose.significantTreasure": number;
       "ose.languages": string;

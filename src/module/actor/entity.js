@@ -25,10 +25,11 @@ import { deadlyDice } from "../homebrew/deadly-weapon";
 import { offerChoices } from "../homebrew/feats";
 import { addFocus } from "../homebrew/focus";
 import { heldIn, heldShield, weaponDamage } from "../homebrew/hands";
+import { checkMorale } from "../homebrew/morale";
 import { stopIfEmpty } from "../homebrew/reload";
 import {
   DEATH_SAVE_TARGET,
-  MORALE_TARGET,
+  LOYALTY_TARGET,
   reduceDamage,
   SAVE_MODIFIERS,
   saveModifier,
@@ -675,30 +676,9 @@ export default class OseActor extends Actor {
     });
   }
 
-  // Homebrew: high is good. 2d6 + the morale score, 14 or higher and they keep fighting
-  rollMorale(options = {}) {
-    const rollParts = ["2d6", String(Number(this.system.details.morale) || 0)];
-    // Fear can make the check harder
-    if (options.bonus) rollParts.push(String(options.bonus));
-
-    const data = {
-      actor: this,
-      roll: {
-        type: "above",
-        target: MORALE_TARGET,
-      },
-    };
-
-    // Roll and return
-    return OseDice.Roll({
-      event: options.event,
-      parts: rollParts,
-      data,
-      skipDialog: true,
-      speaker: ChatMessage.getSpeaker({ actor: this }),
-      flavor: game.i18n.localize("OSE.roll.morale"),
-      title: game.i18n.localize("OSE.roll.morale"),
-    });
+  // Homebrew: a morale check is a Will save. The DM's pop-up rolls it for a whole group, and Fear for one monster
+  rollMorale({ bonus = 0 } = {}) {
+    return checkMorale([{ name: this.token?.name ?? this.name, actor: this }], bonus);
   }
 
   rollLoyalty(options = {}) {
@@ -709,7 +689,7 @@ export default class OseActor extends Actor {
       actor: this,
       roll: {
         type: "above",
-        target: MORALE_TARGET,
+        target: LOYALTY_TARGET,
       },
     };
 
@@ -767,10 +747,11 @@ export default class OseActor extends Actor {
   rollCheck(score, options = {}) {
     const label = game.i18n.localize(`OSE.scores.${score}.long`);
     const rollParts = ["1d20"];
-    const bonus = Number(options.bonus) || 0;
+    // Homebrew: the score's modifier helps, or hurts
+    const bonus = (Number(this.system.scores?.[score]?.mod) || 0) + (Number(options.bonus) || 0);
     if (bonus) rollParts.push(String(bonus));
 
-    // Stat checks only roll the die. There is no target number, so no
+    // There is no target number, so no
     // success or failure is shown. The Dungeon Master sets the target out loud.
     const data = {
       actor: this,

@@ -302,6 +302,7 @@ These are in `assets/traits`. The only changes were removing the black backgroun
 | icons/intimidate.png | shouting | Lorc | https://game-icons.net/1x1/lorc/shouting.html |
 | icons/point-blank-shot.png | archery-target | Lorc | https://game-icons.net/1x1/lorc/archery-target.html |
 | icons/moving-reload.png | fast-arrow | Lorc | https://game-icons.net/1x1/lorc/fast-arrow.html |
+| icons/reactive-shield.png | vibrating-shield | Delapouite | https://game-icons.net/1x1/delapouite/vibrating-shield.html |
 | icons/dodge.png | dodging | Lorc | https://game-icons.net/1x1/lorc/dodging.html |
 | icons/diehard.png | heart-shield | Delapouite | https://game-icons.net/1x1/delapouite/heart-shield.html |
 | icons/acumen.png | brain | Lorc | https://game-icons.net/1x1/lorc/brain.html |

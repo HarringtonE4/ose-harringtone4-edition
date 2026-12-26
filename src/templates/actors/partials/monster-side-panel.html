@@ -79,12 +79,6 @@
     <input name="system.movement.base" type="text" value="{{encounterMovement}}" placeholder="0" data-dtype="Number" />
   </label>
   <div class="ink-buttons">
-    {{#if config.morale}}
-    <div class="ink-button ink-morale">
-      <a data-action="rollMorale" data-tooltip="OSE.homebrew.sheet.moraleHint">{{localize "OSE.homebrew.sheet.morale"}}</a>
-      <input name="system.details.morale" type="text" value="{{system.details.morale}}" placeholder="0" aria-label="{{localize 'OSE.details.morale'}}" />
-    </div>
-    {{/if}}
     <a class="ink-button" data-action="rollReaction" data-tooltip="OSE.roll.reaction">{{localize "OSE.homebrew.sheet.reaction"}}</a>
   </div>
 </div>

@@ -399,7 +399,7 @@
       }
     }
   }
-  // Morale above Reaction on the monster sheet
+  // Reaction on the monster sheet
   .ink-buttons {
     display: flex;
     flex-direction: column;
@@ -408,18 +408,6 @@
     .ink-button {
       height: 32px;
     }
-  }
-  .ink-morale {
-    justify-content: space-between;
-    a {
-      flex: 1;
-      line-height: 28px;
-    }
-  }
-  .window-content .ink-morale input:not([type="checkbox"]) {
-    width: 24px;
-    border-bottom: 1px solid currentColor;
-    text-align: center;
   }
   .window-content a.ink-button.active,
   .window-content a.ink-button:hover {

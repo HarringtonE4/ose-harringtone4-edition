@@ -4,7 +4,17 @@ import OseDataModelMonster from "../../actor/data-model-monster";
 import OseDice from "../../helpers-dice";
 import { attackChoices, readChoices } from "../attack";
 import { attackNotes, givesFear } from "../attack-notes";
-import { activateFearButtons, addFearStatuses, giveFear, onFearAdded, resistFear, stopForIntimidate } from "../fear";
+import {
+  activateFearButtons,
+  addFearStatuses,
+  addTimeButton,
+  fadeFear,
+  giveFear,
+  onFearAdded,
+  resistFear,
+  startFear,
+  stopForIntimidate,
+} from "../fear";
 import { extraDie, FEAR, fearStacks } from "../rules";
 
 // biome-ignore-start lint/suspicious/noExplicitAny: small stand-ins for Foundry documents
@@ -103,12 +113,12 @@ describe("stacks of Fear", () => {
     expect(goblin.rollMorale).not.toHaveBeenCalled();
   });
 
-  it("leave a character's morale to the DM", async () => {
+  it("never make a player's character check morale", async () => {
     const mira = creature("character");
     await giveFear(mira);
     await giveFear(mira);
     expect(mira.rollMorale).not.toHaveBeenCalled();
-    expect(say.mock.lastCall?.[0].content).toContain("the DM decides");
+    expect(say.mock.lastCall?.[0].content).not.toContain("morale");
   });
 
   it("lower a monster's DEF without changing the number the DM typed in", () => {
@@ -119,6 +129,93 @@ describe("stacks of Fear", () => {
       OseDataModelMonster.prototype.prepareDerivedData.call({ parent, def, dr: { value: 0 } } as Any);
     } catch {}
     expect(def).toEqual({ natural: 1, fear: 4, value: -3 });
+  });
+});
+
+describe("Fear wearing off", () => {
+  const FLAG = "ose-test";
+  const frightened = async (stacks: number, since: number | undefined, more = {}) => {
+    const actor = creature("monster", more);
+    const add = actor.createEmbeddedDocuments;
+    actor.createEmbeddedDocuments = async (kind: string, [data]: Any[]) =>
+      add(kind, [
+        {
+          ...data,
+          getFlag: (scope: string, key: string) => data.flags?.[scope]?.[key],
+          delete: async () => actor.effects.splice(0),
+        },
+      ]);
+    await actor.createEmbeddedDocuments("ActiveEffect", [
+      { statuses: [`fear-${stacks}`], flags: { [FLAG]: { since } } },
+    ]);
+    say.mockClear();
+    actor.rollMorale.mockClear();
+    return actor;
+  };
+  const world = (actors: Any[], tokens: Any[] = [], isSelf = true) =>
+    Object.assign(game, {
+      system: { id: FLAG },
+      users: { activeGM: { isSelf } },
+      actors,
+      scenes: { contents: [{ tokens }] },
+    });
+
+  it("remembers when it started, unless that's already set", () => {
+    world([]);
+    (game as Any).time = { worldTime: 50 };
+    const effect = (status: string, since?: number): Any => ({
+      statuses: [status],
+      getFlag: () => since,
+      updateSource: vi.fn(),
+    });
+    const [fresh, kept, prone] = [effect("fear-1"), effect("fear-1", 0), effect("prone")];
+    for (const e of [fresh, kept, prone]) startFear(e);
+    expect(fresh.updateSource).toHaveBeenCalledWith({ flags: { [FLAG]: { since: 50 } } });
+    expect(kept.updateSource).not.toHaveBeenCalled();
+    expect(prone.updateSource).not.toHaveBeenCalled();
+  });
+
+  it("drops 1 stack every 10 minutes, and keeps the minutes left over", async () => {
+    const goblin = await frightened(3, 100);
+    world([goblin]);
+    await fadeFear(699);
+    expect(fearStacks(goblin.effects)).toBe(3);
+    await fadeFear(800);
+    expect(goblin.effects).toHaveLength(1);
+    expect(goblin.effects[0]).toMatchObject({ statuses: ["fear-2"], flags: { [FLAG]: { since: 700 } } });
+    expect(goblin.rollMorale).not.toHaveBeenCalled();
+    await fadeFear(1900);
+    expect(goblin.effects).toHaveLength(0);
+    expect(say.mock.lastCall?.[0].content).toContain("no longer afraid");
+  });
+
+  it("includes tokens on the map, once, and only on one DM's computer", async () => {
+    const goblin = await frightened(2, 0);
+    const linked = await frightened(2, 0);
+    world(
+      [],
+      [
+        { actorLink: false, actor: goblin },
+        { actorLink: true, actor: linked },
+      ],
+      false,
+    );
+    await fadeFear(600);
+    expect(fearStacks(goblin.effects)).toBe(2);
+    (game as Any).users.activeGM.isSelf = true;
+    await fadeFear(600);
+    expect(fearStacks(goblin.effects)).toBe(1);
+    expect(fearStacks(linked.effects)).toBe(2);
+  });
+
+  it("has a button for the DM that passes 10 minutes", async () => {
+    const advance = vi.fn();
+    (game as Any).time = { advance };
+    const controls: Any = { tokens: { tools: { select: {} } } };
+    addTimeButton(controls);
+    expect(controls.tokens.tools.tenMinutes).toMatchObject({ button: true, visible: true, order: 1 });
+    await controls.tokens.tools.tenMinutes.onChange();
+    expect(advance).toHaveBeenCalledWith(600);
   });
 });
 

@@ -13,7 +13,7 @@ system:
   noTableLink: false
   exploration: ''
   blindroll: false
-  description: <p>When an enemy critically misses you with a missile attack, you can deflect it into any creature who is adjacent to you. It hits automatically and does its normal damage.</p><p>You must be holding a shield.</p>
+  description: <p>When an enemy critically misses you with a missile attack, you can use your reaction to deflect it into any creature who is adjacent to you. It hits automatically and does its normal damage.</p><p>You must be holding a shield.</p>
   tags: []
   feat: shield-deflect
 effects: []

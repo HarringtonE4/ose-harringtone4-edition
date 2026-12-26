@@ -5,7 +5,25 @@ import { heldShield } from "./hands";
 import { hasTalent, SHOVE } from "./rules";
 
 /**
- * After a critical miss: what the target's feats let them do about it.
+ * Reactive Shield: the target can raise their shield against this attack, if that would change the result.
+ *
+ * @param {object} result - The attack's result
+ * @returns {string[]}
+ */
+const raiseShieldNote = ({ outcome, outcomeIfRaised, victim }) => {
+  const { items, system } = victim.actor;
+  if (!outcomeIfRaised || outcomeIfRaised === outcome) return [];
+  if (!hasTalent(items, "reactive-shield") || !system?.def?.shield || system.shieldRaised) return [];
+  return [
+    game.i18n.format("OSE.homebrew.note.reactiveShield", {
+      name: victim.name ?? victim.actor.name,
+      result: game.i18n.localize(`OSE.homebrew.attack.${outcomeIfRaised}`),
+    }),
+  ];
+};
+
+/**
+ * What the target's feats let them do about an attack: raise a shield in time, or answer a critical miss.
  *
  * @param {object} result - The attack's result
  * @param {boolean} ranged - Was it a ranged attack?
@@ -14,7 +32,8 @@ import { hasTalent, SHOVE } from "./rules";
  */
 export const reactionNotes = (result, ranged, damage = "") => {
   const target = result.victim?.actor;
-  if (result.outcome !== "critMiss" || !target) return [];
+  if (!target) return [];
+  if (result.outcome !== "critMiss") return raiseShieldNote(result);
   const shield = !!heldShield(target.items);
   return [
     ["counter-attack", "counterAttack", true],

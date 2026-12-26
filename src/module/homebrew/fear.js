@@ -3,10 +3,10 @@
  *
  * Each number of stacks is its own status ("fear-1", "fear-2", "fear-3"), so the DM can click it on a token.
  * Someone only ever has one of them. What each does is in FEAR in rules.js: it lowers DEF, and 2 or more stacks
- * call for a morale check. It stays until the DM takes it off.
+ * call for a morale check from monsters. It drops by 1 every 10 minutes of game time, and a rest ends it.
  */
 import OseDice from "../helpers-dice";
-import { FEAR, fearStacks, hasTalent } from "./rules";
+import { FEAR, fade, fearStacks, hasTalent, STATUS_FADES } from "./rules";
 
 const say = (key, data = {}) => game.i18n.format(`OSE.homebrew.fear.${key}`, data);
 const safe = (text) => foundry.utils.escapeHTML(text);
@@ -42,9 +42,66 @@ export const giveFear = async (actor) => {
   await actor.createEmbeddedDocuments("ActiveEffect", [{ name: game.i18n.localize(name), img, statuses: [id] }]);
 };
 
+/** Remember when Fear started, so it can wear off. (Foundry hook "preCreateActiveEffect") */
+export const startFear = (effect) => {
+  if (!fearStacks([effect]) || effect.getFlag(game.system.id, "since") !== undefined) return;
+  effect.updateSource({ flags: { [game.system.id]: { since: game.time.worldTime } } });
+};
+
+/** Everyone who could be frightened: the actors in the list, and tokens that are copies of their own. */
+const everyone = () => [
+  ...game.actors,
+  ...game.scenes.contents.flatMap((scene) => scene.tokens.filter((t) => !t.actorLink && t.actor).map((t) => t.actor)),
+];
+
+/**
+ * When game time passes, Fear drops by 1 stack for every 10 minutes. (Foundry hook "updateWorldTime")
+ * Only one GM's computer does it, so it happens once.
+ */
+export const fadeFear = async (now) => {
+  if (!game.users.activeGM?.isSelf) return;
+  const lines = [];
+  for (const actor of everyone()) {
+    const effect = actor.effects.find((e) => fearStacks([e]));
+    if (!effect) continue;
+    const since = effect.getFlag(game.system.id, "since") ?? now;
+    const stacks = fearStacks([effect]);
+    const { left, spent } = fade(stacks, now - since);
+    if (left === stacks) continue;
+    if (left) {
+      // Adding the lower number takes the old one off (see onFearAdded)
+      const { id, name, img } = fearStatus(left);
+      const flags = { [game.system.id]: { since: since + spent } };
+      await actor.createEmbeddedDocuments("ActiveEffect", [
+        { name: game.i18n.localize(name), img, statuses: [id], flags },
+      ]);
+    } else await effect.delete();
+    lines.push(say(left ? "faded" : "gone", { name: actor.token?.name ?? actor.name, n: left }));
+  }
+  if (lines.length) await ChatMessage.create({ content: lines.map((line) => `<p>${safe(line)}</p>`).join("") });
+};
+
+/** A button for the DM beside the map, in the token tools: 10 minutes pass. (Foundry hook "getSceneControlButtons") */
+export const addTimeButton = (controls) => {
+  const tools = controls.tokens?.tools;
+  if (!tools) return;
+  tools.tenMinutes = {
+    name: "tenMinutes",
+    title: "OSE.homebrew.fear.tenMinutes",
+    icon: "fa-solid fa-hourglass-half",
+    order: Object.keys(tools).length,
+    button: true,
+    visible: game.user.isGM,
+    onChange: async () => {
+      await game.time.advance(STATUS_FADES);
+      ui.notifications.info(say("timePassed"));
+    },
+  };
+};
+
 /**
  * When Fear is added, from a button or by clicking it on a token: take off the old number of stacks,
- * say what it does, and make the morale check. (Foundry hook "createActiveEffect")
+ * say what it does, and make a monster's morale check. (Foundry hook "createActiveEffect")
  */
 export const onFearAdded = async (effect, _options, userId) => {
   const actor = effect.parent;
@@ -57,20 +114,20 @@ export const onFearAdded = async (effect, _options, userId) => {
       "ActiveEffect",
       old.map((e) => e.id),
     );
-  // The DM is calming them down, so there's nothing to check
+  // They're calming down, so there's nothing to check
   if (before > stacks) return;
 
   const { def, morale } = FEAR[stacks];
   const { name } = actor;
   const lines = [say("gained", { name, n: stacks, def })];
-  const check = morale !== undefined;
+  // Players' characters never check morale
+  const check = morale !== undefined && actor.type === "monster";
   if (check) lines.push(morale ? say("moralePenalty", { penalty: morale }) : say("morale"));
-  if (check && actor.type !== "monster") lines.push(say("dmDecides", { name }));
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
     content: `<p>${safe(lines.join(" "))}</p>`,
   });
-  if (check && actor.type === "monster") await actor.rollMorale({ bonus: morale });
+  if (check) await actor.rollMorale({ bonus: morale });
 };
 
 /**

@@ -13,7 +13,7 @@ system:
   noTableLink: false
   exploration: ''
   blindroll: false
-  description: <p>When an enemy critically misses you with a melee attack, you can immediately bash them with your shield for 1d4 damage.</p><p>Click this feat to roll the damage. You must be holding a shield.</p>
+  description: <p>When an enemy critically misses you with a melee attack, you can use your reaction to bash them with your shield for 1d4 damage.</p><p>Click this feat to roll the damage. You must be holding a shield.</p>
   tags: []
   feat: shield-bash
 effects: []

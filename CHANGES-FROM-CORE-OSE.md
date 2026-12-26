@@ -149,13 +149,14 @@ In the "Feats" folder of the same compendium. Choose one with the button on the 
 |---|---|---|
 | Armor Specialization (Plate, Chain or Leather) | That kind of armor weighs 25% less while worn | Yes |
 | Dual Wield | +2 to the attack roll of a dual-wield attack | Yes |
-| Counter Attack | When an enemy critically misses you (natural 1, or a total of 1 or less), get a free attack or reload | Reminder |
+| Counter Attack | When an enemy critically misses you (natural 1, or a total of 1 or less), use your reaction for a free attack or reload | Reminder |
 | Deadly Critical | Critical hits roll twice as many extra dice | Yes |
 | Overwatch | Hold an attack until someone enters your weapon's range. Lost if you take damage or are moved by force | No |
 | Spring Attack | Move 5 feet and attack as a single action | No |
-| Opportunity Attack | If a creature moves while in your range, make a free attack against it. Once per round for each time you have the feat. Fighters get this at level 1 | No |
-| Shield Bash | When an enemy critically misses you with a melee attack, bash them with your shield for 1d4 damage (no attack roll) | Reminder; click the feat to roll the damage |
-| Shield Deflect | When an enemy critically misses you with a missile attack, deflect it into any creature next to you. It hits automatically for its normal damage | Reminder, with the damage |
+| Opportunity Attack | If a creature moves while in your range, use your reaction to make a free attack against it. Each extra time you have the feat gives one more reaction per round, just for this feat. Fighters get this at level 1 | No |
+| Shield Bash | When an enemy critically misses you with a melee attack, use your reaction to bash them with your shield for 1d4 damage (no attack roll) | Reminder; click the feat to roll the damage |
+| Shield Deflect | When an enemy critically misses you with a missile attack, use your reaction to deflect it into any creature next to you. It hits automatically for its normal damage | Reminder, with the damage |
+| Reactive Shield | When you're attacked, use your reaction to raise your shield. It counts against that attack, and stays up until the start of your next turn | Reminder |
 | Shield Grip | Use a weapon in both hands while holding a shield, with -2 to those attacks. Or carry something in the shield hand, without being able to attack with it | Yes |
 | Shield Slam | A melee attack with your shield: 1d4 damage, and on a Hit or Critical the target makes a Fort save or is stunned for its next turn. Can be part of a dual-wield attack (penalty of 4) | Yes, except the stun |
 | Deadly Weapon | Attacks with one kind of weapon use a damage die one size bigger, up to a d12. The weapon is picked when the feat is added, and is in the feat's name | Yes |
@@ -163,7 +164,6 @@ In the "Feats" folder of the same compendium. Choose one with the button on the 
 | Physical Training | Maximum HP is 2 higher. Once per character | Yes |
 | Spell Study | Write a new spell in your spell book at no cost: any Magic-User spell of an unlocked tier. Can be taken more than once. Only offered to Magic-Users and Spellblades | Yes, it asks which spell |
 | Mana Training | Maximum mana is 2 higher. Can be taken more than once. Only offered to characters whose class has spells, now or at a later level | Yes |
-
 | Vicious Swing | Use both actions for one melee attack, with an extra weapon die of damage on a Graze, Hit or Critical | Yes, picked in the attack window |
 | Brutish Shove | Use both actions for one melee attack. On a Hit, a target your size or smaller is pushed 5 feet, or 10 on a Critical | Reminder |
 | Intimidating Strike | Use both actions for one melee attack. On a Hit or Critical, the target gains 1 stack of Fear | Yes, with a button for the DM |
@@ -177,13 +177,13 @@ In the "Feats" folder of the same compendium. Choose one with the button on the 
 | Read Lips | Read the lips of people you can see, if you know the language | No |
 | Moving Cast | You can move on the turn you start casting a spell, and while you're holding one. Only offered to characters whose class has spells, now or at a later level | No |
 
-- **Reminders** show on the attacker's chat card after a critical miss, if the target has the feat (and a shield, for the shield feats) and was targeted.
+- **Reminders** show on the attacker's chat card after a critical miss, if the target has the feat (and a shield, for the shield feats) and was targeted. Reactive Shield's reminder shows on any attack where the 2 extra DEF would change the result, such as a Hit into a Graze. The player then presses Raise Shield.
 
 ## Fear
 
 A status with 1, 2 or 3 stacks. Another stack is added each time something causes Fear.
 
-| Stacks | DEF | Morale check |
+| Stacks | DEF | Morale check (monsters only) |
 |---|---|---|
 | 1 | -2 | No |
 | 2 | -4 | Yes |
@@ -192,13 +192,14 @@ A status with 1, 2 or 3 stacks. Another stack is added each time something cause
 - DEF can go below 0, which makes the target easier to hit than normal.
 - **Causes so far:** the Intimidating Strike and Intimidate feats.
 - **The DM can add or remove it by hand:** right-click a token, open its status effects and click Fear (1, 2 or 3 stacks). It replaces Foundry's own Fear status, which had no rules.
-- **It stays until the DM removes it.** (Not decided yet.)
-- **Monsters roll their morale check by themselves** when they reach 2 or 3 stacks. Characters have no Morale number, so the chat says the DM decides.
+- **It drops by 1 stack every 10 minutes** of game time. A night's rest ends it completely.
+- **To let time pass,** the DM clicks the hourglass ("10 minutes pass") in the token tools beside the map. Moving Foundry's clock any other way works too. Everyone's Fear goes down, and the chat says who is calmer.
+- **Monsters roll their morale check by themselves** when they reach 2 or 3 stacks. Players' characters never make morale checks, so Fear only lowers their DEF.
 - **Intimidate against a monster:** it rolls a plain 1d20, because monsters' saves are a number to reach, not a bonus. Characters add their Will bonus.
 
 ## Ability score checks
 
-- Clicking a stat rolls 1d20 and shows only the number. No pass/fail is shown; the DM sets the target number out loud.
+- Clicking a score rolls 1d20 and adds that score's modifier. Example: STR 16 (+2) rolls 1d20 + 2. No pass/fail is shown; the DM sets the target number out loud.
 - Core OSE: roll 1d20 equal or under the score.
 
 ## Exploration skills and movement
@@ -221,17 +222,21 @@ A status with 1, 2 or 3 stacks. Another stack is added each time something cause
 - **Gear tab:** weapon traits are small pictures. Point at one to read what it does.
 - **Combat tab (monsters):** click the picture, attack or damage to roll; click the name to read the description. The coloured strips (which attacks go together) are the only colour on the sheet.
 - **Gear tab (monsters):** every monster has one. Weapons added to a monster show up on its Combat tab by themselves. Armor is put on as soon as it's added; the shirt symbol takes it off or puts it back on.
-- **Monsters have all six ability scores**, starting at 10. Clicking one rolls 1d20, like characters. The scores don't change a monster's attacks, saves or HP.
-- **Morale** is a button above Reaction, with its number beside it. A monster's **attack bonus** is at the top of its Combat tab.
+- **Monsters have all six ability scores**, starting at 10. Clicking one rolls 1d20 plus its modifier, like characters. The scores don't change a monster's attacks, saves or HP.
+- **Morale has no button or number on the sheet** (see Morale and loyalty). A monster's **attack bonus** is at the top of its Combat tab.
 - When melee and thrown/missile numbers are different, both show: melee first.
 - The Gear tab shows **DR and Crit DR** for armor instead of Armor Class.
 - **Lettering:** Barlow and Big Shoulders Display, two free fonts (licences in `assets/fonts`).
 
 ## Morale and loyalty
 
-- **Rolling high is good.** Roll 2d6 and add the Morale number. **14 or higher** and they keep fighting.
-- The Morale number itself is the same as in the rulebook, and a higher one still means braver. The chances are exactly the same as in core OSE (2d6, equal or under the Morale number).
-- **Loyalty** (hirelings) works the same way.
+- **A morale check is a Will save.** A monster rolls 1d20 and needs its own Will number or higher to keep fighting. There's no Morale number any more. (Core OSE: 2d6, equal or under the Morale number.)
+- **When:** when a group's leader is killed (if it has one), and when half of the group is down. Fear can cause a check too.
+- **The DM is asked at the start of each round**, from round 2: "Do the monsters need to make a morale check?" The window says how many are down, and lists the monsters still standing. Untick any that don't need to check, then roll. One chat message shows who keeps fighting and who loses their nerve.
+- The window doesn't count friendly tokens or anyone a player controls. It doesn't know who the leader is, so the DM decides that part. Once the group has checked for being half down, it says so in later rounds.
+- **A monster with no Will number** on its sheet can't pass or fail, so the DM decides. Generate Saves fills it in.
+- **Players' characters never make morale checks.**
+- **Loyalty** (hirelings) is still its own roll: 2d6 plus the Loyalty number, and 14 or higher stays.
 
 ## Actions each turn
 
@@ -525,7 +530,9 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - Physical Training can be taken once per character. Mana Training can be taken again and again.
 - Maximum mana starts from 1, which is what a level 1 character had before mana stopped rising with level.
 - Each thief skill can be improved once, and the first skill level comes at level 3.
-- Loyalty rolls high too, to match morale.
+- Loyalty rolls high too, and didn't become a Will save when morale did.
+- A monster that fails its morale check is only named in the chat. The DM decides whether it runs, hides or gives up.
+- Fear that wears off drops by 1 for each full 10 minutes since it was last added, and any night's rest ends it.
 - Great Sword damage type set to Slashing.
 - A dual-wield attack uses the better of the two weapons' own bonuses on the attack roll.
 - An unarmed critical does 2 damage.
@@ -578,6 +585,9 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - Attack window checkboxes: `src/module/homebrew/attack.js`, `roll-dialog.html`; card reminders in `attack-notes.js`; damage rolled in `sendAttackRoll` in `helpers-dice.js` and passed along in the card's `data-parts`
 - The Short Bow's file is still named `Bow_...yml`
 - Shield feats: `heldShield` and `gripPenalty` in `hands.js`, `slamWeapon` in `attack.js` (the shield stays armor and is treated as a weapon only for the attack), `reactionNotes` in `attack-notes.js`. Deadly Weapon: `deadly-weapon.js`. Feat and skill levels, the choosing windows, Spell Study and Skill Mastery (an effect on `system.tables.skills.<column>.current`): `feats.js`; `PHYSICAL_TRAINING`, `SKILL_MASTERY` and `MORALE_TARGET` in `rules.js`. A feat is any ability with "feat" in its Requirements. Keen Weapon: `digestAttackResult` in `helpers-dice.js`
+- Morale: `src/module/homebrew/morale.js` (`askMorale` on `updateCombat`, `checkMorale` rolls); `rollMorale` in `entity.js` for one monster; `halfDown` in `rules.js`. `details.morale` still exists in the monster data, unused
+- Fear wearing off: `startFear`, `fadeFear` and `addTimeButton` in `fear.js`; `fade` and `STATUS_FADES` in `rules.js`. The start time is the effect's `since` flag
+- Reactive Shield: `raiseShieldNote` in `attack-notes.js`, from `outcomeIfRaised` in `digestAttackResult`
 - Fear: `src/module/homebrew/fear.js` (statuses `fear-1` to `fear-3`, registered in `init`; Foundry 14 keeps `CONFIG.statusEffects` as an object, not a list). Numbers are `FEAR` in `rules.js`. Characters' DEF includes it in `prepareDerivedData`; monsters keep the typed-in number in `def.natural`. Pictures in `assets/status`
 - Feats that use both actions: `BOTH_ACTIONS` in `attack.js`, `givesFear` and the notes in `attack-notes.js`, damage in `sendAttackRoll`
 - Automatic feats: the `feat` field on abilities (`armor-plate`, `armor-chain`, `armor-leather`, `deadly-critical`, `dual-wield`, `back-stab`, `assassination`, `small-creature`); `armorWeightSaved` and `criticalDice` in `rules.js`

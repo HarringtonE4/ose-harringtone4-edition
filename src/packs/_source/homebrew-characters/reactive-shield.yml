@@ -1,0 +1,25 @@
+_id: ji8t8lfd36Nizki8
+name: Reactive Shield
+type: ability
+img: systems/ose-harringtone4/assets/icons/reactive-shield.png
+system:
+  save: ''
+  pattern: ''
+  requirements: General feat
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>When you're attacked, you can use your reaction to raise your shield. It counts against that attack, and stays up until the start of your next turn.</p><p>You must be holding a shield.</p>
+  tags: []
+  feat: reactive-shield
+effects: []
+folder: UiYSateXJojF8YMb
+sort: 3100000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!ji8t8lfd36Nizki8'

@@ -20,7 +20,6 @@ export default class OseActorSheetMonster extends OseActorSheet {
     classes: ["monster"],
     position: { width: 820, height: 720 },
     actions: {
-      rollMorale: OseActorSheetMonster._onRollMorale,
       rollReaction: OseActorSheetMonster._onRollReaction,
       rollAppearing: OseActorSheetMonster._onRollAppearing,
       rollHP: OseActorSheetMonster._onRollHP,
@@ -104,7 +103,6 @@ export default class OseActorSheetMonster extends OseActorSheet {
     this._prepareItems(data);
 
     // Settings
-    data.config.morale = game.settings.get(game.system.id, "morale");
     const enrichOptions = { relativeTo: this.actor, secrets: game.user.isGM };
     data.treasureLink = await TextEditor.enrichHTML(this.actor.system.details.treasure.table, enrichOptions);
     const { table, type } = this.actor.system.details.treasure;
@@ -251,10 +249,6 @@ export default class OseActorSheetMonster extends OseActorSheet {
       );
     }
     return super._onChangeForm(formConfig, event);
-  }
-
-  static _onRollMorale(event) {
-    return this.actor.rollMorale({ event });
   }
 
   static _onRollReaction(event) {

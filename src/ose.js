@@ -23,8 +23,16 @@ import handlebarsHelpers from "./module/helpers-handlebars";
 import * as macros from "./module/helpers-macros";
 import * as party from "./module/helpers-party";
 import * as treasure from "./module/helpers-treasure";
-import { activateFearButtons, addFearStatuses, onFearAdded } from "./module/homebrew/fear";
+import {
+  activateFearButtons,
+  addFearStatuses,
+  addTimeButton,
+  fadeFear,
+  onFearAdded,
+  startFear,
+} from "./module/homebrew/fear";
 import { onFeatAdded } from "./module/homebrew/feats";
+import { askMorale } from "./module/homebrew/morale";
 import { lowerAllShields, lowerShieldOnTurn } from "./module/homebrew/shield";
 import {
   onCreateItem,
@@ -200,9 +208,15 @@ Hooks.on("preUpdateActor", rememberHp);
 Hooks.on("updateActor", checkZeroHp);
 Hooks.on("renderChatMessageHTML", activateDeathSaveButtons);
 
-// Homebrew: Fear, its morale checks, and the buttons that cause it
+// Homebrew: Fear, its morale checks, how it wears off, and the buttons that cause it
+Hooks.on("preCreateActiveEffect", startFear);
+Hooks.on("updateWorldTime", fadeFear);
+Hooks.on("getSceneControlButtons", addTimeButton);
 Hooks.on("createActiveEffect", onFearAdded);
 Hooks.on("renderChatMessageHTML", activateFearButtons);
+
+// Homebrew: each round, ask the DM whether the monsters check morale
+Hooks.on("updateCombat", askMorale);
 
 // Homebrew: a raised shield comes down at the start of the character's next turn
 Hooks.on("updateCombat", lowerShieldOnTurn);

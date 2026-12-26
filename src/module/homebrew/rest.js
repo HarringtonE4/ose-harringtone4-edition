@@ -3,9 +3,9 @@
  *
  * Every rest gives back 1 HP and 1 mana per character level.
  * Eating food and drinking water also gives back the CON modifier in HP and the INT modifier in mana.
- * Nothing goes above the character's maximum.
+ * Nothing goes above the character's maximum. A rest also ends Fear.
  */
-import { restRecovery } from "./rules";
+import { fearStacks, restRecovery } from "./rules";
 
 /**
  * Ask whether the character ate and drank, then apply the rest and post it in chat.
@@ -39,6 +39,7 @@ export async function restCharacter(actor) {
   const gained = Math.min(manaMax - manaNow, restRecovery(details.level, scores.int.mod, ate));
   if (manaMax > 0) changes["system.mana.value"] = manaNow + gained;
   await actor.update(changes);
+  for (const effect of actor.effects.filter((e) => fearStacks([e]))) await effect.delete();
 
   const key = `OSE.homebrew.rest.result${ate ? "Ate" : "NoFood"}${manaMax > 0 ? "" : "NoMana"}`;
   const message = game.i18n.format(key, {

@@ -16,9 +16,8 @@ Ideas and fixes Eric has decided to save for later. Claude adds to this list as 
   - Scrolls that hold a spell. For now, transcribing from a scroll means the DM hands over the spell and the player removes the scroll.
 - **Ranger spells:** should Rangers get every spell in a tier they unlock, like Clerics? They keep the rulebook's table for now.
 - **Spellblades** now learn spells and gain feats exactly like Magic-Users. Whether they're too strong is something to look at later.
-- **More feats.** There are 30, counting Armor Specialization three times. Ideas that are left are in the "Feat Ideas from Pathfinder 2" page of the Claude project. Anyone who gains a feat can pick any of them, for now.
+- **More feats.** There are 31, counting Armor Specialization three times. Ideas that are left are in the "Feat Ideas from Pathfinder 2" page of the Claude project. Anyone who gains a feat can pick any of them, for now.
 - **Orcs.** A race to add later. Eric wants two of the Pathfinder feat ideas as orc abilities: **Ferocity** (once per day, stay at 1 HP instead of dropping to 0) and **Fast Recovery** (the 1 HP per level from a rest becomes 2 HP per level).
-- **Fear, what's left to decide:** how long it lasts (for now, until the DM removes it), and how a player's character makes a morale check (for now, the DM decides).
 - **Assassin skills by level.** They need the same number at every level for now. Thieves improve theirs with Skill Mastery, and the draft gives it to Assassins at levels 4 and 8.
 - **Spell save numbers.** What someone has to roll for a Fort, Reflex or Will save against a spell. Right now the DM decides.
 - **Racial ability score bonuses.** An earlier idea: elves get a bonus to DEX. Not added yet. The race window has a Modifiers tab for this.

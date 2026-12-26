@@ -182,6 +182,21 @@ describe("shield and weapon feats", () => {
     expect(reactionNotes(missed("critMiss", ...feats), true)).toEqual(["OSE.homebrew.note.counterAttack"]);
     expect(reactionNotes(missed("miss", ...feats, worn()), false)).toEqual([]);
   });
+
+  it("Reactive Shield speaks up only when raising the shield changes the result", () => {
+    const attacked = (outcomeIfRaised: string, system: object, ...items: object[]) => ({
+      outcome: "hit",
+      outcomeIfRaised,
+      victim: { name: "Pip", actor: { items, system } },
+    });
+    const feat = talent("Reactive Shield");
+    const down = { def: { shield: 1 }, shieldRaised: false };
+    expect(reactionNotes(attacked("graze", down, feat), false)).toEqual(["OSE.homebrew.note.reactiveShield"]);
+    expect(reactionNotes(attacked("hit", down, feat), false)).toEqual([]);
+    expect(reactionNotes(attacked("graze", down), false)).toEqual([]);
+    expect(reactionNotes(attacked("graze", { ...down, shieldRaised: true }, feat), false)).toEqual([]);
+    expect(reactionNotes(attacked("graze", { def: { shield: 0 } }, feat), false)).toEqual([]);
+  });
 });
 
 describe("Keen Weapon", () => {
@@ -202,6 +217,18 @@ describe("Keen Weapon", () => {
     expect(roll(18, 18, 0, keen)).toBe("hit");
     // 19 - 8 = 11, a Graze
     expect(roll(19, 19, 8, keen)).toBe("graze");
+  });
+
+  it("still counts when working out what a raised shield would do", () => {
+    const raised = (total: number, natural: number, items: object[]) =>
+      OseDice.digestAttackResult(
+        { actor: { items }, roll: { type: "melee", target: { actor: { system: { def: { value: 1 } } } } } },
+        { total, dice: [{ total: natural }] },
+      ).outcomeIfRaised;
+    expect(raised(19, 19, keen)).toBe("crit");
+    // 15 - 1 is a Hit, and 2 less is a Graze
+    expect(raised(15, 15, [])).toBe("graze");
+    expect(raised(20, 20, [])).toBe("crit");
   });
 });
 

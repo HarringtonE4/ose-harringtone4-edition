@@ -45,7 +45,6 @@ export const effectKeys = (type: "character" | "monster", maxSpellLevel = 6): Ef
         { key: "system.def.value", label: "OSE.homebrew.def.short" },
         { key: "system.ac.value", label: "OSE.ArmorClass" },
         { key: "system.aac.value", label: "OSE.effects.keys.aac" },
-        { key: "system.details.morale", label: "OSE.details.morale" },
         { key: "system.details.xp", label: "OSE.details.experience.award" },
       ]
     : [

@@ -234,11 +234,35 @@ export const fearStacks = (effects) =>
 /** Skill Mastery: how much less a skill needs on the die. */
 export const SKILL_MASTERY = 2;
 
+/** How long it takes to lose 1 stack of Fear, in seconds: 10 minutes. */
+export const STATUS_FADES = 600;
+
 /**
- * Morale (monsters) and Loyalty (hirelings): roll 2d6 and add the score. This total or higher means they stay.
+ * How much of a status is left after some time?
+ *
+ * @param {number} stacks - How many stacks there were
+ * @param {number} seconds - How long ago that was
+ * @returns {{ left: number, spent: number }} - The stacks left, and how many of the seconds that used up
+ */
+export const fade = (stacks, seconds) => {
+  const lost = Math.min(stacks, Math.max(0, Math.floor(seconds / STATUS_FADES)));
+  return { left: stacks - lost, spent: lost * STATUS_FADES };
+};
+
+/**
+ * Monsters check morale when half of their group is down.
+ *
+ * @param {number} down - How many are down
+ * @param {number} all - How many there were
+ * @returns {boolean}
+ */
+export const halfDown = (down, all) => down > 0 && down * 2 >= all;
+
+/**
+ * Loyalty (hirelings): roll 2d6 and add the score. This total or higher means they stay.
  * It gives the same chances as OSE's "roll the score or lower" on 2d6.
  */
-export const MORALE_TARGET = 14;
+export const LOYALTY_TARGET = 14;
 
 /** How far every character moves with one movement action, before encumbrance slows them down. */
 export const CHARACTER_MOVE = 40;
@@ -357,6 +381,7 @@ const ATTACK_TALENTS = {
   "shield-grip": /^shield grip\b/i,
   "shield-slam": /^shield slam\b/i,
   "deadly-weapon": /^deadly weapon\b/i,
+  "reactive-shield": /^reactive shield\b/i,
   "keen-weapon": /^keen weapon\b/i,
   "physical-training": /^physical training\b/i,
   "spell-study": /^spell study\b/i,

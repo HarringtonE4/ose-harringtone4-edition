@@ -13,7 +13,7 @@ system:
   noTableLink: false
   exploration: ''
   blindroll: false
-  description: <p>If a creature moves while in range of you, you can immediately make a free attack against that target.</p><p>You can do this once per round. If you have this feat more than once, you can do it that many times per round.</p><p>Fighters get this feat at level 1.</p>
+  description: <p>If a creature moves while in range of you, you can use your reaction to make a free attack against that target.</p><p>Each extra time you have this feat gives you one more reaction per round, just for this feat.</p><p>Fighters get this feat at level 1.</p>
   tags: []
   feat: ''
 effects: []

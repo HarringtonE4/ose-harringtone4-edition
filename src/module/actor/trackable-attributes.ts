@@ -87,7 +87,6 @@ const trackableAttributes: Record<"character" | "monster", TrackableAttributes> 
       ...initiative,
       ...saves,
       "details.xp",
-      "details.morale",
       "retainer.loyalty",
     ],
   },

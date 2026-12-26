@@ -17,6 +17,7 @@ import {
   hasTalent,
   isRangedAttack,
   POINT_BLANK,
+  RAISED_SHIELD_DEF,
   TORCH_FIRE,
   UNARMED_DAMAGE,
 } from "./homebrew/rules";
@@ -125,7 +126,7 @@ const OseDice = {
 
       case "above": {
         result.direction = "OSE.roll.direction.orHigher";
-        // SAVING THROWS, MORALE, LOYALTY
+        // SAVING THROWS, LOYALTY
         if (roll.total >= result.target) {
           result.isSuccess = true;
         } else {
@@ -229,9 +230,11 @@ const OseDice = {
     const total = roll.total - def;
     const natural = roll.dice?.[0]?.total;
     // Keen Weapon: a natural 19 that hits is a critical (a Graze isn't a hit)
-    const rolledOutcome = attackOutcome(total, natural);
-    const keen = natural === 19 && rolledOutcome === "hit" && hasTalent(data.actor?.items, "keen-weapon");
-    const outcome = keen ? "crit" : rolledOutcome;
+    const hasKeen = natural === 19 && hasTalent(data.actor?.items, "keen-weapon");
+    const isKeen = (sum) => hasKeen && attackOutcome(sum, natural) === "hit";
+    const outcomeOf = (sum) => (isKeen(sum) ? "crit" : attackOutcome(sum, natural));
+    const keen = isKeen(total);
+    const outcome = outcomeOf(total);
     let maths = `${total}`;
     if (def) maths = `${roll.total} ${def > 0 ? "−" : "+"} ${Math.abs(def)} DEF = ${total}`;
     if (natural === 20) maths += `, ${game.i18n.localize("OSE.homebrew.attack.natural20")}`;
@@ -245,6 +248,8 @@ const OseDice = {
       isCrit: outcome === "crit",
       target: "",
       total,
+      // What it would be if the target raised their shield now
+      outcomeIfRaised: outcomeOf(total - RAISED_SHIELD_DEF),
       victim,
       details: `<b>${game.i18n.localize(`OSE.homebrew.attack.${outcome}`)}</b> (${maths})`,
     };

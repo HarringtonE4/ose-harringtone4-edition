@@ -199,20 +199,34 @@ describe("homebrew save window", () => {
   });
 });
 
-describe("homebrew morale and loyalty", () => {
-  const actor = { type: "monster", system: { details: { morale: 8 }, retainer: { loyalty: 7 } } };
-  const roll = async (kind: "rollMorale" | "rollLoyalty", die: number) => {
+describe("homebrew loyalty", () => {
+  const roll = async (die: number) => {
     forcedDie = die;
-    await OseActor.prototype[kind].call(actor);
+    await OseActor.prototype.rollLoyalty.call({ type: "monster", system: { retainer: { loyalty: 7 } } });
     return result();
   };
 
-  it("adds the score to 2d6, and 14 or higher holds", async () => {
-    expect((await roll("rollMorale", 6)).isSuccess).toBe(true);
-    expect(formulas.at(-1)).toBe("2d6+8");
+  it("adds the score to 2d6, and 14 or higher stays", async () => {
+    expect((await roll(7)).isSuccess).toBe(true);
+    expect(formulas.at(-1)).toBe("2d6+7");
     expect(result().target).toBe(14);
-    expect((await roll("rollMorale", 5)).isFailure).toBe(true);
-    expect((await roll("rollLoyalty", 7)).isSuccess).toBe(true);
-    expect((await roll("rollLoyalty", 6)).isFailure).toBe(true);
+    expect((await roll(6)).isFailure).toBe(true);
+  });
+});
+
+describe("homebrew ability score checks", () => {
+  const check = async (mod: number, options = {}) => {
+    const actor = { type: "character", system: { scores: { str: { mod } } } };
+    await OseActor.prototype.rollCheck.call(actor, "str", { fastForward: true, ...options });
+    return formulas.at(-1);
+  };
+
+  it("add the score's modifier, and leave pass or fail to the DM", async () => {
+    expect(await check(2)).toBe("1d20+2");
+    expect(await check(-1)).toBe("1d20+-1");
+    expect(await check(0)).toBe("1d20");
+    expect(await check(2, { bonus: 1 })).toBe("1d20+3");
+    expect(result().isSuccess).toBe(false);
+    expect(result().isFailure).toBe(false);
   });
 });

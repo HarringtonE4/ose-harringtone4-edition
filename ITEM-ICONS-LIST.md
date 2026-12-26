@@ -14,7 +14,7 @@ Every item that needs a picture, and which one it has. Claude updates this list 
 - **Done:** the icon is in the game files.
 - **Needs an icon:** nothing picked yet.
 
-**Progress:** 256 done, 4 waiting for the item to be made
+**Progress:** 257 done, 4 waiting for the item to be made
 
 ---
 
@@ -170,6 +170,7 @@ Black drawings with no background, shown on the Gear tab. (Melee, Missile, Two-h
 | Intimidate | Feat | shouting | Lorc | Done |
 | Point-Blank Shot | Feat | archery-target | Lorc | Done |
 | Moving Reload | Feat | fast-arrow | Lorc | Done |
+| Reactive Shield | Feat | vibrating-shield | Delapouite | Done |
 | Dodge | Feat | dodging | Lorc | Done |
 | Diehard | Feat | heart-shield | Delapouite | Done |
 | Acumen | Feat | brain | Lorc | Done |
