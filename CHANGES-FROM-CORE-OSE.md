@@ -175,7 +175,7 @@ In the "Feats" folder of the same compendium. Choose one with the button on the 
 | Acumen | +2 to Fort, Reflex or Will. Can be taken again for a different save | Yes, it asks which save |
 | Multilingual | Learn one language. Can be taken more than once | Yes, it asks which language |
 | Read Lips | Read the lips of people you can see, if you know the language | No |
-| Moving Cast | You can start casting a spell and move on the same turn. Only offered to characters whose class has spells, now or at a later level | No |
+| Moving Cast | You can move on the turn you start casting a spell, and while you're holding one. Only offered to characters whose class has spells, now or at a later level | No |
 
 - **Reminders** show on the attacker's chat card after a critical miss, if the target has the feat (and a shield, for the shield feats) and was targeted.
 
@@ -237,7 +237,7 @@ A status with 1, 2 or 3 stacks. Another stack is added each time something cause
 
 - A player gets **2 actions and 1 reaction** each turn. (Core OSE: a move and an attack.)
 - One of the actions can be a normal move. So a player can move twice, move and attack, or attack twice.
-- The game doesn't count actions. The full list of actions and reactions is still being decided.
+- The game doesn't count actions. The full list of actions and reactions is in the "Actions and Reactions" page of the Claude project.
 
 ## Turn order
 

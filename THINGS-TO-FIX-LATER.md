@@ -25,12 +25,11 @@ Ideas and fixes Eric has decided to save for later. Claude adds to this list as 
 - **Sorcerer (human-only class).** A spellcaster with more dangerous ways of casting, with ideas from Dungeon Crawl Classics: a d20 roll to cast, stronger spells on high rolls, backfires or corruption on low ones, hurting yourself to boost a roll. To decide: which parts, and whether it still uses mana.
 - **More monster archetypes** besides Soldier and Caster.
 - **Turn Undead** is a Cleric class ability now, and is also on the divine cantrip list below. Decide which one to keep.
-- **Actions per turn.**
-  - **Decided by Eric (December 26, 2026):** each turn a player gets 2 actions and 1 reaction. One of the actions can be a normal move, so they can move twice, move and attack, or attack twice.
-  - **Reminder for Eric:** settle the list of actions and reactions. A first draft is in the "Actions and Reactions" page of the Claude project. The two lines below are the earlier idea.
-  - 2 offensive actions: Move (up to encounter speed), Attack, Charge (move at least 10 feet in a straight line, then attack), Reload, Brace (set a weapon against a charge), Cast Spell, Search (find and grab an item in the world or backpack), Raise Shield (deflect extra attacks), Interact (grab an item from the backpack, drink a potion, open or close a door, etc.).
-  - 1 defensive action (more with levels): Raise Shield (also deflects ranged), Dodge (must move 5 feet), Parry (no movement).
-  - The rules for each still need writing.
+- **Actions, reactions and exploring.** Eric's rules are in the "Actions and Reactions" and "Exploration Actions" pages of the Claude project. The game doesn't count actions yet. Eric's ideas saved for later:
+  - **A belt item** that holds a few quick items, so they can be used without searching the backpack first.
+  - **A feat to keep a held spell:** when damage would make a caster lose it, they make a Will save instead.
+  - **A feat or ability that ignores difficult ground,** which normally doubles the cost of each square.
+  - **When spellcasting is built, make it clear** that a caster can't move while holding a spell, unless they have the Moving Cast feat.
 - **Poison damage type.** The Poison Wound Chart is in the compendium, but no damage type or button uses it yet. (Madness 20, "Nightmares", is Eric's to change in the game.)
 - **Light cantrip:** look again at how blinding works when the spell is free. For now it's the same as the regular spell.
 - **Summoned creatures:** give each kind its own DR and DEF (snakes, undead, elementals, invisible stalker). They have none for now.

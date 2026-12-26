@@ -13,7 +13,7 @@ system:
   noTableLink: false
   exploration: ''
   blindroll: false
-  description: '<p>You can start casting a spell and move on the same turn.</p>'
+  description: '<p>You can move on the turn you start casting a spell, and while you''re holding one. Without this feat, you can''t move while holding a spell.</p>'
   tags: []
   feat: moving-cast
 effects: []
