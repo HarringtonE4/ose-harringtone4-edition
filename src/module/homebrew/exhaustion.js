@@ -1,23 +1,16 @@
 /**
  * @file Homebrew: Exhaustion, a status with 6 levels that add up. What each one does is in EXHAUSTION in rules.js.
  *
- * The DM clicks a level on a token. A rest without food and water adds one, and a rest with both removes them all.
+ * On a token's Exhaustion icon, a left click adds a level and a right click takes one off. A rest without food and water adds one, and a rest with both removes them all.
  * It doesn't wear off with time, unlike Fear.
  */
 import { EXHAUSTION, EXHAUSTION_KIND, exhaustionLevel } from "./rules";
-import { addLevelStatuses, levelEffect, replaceLevel } from "./stacks";
+import { raiseLevel, setLevel } from "./stacks";
 
 const say = (key, data = {}) => game.i18n.format(`OSE.homebrew.exhaustion.${key}`, data);
 
-/** Put the six Exhaustion statuses in the token's list. */
-export const addExhaustionStatuses = () => addLevelStatuses(EXHAUSTION_KIND, EXHAUSTION.death);
-
 /** Add one level, up to the last. */
-export const gainExhaustion = async (actor) => {
-  const level = exhaustionLevel(actor.effects.filter((e) => !e.disabled)) + 1;
-  if (level <= EXHAUSTION.death)
-    await actor.createEmbeddedDocuments("ActiveEffect", [levelEffect(EXHAUSTION_KIND, level)]);
-};
+export const gainExhaustion = (actor) => raiseLevel(actor, EXHAUSTION_KIND);
 
 /**
  * Remove every level.
@@ -25,20 +18,19 @@ export const gainExhaustion = async (actor) => {
  * @returns {Promise<boolean>} - Were they exhausted?
  */
 export const endExhaustion = async (actor) => {
-  const effects = actor.effects.filter((e) => exhaustionLevel([e]));
-  for (const effect of effects) await effect.delete();
-  return effects.length > 0;
+  const tired = actor.effects.some((e) => exhaustionLevel([e]));
+  if (tired) await setLevel(actor, EXHAUSTION_KIND, 0);
+  return tired;
 };
 
 /**
- * When a level is added: take off the old one, say what it does, and carry out the parts that change the character.
+ * When someone's level changes: say what it does, and carry out the parts that change the character.
  * (Foundry hook "createActiveEffect")
  */
-export const onExhausted = async (effect, _options, userId) => {
+export const onExhausted = async (effect, options, userId) => {
   const actor = effect.parent;
   const level = exhaustionLevel([effect]);
   if (!level || userId !== game.user.id || actor?.documentName !== "Actor") return;
-  await replaceLevel(effect, EXHAUSTION_KIND);
 
   const { name } = actor;
   const dead = level >= EXHAUSTION.death;
@@ -51,6 +43,9 @@ export const onExhausted = async (effect, _options, userId) => {
     content: `<p>${foundry.utils.escapeHTML(lines.join(" "))}</p>`,
   });
   if (dead) await actor.toggleStatusEffect(CONFIG.specialStatusEffects.DEFEATED, { active: true, overlay: true });
+  // The DM went one too far, or changed their mind
+  else if (options.oseLevelBefore >= EXHAUSTION.death)
+    await actor.toggleStatusEffect(CONFIG.specialStatusEffects.DEFEATED, { active: false });
 
   // Half of maximum HP can be less than what they have left
   const { hp } = actor.system;

@@ -218,7 +218,7 @@ export const extraDie = (dice) => {
 export const FEAR = [{ def: 0 }, { def: 2 }, { def: 4, morale: 0 }, { def: 6, morale: -5 }];
 
 /**
- * The highest level of a status that these effects give. Each level is its own status, such as "fear-2".
+ * The highest level of a status that these effects give. An effect says its level with a status such as "fear-2".
  *
  * @param {Iterable<{ statuses?: Iterable<string> }> | undefined} effects - The effects that are switched on
  * @param {string} kind - What the status starts with, such as "fear"
@@ -233,7 +233,7 @@ export const statusLevel = (effects, kind) =>
   );
 
 /**
- * How many stacks of Fear do these effects give? Each number of stacks is its own status, such as "fear-2".
+ * How many stacks of Fear do these effects give? An effect says it with a status such as "fear-2".
  *
  * @param {Iterable<{ statuses?: Iterable<string> }> | undefined} effects - The effects that are switched on
  * @returns {number}

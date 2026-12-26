@@ -23,15 +23,8 @@ import handlebarsHelpers from "./module/helpers-handlebars";
 import * as macros from "./module/helpers-macros";
 import * as party from "./module/helpers-party";
 import * as treasure from "./module/helpers-treasure";
-import { addExhaustionStatuses, onExhausted } from "./module/homebrew/exhaustion";
-import {
-  activateFearButtons,
-  addFearStatuses,
-  addTimeButton,
-  fadeFear,
-  onFearAdded,
-  startFear,
-} from "./module/homebrew/fear";
+import { onExhausted } from "./module/homebrew/exhaustion";
+import { activateFearButtons, addTimeButton, fadeFear, onFearAdded, startFear } from "./module/homebrew/fear";
 import { onFeatAdded } from "./module/homebrew/feats";
 import { addRoundStart, onRoundStart } from "./module/homebrew/round-start";
 import { lowerAllShields, lowerShieldOnTurn } from "./module/homebrew/shield";
@@ -42,6 +35,7 @@ import {
   onUpdateItem,
   syncAllDeities,
 } from "./module/homebrew/spell-access";
+import { activateLevelIcons, addLevelStatuses } from "./module/homebrew/stacks";
 import { activateDeathSaveButtons, checkZeroHp, rememberHp } from "./module/homebrew/zero-hp";
 import { ITEM_DATA_MODELS } from "./module/item/data-models";
 import OseItem from "./module/item/entity";
@@ -110,8 +104,7 @@ Hooks.once("init", async () => {
   registerFVTTModuleAPIs();
 
   // Homebrew: Fear has 1, 2 or 3 stacks
-  addFearStatuses();
-  addExhaustionStatuses();
+  addLevelStatuses();
 
   CONFIG.Actor.documentClass = OseActor;
   CONFIG.Item.documentClass = OseItem;
@@ -216,6 +209,8 @@ Hooks.on("updateWorldTime", fadeFear);
 Hooks.on("getSceneControlButtons", addTimeButton);
 Hooks.on("createActiveEffect", onFearAdded);
 Hooks.on("createActiveEffect", onExhausted);
+// One icon each for Fear and Exhaustion: left click adds a level, right click takes one off
+Hooks.on("renderTokenHUD", activateLevelIcons);
 Hooks.on("renderChatMessageHTML", activateFearButtons);
 
 // Homebrew: every fight has a Start of Round entry, and its turn opens a window for the DM

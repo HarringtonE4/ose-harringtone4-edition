@@ -191,7 +191,7 @@ A status with 1, 2 or 3 stacks. Another stack is added each time something cause
 
 - DEF can go below 0, which makes the target easier to hit than normal.
 - **Causes so far:** the Intimidating Strike and Intimidate feats.
-- **The DM can add or remove it by hand:** right-click a token, open its status effects and click Fear (1, 2 or 3 stacks). It replaces Foundry's own Fear status, which had no rules.
+- **The DM can add or remove it by hand:** right-click a token, open its status effects and find the Fear icon. **Left click adds a stack, and right click takes one off.** The icon shows how many there are. It replaces Foundry's own Fear status, which had no rules.
 - **It drops by 1 stack every 10 minutes** of game time. A night's rest ends it completely.
 - **To let time pass,** the DM clicks the hourglass ("10 minutes pass") in the token tools beside the map. Moving Foundry's clock any other way works too. Everyone's Fear goes down, and the chat says who is calmer.
 - **Monsters roll their morale check by themselves** when they reach 2 or 3 stacks. Players' characters never make morale checks, so Fear only lowers their DEF.
@@ -212,9 +212,9 @@ A status with 6 levels, and the levels add up. At level 3, someone has everythin
 
 - **The sheets change by themselves.** A monster's maximum HP and Move are locked while Exhaustion lowers them, and come back when it's gone.
 - **Resting without food and water** adds 1 level. **Resting with both** removes them all. The Rest button does this for characters.
-- **Anything else is by hand,** such as a night without sleep or a forced march: right-click a token, open its status effects and click the new level (1 to 6).
+- **Anything else is by hand,** such as a night without sleep or a forced march: right-click a token, open its status effects and find the Exhaustion icon. **Left click adds a level, and right click takes one off.** The icon shows the level.
 - **It doesn't wear off with time,** unlike Fear.
-- **At level 6** the game marks them dead and says so in the chat. There's no Save vs Death.
+- **At level 6** the game marks them dead and says so in the chat. There's no Save vs Death. Taking level 6 off again removes the dead mark.
 
 ## Ability score checks
 
@@ -623,13 +623,13 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - The Short Bow's file is still named `Bow_...yml`
 - Shield feats: `heldShield` and `gripPenalty` in `hands.js`, `slamWeapon` in `attack.js` (the shield stays armor and is treated as a weapon only for the attack), `reactionNotes` in `attack-notes.js`. Deadly Weapon: `deadly-weapon.js`. Feat and skill levels, the choosing windows, Spell Study and Skill Mastery (an effect on `system.tables.skills.<column>.current`): `feats.js`; `PHYSICAL_TRAINING`, `SKILL_MASTERY` and `MORALE_TARGET` in `rules.js`. A feat is any ability with "feat" in its Requirements. Keen Weapon: `digestAttackResult` in `helpers-dice.js`
 - Start of Round: `src/module/homebrew/round-start.js`. The entry is a combatant with no token or actor, marked with the `roundStart` flag (`isRoundStart` in `combatant.ts`). It's kept first in `_sortCombatants` and kept out of rolls in `rollInitiative`, both in `combat.ts`. The notes are the fight's `roundNotes` flag
-- Levels of a status (Fear and Exhaustion): `src/module/homebrew/stacks.js`, `statusLevel` in `rules.js`
+- Levels of a status (Fear and Exhaustion): `src/module/homebrew/stacks.js` (`activateLevelIcons` handles clicks in the token's list, on `renderTokenHUD`). One effect holds both the kind and the level, such as `fear` and `fear-2`. `toggleStatusEffect` in `entity.js` covers macros. See also `statusLevel` in `rules.js`
 - Exhaustion: `src/module/homebrew/exhaustion.js`; numbers in `EXHAUSTION` and `exhausted` in `rules.js`, used in both actor data models, `rollSave` and `rollAttack` in `entity.js`, `morale.js` and `fear.js`. A monster's own numbers are kept in `hp.natural` and `movement.natural`
 - Loyalty: `rollLoyalty` in `entity.js`. `retainer.loyalty` still exists in the data, unused
 - Morale: `src/module/homebrew/morale.js` (`moraleQuestion` and `rollGroupMorale` for the Start of Round window, `checkMorale` rolls); `rollMorale` in `entity.js` for one monster; `halfDown` in `rules.js`. `details.morale` still exists in the monster data, unused
 - Fear wearing off: `startFear`, `fadeFear` and `addTimeButton` in `fear.js`; `fade` and `STATUS_FADES` in `rules.js`. The start time is the effect's `since` flag
 - Reactive Shield: `raiseShieldNote` in `attack-notes.js`, from `outcomeIfRaised` in `digestAttackResult`
-- Fear: `src/module/homebrew/fear.js` (statuses `fear-1` to `fear-3`, registered in `init`; Foundry 14 keeps `CONFIG.statusEffects` as an object, not a list). Numbers are `FEAR` in `rules.js`. Characters' DEF includes it in `prepareDerivedData`; monsters keep the typed-in number in `def.natural`. Pictures in `assets/status`
+- Fear: `src/module/homebrew/fear.js` (registered in `init` by `addLevelStatuses` in `stacks.js`; Foundry 14 keeps `CONFIG.statusEffects` as an object, not a list). Numbers are `FEAR` in `rules.js`. Characters' DEF includes it in `prepareDerivedData`; monsters keep the typed-in number in `def.natural`. Pictures in `assets/status`
 - Feats that use both actions: `BOTH_ACTIONS` in `attack.js`, `givesFear` and the notes in `attack-notes.js`, damage in `sendAttackRoll`
 - Automatic feats: the `feat` field on abilities (`armor-plate`, `armor-chain`, `armor-leather`, `deadly-critical`, `dual-wield`, `back-stab`, `assassination`, `small-creature`); `armorWeightSaved` and `criticalDice` in `rules.js`
 - Monster mana: `mana` in `data-model-monster.js`, inputs in `monster-attributes-tab.html`

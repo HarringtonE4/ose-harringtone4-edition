@@ -183,8 +183,8 @@ Black drawings with no background, shown on the Gear tab. (Melee, Missile, Two-h
 
 | Status | Icon name | Artist | Status |
 |---|---|---|---|
-| Fear (1, 2 and 3 stacks) | terror, with 1 to 3 dots added | Lorc | Done |
-| Exhaustion (levels 1 to 6) | tired-eye, with 1 to 6 dots added | Delapouite | Done |
+| Fear (1, 2 and 3 stacks) | terror, with 1 to 3 dots added on a token | Lorc | Done |
+| Exhaustion (levels 1 to 6) | tired-eye, with 1 to 6 dots added on a token | Delapouite | Done |
 | Start of Round (in the combat tracker) | sunrise | Delapouite | Done |
 
 ## Spells

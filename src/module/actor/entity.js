@@ -36,6 +36,7 @@ import {
   saveModifier,
   UNARMED_DAMAGE,
 } from "../homebrew/rules";
+import { hasLevels, levelOf, setLevel } from "../homebrew/stacks";
 import OseItem from "../item/entity";
 
 /**
@@ -120,6 +121,20 @@ export default class OseActor extends Actor {
   applyActiveEffects(phase) {
     if (phase !== "final") this.system.prepareTables?.();
     return super.applyActiveEffects(phase);
+  }
+
+  /**
+   * Homebrew: Fear and Exhaustion have levels, so switching one on gives level 1, and switching it off removes it all.
+   * The icons on a token don't use this (see activateLevelIcons in stacks.js).
+   *
+   * @override
+   */
+  async toggleStatusEffect(statusId, options = {}) {
+    if (!hasLevels(statusId)) return super.toggleStatusEffect(statusId, options);
+    const has = levelOf(this, statusId) > 0;
+    const active = options.active ?? !has;
+    if (active !== has) await setLevel(this, statusId, active ? 1 : 0);
+    return active;
   }
 
   // The level a spell is cast at (used by @casterLevel in spell formulas).

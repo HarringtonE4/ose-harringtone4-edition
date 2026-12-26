@@ -1,9 +1,9 @@
-import { existsSync, readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import OseDataModelMonster from "../../actor/data-model-monster";
-import { addExhaustionStatuses, gainExhaustion, onExhausted } from "../exhaustion";
+import { gainExhaustion, onExhausted } from "../exhaustion";
 import { restCharacter } from "../rest";
 import { exhausted, exhaustionLevel, fearStacks } from "../rules";
+import { lowerLevel } from "../stacks";
 
 // biome-ignore-start lint/suspicious/noExplicitAny: small stand-ins for Foundry documents
 type Any = any;
@@ -20,6 +20,7 @@ beforeEach(() => {
     applications: { api: { DialogV2: { confirm } } },
   });
   vi.stubGlobal("CONFIG", { ...(globalThis as Any).CONFIG, specialStatusEffects: { DEFEATED: "dead" } });
+  vi.stubGlobal("ui", { notifications: { info: vi.fn() } });
   vi.stubGlobal("ChatMessage", { create: say, getSpeaker: () => ({}) });
 });
 afterEach(() => {
@@ -51,12 +52,12 @@ const mira = (hp = 10): Any => {
     update: async (changes: Any) => {
       actor.system.hp.value = changes["system.hp.value"] ?? actor.system.hp.value;
     },
-    createEmbeddedDocuments: async (_: string, [data]: Any[]) => {
+    createEmbeddedDocuments: async (_: string, [data]: Any[], options = {}) => {
       made += 1;
       const effect: Any = { ...data, id: `e${made}`, parent: actor };
       effect.delete = async () => effects.splice(effects.indexOf(effect), 1);
       effects.push(effect);
-      await onExhausted(effect, {}, "me");
+      await onExhausted(effect, options, "me");
     },
     deleteEmbeddedDocuments: async (_: string, ids: string[]) => {
       for (const id of ids) await effects.find((e) => e.id === id).delete();
@@ -86,18 +87,6 @@ describe("Exhaustion", () => {
     expect(fearStacks([{ statuses: ["exhaustion-3"] }])).toBe(0);
   });
 
-  it("has a status with a name and a picture for each level", () => {
-    vi.stubGlobal("CONFIG", { ...(globalThis as Any).CONFIG, statusEffects: {} });
-    addExhaustionStatuses();
-    const lang = JSON.parse(readFileSync("src/lang/en.json", "utf8"));
-    const list = Object.values(CONFIG.statusEffects) as Any[];
-    expect(list).toHaveLength(6);
-    for (const { id, name } of list) {
-      expect(lang[name]).toBeTruthy();
-      expect(existsSync(`assets/status/${id}.png`)).toBe(true);
-    }
-  });
-
   it("goes up one level at a time, lowers HP to the new maximum, and kills at level 6", async () => {
     const actor = mira();
     await exhaust(actor, 3);
@@ -111,6 +100,17 @@ describe("Exhaustion", () => {
     expect(exhaustionLevel(actor.effects)).toBe(6);
     expect(actor.toggleStatusEffect).toHaveBeenCalledTimes(1);
     expect(actor.toggleStatusEffect).toHaveBeenCalledWith("dead", { active: true, overlay: true });
+  });
+
+  it("brings them back when the DM takes level 6 off again", async () => {
+    const actor = mira();
+    await exhaust(actor, 6);
+    await lowerLevel(actor, "exhaustion");
+    expect(exhaustionLevel(actor.effects)).toBe(5);
+    expect(actor.toggleStatusEffect).toHaveBeenLastCalledWith("dead", { active: false });
+    actor.toggleStatusEffect.mockClear();
+    await lowerLevel(actor, "exhaustion");
+    expect(actor.toggleStatusEffect).not.toHaveBeenCalled();
   });
 
   it("ends with one rest with food and water, and grows without them", async () => {

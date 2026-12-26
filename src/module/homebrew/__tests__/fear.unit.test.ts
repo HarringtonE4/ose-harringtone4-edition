@@ -1,4 +1,3 @@
-import { existsSync, readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import OseDataModelMonster from "../../actor/data-model-monster";
 import OseDice from "../../helpers-dice";
@@ -6,7 +5,6 @@ import { attackChoices, readChoices } from "../attack";
 import { attackNotes, givesFear } from "../attack-notes";
 import {
   activateFearButtons,
-  addFearStatuses,
   addTimeButton,
   fadeFear,
   giveFear,
@@ -16,6 +14,7 @@ import {
   stopForIntimidate,
 } from "../fear";
 import { extraDie, FEAR, fearStacks } from "../rules";
+import { lowerLevel, setLevel } from "../stacks";
 
 // biome-ignore-start lint/suspicious/noExplicitAny: small stand-ins for Foundry documents
 type Any = any;
@@ -48,11 +47,11 @@ const creature = (type = "monster", more = {}) => {
     effects,
     isOwner: true,
     rollMorale: vi.fn(),
-    createEmbeddedDocuments: async (_kind: string, [data]: Any[]) => {
+    createEmbeddedDocuments: async (_kind: string, [data]: Any[], options = {}) => {
       made += 1;
       const effect = { ...data, id: `e${made}`, parent: actor };
       effects.push(effect);
-      await onFearAdded(effect, {}, "me");
+      await onFearAdded(effect, options, "me");
     },
     deleteEmbeddedDocuments: async (_kind: string, ids: string[]) => {
       for (const id of ids)
@@ -65,23 +64,6 @@ const creature = (type = "monster", more = {}) => {
   };
   return actor;
 };
-
-describe("the Fear statuses", () => {
-  it("replace Foundry's own Fear, in Foundry 14 and before", () => {
-    vi.stubGlobal("CONFIG", { ...(globalThis as Any).CONFIG, statusEffects: { fear: {}, prone: { id: "prone" } } });
-    addFearStatuses();
-    expect(Object.keys(CONFIG.statusEffects)).toEqual(["prone", "fear-1", "fear-2", "fear-3"]);
-    (CONFIG as Any).statusEffects = [{ id: "fear" }, { id: "prone" }];
-    addFearStatuses();
-    const list = CONFIG.statusEffects as Any[];
-    expect(list.map((s) => s.id)).toEqual(["prone", "fear-1", "fear-2", "fear-3"]);
-    const lang = JSON.parse(readFileSync("src/lang/en.json", "utf8"));
-    for (const { name, id } of list.slice(1)) {
-      expect(lang[name]).toBeTruthy();
-      expect(existsSync(`assets/status/${id}.png`)).toBe(true);
-    }
-  });
-});
 
 describe("stacks of Fear", () => {
   it("take away 2, 4 and 6 DEF", () => {
@@ -100,15 +82,15 @@ describe("stacks of Fear", () => {
     expect(goblin.rollMorale).toHaveBeenLastCalledWith({ bonus: -5 });
     await giveFear(goblin);
     expect(info).toHaveBeenCalled();
-    expect(goblin.effects.map((e: Any) => e.statuses)).toEqual([["fear-3"]]);
+    expect(goblin.effects.map((e: Any) => e.statuses)).toEqual([["fear", "fear-3"]]);
     expect(goblin.rollMorale).toHaveBeenCalledTimes(2);
   });
 
   it("don't call for morale when the DM lowers them", async () => {
     const goblin = creature();
-    await goblin.createEmbeddedDocuments("ActiveEffect", [{ statuses: ["fear-3"] }]);
+    await setLevel(goblin, "fear", 3);
     goblin.rollMorale.mockClear();
-    await goblin.createEmbeddedDocuments("ActiveEffect", [{ statuses: ["fear-2"] }]);
+    await lowerLevel(goblin, "fear");
     expect(fearStacks(goblin.effects)).toBe(2);
     expect(goblin.rollMorale).not.toHaveBeenCalled();
   });
@@ -137,14 +119,8 @@ describe("Fear wearing off", () => {
   const frightened = async (stacks: number, since: number | undefined, more = {}) => {
     const actor = creature("monster", more);
     const add = actor.createEmbeddedDocuments;
-    actor.createEmbeddedDocuments = async (kind: string, [data]: Any[]) =>
-      add(kind, [
-        {
-          ...data,
-          getFlag: (scope: string, key: string) => data.flags?.[scope]?.[key],
-          delete: async () => actor.effects.splice(0),
-        },
-      ]);
+    actor.createEmbeddedDocuments = async (kind: string, [data]: Any[], options = {}) =>
+      add(kind, [{ ...data, getFlag: (scope: string, key: string) => data.flags?.[scope]?.[key] }], options);
     await actor.createEmbeddedDocuments("ActiveEffect", [
       { statuses: [`fear-${stacks}`], flags: { [FLAG]: { since } } },
     ]);
@@ -182,7 +158,7 @@ describe("Fear wearing off", () => {
     expect(fearStacks(goblin.effects)).toBe(3);
     await fadeFear(800);
     expect(goblin.effects).toHaveLength(1);
-    expect(goblin.effects[0]).toMatchObject({ statuses: ["fear-2"], flags: { [FLAG]: { since: 700 } } });
+    expect(goblin.effects[0]).toMatchObject({ statuses: ["fear", "fear-2"], flags: { [FLAG]: { since: 700 } } });
     expect(goblin.rollMorale).not.toHaveBeenCalled();
     await fadeFear(1900);
     expect(goblin.effects).toHaveLength(0);

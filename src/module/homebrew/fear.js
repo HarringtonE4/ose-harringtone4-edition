@@ -1,31 +1,23 @@
 /**
  * @file Homebrew: Fear, a status with 1, 2 or 3 stacks, and what causes it.
  *
- * Each number of stacks is its own status ("fear-1", "fear-2", "fear-3"), so the DM can click it on a token.
- * Someone only ever has one of them. What each does is in FEAR in rules.js: it lowers DEF, and 2 or more stacks
+ * On a token's Fear icon, a left click adds a stack and a right click takes one off (see stacks.js).
+ * What each does is in FEAR in rules.js: it lowers DEF, and 2 or more stacks
  * call for a morale check from monsters. It drops by 1 every 10 minutes of game time, and a rest ends it.
  */
 import OseDice from "../helpers-dice";
 import { exhausted, exhaustionLevel, FEAR, fade, fearStacks, hasTalent, STATUS_FADES } from "./rules";
-import { addLevelStatuses, levelEffect, replaceLevel } from "./stacks";
+import { raiseLevel, setLevel } from "./stacks";
 
 const say = (key, data = {}) => game.i18n.format(`OSE.homebrew.fear.${key}`, data);
 const safe = (text) => foundry.utils.escapeHTML(text);
-const MOST = FEAR.length - 1;
-
-/** Put the three Fear statuses in the token's list, in place of Foundry's own Fear, which has no rules. */
-export const addFearStatuses = () => addLevelStatuses("fear", MOST);
 
 /**
  * Add one stack of Fear, up to three.
  *
  * @param {Actor} actor - Whoever is frightened
  */
-export const giveFear = async (actor) => {
-  const stacks = fearStacks(actor.effects.filter((e) => !e.disabled)) + 1;
-  if (stacks > MOST) return ui.notifications.info(say("most", { name: actor.name }));
-  await actor.createEmbeddedDocuments("ActiveEffect", [levelEffect("fear", stacks)]);
-};
+export const giveFear = (actor) => raiseLevel(actor, "fear");
 
 /** Remember when Fear started, so it can wear off. (Foundry hook "preCreateActiveEffect") */
 export const startFear = (effect) => {
@@ -53,11 +45,7 @@ export const fadeFear = async (now) => {
     const stacks = fearStacks([effect]);
     const { left, spent } = fade(stacks, now - since);
     if (left === stacks) continue;
-    if (left) {
-      // Adding the lower number takes the old one off (see onFearAdded)
-      const flags = { [game.system.id]: { since: since + spent } };
-      await actor.createEmbeddedDocuments("ActiveEffect", [levelEffect("fear", left, { flags })]);
-    } else await effect.delete();
+    await setLevel(actor, "fear", left, { [game.system.id]: { since: since + spent } });
     lines.push(say(left ? "faded" : "gone", { name: actor.token?.name ?? actor.name, n: left }));
   }
   if (lines.length) await ChatMessage.create({ content: lines.map((line) => `<p>${safe(line)}</p>`).join("") });
@@ -82,16 +70,14 @@ export const addTimeButton = (controls) => {
 };
 
 /**
- * When Fear is added, from a button or by clicking it on a token: take off the old number of stacks,
- * say what it does, and make a monster's morale check. (Foundry hook "createActiveEffect")
+ * When Fear is added, from a button or by clicking it on a token: say what it does, and make a monster's morale check. (Foundry hook "createActiveEffect")
  */
-export const onFearAdded = async (effect, _options, userId) => {
+export const onFearAdded = async (effect, options, userId) => {
   const actor = effect.parent;
   const stacks = fearStacks([effect]);
   if (!stacks || userId !== game.user.id || actor?.documentName !== "Actor") return;
-  const before = await replaceLevel(effect, "fear");
   // They're calming down, so there's nothing to check
-  if (before > stacks) return;
+  if (options.oseLevelBefore > stacks) return;
 
   const { def, morale } = FEAR[stacks];
   const { name } = actor;
