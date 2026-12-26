@@ -103,7 +103,7 @@ In the same compendium. Based on OSE's classes, as a starting point to modify. (
 | Thief | 2, 4, 6, 8, 10, 12, 14 | 3, 5, 7, 9, 11, 13 |
 | Spellblade | 2, 4, 6, 8, 10, 12, 13, 14 (no new tier) | — |
 | Ranger | 6, 11 | — |
-| Paladin, Assassin | Not decided yet | — |
+| Paladin, Assassin | Will get feats. The levels are to be decided later | — |
 
 - **Skill Mastery** is the ability a Thief gets for each improved skill. That skill needs 2 less on the die. Each skill can be picked once.
 - **No attack bonus from levels:** every class starts and stays at +0. Feats, items and effects can add to it. (Monsters still get theirs from Hit Dice.)

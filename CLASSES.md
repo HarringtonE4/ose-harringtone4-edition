@@ -45,9 +45,9 @@ Armor and weapon limits show a warning, but the game never blocks you.
 | **Magic-User** | 2, 4, 6, 8, 10, 12, 13, 14 | A new spell tier at 1, 3, 5, 7, 9, 11 |
 | **Thief** | 2, 4, 6, 8, 10, 12, 14 | A skill level at 3, 5, 7, 9, 11, 13 |
 | **Spellblade** | 2, 4, 6, 8, 10, 12, 13, 14 | A new spell tier at 1, 3, 5, 7, 9, 11 |
-| **Paladin** | None yet (idea: 7 and 11) | New abilities at levels 1 and 2 |
+| **Paladin** | Coming later (idea: 7 and 11) | New abilities at levels 1 and 2 |
 | **Ranger** | 6, 11 | Spells from level 8 |
-| **Assassin** | None yet (idea: 6 and 11) | Everything comes at level 1 |
+| **Assassin** | Coming later (idea: 6 and 11) | Everything comes at level 1 |
 
 ---
 
