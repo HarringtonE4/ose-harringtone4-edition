@@ -166,7 +166,7 @@ describe("tiers", () => {
   it("the class files say where their spells come from", () => {
     expect(field(classFile("cleric"), "spellAccess")).toBe("deity");
     expect(field(classFile("magic-user"), "spellAccess")).toBe("book");
-    expect(field(classFile("spellblade"), "spellAccess")).toBe("");
+    expect(field(classFile("spellblade"), "spellAccess")).toBe("book");
     expect(classFile("cleric") + classFile("magic-user")).not.toMatch(/spellSlots:\n/);
   });
 });

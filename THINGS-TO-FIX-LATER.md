@@ -15,7 +15,7 @@ Ideas and fixes Eric has decided to save for later. Claude adds to this list as 
   - Special spell books with their own powers, such as "fire spells in this book cost 1 less mana".
   - Scrolls that hold a spell. For now, transcribing from a scroll means the DM hands over the spell and the player removes the scroll.
 - **Ranger spells:** should Rangers get every spell in a tier they unlock, like Clerics? They keep the rulebook's table for now.
-- **Spellblades** stay as they are for now. Whether they're too strong is something to look at later.
+- **Spellblades** now learn spells and gain feats exactly like Magic-Users. Whether they're too strong is something to look at later.
 - **More feats.** Fighters get one every level, and there are 17 so far. Ideas to choose from are in the "Feat Ideas from Pathfinder 2" page of the Claude project. Anyone who gains a feat can pick any of them, for now.
 - **Assassin skills by level.** They need the same number at every level for now. Thieves improve theirs with Skill Mastery, and the draft gives it to Assassins at levels 4 and 8.
 - **Spell save numbers.** What someone has to roll for a Fort, Reflex or Will save against a spell. Right now the DM decides.

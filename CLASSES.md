@@ -44,7 +44,7 @@ Armor and weapon limits show a warning, but the game never blocks you.
 | **Cleric** | 2, 4, 6, 8, 10, 11, 12, 13, 14 | A new spell tier at 1, 3, 5, 7, 9 |
 | **Magic-User** | 2, 4, 6, 8, 10, 12, 13, 14 | A new spell tier at 1, 3, 5, 7, 9, 11 |
 | **Thief** | 2, 4, 6, 8, 10, 12, 14 | A skill level at 3, 5, 7, 9, 11, 13 |
-| **Spellblade** | 2, 4, 6, 8, 10, 12, 13, 14 | More spells at every level |
+| **Spellblade** | 2, 4, 6, 8, 10, 12, 13, 14 | A new spell tier at 1, 3, 5, 7, 9, 11 |
 | **Paladin** | None yet (idea: 7 and 11) | New abilities at levels 1 and 2 |
 | **Ranger** | 6, 11 | Spells from level 8 |
 | **Assassin** | None yet (idea: 6 and 11) | Everything comes at level 1 |
@@ -212,29 +212,29 @@ An elf who fights like a Fighter and casts spells like a Magic-User. **Elves onl
 
 - **Arcane Magic (level 1):** you cast the spells written in your spell book, which you hold in your off hand. You can cast while wearing armor.
 - **Free spells (level 1):** Detect Magic, Light, Read Languages, Read Magic. They cost no mana.
-- **Spells:** the second table below shows how many you can know in total. A spell costs mana equal to its tier.
+- **Spells:** you learn spells just like a Magic-User. A new tier unlocks at every odd level up to 11, and there's no limit on how many you know, but you have to find them. You start with one spell of your choice. Copying one into your book costs 100 gold and 1 day per tier. Casting one costs mana equal to its tier.
 - Levels cost twice as much XP as a Fighter's.
 
 **Level by level**
 
 | Level | XP needed | What you get | Ideas, not built |
 |---|---|---|---|
-| 1 | 0 | Arcane Magic, 4 free spells, first spell | – |
-| 2 | 4,000 | More spells, and a feat | Bound Blade |
-| 3 | 8,000 | More spells | – |
-| 4 | 16,000 | More spells, and a feat | Spellstrike |
-| 5 | 32,000 | More spells | – |
-| 6 | 64,000 | More spells, and a feat | – |
-| 7 | 128,000 | More spells | – |
-| 8 | 240,000 | More spells, and a feat | Blink Step |
-| 9 | 480,000 | More spells | – |
-| 10 | 720,000 | More spells, and a feat | – |
-| 11 | 960,000 | More spells | – |
-| 12 | 1,200,000 | More spells, and a feat | Arcane Parry |
-| 13 | 1,440,000 | More spells, and a feat | – |
-| 14 | 1,680,000 | More spells, and a feat | Blade and Spell |
+| 1 | 0 | Arcane Magic, 4 free spells, tier 1 spells | – |
+| 2 | 4,000 | A feat | Bound Blade |
+| 3 | 8,000 | Tier 2 spells | – |
+| 4 | 16,000 | A feat | Spellstrike |
+| 5 | 32,000 | Tier 3 spells | – |
+| 6 | 64,000 | A feat | – |
+| 7 | 128,000 | Tier 4 spells | – |
+| 8 | 240,000 | A feat | Blink Step |
+| 9 | 480,000 | Tier 5 spells | – |
+| 10 | 720,000 | A feat | – |
+| 11 | 960,000 | Tier 6 spells | – |
+| 12 | 1,200,000 | A feat | Arcane Parry |
+| 13 | 1,440,000 | A feat | – |
+| 14 | 1,680,000 | A feat | Blade and Spell |
 
-Spellblades gain feats at the same levels as Magic-Users.
+Spellblades gain spell tiers and feats at the same levels as Magic-Users.
 
 **What the ideas would do**
 
@@ -243,25 +243,6 @@ Spellblades gain feats at the same levels as Magic-Users.
 - **Blink Step:** spend 2 mana to teleport 30 feet to a place you can see, as your Move.
 - **Arcane Parry:** spend 1 mana for +4 Defense against one attack.
 - **Blade and Spell:** once per day, attack and cast a spell as a single action.
-
-**How many spells you can know, by tier**
-
-| Level | Tier 1 | Tier 2 | Tier 3 | Tier 4 | Tier 5 | Tier 6 |
-|---|---|---|---|---|---|---|
-| 1 | 1 | – | – | – | – | – |
-| 2 | 2 | – | – | – | – | – |
-| 3 | 2 | 1 | – | – | – | – |
-| 4 | 2 | 2 | – | – | – | – |
-| 5 | 2 | 2 | 1 | – | – | – |
-| 6 | 2 | 2 | 2 | – | – | – |
-| 7 | 3 | 2 | 2 | 1 | – | – |
-| 8 | 3 | 3 | 2 | 2 | – | – |
-| 9 | 3 | 3 | 3 | 2 | 1 | – |
-| 10 | 3 | 3 | 3 | 3 | 2 | – |
-| 11 | 4 | 3 | 3 | 3 | 2 | 1 |
-| 12 | 4 | 4 | 3 | 3 | 3 | 2 |
-| 13 | 4 | 4 | 4 | 3 | 3 | 3 |
-| 14 | 4 | 4 | 4 | 4 | 3 | 3 |
 
 ---
 

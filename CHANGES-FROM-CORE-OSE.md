@@ -101,7 +101,7 @@ In the same compendium. Based on OSE's classes, as a starting point to modify. (
 | Cleric | 2, 4, 6, 8, 10, 11, 12, 13, 14 (no new tier) | — |
 | Magic-User | 2, 4, 6, 8, 10, 12, 13, 14 (no new tier) | — |
 | Thief | 2, 4, 6, 8, 10, 12, 14 | 3, 5, 7, 9, 11, 13 |
-| Spellblade | 2, 4, 6, 8, 10, 12, 13, 14 (same as the Magic-User) | — |
+| Spellblade | 2, 4, 6, 8, 10, 12, 13, 14 (no new tier) | — |
 | Ranger | 6, 11 | — |
 | Paladin, Assassin | Not decided yet | — |
 
@@ -117,7 +117,7 @@ In the same compendium. Based on OSE's classes, as a starting point to modify. (
   - Smite Unholy: the first time each unholy target (undead or demon) is hit by an attack, it takes 1d6 holy damage. Not again on the same target for 24 hours.
   - Lay on Hands: once per day, heal one character up to your Charisma score, and cure their diseases and poisons.
 - **Ranger:** OSE's Ranger, with no minimum ability scores and no chain armor (core OSE allows it). Casts druid spells with mana from level 8, and needs no item to do it.
-- **Spellblade:** any armor and weapons, with a Magic-User's spells. Needs double the Fighter's XP (4,000 for level 2). Can cast in armor.
+- **Spellblade:** any armor and weapons, like a Fighter, and learns spells exactly like a Magic-User. Needs double the Fighter's XP (4,000 for level 2). Can cast in armor.
 - **Assassin:** OSE's Assassin. Assassination makes the target save vs death or die, if they're up to the assassin's level or Hit Dice. Against anyone higher, it does double damage instead. The save isn't changed by the assassin's level.
   - Disguise: the DM rolls 1d20 for each person who interacts with the assassin, and again each day. On 1 or lower they see through it. Take 1 off the roll for each of these that changes: class, race or sex.
 - **Thief, Assassin and Ranger skills roll 1d20, and rolling the number or higher succeeds** (core OSE: a low roll on 1d100, or 1d6). The Ranger's Tracking uses OSE's chances, rounded to the nearest 1 in 20.
@@ -336,10 +336,10 @@ In the "Feats" folder of the same compendium. Choose one with the button on the 
 |---|---|
 | Cleric | A deity grants every spell on their list, for each tier unlocked. The game adds them by itself |
 | Magic-User | Only what's in their spell book. No limit on how many |
-| Spellblade | What's in their spell book, up to the rulebook's spell table (might change later) |
+| Spellblade | The same as a Magic-User: only what's in their spell book, with no limit on how many |
 | Ranger | The rulebook's spell table (saved for later) |
 
-- **Clerics and Magic-Users have no spell tables.** They unlock a tier at every odd level: tier 1 at level 1, tier 2 at level 3, and so on. Mana is the only limit on casting.
+- **Clerics, Magic-Users and Spellblades have no spell tables.** They unlock a tier at every odd level: tier 1 at level 1, tier 2 at level 3, and so on. Mana is the only limit on casting.
 - **Deities:** picked on the Spells tab. Changing deity or level adds and removes the spells to match.
   - **Saint Ygg (Lawful Good):** every Cleric spell except the reversed ones that do harm: Blight, Cause Disease, Cause Fear, Cause Light Wounds, Cause Serious Wounds, Continual Darkness, Curse and Darkness. (Claude's suggestion.)
 - **Spells live in the spell book, not the character.** Give the book away, or lose it, and its spells go too. Anyone can carry a book, but only an arcane caster can read it, while holding it, and only up to the tier they've unlocked. Spells that can't be cast right now are greyed out, and pointing at one says why.
