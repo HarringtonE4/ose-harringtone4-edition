@@ -9,7 +9,7 @@ import {
   onFeatAdded,
   SKILL_LEVELS,
 } from "../feats";
-import { characterMaxHp, countTalent, LOYALTY_TARGET, PHYSICAL_TRAINING } from "../rules";
+import { characterMaxHp, countTalent, PHYSICAL_TRAINING } from "../rules";
 import { unlockedTier } from "../spell-access";
 
 // biome-ignore-start lint/suspicious/noExplicitAny: small stand-ins for Foundry documents
@@ -270,11 +270,4 @@ describe("Skill Mastery", () => {
   });
 });
 
-describe("loyalty", () => {
-  it("rolls high with the same chances as the rulebook", () => {
-    const rolls = [1, 2, 3, 4, 5, 6].flatMap((a) => [1, 2, 3, 4, 5, 6].map((b) => a + b));
-    for (let morale = 2; morale <= 12; morale++)
-      expect(rolls.filter((r) => r + morale >= LOYALTY_TARGET)).toHaveLength(rolls.filter((r) => r <= morale).length);
-  });
-});
 // biome-ignore-end lint/suspicious/noExplicitAny: small stand-ins for Foundry documents

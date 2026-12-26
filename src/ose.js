@@ -23,6 +23,7 @@ import handlebarsHelpers from "./module/helpers-handlebars";
 import * as macros from "./module/helpers-macros";
 import * as party from "./module/helpers-party";
 import * as treasure from "./module/helpers-treasure";
+import { addExhaustionStatuses, onExhausted } from "./module/homebrew/exhaustion";
 import {
   activateFearButtons,
   addFearStatuses,
@@ -32,7 +33,7 @@ import {
   startFear,
 } from "./module/homebrew/fear";
 import { onFeatAdded } from "./module/homebrew/feats";
-import { askMorale } from "./module/homebrew/morale";
+import { addRoundStart, onRoundStart } from "./module/homebrew/round-start";
 import { lowerAllShields, lowerShieldOnTurn } from "./module/homebrew/shield";
 import {
   onCreateItem,
@@ -110,6 +111,7 @@ Hooks.once("init", async () => {
 
   // Homebrew: Fear has 1, 2 or 3 stacks
   addFearStatuses();
+  addExhaustionStatuses();
 
   CONFIG.Actor.documentClass = OseActor;
   CONFIG.Item.documentClass = OseItem;
@@ -213,10 +215,12 @@ Hooks.on("preCreateActiveEffect", startFear);
 Hooks.on("updateWorldTime", fadeFear);
 Hooks.on("getSceneControlButtons", addTimeButton);
 Hooks.on("createActiveEffect", onFearAdded);
+Hooks.on("createActiveEffect", onExhausted);
 Hooks.on("renderChatMessageHTML", activateFearButtons);
 
-// Homebrew: each round, ask the DM whether the monsters check morale
-Hooks.on("updateCombat", askMorale);
+// Homebrew: every fight has a Start of Round entry, and its turn opens a window for the DM
+Hooks.on("createCombat", addRoundStart);
+Hooks.on("updateCombat", onRoundStart);
 
 // Homebrew: a raised shield comes down at the start of the character's next turn
 Hooks.on("updateCombat", lowerShieldOnTurn);

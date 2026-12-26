@@ -4,7 +4,9 @@
  * Every rest gives back 1 HP and 1 mana per character level.
  * Eating food and drinking water also gives back the CON modifier in HP and the INT modifier in mana.
  * Nothing goes above the character's maximum. A rest also ends Fear.
+ * Food and water end Exhaustion too. Going without them adds a level.
  */
+import { endExhaustion, gainExhaustion } from "./exhaustion";
 import { fearStacks, restRecovery } from "./rules";
 
 /**
@@ -27,6 +29,9 @@ export async function restCharacter(actor) {
 
   // The window was closed without choosing
   if (ate === null || ate === undefined) return;
+
+  // First, because Exhaustion can halve maximum HP
+  const refreshed = ate && (await endExhaustion(actor));
 
   const { hp, mana, scores, details, spells } = actor.system;
   const healed = Math.max(0, Math.min(hp.max - hp.value, restRecovery(details.level, scores.con.mod, ate)));
@@ -55,6 +60,7 @@ export async function restCharacter(actor) {
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
     content: `<div class="ose chat-card"><div class="ose chat-block"><div class="card-content">
-      <p><i class="fas fa-bed"></i> ${message}</p></div></div></div>`,
+      <p><i class="fas fa-bed"></i> ${message}${refreshed ? ` ${game.i18n.localize("OSE.homebrew.rest.refreshed")}` : ""}</p></div></div></div>`,
   });
+  if (!ate) await gainExhaustion(actor);
 }

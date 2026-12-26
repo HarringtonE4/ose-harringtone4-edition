@@ -17,6 +17,8 @@ import {
   characterMaxMana,
   countTalent,
   DIEHARD,
+  exhausted,
+  exhaustionLevel,
   FEAR,
   fearStacks,
   hasTalent,
@@ -127,13 +129,15 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
 
     // Homebrew: maximum HP = CON score + CON modifier (no hit dice for characters), and 2 more with Physical Training
     const trained = hasTalent(this.parent.items, "physical-training");
-    this.hp.max = characterMaxHp(this.scores.con, trained ? PHYSICAL_TRAINING : 0);
+    const tired = exhausted(exhaustionLevel(this.parent.appliedEffects));
+    this.hp.max = tired.hp(characterMaxHp(this.scores.con, trained ? PHYSICAL_TRAINING : 0));
     // Homebrew: DEF comes from a shield (and some races). It is subtracted from attacks against this character
     const shield = getItemsOfActorOfType(this.parent, "armor").some(
       (a) => a.system.equipped && a.system.type === "shield",
     );
-    // Fear takes DEF away, and can make it negative
-    const value = shieldDefense(shield, this.shieldRaised) - FEAR[fearStacks(this.parent.appliedEffects)].def;
+    // Fear and Exhaustion take DEF away, and can make it negative
+    const value =
+      shieldDefense(shield, this.shieldRaised) - FEAR[fearStacks(this.parent.appliedEffects)].def - tired.def;
     this.def = {
       value,
       // Some races are harder to hit at range
@@ -149,7 +153,8 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
         key,
         saveModifier(this.scores, key) +
           (this.saveBonus[key] || 0) +
-          (key === "death" ? diehard : 0) +
+          (key === "death" ? diehard : 0) -
+          tired.saves +
           totalRaceSaveBonus(this.race?.system.saveBonuses ?? [], key, this.scores.con.value),
       ]),
     );
@@ -181,7 +186,7 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
     const carried = Math.max(0, (this.encumbrance.value ?? 0) - saved);
     const slowed = this.encumbrance.variant !== "disabled";
     const move = slowed ? loadedSpeed(this.speed.base, carried, marks) : this.speed.base;
-    this.movement = new OseDataModelCharacterMove(this.encumbrance, false, baseRateFromMove(move));
+    this.movement = new OseDataModelCharacterMove(this.encumbrance, false, baseRateFromMove(tired.speed(move)));
     // What the encumbrance bar shows: its end is the weight that stops the character
     const loadMax = marks.at(-1) ?? this.encumbrance.max;
     this.load = {

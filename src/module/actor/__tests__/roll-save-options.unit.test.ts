@@ -200,17 +200,27 @@ describe("homebrew save window", () => {
 });
 
 describe("homebrew loyalty", () => {
-  const roll = async (die: number) => {
-    forcedDie = die;
-    await OseActor.prototype.rollLoyalty.call({ type: "monster", system: { retainer: { loyalty: 7 } } });
-    return result();
-  };
+  it("is a Will save, for hirelings that are monsters or characters", async () => {
+    const roll = (actor: object) =>
+      OseActor.prototype.rollLoyalty.call(Object.assign(Object.create(OseActor.prototype), actor), {
+        fastForward: true,
+      });
+    forcedDie = 12;
+    await roll({ type: "monster", system: { saves: { spell: { value: 13 } } } });
+    expect(formulas.at(-1)).toBe("1d20");
+    expect(result().isFailure).toBe(true);
+    await roll({ type: "character", system: { saveMods: { spell: 3 }, scores: {} } });
+    expect(formulas.at(-1)).toBe("1d20+3");
+    expect(result().isSuccess).toBe(false);
+  });
 
-  it("adds the score to 2d6, and 14 or higher stays", async () => {
-    expect((await roll(7)).isSuccess).toBe(true);
-    expect(formulas.at(-1)).toBe("2d6+7");
-    expect(result().target).toBe(14);
-    expect((await roll(6)).isFailure).toBe(true);
+  it("Exhaustion makes a monster's saves 2 harder", async () => {
+    forcedDie = 14;
+    const appliedEffects = [{ statuses: ["exhaustion-1"] }];
+    const troll = { type: "monster", appliedEffects, system: { saves: { spell: { value: 13 } } } };
+    await OseActor.prototype.rollSave.call(troll, "spell", { fastForward: true });
+    expect(result().target).toBe(15);
+    expect(result().isFailure).toBe(true);
   });
 });
 

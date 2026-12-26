@@ -3,6 +3,8 @@ export class OSECombatant extends Combatant {
 
   static INITIATIVE_VALUE_DEFEATED = -790;
 
+  static INITIATIVE_VALUE_ROUND_START = 999;
+
   // ===========================================================================
   // BOOLEAN FLAGS
   // ===========================================================================
@@ -22,6 +24,18 @@ export class OSECombatant extends Combatant {
   /** Token disposition, falling back to the actor's prototype token. */
   get disposition(): number | undefined {
     return this.token?.disposition ?? this.actor?.prototypeToken?.disposition;
+  }
+
+  /** Homebrew: the "Start of Round" entry. It has no token or actor. See round-start.js. */
+  get isRoundStart(): boolean {
+    return !!this.getFlag(game.system.id, "roundStart");
+  }
+
+  /** @override */
+  prepareDerivedData() {
+    super.prepareDerivedData();
+    // It never rolls, so it always counts as having rolled
+    if (this.isRoundStart) this.initiative = OSECombatant.INITIATIVE_VALUE_ROUND_START;
   }
 
   get isDefeated() {
@@ -71,6 +85,9 @@ export class OSECombatant extends Combatant {
    * @returns {string} - The group key for this combatant.
    */
   get groupRaw(): string {
+    // The Start of Round entry stays outside the groups
+    if (this.isRoundStart) return "";
+
     if (this.actor?.system?.isSlow) {
       return "slow";
     }

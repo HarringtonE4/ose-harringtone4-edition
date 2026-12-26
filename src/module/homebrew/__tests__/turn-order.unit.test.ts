@@ -49,6 +49,16 @@ describe("turn order", () => {
       { _id: "ogre", initiative: 13 },
     ]);
 
+    // The Start of Round entry never rolls, and goes first whatever anyone else rolled
+    combat.combatants.set("start", { id: "start", isRoundStart: true } as never);
+    await combat.rollInitiative(["start", "eric"]);
+    expect(core).toHaveBeenLastCalledWith(["eric"], {});
+    const order = [
+      { name: "Eric", initiative: 25 },
+      { name: "Start", isRoundStart: true, initiative: null },
+    ];
+    expect(order.sort((a, b) => combat._sortCombatants(a, b)).map((c) => c.name)).toEqual(["Start", "Eric"]);
+
     // One monster by itself gets its own roll
     await combat.rollInitiative("orc");
     expect(core).toHaveBeenLastCalledWith(["orc"], {});

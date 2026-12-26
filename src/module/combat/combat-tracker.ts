@@ -1,5 +1,6 @@
 import { OSE } from "../config";
 import { contextMenuEntry } from "../context-menu-entry";
+import { openRoundStart } from "../homebrew/round-start";
 import { OSECombatant } from "./combatant";
 
 export default class OSECombatTracker extends foundry.applications.sidebar.tabs.CombatTracker {
@@ -11,6 +12,7 @@ export default class OSECombatTracker extends foundry.applications.sidebar.tabs.
       casting: OSECombatTracker.#onCombatantControl,
       retreat: OSECombatTracker.#onCombatantControl,
       rollGroup: OSECombatTracker.#onRollGroup,
+      roundStart: OSECombatTracker.#onOpenRoundStart,
     },
   };
 
@@ -24,8 +26,14 @@ export default class OSECombatTracker extends foundry.applications.sidebar.tabs.
       turn.isRetreating = !!combatant.getFlag(game.system.id, "moveInCombat");
       turn.isOwnedByUser = !!combatant.actor?.isOwner;
       turn.group = combatant.group;
+      turn.isRoundStart = (combatant as OSECombatant).isRoundStart;
     });
     return context;
+  }
+
+  /** Homebrew: open the Start of Round window without waiting for its turn. */
+  static #onOpenRoundStart() {
+    if (this.viewed && game.user.isGM) return openRoundStart(this.viewed);
   }
 
   /** Roll initiative for the group whose header button was clicked. */

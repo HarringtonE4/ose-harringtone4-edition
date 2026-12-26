@@ -1,13 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { askMorale, checkMorale } from "../morale";
+import { checkMorale, moraleQuestion, rollGroupMorale } from "../morale";
 import { fade, halfDown } from "../rules";
 
 // biome-ignore-start lint/suspicious/noExplicitAny: small stand-ins for Foundry documents
 type Any = any;
 
 const say = vi.fn();
-const wait = vi.fn();
-const close = vi.fn();
 const originals = { game: (globalThis as Any).game, foundry: (globalThis as Any).foundry };
 let dice: number[] = [];
 let formulas: string[] = [];
@@ -21,12 +19,10 @@ beforeEach(() => {
     user: { id: "me" },
     users: { activeGM: { isSelf: true } },
     settings: { get: () => "publicroll" },
-    combats: new Map([["fight", {}]]),
   });
   vi.stubGlobal("foundry", {
     ...originals.foundry,
     utils: { escapeHTML: (s: string) => s.replaceAll("<", "&lt;") },
-    applications: { instances: new Map([["ose-morale-check", { close }]]), api: { DialogV2: { wait } } },
   });
   vi.stubGlobal("CONST", { TOKEN_DISPOSITIONS: { FRIENDLY: 1, HOSTILE: -1 } });
   vi.stubGlobal("CONFIG", { ...(globalThis as Any).CONFIG, sounds: { dice: "" } });
@@ -88,6 +84,13 @@ describe("a morale check", () => {
     expect(say.mock.lastCall?.[0].content).toContain("-5");
   });
 
+  it("is harder for exhausted monsters", async () => {
+    const tired = monster("Grik");
+    tired.actor.appliedEffects = [{ statuses: ["exhaustion-1"] }];
+    await checkMorale([tired], -5);
+    expect(formulas).toEqual(["1d20 + -7"]);
+  });
+
   it("stays hidden when the DM's rolls are private", async () => {
     (game as Any).settings.get = () => "gmroll";
     await checkMorale([monster("Grik")]);
@@ -96,47 +99,30 @@ describe("a morale check", () => {
 });
 
 describe("the question at the start of a round", () => {
-  const next = { direction: 1 };
-
-  it("comes from round 2, only when the fight moves forward and a monster is standing", async () => {
-    const combat = fight([monster("Grik")]);
-    await askMorale(combat, { round: 1 } as Any, next as Any);
-    await askMorale(combat, { turn: 2 } as Any, next as Any);
-    await askMorale(combat, { round: 2 } as Any, { direction: -1 } as Any);
-    await askMorale(fight([monster("Grik", { isDefeated: true })]), { round: 2 } as Any, next as Any);
-    (game as Any).users.activeGM.isSelf = false;
-    await askMorale(combat, { round: 2 } as Any, next as Any);
-    expect(wait).not.toHaveBeenCalled();
-    (game as Any).users.activeGM.isSelf = true;
-    await askMorale(combat, { round: 2 } as Any, next as Any);
-    expect(wait).toHaveBeenCalledTimes(1);
-    expect(close).toHaveBeenCalledTimes(1);
-  });
-
   it("lists the monsters still standing, and says when half are down", async () => {
     const dead = monster("Dead");
     dead.actor.system.hp.value = 0;
     const hero = monster("Mira", { actor: { type: "character" } });
     const ally = monster("Guard", { token: { disposition: 1 } });
-    wait.mockResolvedValue(["Grik"]);
+    const combat = fight([dead, monster("Grik"), hero, ally, { isRoundStart: true }]);
+    const question = moraleQuestion(combat) as Any;
+    expect(question.content.match(/value="(\w+)"/g)).toEqual(['value="Grik"']);
+    expect(question.content).toContain("1 of 2 monsters are down");
+    expect(question.content).toContain("a check is due.");
+
+    await rollGroupMorale(combat, question, []);
+    expect(formulas).toHaveLength(0);
+    expect(combat.setFlag).not.toHaveBeenCalled();
     dice = [15];
-    const combat = fight([dead, monster("Grik"), hero, ally]);
-    await askMorale(combat, { round: 2 } as Any, next as Any);
-    const { content } = wait.mock.lastCall?.[0] as Any;
-    expect(content.match(/value="(\w+)"/g)).toEqual(['value="Grik"']);
-    expect(content).toContain("1 of 2 monsters are down");
-    expect(content).toContain("a check is due.");
+    await rollGroupMorale(combat, question, ["Grik"]);
     expect(formulas).toHaveLength(1);
     expect(combat.setFlag).toHaveBeenCalledWith("ose-test", "halfChecked", true);
   });
 
-  it("doesn't ask for the same half twice, and rolls nothing for No check", async () => {
-    wait.mockResolvedValue([]);
-    const combat = fight([monster("Dead", { isDefeated: true }), monster("Grik")], { halfChecked: true });
-    await askMorale(combat, { round: 3 } as Any, next as Any);
-    expect(wait.mock.lastCall?.[0].content).toContain("already checked");
-    expect(say).not.toHaveBeenCalled();
-    expect(combat.setFlag).not.toHaveBeenCalled();
+  it("remembers the check for half, and goes away when no monsters are left", () => {
+    const down = monster("Dead", { isDefeated: true });
+    expect(moraleQuestion(fight([down, monster("Grik")], { halfChecked: true }))?.content).toContain("already checked");
+    expect(moraleQuestion(fight([down]))).toBeNull();
   });
 });
 

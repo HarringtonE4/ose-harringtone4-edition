@@ -128,7 +128,7 @@ describe("stacks of Fear", () => {
     try {
       OseDataModelMonster.prototype.prepareDerivedData.call({ parent, def, dr: { value: 0 } } as Any);
     } catch {}
-    expect(def).toEqual({ natural: 1, fear: 4, value: -3 });
+    expect(def).toEqual({ natural: 1, lost: 4, value: -3 });
   });
 });
 

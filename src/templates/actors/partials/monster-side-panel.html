@@ -4,7 +4,7 @@
     <svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 88C20 62 4 46 4 27C4 12 15 3 27 3C37 3 45 8 50 17C55 8 63 3 73 3C85 3 96 12 96 27C96 46 80 62 50 88Z"></path></svg>
     <div class="ink-shape-text">
       <input class="ink-big" name="system.hp.value" type="text" value="{{system.hp.value}}" data-dtype="Number" placeholder="0" aria-label="{{localize 'OSE.Health'}}" />
-      <label>{{localize "OSE.homebrew.sheet.hpOfShort"}} <input class="ink-fit" name="system.hp.max" type="text" value="{{system.hp.max}}" data-dtype="Number" placeholder="0" /></label>
+      <label>{{localize "OSE.homebrew.sheet.hpOfShort"}} <input class="ink-fit" name="system.hp.max" type="text" value="{{system.hp.max}}" data-dtype="Number" placeholder="0"{{#if system.exhausted.hp}} disabled data-tooltip="OSE.homebrew.exhaustion.locked"{{/if}} /></label>
     </div>
     <a class="hp-roll" data-action="rollHP" data-tooltip="OSE.homebrew.hp.rollHint" aria-label="{{localize 'OSE.homebrew.hp.rollHint'}}"><i class="fas fa-dice"></i></a>
   </div>
@@ -32,11 +32,11 @@
   <div class="ink-shape ink-pennant" data-tooltip="OSE.homebrew.def.monsterHint">
     <svg viewBox="0 0 100 110" aria-hidden="true"><path d="M10 8H90V74L50 104L10 74Z"></path></svg>
     <div class="ink-shape-text">
-      {{#if system.def.fear}}
-      {{! Fear lowers the big number, so the DM types the monster's own DEF in the small one }}
+      {{#if system.def.lost}}
+      {{! Fear and Exhaustion lower the big number, so the DM types the monster's own DEF in the small one }}
       <span class="ink-big">{{system.def.value}}</span>
       <span>{{localize "OSE.homebrew.def.short"}}</span>
-      <label class="ink-minor" data-tooltip="{{localize 'OSE.homebrew.fear.sheetHint' natural=system.def.natural fear=system.def.fear}}">{{localize "OSE.homebrew.armor.natural"}} <input class="ink-fit" name="system.def.value" type="text" value="{{system.def.natural}}" data-dtype="Number" placeholder="0" /></label>
+      <label class="ink-minor" data-tooltip="{{localize 'OSE.homebrew.fear.sheetHint' natural=system.def.natural lost=system.def.lost}}">{{localize "OSE.homebrew.armor.natural"}} <input class="ink-fit" name="system.def.value" type="text" value="{{system.def.natural}}" data-dtype="Number" placeholder="0" /></label>
       {{else}}
       <input class="ink-big" name="system.def.value" type="text" value="{{system.def.value}}" data-dtype="Number" placeholder="0" aria-label="{{localize 'OSE.homebrew.def.short'}}" />
       <span>{{localize "OSE.homebrew.def.short"}}</span>
@@ -66,7 +66,6 @@
   {{#if system.retainer.enabled}}
   <div class="ink-save ink-wide ability-score" data-stat="lr" data-tooltip="OSE.homebrew.sheet.loyaltyHint">
     <a data-action="rollAbilityScore">{{localize "OSE.homebrew.sheet.loyalty"}}</a>
-    <input name="system.retainer.loyalty" type="text" value="{{system.retainer.loyalty}}" placeholder="0" data-dtype="Number" aria-label="{{localize 'OSE.Loyalty'}}" />
   </div>
   {{/if}}
   {{#if owner}}<a class="ink-button ink-wide" data-action="generateSaves" data-tooltip="OSE.homebrew.archetype.hint">{{localize "OSE.dialog.generateSaves"}}</a>{{/if}}
@@ -76,7 +75,7 @@
   <label class="ink-move" data-tooltip="OSE.homebrew.movement.hint">
     <img src="{{asset '/ui/boots.svg'}}" alt="" />
     <span>{{localize "OSE.homebrew.sheet.move"}}</span>
-    <input name="system.movement.base" type="text" value="{{encounterMovement}}" placeholder="0" data-dtype="Number" />
+    <input name="system.movement.base" type="text" value="{{encounterMovement}}" placeholder="0" data-dtype="Number"{{#if system.exhausted.speed}} disabled data-tooltip="OSE.homebrew.exhaustion.locked"{{/if}} />
   </label>
   <div class="ink-buttons">
     <a class="ink-button" data-action="rollReaction" data-tooltip="OSE.roll.reaction">{{localize "OSE.homebrew.sheet.reaction"}}</a>

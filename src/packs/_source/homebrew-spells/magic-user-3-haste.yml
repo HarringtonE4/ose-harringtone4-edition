@@ -14,7 +14,7 @@ system:
   cantrip: false
   memorized: 0
   cast: 0
-  description: <p>Up to 24 creatures in an area 60 feet across move at double speed and make twice as many attacks. They can’t cast more spells, or use wands and similar items more often.</p>
+  description: <p>Up to 24 creatures in an area 60 feet across move at double speed and get 1 extra action each turn. The extra action can’t be used to cast a spell, or to use a wand or similar item.</p>
   tags: []
 effects: []
 folder: HWrh418UKat9ChFz

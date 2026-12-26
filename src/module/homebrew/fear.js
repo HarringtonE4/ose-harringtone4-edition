@@ -6,29 +6,15 @@
  * call for a morale check from monsters. It drops by 1 every 10 minutes of game time, and a rest ends it.
  */
 import OseDice from "../helpers-dice";
-import { FEAR, fade, fearStacks, hasTalent, STATUS_FADES } from "./rules";
+import { exhausted, exhaustionLevel, FEAR, fade, fearStacks, hasTalent, STATUS_FADES } from "./rules";
+import { addLevelStatuses, levelEffect, replaceLevel } from "./stacks";
 
 const say = (key, data = {}) => game.i18n.format(`OSE.homebrew.fear.${key}`, data);
 const safe = (text) => foundry.utils.escapeHTML(text);
 const MOST = FEAR.length - 1;
 
-const fearStatus = (stacks) => ({
-  id: `fear-${stacks}`,
-  name: `OSE.homebrew.fear.${stacks}`,
-  img: `${CONFIG.OSE.assetsPath}/status/fear-${stacks}.png`,
-});
-
 /** Put the three Fear statuses in the token's list, in place of Foundry's own Fear, which has no rules. */
-export const addFearStatuses = () => {
-  const statuses = Array.from({ length: MOST }, (_, i) => fearStatus(i + 1));
-  // Foundry 14 keeps statuses by their id. Older versions have a list
-  if (Array.isArray(CONFIG.statusEffects))
-    CONFIG.statusEffects = [...CONFIG.statusEffects.filter((s) => s.id !== "fear"), ...statuses];
-  else {
-    delete CONFIG.statusEffects.fear;
-    for (const status of statuses) CONFIG.statusEffects[status.id] = status;
-  }
-};
+export const addFearStatuses = () => addLevelStatuses("fear", MOST);
 
 /**
  * Add one stack of Fear, up to three.
@@ -38,8 +24,7 @@ export const addFearStatuses = () => {
 export const giveFear = async (actor) => {
   const stacks = fearStacks(actor.effects.filter((e) => !e.disabled)) + 1;
   if (stacks > MOST) return ui.notifications.info(say("most", { name: actor.name }));
-  const { id, name, img } = fearStatus(stacks);
-  await actor.createEmbeddedDocuments("ActiveEffect", [{ name: game.i18n.localize(name), img, statuses: [id] }]);
+  await actor.createEmbeddedDocuments("ActiveEffect", [levelEffect("fear", stacks)]);
 };
 
 /** Remember when Fear started, so it can wear off. (Foundry hook "preCreateActiveEffect") */
@@ -70,11 +55,8 @@ export const fadeFear = async (now) => {
     if (left === stacks) continue;
     if (left) {
       // Adding the lower number takes the old one off (see onFearAdded)
-      const { id, name, img } = fearStatus(left);
       const flags = { [game.system.id]: { since: since + spent } };
-      await actor.createEmbeddedDocuments("ActiveEffect", [
-        { name: game.i18n.localize(name), img, statuses: [id], flags },
-      ]);
+      await actor.createEmbeddedDocuments("ActiveEffect", [levelEffect("fear", left, { flags })]);
     } else await effect.delete();
     lines.push(say(left ? "faded" : "gone", { name: actor.token?.name ?? actor.name, n: left }));
   }
@@ -107,13 +89,7 @@ export const onFearAdded = async (effect, _options, userId) => {
   const actor = effect.parent;
   const stacks = fearStacks([effect]);
   if (!stacks || userId !== game.user.id || actor?.documentName !== "Actor") return;
-  const old = actor.effects.filter((e) => e.id !== effect.id && fearStacks([e]));
-  const before = fearStacks(old);
-  if (old.length)
-    await actor.deleteEmbeddedDocuments(
-      "ActiveEffect",
-      old.map((e) => e.id),
-    );
+  const before = await replaceLevel(effect, "fear");
   // They're calming down, so there's nothing to check
   if (before > stacks) return;
 
@@ -168,14 +144,15 @@ export const stopForIntimidate = (item) => {
 
 /**
  * Roll a Will save against a number, and give Fear if it fails.
- * Characters add their Will bonus. Monsters roll a plain d20, because their saves are a number to reach, not a bonus.
+ * Characters add their Will bonus. Monsters roll a plain d20 (less 2 when exhausted), because their saves are a number to reach, not a bonus.
  *
  * @param {Actor} actor - Whoever is being intimidated
  * @param {number} dc - The number to reach
  * @param {string} from - Who is intimidating them
  */
 export const resistFear = async (actor, dc, from) => {
-  const bonus = actor.type === "character" ? actor.system.saveMods?.spell : 0;
+  const bonus =
+    actor.type === "character" ? actor.system.saveMods?.spell : -exhausted(exhaustionLevel(actor.appliedEffects)).saves;
   const title = say("willTitle", { name: from });
   const roll = await OseDice.Roll({
     parts: ["1d20", ...(bonus ? [bonus] : [])],

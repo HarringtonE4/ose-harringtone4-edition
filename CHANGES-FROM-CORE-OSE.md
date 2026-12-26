@@ -197,6 +197,25 @@ A status with 1, 2 or 3 stacks. Another stack is added each time something cause
 - **Monsters roll their morale check by themselves** when they reach 2 or 3 stacks. Players' characters never make morale checks, so Fear only lowers their DEF.
 - **Intimidate against a monster:** it rolls a plain 1d20, because monsters' saves are a number to reach, not a bonus. Characters add their Will bonus.
 
+## Exhaustion
+
+A status with 6 levels, and the levels add up. At level 3, someone has everything from levels 1, 2 and 3.
+
+| Level | What it does |
+|---|---|
+| 1 | -2 on all saves |
+| 2 | -2 DEF, and -2 on attack rolls |
+| 3 | Speed is halved |
+| 4 | Maximum HP is halved |
+| 5 | Speed is 0 |
+| 6 | Death |
+
+- **The sheets change by themselves.** A monster's maximum HP and Move are locked while Exhaustion lowers them, and come back when it's gone.
+- **Resting without food and water** adds 1 level. **Resting with both** removes them all. The Rest button does this for characters.
+- **Anything else is by hand,** such as a night without sleep or a forced march: right-click a token, open its status effects and click the new level (1 to 6).
+- **It doesn't wear off with time,** unlike Fear.
+- **At level 6** the game marks them dead and says so in the chat. There's no Save vs Death.
+
 ## Ability score checks
 
 - Clicking a score rolls 1d20 and adds that score's modifier. Example: STR 16 (+2) rolls 1d20 + 2. No pass/fail is shown; the DM sets the target number out loud.
@@ -232,11 +251,22 @@ A status with 1, 2 or 3 stacks. Another stack is added each time something cause
 
 - **A morale check is a Will save.** A monster rolls 1d20 and needs its own Will number or higher to keep fighting. There's no Morale number any more. (Core OSE: 2d6, equal or under the Morale number.)
 - **When:** when a group's leader is killed (if it has one), and when half of the group is down. Fear can cause a check too.
-- **The DM is asked at the start of each round**, from round 2: "Do the monsters need to make a morale check?" The window says how many are down, and lists the monsters still standing. Untick any that don't need to check, then roll. One chat message shows who keeps fighting and who loses their nerve.
+- **The Start of Round window asks the DM**, from round 2: "Do the monsters need to make a morale check?" The window says how many are down, and lists the monsters still standing. Untick any that don't need to check, then roll. One chat message shows who keeps fighting and who loses their nerve.
 - The window doesn't count friendly tokens or anyone a player controls. It doesn't know who the leader is, so the DM decides that part. Once the group has checked for being half down, it says so in later rounds.
 - **A monster with no Will number** on its sheet can't pass or fail, so the DM decides. Generate Saves fills it in.
 - **Players' characters never make morale checks.**
-- **Loyalty** (hirelings) is still its own roll: 2d6 plus the Loyalty number, and 14 or higher stays.
+- **Loyalty** (hirelings) is a Will save too. There's no Loyalty number any more. A hireling with a monster sheet needs its own Will number or higher. For one with a character sheet, the DM says the number.
+
+## Start of Round
+
+- **Every fight has a "Start of Round" entry** in the combat tracker, added by itself. It always goes first, and it never rolls.
+- **On its turn, a window opens for the DM** with everything that happens at the start of a round:
+  - **Lair actions and lasting effects.** The DM writes them in, with how many rounds each one has left. The number goes down by itself, and the window says when one has ended. Without a number, it stays for the whole fight.
+  - **The morale question,** from round 2 (see Morale and loyalty).
+- Both buttons save what was written and move on to the next turn. Closing the window with the X saves nothing.
+- **To open it at any other time,** the DM clicks the book beside its name in the tracker.
+- What's written stays with that fight, and only the DM sees the window. The game doesn't carry out the effects.
+- Fights that were already in the tracker before this version don't have the entry.
 
 ## Actions each turn
 
@@ -248,6 +278,7 @@ A status with 1, 2 or 3 stacks. Another stack is added each time something cause
 
 - **Every character rolls 1d20**, plus any initiative bonus from items or effects. DEX doesn't add to it.
 - **All the monsters share one d20** and act together. The DM can drag one to another place, or click the die beside a single monster to give it its own roll.
+- The Start of Round entry always comes first.
 - Rolled again every round, as before (Foundry's "Reroll initiative" setting changes this).
 - Core OSE: each side rolls 1d6.
 
@@ -402,6 +433,7 @@ A status with 1, 2 or 3 stacks. Another stack is added each time something cause
 - **Reversed spells** that attack someone are separate entries (Cause Light Wounds, Darkness, Curse and so on), so each has its own dice and save button.
 - Two new spells: **Read/Write Divine Magic** and **Read/Write Primal Magic**. Read Magic also lets the caster write arcane magic.
 - Armor class doesn't exist here, so **Shield** gives +4 DEF against ranged attacks and +2 against others, and **Barkskin** gives +1 DEF. Added by hand.
+- **Haste** gives 1 extra action each turn, instead of twice as many attacks. It still doubles speed. The extra action can't be used to cast a spell, or to use a wand or similar item.
 - **Summoned creatures** have no DR or DEF for now.
 - **Light, Darkness, Continual Light and Continual Darkness:** a caster can only have one of each active at a time, and casting it again ends the last one. Blindness lasts as long as the spell does. Light and Darkness last 1 hour.
 - A turn is 10 minutes, as in the rulebooks.
@@ -410,7 +442,9 @@ A status with 1, 2 or 3 stacks. Another stack is added each time something cause
 
 - A **Rest** button on the character sheet asks whether the character ate food and drank water.
 - **Every rest:** regain **1 HP and 1 mana per character level**.
-- **With food and water:** also regain the **CON modifier in HP** and the **INT modifier in mana**.
+- **With food and water:** also regain the **CON modifier in HP** and the **INT modifier in mana**, and lose **all Exhaustion**.
+- **Without them:** gain 1 level of Exhaustion.
+- Any rest ends Fear.
 - Nothing goes above the character's maximum.
 - Players keep track of their own rations; the game doesn't use them up.
 - Core OSE: 1d3 HP per full day of rest.
@@ -530,7 +564,10 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - Physical Training can be taken once per character. Mana Training can be taken again and again.
 - Maximum mana starts from 1, which is what a level 1 character had before mana stopped rising with level.
 - Each thief skill can be improved once, and the first skill level comes at level 3.
-- Loyalty rolls high too, and didn't become a Will save when morale did.
+- Halved numbers are rounded down. If someone has more HP than the new maximum, they lose the difference, and don't get it back when the Exhaustion ends.
+- Exhaustion's -2 counts for the Save vs Death as well, because it's on all saves.
+- Exhaustion works for monsters too.
+- Any rest without food and water counts as a day without them.
 - A monster that fails its morale check is only named in the chat. The DM decides whether it runs, hides or gives up.
 - Fear that wears off drops by 1 for each full 10 minutes since it was last added, and any night's rest ends it.
 - Great Sword damage type set to Slashing.
@@ -585,7 +622,11 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - Attack window checkboxes: `src/module/homebrew/attack.js`, `roll-dialog.html`; card reminders in `attack-notes.js`; damage rolled in `sendAttackRoll` in `helpers-dice.js` and passed along in the card's `data-parts`
 - The Short Bow's file is still named `Bow_...yml`
 - Shield feats: `heldShield` and `gripPenalty` in `hands.js`, `slamWeapon` in `attack.js` (the shield stays armor and is treated as a weapon only for the attack), `reactionNotes` in `attack-notes.js`. Deadly Weapon: `deadly-weapon.js`. Feat and skill levels, the choosing windows, Spell Study and Skill Mastery (an effect on `system.tables.skills.<column>.current`): `feats.js`; `PHYSICAL_TRAINING`, `SKILL_MASTERY` and `MORALE_TARGET` in `rules.js`. A feat is any ability with "feat" in its Requirements. Keen Weapon: `digestAttackResult` in `helpers-dice.js`
-- Morale: `src/module/homebrew/morale.js` (`askMorale` on `updateCombat`, `checkMorale` rolls); `rollMorale` in `entity.js` for one monster; `halfDown` in `rules.js`. `details.morale` still exists in the monster data, unused
+- Start of Round: `src/module/homebrew/round-start.js`. The entry is a combatant with no token or actor, marked with the `roundStart` flag (`isRoundStart` in `combatant.ts`). It's kept first in `_sortCombatants` and kept out of rolls in `rollInitiative`, both in `combat.ts`. The notes are the fight's `roundNotes` flag
+- Levels of a status (Fear and Exhaustion): `src/module/homebrew/stacks.js`, `statusLevel` in `rules.js`
+- Exhaustion: `src/module/homebrew/exhaustion.js`; numbers in `EXHAUSTION` and `exhausted` in `rules.js`, used in both actor data models, `rollSave` and `rollAttack` in `entity.js`, `morale.js` and `fear.js`. A monster's own numbers are kept in `hp.natural` and `movement.natural`
+- Loyalty: `rollLoyalty` in `entity.js`. `retainer.loyalty` still exists in the data, unused
+- Morale: `src/module/homebrew/morale.js` (`moraleQuestion` and `rollGroupMorale` for the Start of Round window, `checkMorale` rolls); `rollMorale` in `entity.js` for one monster; `halfDown` in `rules.js`. `details.morale` still exists in the monster data, unused
 - Fear wearing off: `startFear`, `fadeFear` and `addTimeButton` in `fear.js`; `fade` and `STATUS_FADES` in `rules.js`. The start time is the effect's `since` flag
 - Reactive Shield: `raiseShieldNote` in `attack-notes.js`, from `outcomeIfRaised` in `digestAttackResult`
 - Fear: `src/module/homebrew/fear.js` (statuses `fear-1` to `fear-3`, registered in `init`; Foundry 14 keeps `CONFIG.statusEffects` as an object, not a list). Numbers are `FEAR` in `rules.js`. Characters' DEF includes it in `prepareDerivedData`; monsters keep the typed-in number in `def.natural`. Pictures in `assets/status`

@@ -29,7 +29,8 @@ import { checkMorale } from "../homebrew/morale";
 import { stopIfEmpty } from "../homebrew/reload";
 import {
   DEATH_SAVE_TARGET,
-  LOYALTY_TARGET,
+  exhausted,
+  exhaustionLevel,
   reduceDamage,
   SAVE_MODIFIERS,
   saveModifier,
@@ -85,7 +86,7 @@ function rollHomebrewSave(actor, save, options = {}) {
     };
   }
 
-  const title = i18n.format("OSE.roll.save", { save: label });
+  const title = options.title ?? i18n.format("OSE.roll.save", { save: label });
   return OseDice.Roll({
     event: options.event,
     parts: rollParts,
@@ -633,7 +634,7 @@ export default class OseActor extends Actor {
     const rollParts = ["1d20"];
     const actorData = this.system;
     const actorType = this.type;
-    const bonus = Number(options.bonus) || 0;
+    const bonus = (Number(options.bonus) || 0) - exhausted(exhaustionLevel(this.appliedEffects)).saves;
 
     const data = {
       actor: this,
@@ -649,7 +650,7 @@ export default class OseActor extends Actor {
     // Saves are met at or above the target, so a positive bonus lowers it.
     data.roll.target = data.roll.type === "above" ? data.roll.target - bonus : data.roll.target + bonus;
 
-    let title = game.i18n.format("OSE.roll.save", { save: label });
+    let title = options.title ?? game.i18n.format("OSE.roll.save", { save: label });
     if (options.magic) {
       rollParts.push(`${data.roll.magic}`);
       title += ` ${game.i18n.localize("OSE.saves.magic.short")} (${data.roll.magic})`;
@@ -670,7 +671,7 @@ export default class OseActor extends Actor {
       data,
       skipDialog: options.fastForward || skipRollDialogCheck(options.event),
       speaker: ChatMessage.getSpeaker({ actor: this }),
-      flavor: game.i18n.format("OSE.roll.save", { save: label }),
+      flavor: options.title ?? game.i18n.format("OSE.roll.save", { save: label }),
       title,
       chatMessage: options.chatMessage,
     });
@@ -681,28 +682,9 @@ export default class OseActor extends Actor {
     return checkMorale([{ name: this.token?.name ?? this.name, actor: this }], bonus);
   }
 
+  // Homebrew: loyalty is a Will save too
   rollLoyalty(options = {}) {
-    const label = game.i18n.localize("OSE.roll.loyalty");
-    const rollParts = ["2d6", String(Number(this.system.retainer.loyalty) || 0)];
-
-    const data = {
-      actor: this,
-      roll: {
-        type: "above",
-        target: LOYALTY_TARGET,
-      },
-    };
-
-    // Roll and return
-    return OseDice.Roll({
-      event: options.event,
-      parts: rollParts,
-      data,
-      skipDialog: true,
-      speaker: ChatMessage.getSpeaker({ actor: this }),
-      flavor: label,
-      title: label,
-    });
+    return this.rollSave("spell", { ...options, title: game.i18n.localize("OSE.roll.loyalty") });
   }
 
   rollReaction(options = {}) {
@@ -991,6 +973,8 @@ export default class OseActor extends Actor {
     // attacker's attack bonus to the d20 (taken from THAC0 when THAC0 is in use).
     const attackBonus = ascending ? Number(data.thac0?.bba) : 19 - Number(data.thac0?.value);
     if (Number.isFinite(attackBonus) && attackBonus) rollParts.push(attackBonus);
+    const tired = exhausted(exhaustionLevel(this.appliedEffects)).attack;
+    if (tired) rollParts.push(-tired);
 
     // for each type of attack, add the Tweaks bonus only if it's non-zero
     // Homebrew: ability scores don't change attacks or damage

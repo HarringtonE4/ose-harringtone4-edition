@@ -218,18 +218,57 @@ export const extraDie = (dice) => {
 export const FEAR = [{ def: 0 }, { def: 2 }, { def: 4, morale: 0 }, { def: 6, morale: -5 }];
 
 /**
+ * The highest level of a status that these effects give. Each level is its own status, such as "fear-2".
+ *
+ * @param {Iterable<{ statuses?: Iterable<string> }> | undefined} effects - The effects that are switched on
+ * @param {string} kind - What the status starts with, such as "fear"
+ * @returns {number}
+ */
+export const statusLevel = (effects, kind) =>
+  Math.max(
+    0,
+    ...[...(effects ?? [])]
+      .flatMap((e) => [...(e.statuses ?? [])])
+      .map((status) => (status.startsWith(`${kind}-`) && Number(status.slice(kind.length + 1))) || 0),
+  );
+
+/**
  * How many stacks of Fear do these effects give? Each number of stacks is its own status, such as "fear-2".
  *
  * @param {Iterable<{ statuses?: Iterable<string> }> | undefined} effects - The effects that are switched on
  * @returns {number}
  */
-export const fearStacks = (effects) =>
-  Math.max(
-    0,
-    ...[...(effects ?? [])]
-      .flatMap((e) => [...(e.statuses ?? [])])
-      .map((status) => Number(/^fear-(\d)$/.exec(status)?.[1]) || 0),
-  );
+export const fearStacks = (effects) => statusLevel(effects, "fear");
+
+/** What Exhaustion's statuses start with, such as "exhaustion-2". */
+export const EXHAUSTION_KIND = "exhaustion";
+
+/** The level of Exhaustion where each thing starts. They all add up. */
+export const EXHAUSTION = { saves: 1, fight: 2, halfSpeed: 3, halfHp: 4, noSpeed: 5, death: 6 };
+
+/** Taken off saves, and off DEF and attack rolls. */
+const EXHAUSTION_PENALTY = 2;
+
+/** @returns {number} - The level of Exhaustion these effects give, from 0 to 6 */
+export const exhaustionLevel = (effects) => statusLevel(effects, EXHAUSTION_KIND);
+
+/**
+ * What a level of Exhaustion does.
+ *
+ * @param {number} level - From exhaustionLevel
+ * @returns {{ saves: number, def: number, attack: number, speed: (n: number) => number, hp: (n: number) => number }}
+ *   What to take off saves, DEF and attack rolls, and how to change speed and maximum HP. Halves are rounded down.
+ */
+export const exhausted = (level) => {
+  const from = (start, penalty) => (level >= start ? penalty : 0);
+  return {
+    saves: from(EXHAUSTION.saves, EXHAUSTION_PENALTY),
+    def: from(EXHAUSTION.fight, EXHAUSTION_PENALTY),
+    attack: from(EXHAUSTION.fight, EXHAUSTION_PENALTY),
+    speed: (n) => (level >= EXHAUSTION.noSpeed ? 0 : level >= EXHAUSTION.halfSpeed ? Math.floor(n / 2) : n),
+    hp: (n) => (level >= EXHAUSTION.halfHp && n > 0 ? Math.max(1, Math.floor(n / 2)) : n),
+  };
+};
 
 /** Skill Mastery: how much less a skill needs on the die. */
 export const SKILL_MASTERY = 2;
@@ -257,12 +296,6 @@ export const fade = (stacks, seconds) => {
  * @returns {boolean}
  */
 export const halfDown = (down, all) => down > 0 && down * 2 >= all;
-
-/**
- * Loyalty (hirelings): roll 2d6 and add the score. This total or higher means they stay.
- * It gives the same chances as OSE's "roll the score or lower" on 2d6.
- */
-export const LOYALTY_TARGET = 14;
 
 /** How far every character moves with one movement action, before encumbrance slows them down. */
 export const CHARACTER_MOVE = 40;

@@ -8,6 +8,8 @@ Ideas and fixes Eric has decided to save for later. Claude adds to this list as 
 
 ## Game rules
 
+- **Extended rest.** Two full rests with no adventuring in between, in a protected place such as a town, where the DM doesn't check for wandering monsters. Some wounds last until one. The game has no button for it yet.
+- **Start of Round, what could come next:** lair actions saved on a monster, so they show up in the window by themselves, and effects that do their damage by themselves.
 - **What each class gets at each level.** Fighters, Clerics, Magic-Users and Thieves are done (feats and skill levels). Spellblades and Rangers have their feats. Eric wants Paladins and Assassins to get feats too, and will come back to how. Paladins, Rangers, Assassins and Spellblades still have drafted abilities in the "Class Level Plan" page of the Claude project, for Eric to look at more closely.
 - **Spell books and deities, what's left** (the main part is built):
   - More deities, each with their own spells.

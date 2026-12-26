@@ -72,7 +72,6 @@ const trackableAttributes: Record<"character" | "monster", TrackableAttributes> 
       "details.level",
       "details.xp.value",
       "details.xp.next",
-      "retainer.loyalty",
     ],
   },
   monster: {
@@ -87,7 +86,6 @@ const trackableAttributes: Record<"character" | "monster", TrackableAttributes> 
       ...initiative,
       ...saves,
       "details.xp",
-      "retainer.loyalty",
     ],
   },
 };

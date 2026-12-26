@@ -1,16 +1,15 @@
 /**
  * @file Homebrew: morale. Monsters make a Will save, and the ones that fail lose their nerve.
  *
- * From the second round on, the DM is asked at the start of each round whether a check is needed:
+ * From the second round on, the Start of Round window (round-start.js) asks the DM whether a check is needed:
  * when the leader of a group is killed, and when half of the group is down.
  * Players' characters never make morale checks.
  */
 import { getRollMode } from "../helpers-message-mode";
-import { halfDown } from "./rules";
+import { exhausted, exhaustionLevel, halfDown } from "./rules";
 
 const say = (key, data = {}) => game.i18n.format(`OSE.homebrew.morale.${key}`, data);
 const safe = (text) => foundry.utils.escapeHTML(text);
-const WINDOW_ID = "ose-morale-check";
 
 /**
  * Roll a Will save for each monster, and post them all on one chat card.
@@ -23,7 +22,9 @@ export const checkMorale = async (monsters, bonus = 0) => {
   const rows = [];
   for (const { name, actor } of monsters) {
     const target = Number(actor.system.saves?.spell?.value) || 0;
-    const roll = await new Roll(bonus ? `1d20 + ${bonus}` : "1d20").evaluate();
+    // Exhaustion makes every save harder
+    const total = bonus - exhausted(exhaustionLevel(actor.appliedEffects)).saves;
+    const roll = await new Roll(total ? `1d20 + ${total}` : "1d20").evaluate();
     rolls.push(roll);
     // Without a Will number there's nothing to compare with
     const result = target ? (roll.total >= target ? "holds" : "flees") : "noSave";
@@ -47,50 +48,42 @@ export const checkMorale = async (monsters, bonus = 0) => {
 const isDown = ({ isDefeated, actor }) => isDefeated || (actor.system.hp.max > 0 && actor.system.hp.value <= 0);
 
 /**
- * At the start of each round after the first, ask the DM whether the monsters need to check morale.
- * Only one GM's computer asks, so it happens once. (Foundry hook "updateCombat")
+ * The part of the Start of Round window that asks about morale.
+ *
+ * @param {Combat} combat - The fight
+ * @returns {{ content: string, standing: Combatant[], half: boolean } | null} - Nothing if no monsters are left
  */
-export const askMorale = async (combat, changed, options) => {
-  if (!game.users.activeGM?.isSelf || !(changed.round > 1) || options?.direction === -1) return;
+export const moraleQuestion = (combat) => {
   const monsters = combat.combatants.filter(
     (c) =>
       c.actor?.type === "monster" && !c.hasPlayerOwner && c.token?.disposition !== CONST.TOKEN_DISPOSITIONS.FRIENDLY,
   );
   const standing = monsters.filter((c) => !isDown(c));
-  if (!standing.length) return;
+  if (!standing.length) return null;
 
   const down = monsters.length - standing.length;
   const half = halfDown(down, monsters.length);
-  const halfChecked = combat.getFlag(game.system.id, "halfChecked");
   const lines = [say("down", { down, all: monsters.length })];
-  if (half) lines.push(halfChecked ? say("halfDone") : `<strong>${say("half")}</strong>`);
+  if (half)
+    lines.push(combat.getFlag(game.system.id, "halfChecked") ? say("halfDone") : `<strong>${say("half")}</strong>`);
   lines.push(say("leader"));
+  const boxes = standing.map(
+    (c) =>
+      `<label class="checkbox"><input type="checkbox" name="who" value="${c.id}" checked /> ${safe(c.name)}</label>`,
+  );
+  const content = `<h3>${say("question")}</h3><p>${lines.join(" ")}</p>${boxes.join("<br />")}`;
+  return { content, standing, half };
+};
 
-  // Last round's question may still be open
-  await foundry.applications.instances.get(WINDOW_ID)?.close();
-  const picked = await foundry.applications.api.DialogV2.wait({
-    id: WINDOW_ID,
-    window: { title: say("ask") },
-    content: `<p>${say("question")}</p>${lines.map((line) => `<p>${line}</p>`).join("")}
-      ${standing
-        .map(
-          (c) =>
-            `<label class="checkbox"><input type="checkbox" name="who" value="${c.id}" checked /> ${safe(c.name)}</label>`,
-        )
-        .join("<br />")}`,
-    buttons: [
-      {
-        action: "roll",
-        label: say("rollButton"),
-        icon: "fas fa-dice-d20",
-        callback: (_event, button) =>
-          [...button.form.querySelectorAll("input[name=who]:checked")].map((box) => box.value),
-      },
-      { action: "no", label: say("noButton"), icon: "fas fa-ban", default: true, callback: () => [] },
-    ],
-    rejectClose: false,
-  });
-  if (!picked?.length) return;
-  await checkMorale(standing.filter((c) => picked.includes(c.id)));
-  if (half && !halfChecked && game.combats.has(combat.id)) await combat.setFlag(game.system.id, "halfChecked", true);
+/**
+ * Roll for the monsters that were ticked, and remember when the check for half of them being down is done.
+ *
+ * @param {Combat} combat - The fight
+ * @param {{ standing: Combatant[], half: boolean }} question - From moraleQuestion
+ * @param {string[]} who - The ids of the monsters that were ticked
+ */
+export const rollGroupMorale = async (combat, { standing, half }, who) => {
+  if (!who.length) return;
+  await checkMorale(standing.filter((c) => who.includes(c.id)));
+  if (half && !combat.getFlag(game.system.id, "halfChecked")) await combat.setFlag(game.system.id, "halfChecked", true);
 };

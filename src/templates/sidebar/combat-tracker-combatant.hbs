@@ -11,6 +11,13 @@
       <div class="token-name">
         <strong class="name">{{ name }}</strong>
         <div class="combatant-controls">
+          {{#if isRoundStart}}
+          {{#if @root.user.isGM}}
+            <button type="button" class="inline-control combatant-control icon fa-solid fa-book-open"
+                    data-action="roundStart" data-tooltip
+                    aria-label="{{ localize "OSE.homebrew.roundStart.open" }}"></button>
+          {{/if}}
+          {{else}}
           {{#if this.isOwnedByUser}}
             <button type="button"
                     class="inline-control combatant-control icon fas fa-walking move-combat{{#if
@@ -49,6 +56,7 @@
                     data-action="panToCombatant" data-tooltip
                     aria-label="{{ localize "COMBAT.PanToCombatant" }}"></button>
           {{/unless}}
+          {{/if}}
           {{!-- TODO: Target Control --}}
           <div class="token-effects" data-tooltip-html="{{ effects.tooltip }}">
             {{#each effects.icons}}
@@ -67,7 +75,9 @@
 
       {{!-- Initiative --}}
       <div class="token-initiative">
-        {{#if isDefeated}}
+        {{#if isRoundStart}}
+          {{!-- It always goes first, so there's no number --}}
+        {{else if isDefeated}}
           <i class="fa fa-dizzy"></i>
         {{else if isOwner}}
           {{#if isSlowed}}

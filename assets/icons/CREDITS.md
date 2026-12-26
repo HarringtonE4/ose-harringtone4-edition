@@ -309,6 +309,13 @@ These are in `assets/traits`. The only changes were removing the black backgroun
 | icons/multilingual.png | conversation | Lorc | https://game-icons.net/1x1/lorc/conversation.html |
 | icons/read-lips.png | lips | Lorc | https://game-icons.net/1x1/lorc/lips.html |
 | icons/moving-cast.png | bolt-spell-cast | Delapouite | https://game-icons.net/1x1/delapouite/bolt-spell-cast.html |
+| status/exhaustion-1.png (made smaller, with dots added) | tired-eye | Delapouite | https://game-icons.net/1x1/delapouite/tired-eye.html |
+| status/exhaustion-2.png (made smaller, with dots added) | tired-eye | Delapouite | https://game-icons.net/1x1/delapouite/tired-eye.html |
+| status/exhaustion-3.png (made smaller, with dots added) | tired-eye | Delapouite | https://game-icons.net/1x1/delapouite/tired-eye.html |
+| status/exhaustion-4.png (made smaller, with dots added) | tired-eye | Delapouite | https://game-icons.net/1x1/delapouite/tired-eye.html |
+| status/exhaustion-5.png (made smaller, with dots added) | tired-eye | Delapouite | https://game-icons.net/1x1/delapouite/tired-eye.html |
+| status/exhaustion-6.png (made smaller, with dots added) | tired-eye | Delapouite | https://game-icons.net/1x1/delapouite/tired-eye.html |
+| status/round-start.png | sunrise | Delapouite | https://game-icons.net/1x1/delapouite/sunrise.html |
 | status/fear-1.png (made smaller, with dots added) | terror | Lorc | https://game-icons.net/1x1/lorc/terror.html |
 | status/fear-2.png (made smaller, with dots added) | terror | Lorc | https://game-icons.net/1x1/lorc/terror.html |
 | status/fear-3.png (made smaller, with dots added) | terror | Lorc | https://game-icons.net/1x1/lorc/terror.html |

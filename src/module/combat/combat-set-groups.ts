@@ -49,7 +49,7 @@ export default class OSECombatGroupSelector extends HandlebarsApplicationMixin(A
   async _prepareContext(_options) {
     return {
       groups: OSE.colors,
-      combatants: game.combat?.combatants || [],
+      combatants: game.combat?.combatants.filter((c: OSECombatant) => !c.isRoundStart) || [],
     };
   }
 

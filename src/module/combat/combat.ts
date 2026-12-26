@@ -198,7 +198,10 @@ export class OSECombat extends foundry.documents.Combat {
 
   /** @override */
   async rollInitiative(ids: string | string[], options = {}) {
-    const idList = typeof ids === "string" ? [ids] : ids;
+    // Homebrew: the Start of Round entry always goes first, so it doesn't roll
+    const idList = (typeof ids === "string" ? [ids] : ids).filter(
+      (id) => !(this.combatants.get(id) as OSECombatant | undefined)?.isRoundStart,
+    );
     if (!this.isGroupInitiative) return this.#rollIndividual(idList, options);
     const groups = new Set<CombatantGroup>();
     const loose = [];
@@ -440,6 +443,9 @@ export class OSECombat extends foundry.documents.Combat {
 
   /** @override */
   _sortCombatants(a, b) {
+    // Homebrew: the Start of Round entry goes before everyone
+    if (!!a.isRoundStart !== !!b.isRoundStart) return a.isRoundStart ? -1 : 1;
+
     // First sort by initiative
     const ia = Number.isNumeric(a.initiative) ? a.initiative : Number.NEGATIVE_INFINITY;
     const ib = Number.isNumeric(b.initiative) ? b.initiative : Number.NEGATIVE_INFINITY;

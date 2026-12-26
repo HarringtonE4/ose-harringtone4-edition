@@ -64,5 +64,4 @@ export const effectKeys = (type: "character" | "monster", maxSpellLevel = 6): Ef
         ...(OSE.encumbrance.type === "itembased"
           ? [{ key: "system.encumbrance.packedMax", label: "OSE.effects.keys.encumbrancePackedMax" }]
           : []),
-        { key: "system.retainer.loyalty", label: "OSE.Loyalty" },
       ];
