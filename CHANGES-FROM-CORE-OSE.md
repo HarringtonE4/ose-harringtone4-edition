@@ -85,7 +85,7 @@ In the same compendium. Based on OSE's classes, as a starting point to modify. (
 | Fighter | Any race | Any | Any | The Opportunity Attack feat, and a feat at every level |
 | Magic-User | Any race | None | One-handed melee, or a staff | Arcane Magic, Magical Research |
 | Thief | Any race | Leather, no shield | Any | Back-Stab, seven thief skills; Read Languages (4), Scroll Use (10) |
-| Paladin | Any race | Any | Any | Divine Magic, Smite Unholy; Disease Immunity (2), Lay on Hands (4) |
+| Paladin | Any race | Any | Any | Divine Magic, Smite Unholy; Disease Immunity (2), Lay on Hands (2) |
 | Ranger | Any race | Leather, shields | Any | Tracking, Awareness, Foraging and Hunting, Pursuit, Limited Possessions; Nature Magic (8) |
 | Spellblade | Elf only | Any | Any | Arcane Magic |
 | Assassin | Halfling only | Leather, shields | Any | Assassination, Poison, Disguise, four thief skills |

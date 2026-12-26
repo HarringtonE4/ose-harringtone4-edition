@@ -45,7 +45,7 @@ Armor and weapon limits show a warning, but the game never blocks you.
 | **Magic-User** | 2, 4, 6, 8, 10, 12, 13, 14 | A new spell tier at 1, 3, 5, 7, 9, 11 |
 | **Thief** | 2, 4, 6, 8, 10, 12, 14 | A skill level at 3, 5, 7, 9, 11, 13 |
 | **Spellblade** | 2, 4, 6, 8, 10, 12, 13, 14 | More spells at every level |
-| **Paladin** | None yet (idea: 7 and 11) | New abilities up to level 4 |
+| **Paladin** | None yet (idea: 7 and 11) | New abilities at levels 1 and 2 |
 | **Ranger** | 6, 11 | Spells from level 8 |
 | **Assassin** | None yet (idea: 6 and 11) | Everything comes at level 1 |
 
@@ -89,16 +89,16 @@ A holy warrior who fights evil with weapons instead of spells.
 - **Divine Magic (level 1):** your power comes from your faith, so your abilities only work while you wear your holy symbol. Paladins don't cast spells.
 - **Smite Unholy (level 1):** the first time each undead or demon is hit by an attack, it takes 1d6 holy damage. The same creature can't be hurt by this again for 24 hours.
 - **Disease Immunity (level 2):** you can't catch diseases.
-- **Lay on Hands (level 4):** once per day, heal one character by up to your Charisma score, and cure their diseases and poisons.
+- **Lay on Hands (level 2):** once per day, heal one character by up to your Charisma score, and cure their diseases and poisons.
 
 **Level by level**
 
 | Level | XP needed | What you get | Ideas, not built |
 |---|---|---|---|
 | 1 | 0 | Divine Magic, Smite Unholy | Sense Unholy |
-| 2 | 1,500 | Disease Immunity | – |
+| 2 | 1,500 | Disease Immunity, Lay on Hands | – |
 | 3 | 3,000 | – | Aura of Courage |
-| 4 | 6,000 | Lay on Hands | – |
+| 4 | 6,000 | – | – |
 | 5 | 12,000 | – | Bane of the Unholy |
 | 6 | 25,000 | – | Aura of Mercy |
 | 7 | 50,000 | – | A feat |
