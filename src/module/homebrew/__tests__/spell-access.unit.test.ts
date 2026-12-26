@@ -181,6 +181,21 @@ describe("Saint Ygg", () => {
   });
 
   const abilities = [...classFile("cleric").matchAll(/uuid: (\S+)/g)].map(([, uuid]) => ({ uuid }));
+  it("takes away spells that are no longer on the list when the world opens", async () => {
+    const actor = new FakeActor() as Any;
+    await actor.createEmbeddedDocuments("Item", [cls("Cleric", "deity", 3, { abilities, maxSpellLevel: 5 })]);
+    await settle();
+    const old = (name: string, flags = {}) => ({ name, type: "spell", system: { lvl: 2, class: "Cleric" }, flags });
+    await actor.createEmbeddedDocuments("Item", [old("Snake Charm", { ose: { deity: "saintYgg" } }), old("My Own")]);
+    (game as Any).user.isActiveGM = true;
+    (game as Any).actors = [actor];
+    access.syncAllDeities();
+    await settle();
+    const names = actor.items.map((i: Any) => i.name);
+    expect(names).not.toContain("Snake Charm");
+    expect(names).toEqual(expect.arrayContaining(["My Own", "Bless", "Cure Light Wounds"]));
+  });
+
   it("gives a Cleric each tier as it unlocks, and takes it back", async () => {
     const actor = new FakeActor();
     const [cleric] = await actor.createEmbeddedDocuments("Item", [
@@ -188,20 +203,20 @@ describe("Saint Ygg", () => {
     ]);
     await settle();
     const names = () => actor.items.filter((i: Any) => i.type === "spell").map((i: Any) => i.name);
-    // 9 tier 1 spells, of which 3 are the free cantrips the class hands out
-    expect(names()).toHaveLength(6);
+    // 7 tier 1 spells, of which 3 are the free cantrips the class hands out
+    expect(names()).toHaveLength(4);
     expect(names()).toContain("Cure Light Wounds");
     expect(names()).not.toContain("Cause Light Wounds");
     await cleric.update({ "system.level": 2 });
     await settle();
-    expect(names()).toHaveLength(6);
+    expect(names()).toHaveLength(4);
     await cleric.update({ "system.level": 14 });
     await settle();
-    expect(names()).toHaveLength(32);
-    expect(new Set(names()).size).toBe(32);
+    expect(names()).toHaveLength(21);
+    expect(new Set(names()).size).toBe(21);
     await cleric.update({ "system.level": 1 });
     await settle();
-    expect(names()).toHaveLength(6);
+    expect(names()).toHaveLength(4);
     await actor.deleteEmbeddedDocuments("Item", [cleric.id]);
     await settle();
     expect(names()).toHaveLength(0);

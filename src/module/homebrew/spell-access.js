@@ -256,6 +256,12 @@ export const onUpdateActor = (actor, changed, _options, userId) => {
   if (changed.system?.details?.deity !== undefined) later(actor, "deity", syncDeity);
 };
 
+/** After an update, Clerics gain and lose spells to match the current lists. (Foundry hook "ready") */
+export const syncAllDeities = () => {
+  if (!game.user.isActiveGM) return;
+  for (const actor of game.actors) if (actor.type === "character") later(actor, "deity", syncDeity);
+};
+
 /* ---------- Transcribing ---------- */
 
 /** What it costs to write a spell into a book. */

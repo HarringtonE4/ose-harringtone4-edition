@@ -22,7 +22,6 @@ export const DEITIES = {
       "Continual Darkness",
       "Curse",
       "Darkness",
-      "Finger of Death",
     ],
     extra: [],
   },

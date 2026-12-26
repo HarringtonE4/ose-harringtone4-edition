@@ -163,7 +163,7 @@ Black drawings with no background, shown on the Gear tab. (Melee, Missile, Two-h
 
 ## Spells
 
-All 127 spells have their own icon (Done). Their names and artists are listed in `assets/icons/CREDITS.md`, on the lines starting with `icons/spells/`.
+All spells have their own icon (Done). The pictures for spells taken off the lists are kept, in case they come back. Their names and artists are listed in `assets/icons/CREDITS.md`, on the lines starting with `icons/spells/`.
 
 ## Starter pictures
 

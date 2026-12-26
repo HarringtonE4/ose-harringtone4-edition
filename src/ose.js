@@ -25,7 +25,13 @@ import * as party from "./module/helpers-party";
 import * as treasure from "./module/helpers-treasure";
 import { askDeadlyWeapon } from "./module/homebrew/deadly-weapon";
 import { lowerAllShields, lowerShieldOnTurn } from "./module/homebrew/shield";
-import { onCreateItem, onDeleteItem, onUpdateActor, onUpdateItem } from "./module/homebrew/spell-access";
+import {
+  onCreateItem,
+  onDeleteItem,
+  onUpdateActor,
+  onUpdateItem,
+  syncAllDeities,
+} from "./module/homebrew/spell-access";
 import { activateDeathSaveButtons, checkZeroHp, rememberHp } from "./module/homebrew/zero-hp";
 import { ITEM_DATA_MODELS } from "./module/item/data-models";
 import OseItem from "./module/item/entity";
@@ -158,6 +164,8 @@ Hooks.once("ready", async () => {
   if (game.user.isActiveGM && game.settings.get(game.system.id, "encumbranceOption") !== encumbranceVariant())
     await game.settings.set(game.system.id, "encumbranceOption", encumbranceVariant());
   await repairSpellSlotAdjustments();
+  // Homebrew: keep Clerics' spells in step when a deity's list changes
+  syncAllDeities();
   await promptClassMigration();
 });
 

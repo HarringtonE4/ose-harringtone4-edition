@@ -5,7 +5,7 @@ Everything in Eric's homebrew Old-School Essentials system (Foundry VTT 14) that
 - **System name in Foundry:** Old-School Essentials: HarringtonE4 Edition (ID `ose-harringtone4`)
 - **Based on:** official OSE system 3.7.0 (NecroticGnome/ose-foundry-core)
 - **Repository:** https://github.com/HarringtonE4/ose-harringtone4-edition
-- **Last updated:** December 24, 2026
+- **Last updated:** December 26, 2026
 
 ---
 
@@ -321,7 +321,7 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 
 - **Clerics and Magic-Users have no spell tables.** They unlock a tier at every odd level: tier 1 at level 1, tier 2 at level 3, and so on. Mana is the only limit on casting.
 - **Deities:** picked on the Spells tab. Changing deity or level adds and removes the spells to match.
-  - **Saint Ygg (Lawful Good):** every Cleric spell except the reversed ones that do harm: Blight, Cause Disease, Cause Fear, Cause Light Wounds, Cause Serious Wounds, Continual Darkness, Curse, Darkness and Finger of Death. (Claude's suggestion.)
+  - **Saint Ygg (Lawful Good):** every Cleric spell except the reversed ones that do harm: Blight, Cause Disease, Cause Fear, Cause Light Wounds, Cause Serious Wounds, Continual Darkness, Curse and Darkness. (Claude's suggestion.)
 - **Spells live in the spell book, not the character.** Give the book away, or lose it, and its spells go too. Anyone can carry a book, but only an arcane caster can read it, while holding it, and only up to the tier they've unlocked. Spells that can't be cast right now are greyed out, and pointing at one says why.
 - **Cantrips** come with the class, so they aren't in any book. The caster still has to hold a spell book to cast them.
 - **Starting out:** one spell of the player's choice at no cost, besides the cantrips. Every other spell has to be found, or transcribed by another caster for gold, a quest or a favor.
@@ -331,8 +331,11 @@ In the "Feats" folder of the same compendium. Drag one onto a character.
 
 ## Spells
 
-- The **"Homebrew Spells"** compendium has a folder for each class, sorted by tier: 34 Cleric spells, 72 Magic-User spells (also for Spellblades), and the 22 Druid spells of tiers 1 to 3 (for Rangers). Drag one onto a character. Descriptions are reworded; ranges, durations and dice come from the rulebooks.
-- **Saves:** Will, except **Reflex** for spells you dodge (Fire Ball, Lightning Bolt, Call Lightning, Entangle), **Fort** for Flesh to Stone, and **Death** for the ones that kill (Finger of Death, Cloudkill, Death Spell, Disintegrate).
+- The **"Homebrew Spells"** compendium has a folder for each class, sorted by tier: 23 of the rulebook's 34 Cleric spells, 69 of its 72 Magic-User spells (also for Spellblades), and the 22 Druid spells of tiers 1 to 3 (for Rangers). Drag one onto a character. Descriptions are reworded; ranges, durations and dice come from the rulebooks.
+- **Taken off the Cleric list:** Detect Magic, Find Traps, Finger of Death (Raise Dead's reversed form), Growth of Animal, Insect Plague, Locate Object, Resist Cold, Resist Fire, Snake Charm, Speak with Animals, Speak with Plants, Sticks to Snakes.
+- **Taken off the Magic-User list:** Detect Evil, Protection from Evil, Protection from Evil 10' Radius.
+- A spell taken off one class's list stays on the others'. Clerics lose removed spells by themselves the next time the DM opens the world. Copies in spell books stay until someone deletes them.
+- **Saves:** Will, except **Reflex** for spells you dodge (Fire Ball, Lightning Bolt, Call Lightning, Entangle), **Fort** for Flesh to Stone, and **Death** for the ones that kill (Cloudkill, Death Spell, Disintegrate).
 - **Reversed spells** that attack someone are separate entries (Cause Light Wounds, Darkness, Curse and so on), so each has its own dice and save button.
 - Two new spells: **Read/Write Divine Magic** and **Read/Write Primal Magic**. Read Magic also lets the caster write arcane magic.
 - Armor class doesn't exist here, so **Shield** gives +4 DEF against ranged attacks and +2 against others, and **Barkskin** gives +1 DEF. Added by hand.

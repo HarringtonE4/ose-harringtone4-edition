@@ -12,9 +12,18 @@ const field = (text: string, name: string) =>
 const spells = files("homebrew-spells");
 
 describe("the spells compendium", () => {
-  it("has every spell from the rulebooks, their attacking reversed forms, and two of Eric's own", () => {
+  it("has the rulebook spells Eric kept, their attacking reversed forms, and two of his own", () => {
     const count = (name: string) => spells.filter((s) => field(s, "class") === name).length;
-    expect([count("Cleric"), count("Magic-User"), count("Druid")]).toEqual([44, 76, 24]);
+    expect([count("Cleric"), count("Magic-User"), count("Druid")]).toEqual([32, 73, 24]);
+  });
+
+  it("leaves out the ones Eric removed, for that class only", () => {
+    const names = (cls: string) => spells.filter((s) => field(s, "class") === cls).map((s) => field(s, "name"));
+    for (const name of ["Detect Magic", "Locate Object", "Finger of Death"])
+      expect(names("Cleric")).not.toContain(name);
+    expect(names("Magic-User").filter((name) => /^(Detect|Protection from) Evil/.test(name))).toEqual([]);
+    expect(names("Magic-User")).toEqual(expect.arrayContaining(["Detect Magic", "Locate Object"]));
+    expect(names("Cleric")).toEqual(expect.arrayContaining(["Protection from Evil", "Detect Evil", "Raise Dead"]));
   });
 
   it("only uses saves and damage types the game knows", () => {
