@@ -87,17 +87,17 @@ A holy warrior who fights evil with weapons instead of spells.
 **What the abilities do**
 
 - **Divine Magic (level 1):** your power comes from your faith, so your abilities only work while you wear your holy symbol. Paladins don't cast spells.
+- **Smite Unholy (level 1):** the first time each undead or demon is hit by an attack, it takes 1d6 holy damage. The same creature can't be hurt by this again for 24 hours.
 - **Disease Immunity (level 2):** you can't catch diseases.
-- **Smite Unholy (level 3):** the first time each undead or demon is hit by an attack, it takes 1d6 holy damage. The same creature can't be hurt by this again for 24 hours.
 - **Lay on Hands (level 4):** once per day, heal one character by up to your Charisma score, and cure their diseases and poisons.
 
 **Level by level**
 
 | Level | XP needed | What you get | Ideas, not built |
 |---|---|---|---|
-| 1 | 0 | Divine Magic | Smite Unholy (moved from level 3), Sense Unholy |
+| 1 | 0 | Divine Magic, Smite Unholy | Sense Unholy |
 | 2 | 1,500 | Disease Immunity | – |
-| 3 | 3,000 | Smite Unholy | Aura of Courage |
+| 3 | 3,000 | – | Aura of Courage |
 | 4 | 6,000 | Lay on Hands | – |
 | 5 | 12,000 | – | Bane of the Unholy |
 | 6 | 25,000 | – | Aura of Mercy |
