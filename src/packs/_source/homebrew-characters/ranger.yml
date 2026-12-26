@@ -276,9 +276,8 @@ system:
     target: ''
   armour:
   - leather
-  - chain
   - shield
-  armourText: Leather, chain, shields
+  armourText: Leather, shields
   weaponsText: Any
   maxSpellLevel: 3
 effects: []

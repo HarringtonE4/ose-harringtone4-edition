@@ -23,7 +23,7 @@ Every class in the game, what it can do, and what it gains at each level.
 | **Spellblade** | Elves only | Any, and shields | Any | A fighter who also casts spells, but a slow learner: each level takes twice the XP a Fighter needs |
 | **Thief** | Anyone | Leather, no shield | Any | Sneaking, locks, traps and back-stabs |
 | **Assassin** | Halflings only | Leather, and shields | Any | Disguise, poison and planned kills |
-| **Ranger** | Anyone | Leather, chain, and shields | Any | Tracking, survival and, later, nature magic |
+| **Ranger** | Anyone | Leather, and shields | Any | Tracking, survival and, later, nature magic |
 
 Armor and weapon limits show a warning, but the game never blocks you.
 

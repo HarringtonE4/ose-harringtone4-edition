@@ -86,7 +86,7 @@ In the same compendium. Based on OSE's classes, as a starting point to modify. (
 | Magic-User | Any race | None | One-handed melee, or a staff | Arcane Magic, Magical Research |
 | Thief | Any race | Leather, no shield | Any | Back-Stab, seven thief skills; Read Languages (4), Scroll Use (10) |
 | Paladin | Any race | Any | Any | Divine Magic; Disease Immunity (2), Smite Unholy (3), Lay on Hands (4) |
-| Ranger | Any race | Leather, chain, shields | Any | Tracking, Awareness, Foraging and Hunting, Pursuit, Limited Possessions; Nature Magic (8) |
+| Ranger | Any race | Leather, shields | Any | Tracking, Awareness, Foraging and Hunting, Pursuit, Limited Possessions; Nature Magic (8) |
 | Spellblade | Elf only | Any | Any | Arcane Magic |
 | Assassin | Halfling only | Leather, shields | Any | Assassination, Poison, Disguise, four thief skills |
 
@@ -113,7 +113,7 @@ In the same compendium. Based on OSE's classes, as a starting point to modify. (
 - **Paladin:** a divine caster with no spells and no Turn Undead. Same XP as the Cleric.
   - Smite Unholy: the first time each unholy target (undead or demon) is hit by an attack, it takes 1d6 holy damage. Not again on the same target for 24 hours.
   - Lay on Hands: once per day, heal one character up to your Charisma score, and cure their diseases and poisons.
-- **Ranger:** OSE's Ranger, with no minimum ability scores. Casts druid spells with mana from level 8, and needs no item to do it.
+- **Ranger:** OSE's Ranger, with no minimum ability scores and no chain armor (core OSE allows it). Casts druid spells with mana from level 8, and needs no item to do it.
 - **Spellblade:** any armor and weapons, with a Magic-User's spells. Needs double the Fighter's XP (4,000 for level 2). Can cast in armor.
 - **Assassin:** OSE's Assassin. Assassination makes the target save vs death or die, if they're up to the assassin's level or Hit Dice. Against anyone higher, it does double damage instead. The save isn't changed by the assassin's level.
   - Disguise: the DM rolls 1d20 for each person who interacts with the assassin, and again each day. On 1 or lower they see through it. Take 1 off the roll for each of these that changes: class, race or sex.
