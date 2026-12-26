@@ -44,7 +44,7 @@ Armor and weapon limits show a warning, but the game never blocks you.
 | **Cleric** | 2, 4, 6, 8, 10, 11, 12, 13, 14 | A new spell tier at 1, 3, 5, 7, 9 |
 | **Magic-User** | 2, 4, 6, 8, 10, 12, 13, 14 | A new spell tier at 1, 3, 5, 7, 9, 11 |
 | **Thief** | 2, 4, 6, 8, 10, 12, 14 | A skill level at 3, 5, 7, 9, 11, 13 |
-| **Spellblade** | None | More spells at every level |
+| **Spellblade** | 2, 4, 6, 8, 10, 12, 13, 14 | More spells at every level |
 | **Paladin** | None yet (idea: 7 and 11) | New abilities up to level 4 |
 | **Ranger** | None yet (idea: 6 and 11) | Spells from level 8 |
 | **Assassin** | None yet (idea: 6 and 11) | Everything comes at level 1 |
@@ -227,21 +227,21 @@ An elf who fights like a Fighter and casts spells like a Magic-User. **Elves onl
 | Level | XP needed | What you get | Ideas, not built |
 |---|---|---|---|
 | 1 | 0 | Arcane Magic, 4 free spells, first spell | – |
-| 2 | 4,000 | More spells | Bound Blade |
+| 2 | 4,000 | More spells, and a feat | Bound Blade |
 | 3 | 8,000 | More spells | – |
-| 4 | 16,000 | More spells | Spellstrike |
+| 4 | 16,000 | More spells, and a feat | Spellstrike |
 | 5 | 32,000 | More spells | – |
-| 6 | 64,000 | More spells | – |
+| 6 | 64,000 | More spells, and a feat | – |
 | 7 | 128,000 | More spells | – |
-| 8 | 240,000 | More spells | Blink Step |
+| 8 | 240,000 | More spells, and a feat | Blink Step |
 | 9 | 480,000 | More spells | – |
-| 10 | 720,000 | More spells | – |
+| 10 | 720,000 | More spells, and a feat | – |
 | 11 | 960,000 | More spells | – |
-| 12 | 1,200,000 | More spells | Arcane Parry |
-| 13 | 1,440,000 | More spells | – |
-| 14 | 1,680,000 | More spells | Blade and Spell |
+| 12 | 1,200,000 | More spells, and a feat | Arcane Parry |
+| 13 | 1,440,000 | More spells, and a feat | – |
+| 14 | 1,680,000 | More spells, and a feat | Blade and Spell |
 
-Spellblades don't get feats, because they gain a spell at every level.
+Spellblades gain feats at the same levels as Magic-Users.
 
 **What the ideas would do**
 

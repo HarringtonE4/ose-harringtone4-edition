@@ -101,7 +101,7 @@ In the same compendium. Based on OSE's classes, as a starting point to modify. (
 | Cleric | 2, 4, 6, 8, 10, 11, 12, 13, 14 (no new tier) | — |
 | Magic-User | 2, 4, 6, 8, 10, 12, 13, 14 (no new tier) | — |
 | Thief | 2, 4, 6, 8, 10, 12, 14 | 3, 5, 7, 9, 11, 13 |
-| Spellblade | None, because its table adds a spell at every level | — |
+| Spellblade | 2, 4, 6, 8, 10, 12, 13, 14 (same as the Magic-User) | — |
 | Paladin, Ranger, Assassin | Not decided yet | — |
 
 - **Skill Mastery** is the ability a Thief gets for each improved skill. That skill needs 2 less on the die. Each skill can be picked once.

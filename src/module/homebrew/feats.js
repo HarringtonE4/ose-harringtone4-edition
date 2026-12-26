@@ -3,6 +3,7 @@
  *
  * - Fighters get a feat at every level.
  * - Clerics and Magic-Users get one at every level that doesn't unlock a new spell tier.
+ * - Spellblades get theirs at the same levels as Magic-Users.
  * - Thieves get a better skill (Skill Mastery) at odd levels and a feat at even ones.
  *
  * What's still to choose is worked out by counting: the feats a character's level gives, less the feats they have.
@@ -17,6 +18,7 @@ export const FEAT_LEVELS = {
   fighter: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
   cleric: [2, 4, 6, 8, 10, 11, 12, 13, 14],
   "magic-user": [2, 4, 6, 8, 10, 12, 13, 14],
+  spellblade: [2, 4, 6, 8, 10, 12, 13, 14],
   thief: [2, 4, 6, 8, 10, 12, 14],
 };
 

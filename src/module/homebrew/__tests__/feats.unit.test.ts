@@ -108,6 +108,7 @@ describe("which levels give feats", () => {
       Array.from({ length: 14 }, (_, i) => i + 1).filter((l) => unlockedTier(l, max) === unlockedTier(l - 1, max));
     expect(FEAT_LEVELS.cleric).toEqual(quiet(5));
     expect(FEAT_LEVELS["magic-user"]).toEqual(quiet(6));
+    expect(FEAT_LEVELS.spellblade).toEqual(FEAT_LEVELS["magic-user"]);
   });
 
   it("Fighters get one every level, and Thieves take turns between skills and feats", () => {
