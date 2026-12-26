@@ -9,7 +9,7 @@ import {
   onFeatAdded,
   SKILL_LEVELS,
 } from "../feats";
-import { characterMaxHp, MORALE_TARGET, PHYSICAL_TRAINING } from "../rules";
+import { characterMaxHp, countTalent, MORALE_TARGET, PHYSICAL_TRAINING } from "../rules";
 import { unlockedTier } from "../spell-access";
 
 // biome-ignore-start lint/suspicious/noExplicitAny: small stand-ins for Foundry documents
@@ -150,7 +150,7 @@ describe("choosing a feat", () => {
   });
 
   it("has a picture for each new item", () => {
-    for (const name of ["Physical Training", "Spell Study", "Skill Mastery"]) {
+    for (const name of ["Physical Training", "Spell Study", "Mana Training", "Skill Mastery"]) {
       const { img } = characters.find((i) => i.name === name);
       expect(existsSync(img.replace("systems/ose-harringtone4/", ""))).toBe(true);
     }
@@ -161,6 +161,16 @@ describe("Physical Training", () => {
   it("adds 2 to maximum HP", () => {
     expect(characterMaxHp({ value: 16, mod: 2 }, PHYSICAL_TRAINING)).toBe(20);
     expect(characterMaxHp({ value: 16, mod: 2 })).toBe(18);
+  });
+});
+
+describe("Mana Training", () => {
+  it("is offered to anyone with spells, again and again, and counts each time", () => {
+    const taken = [feat("Mana Training"), feat("Mana Training")] as Any[];
+    const names = (items: Any[]) => availableFeats(feats, items, false).map((f: Any) => f.name);
+    expect(names([])).not.toContain("Mana Training");
+    expect(names([spells[0], ...taken])).toContain("Mana Training");
+    expect(countTalent(taken, "mana-training")).toBe(2);
   });
 });
 

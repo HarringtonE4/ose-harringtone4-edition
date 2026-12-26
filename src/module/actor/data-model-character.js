@@ -15,8 +15,10 @@ import {
   CHARACTER_MOVE,
   characterMaxHp,
   characterMaxMana,
+  countTalent,
   hasTalent,
   loadedSpeed,
+  MANA_TRAINING,
   PHYSICAL_TRAINING,
   SLOWED_FROM,
   saveModifier,
@@ -214,8 +216,10 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
       noDodge: equippedArmor.some((a) => a.system.noDodge),
     };
 
-    // Homebrew: mana replaces spell slots. Maximum = level + INT modifier + bonuses from items and effects.
-    this.mana.max = characterMaxMana(this.details.level, this.scores.int.mod, this.mana.bonus);
+    // Homebrew: mana replaces spell slots. Maximum = 1 + INT modifier, 2 more for each Mana Training,
+    // and bonuses from items and effects. Level doesn't change it.
+    const manaTraining = MANA_TRAINING * countTalent(this.parent.items, "mana-training");
+    this.mana.max = characterMaxMana(this.scores.int.mod, manaTraining + (Number(this.mana.bonus) || 0));
 
     this.#prepareSpellPools();
     this.#prepareWarnings();

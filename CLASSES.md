@@ -30,8 +30,9 @@ Armor and weapon limits show a warning, but the game never blocks you.
 ## The same for every class
 
 - The highest level is 14.
-- **Going up a level doesn't raise** your maximum health, saving throws or attack rolls by itself. Some feats can.
-- **It does raise** your maximum mana (level + Intelligence modifier), and how much health and mana you get back from a rest (1 of each per level).
+- **Going up a level doesn't raise** your maximum health, maximum mana, saving throws or attack rolls by itself. Some feats can.
+- **It does raise** how much health and mana you get back from a rest (1 of each per level).
+- **Maximum mana** is 1 + your Intelligence modifier. The Mana Training feat adds 2, and you can take it more than once.
 - **A tier** is how powerful a spell is, from 1 (weakest) to 6. The rulebook calls this a spell level.
 - **A feat** is a special talent the player picks. Anyone who gains one can pick any feat, for now.
 

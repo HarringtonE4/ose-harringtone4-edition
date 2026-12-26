@@ -132,18 +132,23 @@ export const reduceDamage = ({
  */
 export const rangeBonus = (close, long) => (close ? 1 : 0) - (long ? 1 : 0);
 
+/** Every character's maximum mana before the INT modifier. It doesn't go up with level. */
+export const BASE_MANA = 1;
+
+/** Mana Training: added to maximum mana each time a character has the feat. */
+export const MANA_TRAINING = 2;
+
 /**
- * A character's maximum mana is their level plus their INT modifier, plus any bonus
- * from items or effects. Never below 0.
- * Example: level 3 with INT 15 (+1) = 4 mana. With a +2 ring = 6 mana.
+ * A character's maximum mana is 1 plus their INT modifier, plus any bonus from feats, items
+ * or effects. Their level doesn't change it. Never below 0.
+ * Example: INT 15 (+1) = 2 mana. With Mana Training = 4 mana.
  *
- * @param {number} level - The character's level (the highest, if they have several classes)
  * @param {number} intMod - The character's INT modifier
- * @param {number} [bonus] - Extra mana from items or effects
+ * @param {number} [bonus] - Extra mana from feats, items or effects
  * @returns {number}
  */
-export const characterMaxMana = (level, intMod, bonus = 0) =>
-  Math.max(0, (Number(level) || 0) + (Number(intMod) || 0) + (Number(bonus) || 0));
+export const characterMaxMana = (intMod, bonus = 0) =>
+  Math.max(0, BASE_MANA + (Number(intMod) || 0) + (Number(bonus) || 0));
 
 /**
  * A spell costs mana equal to its tier (called "level" in OSE, and `lvl` in the code).
@@ -312,8 +317,22 @@ const ATTACK_TALENTS = {
   "keen-weapon": /^keen weapon\b/i,
   "physical-training": /^physical training\b/i,
   "spell-study": /^spell study\b/i,
+  "mana-training": /^mana training\b/i,
   "skill-mastery": /^skill mastery\b/i,
 };
+
+/**
+ * How many times does this actor have an ability or feat?
+ *
+ * @param {Iterable<{ type: string, name: string, system: { feat?: string } }>} items - The actor's items
+ * @param {keyof ATTACK_TALENTS} talent - Which one
+ * @returns {number}
+ */
+export const countTalent = (items, talent) =>
+  [...(items ?? [])].filter(
+    ({ type, name, system }) =>
+      type === "ability" && (system?.feat === talent || ATTACK_TALENTS[talent].test(name ?? "")),
+  ).length;
 
 /**
  * Does this actor have an ability or feat that changes attacks?
@@ -322,11 +341,7 @@ const ATTACK_TALENTS = {
  * @param {keyof ATTACK_TALENTS} talent - Which one
  * @returns {boolean}
  */
-export const hasTalent = (items, talent) =>
-  [...(items ?? [])].some(
-    ({ type, name, system }) =>
-      type === "ability" && (system?.feat === talent || ATTACK_TALENTS[talent].test(name ?? "")),
-  );
+export const hasTalent = (items, talent) => countTalent(items, talent) > 0;
 
 /** Dual Wield: added to the attack roll (and the damage) of a dual-wield attack. */
 export const DUAL_WIELD = { attack: 2, damage: 0 };

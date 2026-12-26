@@ -14,7 +14,7 @@ Every item that needs a picture, and which one it has. Claude updates this list 
 - **Done:** the icon is in the game files.
 - **Needs an icon:** nothing picked yet.
 
-**Progress:** 254 done, 4 waiting for the item to be made
+**Progress:** 255 done, 4 waiting for the item to be made
 
 ---
 
@@ -162,6 +162,7 @@ Black drawings with no background, shown on the Gear tab. (Melee, Missile, Two-h
 | Keen Weapon | Feat | shining-sword | Lorc | Done |
 | Physical Training | Feat | weight-lifting-up | Delapouite | Done |
 | Spell Study | Feat | graduate-cap | Delapouite | Done |
+| Mana Training | Feat | embrassed-energy | Lorc | Done |
 | Skill Mastery | Ability | upgrade | Delapouite | Done |
 
 ## Spells

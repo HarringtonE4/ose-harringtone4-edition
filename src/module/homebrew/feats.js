@@ -24,7 +24,7 @@ export const FEAT_LEVELS = {
 export const SKILL_LEVELS = { thief: [3, 5, 7, 9, 11, 13] };
 
 /** Feats that can be taken more than once. */
-const REPEATABLE = ["Opportunity Attack", "Deadly Weapon", "Spell Study"];
+const REPEATABLE = ["Opportunity Attack", "Deadly Weapon", "Spell Study", "Mana Training"];
 
 const scope = () => game.system.id;
 const say = (key, data = {}) => game.i18n.format(`OSE.homebrew.feats.${key}`, data);
@@ -60,6 +60,7 @@ export const choicesLeft = (classes, items) => {
 
 /**
  * The feats a character can choose from: not the ones they have, unless those can be taken again.
+ * Mana Training is only for characters with spells.
  *
  * @param {object[]} feats - Every feat
  * @param {Iterable<Item>} items - Everything the character has
@@ -67,10 +68,12 @@ export const choicesLeft = (classes, items) => {
  * @returns {object[]}
  */
 export const availableFeats = (feats, items, arcane) => {
+  const caster = [...items].some((i) => i.type === "spell");
   const owned = new Set([...items].filter((i) => i.type === "ability").map((i) => plainName(i.name)));
   return feats
     .filter((f) => REPEATABLE.includes(f.name) || !owned.has(f.name))
     .filter((f) => arcane || !hasTalent([f], "spell-study"))
+    .filter((f) => caster || !hasTalent([f], "mana-training"))
     .sort((a, b) => a.name.localeCompare(b.name));
 };
 

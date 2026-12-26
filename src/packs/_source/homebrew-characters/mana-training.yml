@@ -1,0 +1,25 @@
+_id: y1q6F3IitEUtPkrh
+name: Mana Training
+type: ability
+img: systems/ose-harringtone4/assets/icons/mana-training.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Magic feat
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: <p>Your maximum mana is 2 higher. The character sheet adds it by itself.</p><p>You need to have spells. You can take this feat more than once.</p>
+  tags: []
+  feat: mana-training
+effects: []
+folder: UiYSateXJojF8YMb
+sort: 1800000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!y1q6F3IitEUtPkrh'

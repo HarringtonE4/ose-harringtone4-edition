@@ -92,7 +92,7 @@ In the same compendium. Based on OSE's classes, as a starting point to modify. (
 
 - **Taken out of the game:** Stronghold, Followers and Assassins Guild. No class gets them.
 - **Race-only classes:** the sheet refuses the class unless the character already has that race. Change this under "Only for races" in the class window.
-- **Gaining a level changes nothing by itself** except the level number, plus the things that count it (maximum mana, and what a rest gives back). Everything else comes from the class's own list of what it gets at each level. HP and saves don't go up.
+- **Gaining a level changes nothing by itself** except the level number, plus the things that count it (what a rest gives back). Everything else comes from the class's own list of what it gets at each level. HP, mana and saves don't go up.
 - **Feats and skill levels:** the levels below let the player choose a feat, or improve a skill. A window opens at each of those levels, and a button at the top of the Abilities tab shows what's still to choose. The game counts the feats a character has, so one dragged on by hand uses up a choice.
 
 | Class | A feat at levels | Improve a skill at levels |
@@ -140,7 +140,7 @@ In the same compendium. Based on OSE's classes, as a starting point to modify. (
 
 ## Feats
 
-In the "Feats" folder of the same compendium. Choose one with the button on the Abilities tab, or drag one onto a character. Only Opportunity Attack, Deadly Weapon and Spell Study are offered again to someone who has them.
+In the "Feats" folder of the same compendium. Choose one with the button on the Abilities tab, or drag one onto a character. Only Opportunity Attack, Deadly Weapon, Spell Study and Mana Training are offered again to someone who has them.
 
 | Feat | What it does | Automatic? |
 |---|---|---|
@@ -159,6 +159,7 @@ In the "Feats" folder of the same compendium. Choose one with the button on the 
 | Keen Weapon | A natural 19 that hits is a critical. (A Graze stays a Graze) | Yes |
 | Physical Training | Maximum HP is 2 higher. Once per character | Yes |
 | Spell Study | Write a new spell in your spell book at no cost: any Magic-User spell of an unlocked tier. Can be taken more than once. Only offered to Magic-Users and Spellblades | Yes, it asks which spell |
+| Mana Training | Maximum mana is 2 higher. Can be taken more than once. Only offered to characters with spells | Yes |
 
 - **Reminders** show on the attacker's chat card after a critical miss, if the target has the feat (and a shield, for the shield feats) and was targeted.
 
@@ -309,7 +310,7 @@ In the "Feats" folder of the same compendium. Choose one with the button on the 
 
 ## Magic: mana instead of spell slots
 
-- Characters have **mana** instead of spell slots. **Maximum mana = level + INT modifier** (never below 0). Example: level 3 with INT 15 (+1) = 4 mana. With more than one class, the highest level counts.
+- Characters have **mana** instead of spell slots. **Maximum mana = 1 + INT modifier** (never below 0), and it **doesn't go up with level**. Example: INT 15 (+1) = 2 mana. Each Mana Training feat adds 2. (Version 0.15.0 and earlier: level + INT modifier.)
 - **Items and effects can change maximum mana** through an effect called "Maximum mana bonus" (`system.mana.bonus`).
 - **Spell levels are called "tiers"**, so they aren't confused with character levels. A tier 2 spell is what the rulebook calls a 2nd level spell.
 - Casters can cast **any spell they know**, as often as they have mana for, paying mana equal to the spell's tier. No daily preparing/memorizing.
@@ -476,7 +477,8 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 
 - Damage can be reduced all the way to 0 by armor.
 - A Graze always does at least 1 damage.
-- Physical Training can be taken once per character.
+- Physical Training can be taken once per character. Mana Training can be taken again and again.
+- Maximum mana starts from 1, which is what a level 1 character had before mana stopped rising with level.
 - Each thief skill can be improved once, and the first skill level comes at level 3.
 - Loyalty rolls high too, to match morale.
 - Great Sword damage type set to Slashing.

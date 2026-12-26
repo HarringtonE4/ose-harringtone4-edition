@@ -112,11 +112,11 @@ describe("woundChartsFor", () => {
 });
 
 describe("characterMaxMana", () => {
-  it("is level + INT modifier + any bonus, never below 0", () => {
-    expect(characterMaxMana(3, 1)).toBe(4);
-    expect(characterMaxMana(3, 1, 2)).toBe(6);
-    expect(characterMaxMana(1, -2)).toBe(0);
-    expect(characterMaxMana(undefined as never, undefined as never)).toBe(0);
+  it("is 1 + INT modifier + any bonus, never below 0", () => {
+    expect(characterMaxMana(1)).toBe(2);
+    expect(characterMaxMana(1, 2)).toBe(4);
+    expect(characterMaxMana(-2)).toBe(0);
+    expect(characterMaxMana(undefined as never)).toBe(1);
   });
 });
 
