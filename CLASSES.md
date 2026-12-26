@@ -46,7 +46,7 @@ Armor and weapon limits show a warning, but the game never blocks you.
 | **Thief** | 2, 4, 6, 8, 10, 12, 14 | A skill level at 3, 5, 7, 9, 11, 13 |
 | **Spellblade** | 2, 4, 6, 8, 10, 12, 13, 14 | More spells at every level |
 | **Paladin** | None yet (idea: 7 and 11) | New abilities up to level 4 |
-| **Ranger** | None yet (idea: 6 and 11) | Spells from level 8 |
+| **Ranger** | 6, 11 | Spells from level 8 |
 | **Assassin** | None yet (idea: 6 and 11) | Everything comes at level 1 |
 
 ---
@@ -395,12 +395,12 @@ A warrior of the wilds who tracks, hunts and, in time, learns the magic of natur
 | 3 | 4,500 | – | Aimed Shot |
 | 4 | 10,000 | – | Snares |
 | 5 | 20,000 | – | Animal Companion |
-| 6 | 40,000 | – | A feat |
+| 6 | 40,000 | A feat | – |
 | 7 | 90,000 | – | Pathfinder |
 | 8 | 150,000 | Nature Magic, 4 free spells, first spell | – |
 | 9 | 300,000 | More spells | Favored Enemy (a second kind) |
 | 10 | 425,000 | More spells | – |
-| 11 | 550,000 | More spells | A feat |
+| 11 | 550,000 | More spells, and a feat | – |
 | 12 | 675,000 | More spells | – |
 | 13 | 800,000 | More spells | Camouflage |
 | 14 | 925,000 | More spells | Slayer |

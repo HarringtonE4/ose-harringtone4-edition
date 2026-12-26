@@ -124,6 +124,8 @@ describe("which levels give feats", () => {
     const free = feat("Opportunity Attack", { ose: { grantedBy: { type: "class", key: "fighter" } } });
     expect(choicesLeft([cls("fighter", 3)], [free, feat("Dual Wield")] as Any).feats).toBe(2);
     expect(choicesLeft([cls("fighter", 1)], [feat("Dual Wield"), feat("Keen Weapon")] as Any).feats).toBe(0);
+    expect(choicesLeft([cls("ranger", 5)], []).feats).toBe(0);
+    expect(choicesLeft([cls("ranger", 11)], []).feats).toBe(2);
     expect(choicesLeft([cls("paladin", 14)], []).feats).toBe(0);
   });
 });
@@ -171,6 +173,8 @@ describe("Mana Training", () => {
     const names = (items: Any[]) => availableFeats(feats, items, false).map((f: Any) => f.name);
     expect(names([])).not.toContain("Mana Training");
     expect(names([spells[0], ...taken])).toContain("Mana Training");
+    expect(names([cls("ranger", 6, { maxSpellLevel: 3 })])).toContain("Mana Training");
+    expect(names([cls("fighter", 6)])).not.toContain("Mana Training");
     expect(countTalent(taken, "mana-training")).toBe(2);
   });
 });

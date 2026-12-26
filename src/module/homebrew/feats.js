@@ -4,6 +4,7 @@
  * - Fighters get a feat at every level.
  * - Clerics and Magic-Users get one at every level that doesn't unlock a new spell tier.
  * - Spellblades get theirs at the same levels as Magic-Users.
+ * - Rangers get two, at levels 6 and 11.
  * - Thieves get a better skill (Skill Mastery) at odd levels and a feat at even ones.
  *
  * What's still to choose is worked out by counting: the feats a character's level gives, less the feats they have.
@@ -19,6 +20,7 @@ export const FEAT_LEVELS = {
   cleric: [2, 4, 6, 8, 10, 11, 12, 13, 14],
   "magic-user": [2, 4, 6, 8, 10, 12, 13, 14],
   spellblade: [2, 4, 6, 8, 10, 12, 13, 14],
+  ranger: [6, 11],
   thief: [2, 4, 6, 8, 10, 12, 14],
 };
 
@@ -62,7 +64,7 @@ export const choicesLeft = (classes, items) => {
 
 /**
  * The feats a character can choose from: not the ones they have, unless those can be taken again.
- * Mana Training is only for characters with spells.
+ * Mana Training is only for characters who have spells, or whose class gains them later (a Ranger).
  *
  * @param {object[]} feats - Every feat
  * @param {Iterable<Item>} items - Everything the character has
@@ -70,7 +72,7 @@ export const choicesLeft = (classes, items) => {
  * @returns {object[]}
  */
 export const availableFeats = (feats, items, arcane) => {
-  const caster = [...items].some((i) => i.type === "spell");
+  const caster = [...items].some((i) => i.type === "spell" || (i.type === "class" && i.system.maxSpellLevel > 0));
   const owned = new Set([...items].filter((i) => i.type === "ability").map((i) => plainName(i.name)));
   return feats
     .filter((f) => REPEATABLE.includes(f.name) || !owned.has(f.name))

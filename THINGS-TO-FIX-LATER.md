@@ -8,7 +8,7 @@ Ideas and fixes Eric has decided to save for later. Claude adds to this list as 
 
 ## Game rules
 
-- **What each class gets at each level.** Fighters, Clerics, Magic-Users and Thieves are done (feats and skill levels). Spellblades have their feats. Paladins, Rangers, Assassins and Spellblades still have drafted abilities in the "Class Level Plan" page of the Claude project, for Eric to look at more closely.
+- **What each class gets at each level.** Fighters, Clerics, Magic-Users and Thieves are done (feats and skill levels). Spellblades and Rangers have their feats. Paladins, Rangers, Assassins and Spellblades still have drafted abilities in the "Class Level Plan" page of the Claude project, for Eric to look at more closely.
 - **Spell books and deities, what's left** (the main part is built):
   - More deities, each with their own spells.
   - Check Claude's numbers for transcribing (100 gold and 1 day per tier) and Saint Ygg's list.

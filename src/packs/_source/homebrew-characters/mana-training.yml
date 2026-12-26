@@ -13,7 +13,7 @@ system:
   noTableLink: false
   exploration: ''
   blindroll: false
-  description: <p>Your maximum mana is 2 higher. The character sheet adds it by itself.</p><p>You need to have spells. You can take this feat more than once.</p>
+  description: <p>Your maximum mana is 2 higher. The character sheet adds it by itself.</p><p>Your class needs to have spells, now or at a later level. You can take this feat more than once.</p>
   tags: []
   feat: mana-training
 effects: []

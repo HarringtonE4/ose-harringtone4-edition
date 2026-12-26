@@ -102,7 +102,8 @@ In the same compendium. Based on OSE's classes, as a starting point to modify. (
 | Magic-User | 2, 4, 6, 8, 10, 12, 13, 14 (no new tier) | — |
 | Thief | 2, 4, 6, 8, 10, 12, 14 | 3, 5, 7, 9, 11, 13 |
 | Spellblade | 2, 4, 6, 8, 10, 12, 13, 14 (same as the Magic-User) | — |
-| Paladin, Ranger, Assassin | Not decided yet | — |
+| Ranger | 6, 11 | — |
+| Paladin, Assassin | Not decided yet | — |
 
 - **Skill Mastery** is the ability a Thief gets for each improved skill. That skill needs 2 less on the die. Each skill can be picked once.
 - **No attack bonus from levels:** every class starts and stays at +0. Feats, items and effects can add to it. (Monsters still get theirs from Hit Dice.)
@@ -159,7 +160,7 @@ In the "Feats" folder of the same compendium. Choose one with the button on the 
 | Keen Weapon | A natural 19 that hits is a critical. (A Graze stays a Graze) | Yes |
 | Physical Training | Maximum HP is 2 higher. Once per character | Yes |
 | Spell Study | Write a new spell in your spell book at no cost: any Magic-User spell of an unlocked tier. Can be taken more than once. Only offered to Magic-Users and Spellblades | Yes, it asks which spell |
-| Mana Training | Maximum mana is 2 higher. Can be taken more than once. Only offered to characters with spells | Yes |
+| Mana Training | Maximum mana is 2 higher. Can be taken more than once. Only offered to characters whose class has spells, now or at a later level | Yes |
 
 - **Reminders** show on the attacker's chat card after a critical miss, if the target has the feat (and a shield, for the shield feats) and was targeted.
 
