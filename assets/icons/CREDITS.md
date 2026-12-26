@@ -299,6 +299,7 @@ These are in `assets/traits`. The only changes were removing the black backgroun
 | icons/vicious-swing.png | sword-slice | Lorc | https://game-icons.net/1x1/lorc/sword-slice.html |
 | icons/brutish-shove.png | push | Delapouite | https://game-icons.net/1x1/delapouite/push.html |
 | icons/intimidating-strike.png | screaming | Lorc | https://game-icons.net/1x1/lorc/screaming.html |
+| icons/monster.png (made smaller, on a black disc) | imp-laugh | Lorc | https://game-icons.net/1x1/lorc/imp-laugh.html |
 | icons/intimidate.png | shouting | Lorc | https://game-icons.net/1x1/lorc/shouting.html |
 | icons/point-blank-shot.png | archery-target | Lorc | https://game-icons.net/1x1/lorc/archery-target.html |
 | icons/moving-reload.png | fast-arrow | Lorc | https://game-icons.net/1x1/lorc/fast-arrow.html |
@@ -316,6 +317,7 @@ These are in `assets/traits`. The only changes were removing the black backgroun
 | status/exhaustion-4.png (made smaller, with dots added) | tired-eye | Delapouite | https://game-icons.net/1x1/delapouite/tired-eye.html |
 | status/exhaustion-5.png (made smaller, with dots added) | tired-eye | Delapouite | https://game-icons.net/1x1/delapouite/tired-eye.html |
 | status/exhaustion-6.png (made smaller, with dots added) | tired-eye | Delapouite | https://game-icons.net/1x1/delapouite/tired-eye.html |
+| status/dying.png | half-dead | Delapouite | https://game-icons.net/1x1/delapouite/half-dead.html |
 | status/round-start.png | sunrise | Delapouite | https://game-icons.net/1x1/delapouite/sunrise.html |
 | status/fear.png | terror | Lorc | https://game-icons.net/1x1/lorc/terror.html |
 | status/fear-1.png (made smaller, with dots added) | terror | Lorc | https://game-icons.net/1x1/lorc/terror.html |

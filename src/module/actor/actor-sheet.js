@@ -6,6 +6,7 @@ import { withoutOverrides } from "../effects/form-overrides";
 import skipRollDialogCheck from "../helpers-behaviour";
 import { attackHands, slamWeapon } from "../homebrew/attack";
 import { deadlyDice } from "../homebrew/deadly-weapon";
+import { stopForIntimidate } from "../homebrew/fear";
 import { heldWeapons } from "../homebrew/hands";
 import { baseRateFromEncounter, encounterRate } from "../homebrew/rules";
 import { signed, weaponNumbers } from "../homebrew/sheet-view";
@@ -357,7 +358,10 @@ export default class OseActorSheet extends HandlebarsApplicationMixin(ActorSheet
   }
 
   static _onRollItem(event, target) {
-    const item = target.closest(".item-rollable") && this._getItemFromActor(target);
+    const entry = this._getItemFromActor(target);
+    // Homebrew: Intimidate has no dice of its own, so its row isn't "rollable"
+    if (entry && stopForIntimidate(entry)) return;
+    const item = target.closest(".item-rollable") && entry;
     if (item) return rollItem(item, { skipDialog: skipRollDialogCheck(event) });
   }
 

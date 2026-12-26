@@ -13,7 +13,7 @@ system:
   noTableLink: false
   exploration: ''
   blindroll: false
-  description: '<p>With your holy symbol equipped, roll 1d20 and compare the undead''s Hit Dice with your level.</p><ul><li><strong>Lower than your level:</strong> they''re always turned. If they''re 4 or more lower, they''re destroyed.</li><li><strong>The same as your level:</strong> 10 or higher turns them.</li><li><strong>1 higher:</strong> 15 or higher.</li><li><strong>2 higher:</strong> 20.</li><li><strong>Any higher:</strong> it can''t work.</li></ul><p>Then roll 1d12: that many Hit Dice of undead are affected, weakest first, and always at least one creature. Turned undead leave if they can, and won''t harm or touch you.</p>'
+  description: '<p>With your holy symbol equipped, roll 1d20 and compare the undead''s Hit Dice with your level.</p><ul><li><strong>Lower than your level:</strong> they''re always turned. If they''re 4 or more lower, they''re destroyed.</li><li><strong>The same as your level:</strong> 10 or higher turns them.</li><li><strong>1 higher:</strong> 15 or higher.</li><li><strong>2 higher:</strong> 20.</li><li><strong>Any higher:</strong> it can''t work.</li></ul><p>Then roll 1d12: that many Hit Dice of undead are affected, weakest first, and always at least one creature. Turned undead leave if they can, and won''t harm or touch you.</p><p>You can only turn undead that you can see. The effect ends for any of them that get out of your line of sight.</p>'
   tags: []
 effects: []
 folder: a10RbF27JLTjcjb8

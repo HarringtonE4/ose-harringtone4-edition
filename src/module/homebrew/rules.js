@@ -429,6 +429,7 @@ const ATTACK_TALENTS = {
   diehard: /^diehard\b/i,
   acumen: /^acumen\b/i,
   multilingual: /^multilingual\b/i,
+  "turn-undead": /^turn undead\b/i,
 };
 
 /**

@@ -307,7 +307,7 @@ const OseDice = {
     if (form?.bonus.value) parts.push(form.bonus.value);
 
     // Homebrew: range, off-hand weapon, Back-Stab and so on, ticked in the attack window
-    const choices = readChoices(form, data.roll.offhand, data.roll.grip);
+    const choices = readChoices(form, data.roll.offhand, data.roll.grip, data.roll.bothActions);
     parts.push(...choices.bonuses);
     const main = data.roll.weapon ?? { name: "", type: data.roll.damageType ?? "" };
     let weapon = { ...main, dmg: [...data.roll.dmg] };

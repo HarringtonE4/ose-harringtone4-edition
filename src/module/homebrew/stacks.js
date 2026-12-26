@@ -23,15 +23,17 @@ export const levelOf = (actor, kind) =>
 /** Is this a status with levels? */
 export const hasLevels = (statusId) => statusId in MOST;
 
+/** Put a status in the token's list, in place of any with the same id. */
+export const addStatus = (status) => {
+  // Foundry 14 keeps statuses by their id. Older versions have a list
+  if (Array.isArray(CONFIG.statusEffects))
+    CONFIG.statusEffects = [...CONFIG.statusEffects.filter((s) => s.id !== status.id), status];
+  else CONFIG.statusEffects[status.id] = status;
+};
+
 /** Put one icon for each kind in the token's list. Fear takes the place of Foundry's own, which has no rules. */
 export const addLevelStatuses = () => {
-  for (const kind of Object.keys(MOST)) {
-    const status = { id: kind, name: `OSE.homebrew.${kind}.name`, img: picture(kind) };
-    // Foundry 14 keeps statuses by their id. Older versions have a list
-    if (Array.isArray(CONFIG.statusEffects))
-      CONFIG.statusEffects = [...CONFIG.statusEffects.filter((s) => s.id !== kind), status];
-    else CONFIG.statusEffects[kind] = status;
-  }
+  for (const kind of Object.keys(MOST)) addStatus({ id: kind, name: `OSE.homebrew.${kind}.name`, img: picture(kind) });
 };
 
 // Changes to someone's levels wait for each other, so that quick clicks all count

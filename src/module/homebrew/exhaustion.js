@@ -43,8 +43,8 @@ export const onExhausted = async (effect, options, userId) => {
     content: `<p>${foundry.utils.escapeHTML(lines.join(" "))}</p>`,
   });
   if (dead) await actor.toggleStatusEffect(CONFIG.specialStatusEffects.DEFEATED, { active: true, overlay: true });
-  // The DM went one too far, or changed their mind
-  else if (options.oseLevelBefore >= EXHAUSTION.death)
+  // The DM went one too far, or changed their mind. A monster at 0 HP is dead anyway
+  else if (options.oseLevelBefore >= EXHAUSTION.death && !(actor.type === "monster" && actor.system.hp.value <= 0))
     await actor.toggleStatusEffect(CONFIG.specialStatusEffects.DEFEATED, { active: false });
 
   // Half of maximum HP can be less than what they have left

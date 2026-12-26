@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { applyDeathSave } from "../zero-hp";
+import { applyDeathSave, checkZeroHp } from "../zero-hp";
 
 describe("turn order", () => {
   afterEach(() => vi.unstubAllGlobals());
@@ -71,14 +71,51 @@ describe("after the Save vs Death", () => {
     vi.stubGlobal("game", { i18n: { format: (k: string) => k } });
     vi.stubGlobal("ChatMessage", { create: vi.fn(), getSpeaker: vi.fn() });
     vi.stubGlobal("foundry", { ...foundry, utils: { ...foundry.utils, escapeHTML: String } });
-    const actor = { name: "Eric", system: { hp: { value: 0 } }, update: vi.fn(), toggleStatusEffect: vi.fn() };
+    const actor = {
+      name: "Eric",
+      system: { hp: { value: 0 } },
+      update: vi.fn(),
+      toggleStatusEffect: vi.fn(),
+      statuses: new Set(["dying"]),
+    };
     await applyDeathSave(actor as never, { total: natural, dice: [{ total: natural }] } as never);
     return [actor.toggleStatusEffect.mock.calls.map(([s]) => s), actor.update.mock.calls.length];
   };
 
   it("knocks them out, wakes them on a natural 20, or leaves a failure to the DM", async () => {
-    expect(await save(12)).toEqual([["prone", "unconscious"], 0]);
+    expect(await save(12)).toEqual([["prone", "dying", "unconscious"], 0]);
     expect(await save(20)).toEqual([["prone"], 1]);
     expect(await save(5)).toEqual([[], 0]);
+  });
+});
+
+describe("when HP reaches 0, and after healing", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const change = async (type: string, before: number, now: number, statuses: string[] = []) => {
+    const card = vi.fn();
+    vi.stubGlobal("game", { i18n: { format: (k: string) => k, localize: (k: string) => k } });
+    vi.stubGlobal("CONFIG", { ...CONFIG, specialStatusEffects: { DEFEATED: "dead" } });
+    vi.stubGlobal("ChatMessage", { create: card, getSpeaker: vi.fn() });
+    const appliedEffects = statuses.map((s) => ({ statuses: new Set([s]) }));
+    const actor = { type, name: "X", appliedEffects, statuses: new Set(statuses), toggleStatusEffect: vi.fn() };
+    await checkZeroHp(actor as never, before, now);
+    return [
+      actor.toggleStatusEffect.mock.calls.map(([s, { active }]) => `${active ? "+" : "-"}${s}`),
+      card.mock.calls.length,
+    ];
+  };
+
+  it("marks a monster dead, with no card", async () => {
+    expect(await change("monster", 4, 0)).toEqual([["+dead"], 0]);
+    expect(await change("monster", 4, 1)).toEqual([[], 0]);
+    expect(await change("monster", 0, 3, ["dead"])).toEqual([["-dead"], 0]);
+    expect(await change("monster", 0, 3, ["dead", "exhaustion-6"])).toEqual([[], 0]);
+  });
+
+  it("marks a character dying and asks for the save, until they're healed", async () => {
+    expect(await change("character", 4, 0)).toEqual([["+dying"], 1]);
+    expect(await change("character", 0, 0, ["dying"])).toEqual([[], 0]);
+    expect(await change("character", 0, 2, ["dying"])).toEqual([["-dying"], 0]);
+    expect(await change("character", 0, 2, ["unconscious"])).toEqual([["-unconscious"], 0]);
   });
 });

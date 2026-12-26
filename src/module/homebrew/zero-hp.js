@@ -1,7 +1,7 @@
 /**
- * @file Homebrew: what happens when a character drops to 0 HP.
+ * @file Homebrew: what happens at 0 HP. A monster is marked dead.
  *
- * A chat card appears asking for a Save vs Death. If the save succeeds, the
+ * A character is marked dying, and a chat card appears asking for a Save vs Death. If the save succeeds, the
  * character rolls on a wound chart that depends on the type of damage
  * (Slashing, Piercing, Bludgeoning, or Corruption/Madness/Disease for
  * magic/holy/necrotic damage).
@@ -11,35 +11,56 @@
  * The wound charts are ordinary Foundry Roll Tables, kept in the "Homebrew Wound Charts" compendium.
  * A table with the same name in the world's Rollable Tables tab is used instead, so a DM can make their own version.
  */
-import { DAMAGE_TYPES, DEATH_SAVE_TARGET, deathSaveOutcome, woundChartName, woundChartsFor } from "./rules";
+import {
+  DAMAGE_TYPES,
+  DEATH_SAVE_TARGET,
+  deathSaveOutcome,
+  EXHAUSTION,
+  exhaustionLevel,
+  woundChartName,
+  woundChartsFor,
+} from "./rules";
+import { addStatus } from "./stacks";
 
-/**
- * Before an update: remember the HP so we can tell when it crosses 0.
- * (Foundry hook "preUpdateActor")
- */
-export const rememberHp = (actor, changes, options) => {
-  if (actor.type !== "character") return;
-  if (foundry.utils.getProperty(changes, "system.hp.value") === undefined) return;
-  options.osePreviousHp = actor.system.hp.value;
+/** The status of a character at 0 HP who hasn't made their Save vs Death yet. */
+export const DYING = "dying";
+
+/** Add Dying to the token's list of statuses. */
+export const addDyingStatus = () =>
+  addStatus({ id: DYING, name: "OSE.homebrew.death.dying", img: `${CONFIG.OSE.assetsPath}/status/dying.png` });
+
+const setStatus = async (actor, status, active) => {
+  if (actor.statuses.has(status) !== active) await actor.toggleStatusEffect(status, { active, overlay: active });
 };
 
 /**
- * After an update: if a character just went from above 0 HP to 0 or less, post the card.
- * If they were at 0 and got healed, they wake up.
- * (Foundry hook "updateActor")
+ * After someone's HP changed: at 0, a monster is dead, and a character is dying and gets the card.
+ * If they were at 0 and got healed, that ends and they wake up.
+ *
+ * @param {Actor} actor - Whose HP changed
+ * @param {number} before - Their HP before
+ * @param {number} now - Their HP now
+ * @param {string} [damageType] - What kind of damage it was ("" if unknown)
  */
-export const checkZeroHp = async (actor, changes, options, userId) => {
-  if (userId !== game.user.id || actor.type !== "character") return;
-  const newHp = foundry.utils.getProperty(changes, "system.hp.value");
-  if (newHp > 0 && options.osePreviousHp <= 0 && actor.statuses?.has("unconscious"))
-    await actor.toggleStatusEffect("unconscious", { active: false });
-  if (newHp === undefined || newHp > 0 || !(options.osePreviousHp > 0)) return;
-  await postDeathSaveCard(actor, options.oseDamageType ?? "");
+export const checkZeroHp = async (actor, before, now, damageType = "") => {
+  const falls = before > 0 && now <= 0;
+  const healed = before <= 0 && now > 0;
+  if (!falls && !healed) return;
+  if (actor.type === "monster") {
+    // Healing doesn't help against level 6 of Exhaustion
+    if (falls || exhaustionLevel(actor.appliedEffects) < EXHAUSTION.death)
+      await setStatus(actor, CONFIG.specialStatusEffects.DEFEATED, falls);
+    return;
+  }
+  if (actor.type !== "character") return;
+  await setStatus(actor, DYING, falls);
+  if (healed) await setStatus(actor, "unconscious", false);
+  else await postDeathSaveCard(actor, damageType);
 };
 
 /**
  * After the Save vs Death: knock the character out, or bring them back to 1 HP on a natural 20.
- * A failed save changes nothing here, because the DM may have called a different number.
+ * A failed save changes nothing here, so they are still marked dying, because the DM may have called a different number.
  *
  * @param {Actor} actor - The character at 0 HP
  * @param {Roll} roll - The save they rolled
@@ -49,7 +70,10 @@ export async function applyDeathSave(actor, roll) {
   if (outcome === "failed" || actor.system.hp.value > 0) return;
   await actor.toggleStatusEffect("prone", { active: true });
   if (outcome === "awake") await actor.update({ "system.hp.value": 1 });
-  else await actor.toggleStatusEffect("unconscious", { active: true });
+  else {
+    await setStatus(actor, DYING, false);
+    await actor.toggleStatusEffect("unconscious", { active: true });
+  }
   const text = game.i18n.format(`OSE.homebrew.death.${outcome}`, { name: actor.name });
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),

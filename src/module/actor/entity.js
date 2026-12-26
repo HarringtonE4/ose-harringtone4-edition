@@ -22,9 +22,9 @@ import OseDice from "../helpers-dice";
 import { archetypeScores } from "../homebrew/archetypes";
 import { attackChoices, attackHands, attackWeapon } from "../homebrew/attack";
 import { deadlyDice } from "../homebrew/deadly-weapon";
-import { offerChoices } from "../homebrew/feats";
 import { addFocus } from "../homebrew/focus";
 import { heldIn, heldShield, weaponDamage } from "../homebrew/hands";
+import { monsterIcon, NOBODY, replaceOldIcon } from "../homebrew/monster-icon";
 import { checkMorale } from "../homebrew/morale";
 import { stopIfEmpty } from "../homebrew/reload";
 import {
@@ -37,6 +37,7 @@ import {
   UNARMED_DAMAGE,
 } from "../homebrew/rules";
 import { hasLevels, levelOf, setLevel } from "../homebrew/stacks";
+import { checkZeroHp } from "../homebrew/zero-hp";
 import OseItem from "../item/entity";
 
 /**
@@ -104,11 +105,12 @@ export default class OseActor extends Actor {
   static migrateData(source) {
     // Fixing missing img
     if (source?.img === "") {
-      source.img = "icons/svg/mystery-man.svg";
+      source.img = NOBODY;
     }
     if (source?.prototypeToken?.texture?.img === "") {
-      source.prototypeToken.texture.img = "icons/svg/mystery-man.svg";
+      source.prototypeToken.texture.img = NOBODY;
     }
+    replaceOldIcon(source);
     // Fixing missing movement.value by moving it to details.movement
     if (source?.system?.movement?.value && !source?.system?.details.movement) {
       source.system.details.movement = source.system.movement.value;
@@ -116,6 +118,17 @@ export default class OseActor extends Actor {
     }
 
     return source;
+  }
+
+  /**
+   * Homebrew: monsters start with a picture of their own.
+   *
+   * @override
+   */
+  static getDefaultArtwork(actorData = {}) {
+    if (actorData.type !== "monster") return super.getDefaultArtwork(actorData);
+    const img = monsterIcon();
+    return { img, texture: { src: img } };
   }
 
   applyActiveEffects(phase) {
@@ -197,7 +210,13 @@ export default class OseActor extends Actor {
       newData["system.thac0.value"] = 19 - bbaValue;
     }
 
-    return super.update(newData, options);
+    // Homebrew: reaching 0 HP, or being healed from it, changes someone's status.
+    // (Checked here and not in a Foundry hook, so it also works for tokens that are copies of their monster.)
+    const hpBefore = this.system.hp?.value;
+    const updated = await super.update(newData, options);
+    const hp = foundry.utils.getProperty(foundry.utils.expandObject(newData), "system.hp.value");
+    if (hp !== undefined) await checkZeroHp(this, hpBefore, Number(hp), options.oseDamageType);
+    return updated;
   }
 
   async createEmbeddedDocuments(embeddedName, data = [], context = {}) {
@@ -248,7 +267,7 @@ export default class OseActor extends Actor {
     await classItem.update({ "system.level": system.level + 1 });
     await this.postClassChanges(classItem, before, null, { levelUp: true });
     await this.offerAbilities(classItem, classItem.system.level);
-    await offerChoices(this, classItem);
+    // Homebrew: a feat or skill to choose shows up as a button on the Abilities tab
   }
 
   // HP for reaching a level.
@@ -1030,7 +1049,11 @@ export default class OseActor extends Actor {
         offhand: hands.offhand,
         versatile: hands.versatile,
         grip: hands.grip,
-        choices: attackChoices(this, attData.item?.system, options.type, hands),
+        bothActions: attData.roll.bothActions,
+        choices: {
+          ...attackChoices(this, attData.item?.system, options.type, hands),
+          feat: attData.roll.bothActions && `OSE.homebrew.choice.${attData.roll.bothActions}`,
+        },
       },
     };
     // Roll and return

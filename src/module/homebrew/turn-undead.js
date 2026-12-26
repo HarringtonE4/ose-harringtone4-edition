@@ -7,6 +7,8 @@
  * - Any stronger: it can't work.
  */
 
+import { hasTalent } from "./rules";
+
 /** What the d20 needs for undead with as many Hit Dice as the Cleric's level, then 1 more, then 2 more. */
 export const TURN_TARGETS = [10, 15, 20];
 
@@ -38,8 +40,8 @@ export const turnResult = (level, hitDice, roll) => {
  * @returns {string}
  */
 export const turnUndeadNote = (item) => {
-  const { actor, name, type, system } = item;
-  if (type !== "ability" || !/^turn undead\b/i.test(name ?? "") || system.roll !== "1d20") return "";
+  const { actor, system } = item;
+  if (!hasTalent([item], "turn-undead") || system.roll !== "1d20") return "";
   const cleric = actor?.system?.classes?.find((c) => c.system.key === "cleric");
   const level = Number(cleric?.system.level ?? actor?.system?.details?.level) || 1;
   const say = (key, data) => game.i18n.format(`OSE.homebrew.turn.${key}`, data);
@@ -48,5 +50,5 @@ export const turnUndeadNote = (item) => {
     say("always", { hd: level }),
     ...TURN_TARGETS.map((target, i) => say(target === 20 ? "exactly" : "target", { target, hd: level + i })),
   ];
-  return `<ul>${lines.map((line) => `<li>${line}</li>`).join("")}</ul><p>${say("howMany", { dice: TURNED_HIT_DICE })}</p>`;
+  return `<ul>${lines.map((line) => `<li>${line}</li>`).join("")}</ul><p>${say("howMany", { dice: TURNED_HIT_DICE })}</p><p>${say("sight")}</p>`;
 };

@@ -272,6 +272,12 @@ describe("feats that use both actions", () => {
     expect(readChoices(null).bothActions).toBe("");
   });
 
+  it("have buttons for characters, not a menu", () => {
+    const fighter = { ...actor, type: "character" };
+    expect((attackChoices(fighter, { damage: "1d8" }, "melee", hands) as Any).bothActions).toEqual([]);
+    expect(readChoices(null, null, 0, "vicious-swing").bothActions).toBe("vicious-swing");
+  });
+
   it("add one weapon die", () => {
     expect(["1d8", "2d6", "d10", "1", undefined].map((d: Any) => extraDie(d))).toEqual(["1d8", "1d6", "1d10", "", ""]);
   });

@@ -40,6 +40,9 @@
     {{#if choices.grip}}
     <p class="hint">{{localize "OSE.homebrew.choice.grip" attack=choices.grip}}</p>
     {{/if}}
+    {{#if choices.feat}}
+    <p class="hint">{{localize choices.feat}}</p>
+    {{/if}}
     {{#if choices.bothActions}}
     <div class="form-group">
         <label>{{localize "OSE.homebrew.choice.bothActions"}}</label>

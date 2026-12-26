@@ -11,6 +11,7 @@ import OseCharacterGpCost from "../dialog/character-gp-cost";
 import OseCharacterModifiers from "../dialog/character-modifiers";
 import skipRollDialogCheck from "../helpers-behaviour";
 import { attackWithHeld, attackWithShield, slamWeapon } from "../homebrew/attack";
+import { combatButtons, useCombatButton } from "../homebrew/combat-buttons";
 import { choiceButtons, makeChoice } from "../homebrew/feats";
 import { findFocus, focusKinds } from "../homebrew/focus";
 import { handButtons, heldIn, heldShield, holdWeapon } from "../homebrew/hands";
@@ -53,6 +54,7 @@ export default class OseActorSheetCharacter extends OseActorSheet {
       shieldSlam: OseActorSheetCharacter._onShieldSlam,
       holdWeapon: OseActorSheetCharacter._onHoldWeapon,
       attack: OseActorSheetCharacter._onAttack,
+      combatButton: OseActorSheetCharacter._onCombatButton,
       reload: OseActorSheetCharacter._onReload,
     },
   };
@@ -169,6 +171,7 @@ export default class OseActorSheetCharacter extends OseActorSheet {
       init: signed(system.init),
       attackBonus: signed(system.thac0.bba),
       attack: this._attackView(),
+      buttons: combatButtons(this.actor.items),
       ready: this.#readyView(),
       xpPercent: barPercent(xp?.value, xp?.next),
       // Homebrew: the Combat tab only shows what the character is holding, main hand first
@@ -545,6 +548,12 @@ export default class OseActorSheetCharacter extends OseActorSheet {
   // Homebrew: the Attack button, for the weapons being held
   static _onAttack(event) {
     return attackWithHeld(this.actor, { skipDialog: skipRollDialogCheck(event) });
+  }
+
+  // Homebrew: the small buttons under Attack
+  static _onCombatButton(event, target) {
+    const item = this.actor.items.get(target.dataset.itemId);
+    if (item) return useCombatButton(item, { skipDialog: skipRollDialogCheck(event) });
   }
 
   // Homebrew: reload a crossbow

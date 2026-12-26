@@ -18,6 +18,13 @@
     <span>{{ink.attack.name}}</span>
     {{#if ink.attack.attack}}<span class="ink-attack-sum">{{localize "OSE.homebrew.sheet.toHit" attack=ink.attack.attack}}<br />{{localize "OSE.homebrew.sheet.damageOf" damage=ink.attack.damage}}</span>{{/if}}
   </button>
+  {{#if ink.buttons.length}}
+  <div class="ink-choices">
+    {{#each ink.buttons as |b|}}
+    <a class="ink-button" data-action="combatButton" data-item-id="{{b.itemId}}" data-tooltip="{{b.hint}}">{{b.name}}</a>
+    {{/each}}
+  </div>
+  {{/if}}
   {{#if ink.weapons.length}}
   <div class="ink-weapon ink-weapon-head">
     <span>{{localize "OSE.homebrew.sheet.weapon"}}</span><span>{{localize "OSE.homebrew.sheet.held"}}</span><span>{{localize "OSE.homebrew.sheet.damage"}}</span><span>{{localize "OSE.homebrew.sheet.type"}}</span>

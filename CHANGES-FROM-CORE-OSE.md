@@ -93,7 +93,7 @@ In the same compendium. Based on OSE's classes, as a starting point to modify. (
 - **Taken out of the game:** Stronghold, Followers and Assassins Guild. No class gets them.
 - **Race-only classes:** the sheet refuses the class unless the character already has that race. Change this under "Only for races" in the class window.
 - **Gaining a level changes nothing by itself** except the level number, plus the things that count it (what a rest gives back). Everything else comes from the class's own list of what it gets at each level. HP, mana and saves don't go up.
-- **Feats and skill levels:** the levels below let the player choose a feat, or improve a skill. A window opens at each of those levels, and a button at the top of the Abilities tab shows what's still to choose. The game counts the feats a character has, so one dragged on by hand uses up a choice.
+- **Feats and skill levels:** the levels below let the player choose a feat, or improve a skill. A button at the top of the Abilities tab shows what's still to choose, and no window opens by itself. The game counts the feats a character has, so one dragged on by hand uses up a choice.
 
 | Class | A feat at levels | Improve a skill at levels |
 |---|---|---|
@@ -111,7 +111,7 @@ In the same compendium. Based on OSE's classes, as a starting point to modify. (
 - **Clerics cast from level 1** (core OSE: level 2).
 - **Arcane casters (Magic-User, Spellblade) read spells from a spell book.** Adding the class to a character adds a Spell Book (30 coins). It must be held in the off hand to cast.
 - **Clerics and Paladins need a holy symbol equipped** (5 coins). Adding the class adds one. It's worn, so it doesn't use a hand. Without it Clerics can't cast spells, and Turn Undead, Smite Unholy, Sense Unholy, Lay on Hands and Disease Immunity don't work.
-- **Turn Undead** uses 1d20 and no table (core OSE: 2d6 and a table). Compare the undead's Hit Dice with the Cleric's level: lower is always turned, and 4 or more lower is destroyed. The same needs 10 or higher, 1 above needs 15, 2 above needs 20, and any more can't be turned. Then 1d12 Hit Dice of undead are affected, weakest first, at least one creature. The chat card works the numbers out for the Cleric's level.
+- **Turn Undead** uses 1d20 and no table (core OSE: 2d6 and a table). Compare the undead's Hit Dice with the Cleric's level: lower is always turned, and 4 or more lower is destroyed. The same needs 10 or higher, 1 above needs 15, 2 above needs 20, and any more can't be turned. Then 1d12 Hit Dice of undead are affected, weakest first, at least one creature. The chat card works the numbers out for the Cleric's level. Only undead in the Cleric's line of sight are affected, and it ends for any that get out of sight.
 - **Paladin:** a holy warrior with no spells, no Divine Magic and no Turn Undead. Same XP as the Cleric.
   - Sense Unholy: while concentrating, feel undead and demons within 60 feet. The DM says what they feel.
   - Smite Unholy: the first time each unholy target (undead or demon) is hit by an attack, it takes 1d6 holy damage. Not again on the same target for 24 hours.
@@ -164,10 +164,10 @@ In the "Feats" folder of the same compendium. Choose one with the button on the 
 | Physical Training | Maximum HP is 2 higher. Once per character | Yes |
 | Spell Study | Write a new spell in your spell book at no cost: any Magic-User spell of an unlocked tier. Can be taken more than once. Only offered to Magic-Users and Spellblades | Yes, it asks which spell |
 | Mana Training | Maximum mana is 2 higher. Can be taken more than once. Only offered to characters whose class has spells, now or at a later level | Yes |
-| Vicious Swing | Use both actions for one melee attack, with an extra weapon die of damage on a Graze, Hit or Critical | Yes, picked in the attack window |
-| Brutish Shove | Use both actions for one melee attack. On a Hit, a target your size or smaller is pushed 5 feet, or 10 on a Critical | Reminder |
-| Intimidating Strike | Use both actions for one melee attack. On a Hit or Critical, the target gains 1 stack of Fear | Yes, with a button for the DM |
-| Intimidate | Use an action. The target makes a Will save, and has to roll your STR score or higher. On a failure it gains 1 stack of Fear | Yes. Target the creature, then click the feat |
+| Vicious Swing | Use both actions for one melee attack, with an extra weapon die of damage on a Graze, Hit or Critical | Yes, with a button under Attack |
+| Brutish Shove | Use both actions for one melee attack. On a Hit, a target your size or smaller is pushed 5 feet, or 10 on a Critical | Reminder, with a button under Attack |
+| Intimidating Strike | Use both actions for one melee attack. On a Hit or Critical, the target gains 1 stack of Fear | Yes, with a button under Attack, and one on the chat card for the DM |
+| Intimidate | Use an action. The target makes a Will save, and has to roll your STR score or higher. On a failure it gains 1 stack of Fear | Yes, with a button under Attack. Target the creature first |
 | Point-Blank Shot | +1 damage with ranged weapons at close range | Yes, with the "Close range" checkbox |
 | Moving Reload | Move and reload as a single action | No |
 | Dodge | Use your reaction to move 5 feet in any direction. Not in plate | No |
@@ -307,11 +307,12 @@ A status with 6 levels, and the levels add up. At level 3, someone has everythin
 | Close range / Long range | Missile attacks | +1 / -1 to the attack. Neither ticked = medium. Both can be ticked |
 | Dual-wield | A weapon in each hand | Starts ticked. Makes a dual-wield attack (see below). Untick it to use the main hand only |
 | Use both hands | A versatile weapon held in both hands | Starts ticked. Untick it to do the one-handed damage |
-| Use both actions for | Melee attacks, with Vicious Swing, Brutish Shove or Intimidating Strike | A list to pick one of those feats from. Starts on a normal attack |
+| Use both actions for | Monsters with Vicious Swing, Brutish Shove or Intimidating Strike | A list to pick one of those feats from. Characters have buttons instead (see below) |
 | Torch is lit | Torches | +1 fire damage, which armor doesn't reduce |
 | Back-Stab | Anyone with that ability | +4 to the attack, and doubles the weapon damage |
 | Assassination | Anyone with that ability | +4 to the attack. On a Hit or Critical, the card has a Save vs Death button, or doubles the damage if the target is a higher level or Hit Dice |
 
+- **Small buttons under Attack,** on a character's Combat tab: Vicious Swing, Brutish Shove, Intimidating Strike, Intimidate and Turn Undead. Each one only shows for characters who have it. The first three make a melee attack with the held weapon.
 - **Reminders:** the attack card shows a note for Chop, Cleave, Disengage and fire.
 - The "Ascending AC" setting is on by default, so sheets show Attack Bonus instead of THAC0.
 
@@ -367,6 +368,8 @@ A status with 6 levels, and the levels add up. At level 3, someone has everythin
 
 ## 0 HP and wound charts
 
+- **Monsters at 0 HP get the Dead status.** Healing them above 0 takes it off, except at level 6 of Exhaustion.
+- **Characters at 0 HP get the Dying status.** It ends when their Save vs Death succeeds (they're Unconscious instead) or when they're healed above 0. After a failed save it stays until the DM changes it.
 - When a character drops to 0 HP, a chat card asks for a **Save vs Death** (1d20, no modifiers, 10+).
 - If the save succeeds, the character rolls on a wound chart based on the damage type:
 
@@ -549,6 +552,9 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 
 ## Icons
 
+- **New monsters start with a monster picture** (core OSE: Foundry's grey figure). Older monsters that still had the grey figure get it too, but tokens already on the map keep theirs.
+- **Each monster gets a random color when it's placed on the map,** if it uses that picture. Colors aren't repeated until all 12 are used. A copied token gets a new one. Monsters with their own picture, or a tint the DM picked, are left alone.
+
 - All homebrew weapons, armor, helmets, gear, treasure, races, classes, abilities and feats have their own **black and white icon** (white drawing on a black square) from https://game-icons.net.
 - Brand-new items start with a matching black and white picture for their kind: weapon, armor, spell, item, container, ability, class, race.
 - The full list, including what still needs an icon, is in [ITEM-ICONS-LIST.md](ITEM-ICONS-LIST.md). The artists are credited in `assets/icons/CREDITS.md`.
@@ -638,7 +644,9 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - No HP rolling: `levelUp` and `addClass` in `entity.js`; roll-HP checkbox removed from `templates/actors/dialogs/class-start.html`
 - Generate Saves prefill: `monster-sheet.js` (`generateSave`) and `templates/actors/dialogs/monster-saves.html`
 - Rest button: `src/module/homebrew/rest.js` (amounts: `restRecovery` in `rules.js`); sheet action in `src/module/actor/character-sheet.js`
-- 0 HP card and wound chart buttons: `src/module/homebrew/zero-hp.js`; hooks registered in `src/ose.js`
+- 0 HP statuses, card and wound chart buttons: `src/module/homebrew/zero-hp.js`; `checkZeroHp` is called from `update` in `entity.js`, and the button hook is in `src/ose.js`
+- Small buttons under Attack: `src/module/homebrew/combat-buttons.js`, `attackWithFeat` in `attack.js`
+- Monster picture and colors: `src/module/homebrew/monster-icon.js`, `getDefaultArtwork` in `entity.js`, hook `preCreateToken`
 - Attack roll and chat card: `src/module/actor/entity.js` (`rollAttack`, `applyDamage`), `src/module/helpers-dice.js` (`digestAttackResult`, `sendAttackRoll`), `src/templates/chat/roll-attack.html`, `src/module/helpers-chat.ts`
 - DR and mana on actors: `src/module/actor/data-model-character.js`, `data-model-monster.js`; sheets in `src/templates/actors/partials/`
 - Spells: `src/packs/_source/homebrew-spells/*.yml`, pictures in `assets/icons/spells/`. Free ones have `cantrip: true`; cost is `spellManaCost` in `rules.js`. Classes give cantrips through their ability list. A tier is still called `lvl` in the code

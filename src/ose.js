@@ -26,6 +26,7 @@ import * as treasure from "./module/helpers-treasure";
 import { onExhausted } from "./module/homebrew/exhaustion";
 import { activateFearButtons, addTimeButton, fadeFear, onFearAdded, startFear } from "./module/homebrew/fear";
 import { onFeatAdded } from "./module/homebrew/feats";
+import { tintMonster } from "./module/homebrew/monster-icon";
 import { addRoundStart, onRoundStart } from "./module/homebrew/round-start";
 import { lowerAllShields, lowerShieldOnTurn } from "./module/homebrew/shield";
 import {
@@ -36,7 +37,7 @@ import {
   syncAllDeities,
 } from "./module/homebrew/spell-access";
 import { activateLevelIcons, addLevelStatuses } from "./module/homebrew/stacks";
-import { activateDeathSaveButtons, checkZeroHp, rememberHp } from "./module/homebrew/zero-hp";
+import { activateDeathSaveButtons, addDyingStatus } from "./module/homebrew/zero-hp";
 import { ITEM_DATA_MODELS } from "./module/item/data-models";
 import OseItem from "./module/item/entity";
 import OseItemSheet from "./module/item/item-sheet";
@@ -103,8 +104,9 @@ Hooks.once("init", async () => {
   // Register APIs of Foundry VTT Modules we explicitly support that provide custom hooks
   registerFVTTModuleAPIs();
 
-  // Homebrew: Fear has 1, 2 or 3 stacks
+  // Homebrew: Fear and Exhaustion have levels, and characters at 0 HP are dying
   addLevelStatuses();
+  addDyingStatus();
 
   CONFIG.Actor.documentClass = OseActor;
   CONFIG.Item.documentClass = OseItem;
@@ -198,9 +200,7 @@ Hooks.on("renderRollTableSheet", treasure.augmentTable);
 Hooks.on("renderActiveEffectConfig", augmentEffectConfig);
 Hooks.on("updateActor", party.update);
 
-// Homebrew: Save vs Death and wound charts when a character drops to 0 HP
-Hooks.on("preUpdateActor", rememberHp);
-Hooks.on("updateActor", checkZeroHp);
+// Homebrew: the Save vs Death and wound chart buttons (the card is posted from OseActor.update)
 Hooks.on("renderChatMessageHTML", activateDeathSaveButtons);
 
 // Homebrew: Fear, its morale checks, how it wears off, and the buttons that cause it
@@ -216,6 +216,9 @@ Hooks.on("renderChatMessageHTML", activateFearButtons);
 // Homebrew: every fight has a Start of Round entry, and its turn opens a window for the DM
 Hooks.on("createCombat", addRoundStart);
 Hooks.on("updateCombat", onRoundStart);
+
+// Homebrew: monsters without a picture of their own get a random colour on the map
+Hooks.on("preCreateToken", tintMonster);
 
 // Homebrew: a raised shield comes down at the start of the character's next turn
 Hooks.on("updateCombat", lowerShieldOnTurn);

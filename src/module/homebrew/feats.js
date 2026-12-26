@@ -254,11 +254,3 @@ export const makeChoice = async (actor, kind) => {
   const item = actor.items.get(kind);
   return item && questionFor(item)?.(item);
 };
-
-/** After gaining a level, go straight to choosing what it gives. */
-export const offerChoices = async (actor, cls) => {
-  const { key, level } = cls.system;
-  const left = choicesLeft(actor.system.classes, actor.items);
-  if (left.skills && SKILL_LEVELS[key]?.includes(level)) await addSkillMastery(actor);
-  if (left.feats && FEAT_LEVELS[key]?.includes(level)) await chooseFeat(actor);
-};

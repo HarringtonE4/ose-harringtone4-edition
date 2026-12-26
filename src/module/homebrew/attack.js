@@ -126,11 +126,14 @@ export const attackHands = (actor, item, type, ignoreBonus = false) => {
 };
 
 /** Feats that use both of a turn's actions for one melee attack. Only one can be used at a time. */
-const BOTH_ACTIONS = ["vicious-swing", "brutish-shove", "intimidating-strike"];
+export const BOTH_ACTIONS = ["vicious-swing", "brutish-shove", "intimidating-strike"];
 
-/** The ones this attacker can choose from. Vicious Swing needs a weapon with damage dice. */
+/**
+ * The ones a monster can choose from in the attack window. Characters have buttons for them instead (see combat-buttons.js).
+ * Vicious Swing needs a weapon with damage dice.
+ */
 const bothActionsChoices = (actor, weapon, type) =>
-  type === "melee"
+  type === "melee" && actor?.type !== "character"
     ? BOTH_ACTIONS.filter(
         (feat) => hasTalent(actor?.items, feat) && (feat !== "vicious-swing" || extraDie(weapon?.damage)),
       ).map((feat) => ({ value: feat, label: game.i18n.localize(`OSE.homebrew.choice.${feat}`) }))
@@ -163,9 +166,10 @@ export const attackChoices = (actor, weapon, type, { offhand, versatile, grip })
  * @param {HTMLFormElement | null} form - The window's form, if it was shown
  * @param {object | null} [offhand] - From attackHands
  * @param {number} [grip] - From attackHands
+ * @param {string} [feat] - The feat whose button started this attack
  * @returns {{ bonuses: number[], offhand: boolean, oneHand: boolean, lit: boolean, backstab: boolean, assassination: boolean, close: boolean, bothActions: string }}
  */
-export const readChoices = (form, offhand = null, grip = 0) => {
+export const readChoices = (form, offhand = null, grip = 0, feat = "") => {
   const ticked = (name) => !!form?.[name]?.checked;
   const useOffhand = !!offhand && (form ? ticked("offhand") : !offhand.optional);
   const oneHand = !!form?.twoHands && !ticked("twoHands");
@@ -184,8 +188,8 @@ export const readChoices = (form, offhand = null, grip = 0) => {
     backstab,
     assassination,
     close: ticked("rangeClose"),
-    // The feat picked under "Use both actions", or nothing
-    bothActions: form?.bothActions?.value ?? "",
+    // The feat that uses both actions, or nothing
+    bothActions: feat || (form?.bothActions?.value ?? ""),
   };
 };
 
@@ -200,6 +204,13 @@ export const attackWithShield = (actor, options = {}) => {
   if (item) return actor.targetAttack({ item, roll: { slam: true } }, "melee", options);
 };
 
+const askUnarmed = () =>
+  foundry.applications.api.DialogV2.confirm({
+    window: { title: game.i18n.localize("OSE.homebrew.unarmed.title") },
+    content: `<p>${game.i18n.format("OSE.homebrew.unarmed.ask", { damage: String(UNARMED_DAMAGE) })}</p>`,
+    rejectClose: false,
+  });
+
 /**
  * The Attack button: attack with whatever the character is holding, or offer an unarmed attack.
  *
@@ -211,10 +222,28 @@ export const attackWithHeld = async (actor, options = {}) => {
   const weapon = main ?? off;
   if (weapon) return weapon.rollWeapon(options);
   if (slamWeapon(actor)) return attackWithShield(actor, options);
-  const unarmed = await foundry.applications.api.DialogV2.confirm({
-    window: { title: game.i18n.localize("OSE.homebrew.unarmed.title") },
-    content: `<p>${game.i18n.format("OSE.homebrew.unarmed.ask", { damage: String(UNARMED_DAMAGE) })}</p>`,
-    rejectClose: false,
-  });
-  if (unarmed) return actor.targetAttack({ roll: { unarmed: true } }, "melee", options);
+  if (await askUnarmed()) return actor.targetAttack({ roll: { unarmed: true } }, "melee", options);
+};
+
+/**
+ * A feat that uses both actions: one melee attack with whatever the character is holding.
+ *
+ * @param {Item} item - The feat, on a character
+ * @param {string} feat - Which one of BOTH_ACTIONS it is
+ * @param {{ skipDialog?: boolean }} [options]
+ */
+export const attackWithFeat = async ({ actor, name }, feat, options = {}) => {
+  const { main, off } = heldWeapons(actor.items);
+  const slam = main || off ? null : slamWeapon(actor);
+  const weapon = main ?? off ?? slam;
+  const problem =
+    weapon && !weapon.system.melee
+      ? "needsMelee"
+      : feat === "vicious-swing" && !extraDie(weapon?.system.damage)
+        ? "needsDice"
+        : "";
+  if (problem) return ui.notifications.warn(game.i18n.format(`OSE.homebrew.combatButton.${problem}`, { feat: name }));
+  if (!weapon && !(await askUnarmed())) return;
+  const roll = { bothActions: feat, save: weapon?.system.save, slam: !!slam, unarmed: !weapon };
+  return actor.targetAttack({ item: slam ?? weapon?._source, roll }, "melee", options);
 };
