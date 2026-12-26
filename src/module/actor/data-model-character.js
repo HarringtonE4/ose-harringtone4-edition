@@ -16,6 +16,9 @@ import {
   characterMaxHp,
   characterMaxMana,
   countTalent,
+  DIEHARD,
+  FEAR,
+  fearStacks,
   hasTalent,
   loadedSpeed,
   MANA_TRAINING,
@@ -129,7 +132,8 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
     const shield = getItemsOfActorOfType(this.parent, "armor").some(
       (a) => a.system.equipped && a.system.type === "shield",
     );
-    const value = shieldDefense(shield, this.shieldRaised);
+    // Fear takes DEF away, and can make it negative
+    const value = shieldDefense(shield, this.shieldRaised) - FEAR[fearStacks(this.parent.appliedEffects)].def;
     this.def = {
       value,
       // Some races are harder to hit at range
@@ -138,12 +142,14 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
       raised: shield && !!this.shieldRaised,
     };
     // Homebrew: Fort = STR + CON, Reflex = DEX + WIS, Will = INT + CHA (added to the roll)
-    // Items, effects and the character's race can add to any save. Death has only those bonuses.
+    // Items, effects and the character's race can add to any save. Death has only those bonuses, and Diehard's.
+    const diehard = hasTalent(this.parent.items, "diehard") ? DIEHARD : 0;
     this.saveMods = Object.fromEntries(
       ["death", "paralysis", "breath", "spell"].map((key) => [
         key,
         saveModifier(this.scores, key) +
           (this.saveBonus[key] || 0) +
+          (key === "death" ? diehard : 0) +
           totalRaceSaveBonus(this.race?.system.saveBonuses ?? [], key, this.scores.con.value),
       ]),
     );

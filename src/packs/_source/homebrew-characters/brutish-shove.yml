@@ -1,0 +1,25 @@
+_id: 4RazNg8If0HHH77Z
+name: Brutish Shove
+type: ability
+img: systems/ose-harringtone4/assets/icons/brutish-shove.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Weapon feat
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: '<p>Use both of your actions to make one melee attack. On a Hit, a target your size or smaller is pushed back 5 feet. On a Critical, it''s pushed 10 feet.</p><p>Pick it under "Use both actions for" in the attack window, and the attack card shows how far to push.</p>'
+  tags: []
+  feat: brutish-shove
+effects: []
+folder: UiYSateXJojF8YMb
+sort: 2000000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!4RazNg8If0HHH77Z'

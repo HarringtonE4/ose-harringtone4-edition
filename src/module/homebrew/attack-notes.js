@@ -2,7 +2,7 @@
  * @file Homebrew: the reminders at the bottom of an attack card, for rules the players carry out themselves.
  */
 import { heldShield } from "./hands";
-import { hasTalent } from "./rules";
+import { hasTalent, SHOVE } from "./rules";
 
 /**
  * After a critical miss: what the target's feats let them do about it.
@@ -27,6 +27,10 @@ export const reactionNotes = (result, ranged, damage = "") => {
     );
 };
 
+/** Intimidating Strike: a Hit or a Critical frightens the target. */
+export const givesFear = (choices, result) =>
+  choices.bothActions === "intimidating-strike" && ["hit", "crit"].includes(result.outcome);
+
 /**
  * @param {object} weapon - What was used (from attackWeapon or combineWeapons)
  * @param {object} choices - From readChoices, with assassination as what assassinationEffect returned
@@ -43,6 +47,10 @@ export const attackNotes = (weapon, choices, result, total) => {
   if (weapon.disengage) notes.push(say("disengage"));
   if (weapon.flammable && choices.lit) notes.push(say("fire"));
   if (weapon.slam && ["hit", "crit"].includes(result.outcome)) notes.push(say("slam"));
+  if (choices.bothActions === "vicious-swing") notes.push(say("viciousSwing"));
+  if (choices.bothActions === "brutish-shove" && SHOVE[result.outcome])
+    notes.push(say("shove", { feet: String(SHOVE[result.outcome]) }));
+  if (givesFear(choices, result)) notes.push(say("fear"));
   if (choices.assassination) notes.push(say(`assassination.${choices.assassination}`));
   return notes;
 };

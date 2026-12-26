@@ -296,3 +296,18 @@ These are in `assets/traits`. The only changes were removing the black backgroun
 | icons/skill-mastery.png | upgrade | Delapouite | https://game-icons.net/1x1/delapouite/upgrade.html |
 | icons/mana-training.png | embrassed-energy | Lorc | https://game-icons.net/1x1/lorc/embrassed-energy.html |
 | icons/sense-unholy.png | aura | Lorc | https://game-icons.net/1x1/lorc/aura.html |
+| icons/vicious-swing.png | sword-slice | Lorc | https://game-icons.net/1x1/lorc/sword-slice.html |
+| icons/brutish-shove.png | push | Delapouite | https://game-icons.net/1x1/delapouite/push.html |
+| icons/intimidating-strike.png | screaming | Lorc | https://game-icons.net/1x1/lorc/screaming.html |
+| icons/intimidate.png | shouting | Lorc | https://game-icons.net/1x1/lorc/shouting.html |
+| icons/point-blank-shot.png | archery-target | Lorc | https://game-icons.net/1x1/lorc/archery-target.html |
+| icons/moving-reload.png | fast-arrow | Lorc | https://game-icons.net/1x1/lorc/fast-arrow.html |
+| icons/dodge.png | dodging | Lorc | https://game-icons.net/1x1/lorc/dodging.html |
+| icons/diehard.png | heart-shield | Delapouite | https://game-icons.net/1x1/delapouite/heart-shield.html |
+| icons/acumen.png | brain | Lorc | https://game-icons.net/1x1/lorc/brain.html |
+| icons/multilingual.png | conversation | Lorc | https://game-icons.net/1x1/lorc/conversation.html |
+| icons/read-lips.png | lips | Lorc | https://game-icons.net/1x1/lorc/lips.html |
+| icons/moving-cast.png | bolt-spell-cast | Delapouite | https://game-icons.net/1x1/delapouite/bolt-spell-cast.html |
+| status/fear-1.png (made smaller, with dots added) | terror | Lorc | https://game-icons.net/1x1/lorc/terror.html |
+| status/fear-2.png (made smaller, with dots added) | terror | Lorc | https://game-icons.net/1x1/lorc/terror.html |
+| status/fear-3.png (made smaller, with dots added) | terror | Lorc | https://game-icons.net/1x1/lorc/terror.html |

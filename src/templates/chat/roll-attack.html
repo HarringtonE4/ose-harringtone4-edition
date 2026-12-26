@@ -50,6 +50,11 @@
                 </button>
             </div>
             {{/if}}
+            {{#if fear}}
+            <div class="card-buttons">
+                <button type="button" data-fear-action="give">{{localize 'OSE.homebrew.fear.give'}}</button>
+            </div>
+            {{/if}}
             {{#if assassination}}
             <div class="card-buttons">
                 <button data-action="save" data-save="death">

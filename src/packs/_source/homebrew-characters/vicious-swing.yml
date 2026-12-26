@@ -1,0 +1,25 @@
+_id: 8O0XAX8zmx1L57LZ
+name: Vicious Swing
+type: ability
+img: systems/ose-harringtone4/assets/icons/vicious-swing.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Weapon feat
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: '<p>Use both of your actions to make one melee attack, and add an extra weapon die to the damage. It counts on a Graze, a Hit or a Critical.</p><p>Pick it under "Use both actions for" in the attack window, and the extra die is rolled by itself.</p>'
+  tags: []
+  feat: vicious-swing
+effects: []
+folder: UiYSateXJojF8YMb
+sort: 1900000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!8O0XAX8zmx1L57LZ'

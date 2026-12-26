@@ -143,7 +143,7 @@ In the same compendium. Based on OSE's classes, as a starting point to modify. (
 
 ## Feats
 
-In the "Feats" folder of the same compendium. Choose one with the button on the Abilities tab, or drag one onto a character. Only Opportunity Attack, Deadly Weapon, Spell Study and Mana Training are offered again to someone who has them.
+In the "Feats" folder of the same compendium. Choose one with the button on the Abilities tab, or drag one onto a character. Only Opportunity Attack, Deadly Weapon, Spell Study, Mana Training, Acumen (once for each save) and Multilingual are offered again to someone who has them.
 
 | Feat | What it does | Automatic? |
 |---|---|---|
@@ -164,7 +164,37 @@ In the "Feats" folder of the same compendium. Choose one with the button on the 
 | Spell Study | Write a new spell in your spell book at no cost: any Magic-User spell of an unlocked tier. Can be taken more than once. Only offered to Magic-Users and Spellblades | Yes, it asks which spell |
 | Mana Training | Maximum mana is 2 higher. Can be taken more than once. Only offered to characters whose class has spells, now or at a later level | Yes |
 
+| Vicious Swing | Use both actions for one melee attack, with an extra weapon die of damage on a Graze, Hit or Critical | Yes, picked in the attack window |
+| Brutish Shove | Use both actions for one melee attack. On a Hit, a target your size or smaller is pushed 5 feet, or 10 on a Critical | Reminder |
+| Intimidating Strike | Use both actions for one melee attack. On a Hit or Critical, the target gains 1 stack of Fear | Yes, with a button for the DM |
+| Intimidate | Use an action. The target makes a Will save, and has to roll your STR score or higher. On a failure it gains 1 stack of Fear | Yes. Target the creature, then click the feat |
+| Point-Blank Shot | +1 damage with ranged weapons at close range | Yes, with the "Close range" checkbox |
+| Moving Reload | Move and reload as a single action | No |
+| Dodge | Use your reaction to move 5 feet in any direction. Not in plate | No |
+| Diehard | +2 to Death saves. Once per character | Yes |
+| Acumen | +2 to Fort, Reflex or Will. Can be taken again for a different save | Yes, it asks which save |
+| Multilingual | Learn one language. Can be taken more than once | Yes, it asks which language |
+| Read Lips | Read the lips of people you can see, if you know the language | No |
+| Moving Cast | You can start casting a spell and move on the same turn. Only offered to characters whose class has spells, now or at a later level | No |
+
 - **Reminders** show on the attacker's chat card after a critical miss, if the target has the feat (and a shield, for the shield feats) and was targeted.
+
+## Fear
+
+A status with 1, 2 or 3 stacks. Another stack is added each time something causes Fear.
+
+| Stacks | DEF | Morale check |
+|---|---|---|
+| 1 | -2 | No |
+| 2 | -4 | Yes |
+| 3 | -6 | Yes, with -5 on the roll |
+
+- DEF can go below 0, which makes the target easier to hit than normal.
+- **Causes so far:** the Intimidating Strike and Intimidate feats.
+- **The DM can add or remove it by hand:** right-click a token, open its status effects and click Fear (1, 2 or 3 stacks). It replaces Foundry's own Fear status, which had no rules.
+- **It stays until the DM removes it.** (Not decided yet.)
+- **Monsters roll their morale check by themselves** when they reach 2 or 3 stacks. Characters have no Morale number, so the chat says the DM decides.
+- **Intimidate against a monster:** it rolls a plain 1d20, because monsters' saves are a number to reach, not a bonus. Characters add their Will bonus.
 
 ## Ability score checks
 
@@ -203,6 +233,12 @@ In the "Feats" folder of the same compendium. Choose one with the button on the 
 - The Morale number itself is the same as in the rulebook, and a higher one still means braver. The chances are exactly the same as in core OSE (2d6, equal or under the Morale number).
 - **Loyalty** (hirelings) works the same way.
 
+## Actions each turn
+
+- A player gets **2 actions and 1 reaction** each turn. (Core OSE: a move and an attack.)
+- One of the actions can be a normal move. So a player can move twice, move and attack, or attack twice.
+- The game doesn't count actions. The full list of actions and reactions is still being decided.
+
 ## Turn order
 
 - **Every character rolls 1d20**, plus any initiative bonus from items or effects. DEX doesn't add to it.
@@ -235,6 +271,7 @@ In the "Feats" folder of the same compendium. Choose one with the button on the 
 | Close range / Long range | Missile attacks | +1 / -1 to the attack. Neither ticked = medium. Both can be ticked |
 | Dual-wield | A weapon in each hand | Starts ticked. Makes a dual-wield attack (see below). Untick it to use the main hand only |
 | Use both hands | A versatile weapon held in both hands | Starts ticked. Untick it to do the one-handed damage |
+| Use both actions for | Melee attacks, with Vicious Swing, Brutish Shove or Intimidating Strike | A list to pick one of those feats from. Starts on a normal attack |
 | Torch is lit | Torches | +1 fire damage, which armor doesn't reduce |
 | Back-Stab | Anyone with that ability | +4 to the attack, and doubles the weapon damage |
 | Assassination | Anyone with that ability | +4 to the attack. On a Hit or Critical, the card has a Save vs Death button, or doubles the damage if the target is a higher level or Hit Dice |
@@ -284,6 +321,7 @@ In the "Feats" folder of the same compendium. Choose one with the button on the 
 - **Shields:** +1 DEF just for having one equipped. The **Raise Shield** button on the Combat tab gives 2 more (+3 in all) until the start of that character's next turn, when it switches off by itself during combat.
 - **DEF against ranged attacks** shows separately when it's different (halflings).
 - **Monsters:** DEF is typed into a box on the monster sheet (starts at 0).
+- **Fear** takes away 2, 4 or 6 (see Fear).
 - DEF is subtracted from attack rolls made against them.
 
 ## Damage types
@@ -478,6 +516,9 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 
 ## Choices Claude made that Eric may want to revisit
 
+- Vicious Swing, Brutish Shove and Intimidating Strike work with melee attacks only, and only one can be used at a time.
+- Vicious Swing's extra die is rolled twice on a Critical, like the weapon's other dice, and is halved with the rest on a Graze. With two weapons, it's one of the main weapon's dice.
+- Brutish Shove works with any melee weapon, not only two-handed ones.
 - Damage can be reduced all the way to 0 by armor.
 - A Graze always does at least 1 damage.
 - Turn Undead's numbers (10, 15 and 20, destroying at 4 below, and 1d12). 2 Hit Dice undead with a special ability aren't harder to turn any more.
@@ -537,6 +578,8 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - Attack window checkboxes: `src/module/homebrew/attack.js`, `roll-dialog.html`; card reminders in `attack-notes.js`; damage rolled in `sendAttackRoll` in `helpers-dice.js` and passed along in the card's `data-parts`
 - The Short Bow's file is still named `Bow_...yml`
 - Shield feats: `heldShield` and `gripPenalty` in `hands.js`, `slamWeapon` in `attack.js` (the shield stays armor and is treated as a weapon only for the attack), `reactionNotes` in `attack-notes.js`. Deadly Weapon: `deadly-weapon.js`. Feat and skill levels, the choosing windows, Spell Study and Skill Mastery (an effect on `system.tables.skills.<column>.current`): `feats.js`; `PHYSICAL_TRAINING`, `SKILL_MASTERY` and `MORALE_TARGET` in `rules.js`. A feat is any ability with "feat" in its Requirements. Keen Weapon: `digestAttackResult` in `helpers-dice.js`
+- Fear: `src/module/homebrew/fear.js` (statuses `fear-1` to `fear-3`, registered in `init`; Foundry 14 keeps `CONFIG.statusEffects` as an object, not a list). Numbers are `FEAR` in `rules.js`. Characters' DEF includes it in `prepareDerivedData`; monsters keep the typed-in number in `def.natural`. Pictures in `assets/status`
+- Feats that use both actions: `BOTH_ACTIONS` in `attack.js`, `givesFear` and the notes in `attack-notes.js`, damage in `sendAttackRoll`
 - Automatic feats: the `feat` field on abilities (`armor-plate`, `armor-chain`, `armor-leather`, `deadly-critical`, `dual-wield`, `back-stab`, `assassination`, `small-creature`); `armorWeightSaved` and `criticalDice` in `rules.js`
 - Monster mana: `mana` in `data-model-monster.js`, inputs in `monster-attributes-tab.html`
 - Races, classes and abilities compendium: `src/packs/_source/homebrew-characters/*.yml`. Ability links look like `Compendium.ose-harringtone4.homebrew-characters.Item.<_id>`, so never change an `_id`.

@@ -1,0 +1,25 @@
+_id: AmvRQYEpBK8c4SVU
+name: Multilingual
+type: ability
+img: systems/ose-harringtone4/assets/icons/multilingual.png
+system:
+  save: ''
+  pattern: ''
+  requirements: General feat
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: '<p>You learn one language. You pick it when you take this feat, and it''s added to your list.</p><p>You can take this feat more than once.</p>'
+  tags: []
+  feat: multilingual
+effects: []
+folder: UiYSateXJojF8YMb
+sort: 2800000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!AmvRQYEpBK8c4SVU'

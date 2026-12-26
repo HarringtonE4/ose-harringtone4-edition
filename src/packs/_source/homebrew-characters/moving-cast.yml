@@ -1,0 +1,25 @@
+_id: o32WNwwaFgJA7UjB
+name: Moving Cast
+type: ability
+img: systems/ose-harringtone4/assets/icons/moving-cast.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Magic feat
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: '<p>You can start casting a spell and move on the same turn.</p>'
+  tags: []
+  feat: moving-cast
+effects: []
+folder: UiYSateXJojF8YMb
+sort: 3000000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!o32WNwwaFgJA7UjB'

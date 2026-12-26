@@ -1,0 +1,25 @@
+_id: 1tVvLNanT9EM1sCL
+name: Point-Blank Shot
+type: ability
+img: systems/ose-harringtone4/assets/icons/point-blank-shot.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Weapon feat
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: '<p>Your ranged weapons deal 1 more damage at close range.</p><p>Tick "Close range" in the attack window, and it''s added by itself.</p>'
+  tags: []
+  feat: point-blank-shot
+effects: []
+folder: UiYSateXJojF8YMb
+sort: 2300000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!1tVvLNanT9EM1sCL'

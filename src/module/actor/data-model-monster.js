@@ -1,6 +1,7 @@
 /**
  * @file The data model for Actors of type Monster
  */
+import { FEAR, fearStacks } from "../homebrew/rules";
 // Encumbrance schemes
 import OseDataModelCharacterEncumbranceDisabled from "./data-model-classes/data-model-character-encumbrance-disabled";
 import OseDataModelCharacterMove from "./data-model-classes/data-model-character-move";
@@ -19,6 +20,11 @@ export default class OseDataModelMonster extends foundry.abstract.TypeDataModel 
       0,
     );
     Object.assign(this.dr, { natural, armor, value: natural + armor });
+
+    // Homebrew: Fear takes away from the monster's own (typed-in) DEF
+    const ownDef = this.def.natural ?? this.def.value ?? 0;
+    const fear = FEAR[fearStacks(this.parent.appliedEffects)].def;
+    Object.assign(this.def, { natural: ownDef, fear, value: ownDef - fear });
 
     // Homebrew: monsters have the six ability scores too
     this.scores = new OseDataModelCharacterScores(this.scores);

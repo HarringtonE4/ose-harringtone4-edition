@@ -164,7 +164,25 @@ Black drawings with no background, shown on the Gear tab. (Melee, Missile, Two-h
 | Physical Training | Feat | weight-lifting-up | Delapouite | Done |
 | Spell Study | Feat | graduate-cap | Delapouite | Done |
 | Mana Training | Feat | embrassed-energy | Lorc | Done |
+| Vicious Swing | Feat | sword-slice | Lorc | Done |
+| Brutish Shove | Feat | push | Delapouite | Done |
+| Intimidating Strike | Feat | screaming | Lorc | Done |
+| Intimidate | Feat | shouting | Lorc | Done |
+| Point-Blank Shot | Feat | archery-target | Lorc | Done |
+| Moving Reload | Feat | fast-arrow | Lorc | Done |
+| Dodge | Feat | dodging | Lorc | Done |
+| Diehard | Feat | heart-shield | Delapouite | Done |
+| Acumen | Feat | brain | Lorc | Done |
+| Multilingual | Feat | conversation | Lorc | Done |
+| Read Lips | Feat | lips | Lorc | Done |
+| Moving Cast | Feat | bolt-spell-cast | Delapouite | Done |
 | Skill Mastery | Ability | upgrade | Delapouite | Done |
+
+## Status effects
+
+| Status | Icon name | Artist | Status |
+|---|---|---|---|
+| Fear (1, 2 and 3 stacks) | terror, with 1 to 3 dots added | Lorc | Done |
 
 ## Spells
 

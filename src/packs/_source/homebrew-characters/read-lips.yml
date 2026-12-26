@@ -1,0 +1,25 @@
+_id: kldGQaks1cYErYQu
+name: Read Lips
+type: ability
+img: systems/ose-harringtone4/assets/icons/read-lips.png
+system:
+  save: ''
+  pattern: ''
+  requirements: General feat
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: '<p>You can read the lips of people you can see, if you know the language they''re speaking.</p>'
+  tags: []
+  feat: ''
+effects: []
+folder: UiYSateXJojF8YMb
+sort: 2900000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!kldGQaks1cYErYQu'

@@ -133,7 +133,7 @@ describe("which levels give feats", () => {
 describe("choosing a feat", () => {
   it("offers feats the character doesn't have, or can take again", () => {
     const names = (items: Any[], arcane: boolean) => availableFeats(feats, items, arcane).map((f: Any) => f.name);
-    expect(names([], true)).toHaveLength(17);
+    expect(names([], true)).toHaveLength(28);
     const owned = [
       feat("Dual Wield"),
       { ...feat("Deadly Weapon"), name: "Deadly Weapon (Axe)" },
@@ -152,11 +152,9 @@ describe("choosing a feat", () => {
     expect(choiceButtons(actor)).toEqual([]);
   });
 
-  it("has a picture for each new item", () => {
-    for (const name of ["Physical Training", "Spell Study", "Mana Training", "Skill Mastery"]) {
-      const { img } = characters.find((i) => i.name === name);
-      expect(existsSync(img.replace("systems/ose-harringtone4/", ""))).toBe(true);
-    }
+  it("has a picture for every feat, and no id used twice", () => {
+    for (const { img } of feats) expect(existsSync(img.replace("systems/ose-harringtone4/", ""))).toBe(true);
+    expect(new Set(characters.map((i) => i._id)).size).toBe(characters.length);
   });
 });
 
@@ -209,6 +207,44 @@ describe("Spell Study", () => {
   it("warns someone without a spell book", async () => {
     await character(cls("fighter", 1), feat("Spell Study"));
     expect(warn).toHaveBeenCalled();
+  });
+});
+
+describe("Acumen", () => {
+  it("adds 2 to a save, and is offered until every save has it", async () => {
+    const actor = await character(cls("fighter", 5));
+    for (const save of ["spell", "breath", "paralysis"]) {
+      expect(availableFeats(feats, actor.items, false).map((f: Any) => f.name)).toContain("Acumen");
+      prompt.mockResolvedValueOnce(save);
+      await actor.createEmbeddedDocuments("Item", [feat("Acumen")]);
+      expect(actor.items.at(-1).effects[0].system.changes).toEqual([
+        { key: `system.saveBonus.${save}`, type: "add", value: 2 },
+      ]);
+    }
+    expect((prompt.mock.calls[1]?.[0] as Any).content).not.toContain('value="spell"');
+    expect(availableFeats(feats, actor.items, false).map((f: Any) => f.name)).not.toContain("Acumen");
+  });
+});
+
+describe("Multilingual", () => {
+  it("teaches a language the character doesn't know", async () => {
+    const actor = await character(cls("fighter", 1));
+    actor.system.languages = { value: ["Common"] };
+    actor.addLanguages = vi.fn();
+    prompt.mockResolvedValueOnce("Elvish");
+    await actor.createEmbeddedDocuments("Item", [feat("Multilingual")]);
+    const { content } = prompt.mock.calls[0]?.[0] as Any;
+    for (const no of ["Common", "Lawful"]) expect(content).not.toContain(`value="${no}"`);
+    expect(actor.addLanguages).toHaveBeenCalledWith(["Elvish"]);
+    expect(actor.items.at(-1).name).toBe("Multilingual (Elvish)");
+  });
+});
+
+describe("Moving Cast", () => {
+  it("is only offered to someone with spells", () => {
+    const names = (items: Any[]) => availableFeats(feats, items, false).map((f: Any) => f.name);
+    expect(names([spells[0]])).toContain("Moving Cast");
+    expect(names([])).not.toContain("Moving Cast");
   });
 });
 

@@ -188,6 +188,49 @@ export const characterMaxHp = (con, bonus = 0) =>
 /** Physical Training: added to maximum HP. Having the feat twice doesn't add more. */
 export const PHYSICAL_TRAINING = 2;
 
+/** Diehard: added to Death saves. Having the feat twice doesn't add more. */
+export const DIEHARD = 2;
+
+/** Acumen: added to the save that was picked. */
+export const ACUMEN = 2;
+
+/** Point-Blank Shot: extra damage with ranged weapons at close range. */
+export const POINT_BLANK = 1;
+
+/** Brutish Shove: how many feet the target is pushed. */
+export const SHOVE = { hit: 5, crit: 10 };
+
+/**
+ * Vicious Swing: one more of the weapon's damage dice. Example: "1d8" adds "1d8", and "2d6" adds "1d6".
+ *
+ * @param {string | number} dice - The weapon's damage
+ * @returns {string} - Empty if the weapon has no dice
+ */
+export const extraDie = (dice) => {
+  const faces = /d(\d+)/i.exec(String(dice ?? ""))?.[1];
+  return faces ? `1d${faces}` : "";
+};
+
+/**
+ * Fear, by number of stacks: how much DEF it takes away, and what it adds to the morale check (none if left out).
+ * The last one is the most stacks someone can have.
+ */
+export const FEAR = [{ def: 0 }, { def: 2 }, { def: 4, morale: 0 }, { def: 6, morale: -5 }];
+
+/**
+ * How many stacks of Fear do these effects give? Each number of stacks is its own status, such as "fear-2".
+ *
+ * @param {Iterable<{ statuses?: Iterable<string> }> | undefined} effects - The effects that are switched on
+ * @returns {number}
+ */
+export const fearStacks = (effects) =>
+  Math.max(
+    0,
+    ...[...(effects ?? [])]
+      .flatMap((e) => [...(e.statuses ?? [])])
+      .map((status) => Number(/^fear-(\d)$/.exec(status)?.[1]) || 0),
+  );
+
 /** Skill Mastery: how much less a skill needs on the die. */
 export const SKILL_MASTERY = 2;
 
@@ -319,6 +362,15 @@ const ATTACK_TALENTS = {
   "spell-study": /^spell study\b/i,
   "mana-training": /^mana training\b/i,
   "skill-mastery": /^skill mastery\b/i,
+  "vicious-swing": /^vicious swing\b/i,
+  "brutish-shove": /^brutish shove\b/i,
+  "intimidating-strike": /^intimidating strike\b/i,
+  intimidate: /^intimidate\b/i,
+  "point-blank-shot": /^point[- ]blank shot\b/i,
+  "moving-cast": /^moving cast\b/i,
+  diehard: /^diehard\b/i,
+  acumen: /^acumen\b/i,
+  multilingual: /^multilingual\b/i,
 };
 
 /**

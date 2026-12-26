@@ -11,7 +11,7 @@
  */
 import { buildEffectData } from "../classes/effects";
 import { askDeadlyWeapon, chosenIn } from "./deadly-weapon";
-import { hasTalent, SKILL_MASTERY } from "./rules";
+import { ACUMEN, hasTalent, SKILL_MASTERY } from "./rules";
 import { arcaneTier, currentBook, fromPages, isBookSpell, spellsIn, toPage } from "./spell-access";
 
 /** The levels at which each class gets a feat of the player's choice. */
@@ -28,7 +28,7 @@ export const FEAT_LEVELS = {
 export const SKILL_LEVELS = { thief: [3, 5, 7, 9, 11, 13] };
 
 /** Feats that can be taken more than once. */
-const REPEATABLE = ["Opportunity Attack", "Deadly Weapon", "Spell Study", "Mana Training"];
+const REPEATABLE = ["Opportunity Attack", "Deadly Weapon", "Spell Study", "Mana Training", "Acumen", "Multilingual"];
 
 const scope = () => game.system.id;
 const say = (key, data = {}) => game.i18n.format(`OSE.homebrew.feats.${key}`, data);
@@ -64,7 +64,7 @@ export const choicesLeft = (classes, items) => {
 
 /**
  * The feats a character can choose from: not the ones they have, unless those can be taken again.
- * Mana Training is only for characters who have spells, or whose class gains them later (a Ranger).
+ * Mana Training and Moving Cast are only for characters who have spells, or whose class gains them later (a Ranger).
  *
  * @param {object[]} feats - Every feat
  * @param {Iterable<Item>} items - Everything the character has
@@ -77,8 +77,17 @@ export const availableFeats = (feats, items, arcane) => {
   return feats
     .filter((f) => REPEATABLE.includes(f.name) || !owned.has(f.name))
     .filter((f) => arcane || !hasTalent([f], "spell-study"))
-    .filter((f) => caster || !hasTalent([f], "mana-training"))
+    .filter((f) => caster || !(hasTalent([f], "mana-training") || hasTalent([f], "moving-cast")))
+    .filter((f) => !hasTalent([f], "acumen") || savesToImprove(items).length > 0)
     .sort((a, b) => a.name.localeCompare(b.name));
+};
+
+/** The saves Acumen can still improve, as [save, name]. Each can be improved once. */
+export const savesToImprove = (items) => {
+  const done = [...items].filter((i) => hasTalent([i], "acumen")).map(chosenIn);
+  return ["paralysis", "breath", "spell"]
+    .map((save) => [save, game.i18n.localize(`OSE.saves.${save}.long`)])
+    .filter(([, name]) => !done.includes(name));
 };
 
 /* ---------- Windows for choosing ---------- */
@@ -175,9 +184,48 @@ const askSkill = async (mastery) => {
   await mastery.update({ name });
 };
 
-const QUESTIONS = { "deadly-weapon": askDeadlyWeapon, "spell-study": askSpell, "skill-mastery": askSkill };
+/** Acumen: pick a save, and an effect on this feat adds to it. */
+const askSave = async (feat) => {
+  const saves = savesToImprove(feat.actor.items);
+  if (!saves.length) return ui.notifications.warn(say("noSaves"));
+  const save = await pick(feat.name, say("askSave"), saves);
+  if (!save) return;
+  const name = `${feat.name} (${saves.find(([key]) => key === save)[1]})`;
+  const change = { key: `system.saveBonus.${save}`, type: "add", value: ACUMEN };
+  await feat.createEmbeddedDocuments("ActiveEffect", [
+    buildEffectData(name, [change], game.release.generation, { transfer: true }),
+  ]);
+  await feat.update({ name });
+};
 
-/** The question a feat still needs answered, if any: which weapon, spell or skill it's for. */
+/** The languages of an alignment can't be learned. */
+const ALIGNMENTS = ["Lawful", "Neutral", "Chaotic"];
+
+/** Multilingual: pick a language the character doesn't know, and add it to their list. */
+const askLanguage = async (feat) => {
+  const { actor } = feat;
+  const known = [...(actor.system.languages?.value ?? []), ...ALIGNMENTS];
+  const languages = CONFIG.OSE.languages.filter((l) => !known.includes(l));
+  if (!languages.length) return ui.notifications.warn(say("noLanguages"));
+  const language = await pick(
+    feat.name,
+    say("askLanguage"),
+    languages.map((l) => [l, l]),
+  );
+  if (!language) return;
+  await actor.addLanguages([language]);
+  await feat.update({ name: `${feat.name} (${language})` });
+};
+
+const QUESTIONS = {
+  "deadly-weapon": askDeadlyWeapon,
+  "spell-study": askSpell,
+  "skill-mastery": askSkill,
+  acumen: askSave,
+  multilingual: askLanguage,
+};
+
+/** The question a feat still needs answered, if any: which weapon, spell, skill, save or language it's for. */
 const questionFor = (item) => {
   if (item.type !== "ability" || chosenIn(item)) return undefined;
   return Object.entries(QUESTIONS).find(([talent]) => hasTalent([item], talent))?.[1];

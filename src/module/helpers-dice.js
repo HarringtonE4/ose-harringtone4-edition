@@ -4,7 +4,7 @@
 import OSE from "./config";
 import { getRollMode, getRollModes } from "./helpers-message-mode";
 import { combineWeapons, readChoices } from "./homebrew/attack";
-import { attackNotes, reactionNotes } from "./homebrew/attack-notes";
+import { attackNotes, givesFear, reactionNotes } from "./homebrew/attack-notes";
 import { spendShot } from "./homebrew/reload";
 import {
   assassinationEffect,
@@ -12,9 +12,11 @@ import {
   BACKSTAB,
   criticalDice,
   DAMAGE_TYPES,
+  extraDie,
   grazeDamage,
   hasTalent,
   isRangedAttack,
+  POINT_BLANK,
   TORCH_FIRE,
   UNARMED_DAMAGE,
 } from "./homebrew/rules";
@@ -305,11 +307,15 @@ const OseDice = {
     const main = data.roll.weapon ?? { name: "", type: data.roll.damageType ?? "" };
     let weapon = { ...main, dmg: [...data.roll.dmg] };
     if (choices.oneHand && data.roll.versatile) weapon.dmg[0] = data.roll.versatile.one;
+    // Vicious Swing adds one of the weapon's dice, whatever the result
+    const swing = choices.bothActions === "vicious-swing" ? extraDie(weapon.dmg[0]) : "";
     if (choices.offhand) {
       weapon = combineWeapons(weapon, data.roll.offhand);
       templateData.title = game.i18n.format("OSE.roll.attacksWith", { name: weapon.name });
       templateData.dualWield = true;
     }
+    if (swing) weapon.dmg.push(swing);
+    if (choices.close && data.roll.choices?.pointBlank) weapon.dmg.push(POINT_BLANK);
     templateData.backstab = choices.backstab;
 
     const roll = new Roll(parts.join("+"), data);
@@ -393,6 +399,7 @@ const OseDice = {
     const normalDamage = [Math.max(0, dmgRoll.total), typeLabel(damageType)].filter((v) => v !== "").join(" ");
     templateData.reactions = reactionNotes(result, isRangedAttack(data.roll.type, data.item?.system), normalDamage);
     templateData.slam = weapon.slam && ["hit", "crit"].includes(result.outcome);
+    templateData.fear = givesFear(choices, result);
     templateData.assassination = ["save", "unknown"].includes(assassination);
 
     templateData.rollOSE = await roll.render();

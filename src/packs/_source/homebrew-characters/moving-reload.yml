@@ -1,0 +1,25 @@
+_id: 9DD08bolRxizMsCF
+name: Moving Reload
+type: ability
+img: systems/ose-harringtone4/assets/icons/moving-reload.png
+system:
+  save: ''
+  pattern: ''
+  requirements: Weapon feat
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: '<p>You can move and reload a weapon as a single action.</p>'
+  tags: []
+  feat: ''
+effects: []
+folder: UiYSateXJojF8YMb
+sort: 2400000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!9DD08bolRxizMsCF'

@@ -1,0 +1,25 @@
+_id: RkEcFYSPM2z69hab
+name: Diehard
+type: ability
+img: systems/ose-harringtone4/assets/icons/diehard.png
+system:
+  save: ''
+  pattern: ''
+  requirements: General feat
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: '<p>You get +2 to Death saves. The character sheet adds it by itself.</p><p>You can take this feat once.</p>'
+  tags: []
+  feat: diehard
+effects: []
+folder: UiYSateXJojF8YMb
+sort: 2600000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!RkEcFYSPM2z69hab'

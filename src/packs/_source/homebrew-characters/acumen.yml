@@ -1,0 +1,25 @@
+_id: y3uhgyqjGPXKHZDd
+name: Acumen
+type: ability
+img: systems/ose-harringtone4/assets/icons/acumen.png
+system:
+  save: ''
+  pattern: ''
+  requirements: General feat
+  roll: ''
+  rollType: result
+  rollTarget: null
+  targetFrom: ''
+  noTableLink: false
+  exploration: ''
+  blindroll: false
+  description: '<p>You get +2 to Fort, Reflex or Will. You pick which when you take this feat, and the character sheet adds it by itself.</p><p>You can take this feat again for a different save.</p>'
+  tags: []
+  feat: acumen
+effects: []
+folder: UiYSateXJojF8YMb
+sort: 2700000
+ownership:
+  default: 0
+flags: {}
+_key: '!items!y3uhgyqjGPXKHZDd'

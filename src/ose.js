@@ -23,6 +23,7 @@ import handlebarsHelpers from "./module/helpers-handlebars";
 import * as macros from "./module/helpers-macros";
 import * as party from "./module/helpers-party";
 import * as treasure from "./module/helpers-treasure";
+import { activateFearButtons, addFearStatuses, onFearAdded } from "./module/homebrew/fear";
 import { onFeatAdded } from "./module/homebrew/feats";
 import { lowerAllShields, lowerShieldOnTurn } from "./module/homebrew/shield";
 import {
@@ -98,6 +99,9 @@ Hooks.once("init", async () => {
 
   // Register APIs of Foundry VTT Modules we explicitly support that provide custom hooks
   registerFVTTModuleAPIs();
+
+  // Homebrew: Fear has 1, 2 or 3 stacks
+  addFearStatuses();
 
   CONFIG.Actor.documentClass = OseActor;
   CONFIG.Item.documentClass = OseItem;
@@ -195,6 +199,10 @@ Hooks.on("updateActor", party.update);
 Hooks.on("preUpdateActor", rememberHp);
 Hooks.on("updateActor", checkZeroHp);
 Hooks.on("renderChatMessageHTML", activateDeathSaveButtons);
+
+// Homebrew: Fear, its morale checks, and the buttons that cause it
+Hooks.on("createActiveEffect", onFearAdded);
+Hooks.on("renderChatMessageHTML", activateFearButtons);
 
 // Homebrew: a raised shield comes down at the start of the character's next turn
 Hooks.on("updateCombat", lowerShieldOnTurn);

@@ -3,7 +3,7 @@
  */
 import { deadlyDice } from "./deadly-weapon";
 import { gripPenalty, heldIn, heldShield, heldWeapons, offhandPenalty, weaponDamage } from "./hands";
-import { BACKSTAB, DUAL_WIELD, hasTalent, rangeBonus, SHIELD_SLAM, UNARMED_DAMAGE } from "./rules";
+import { BACKSTAB, DUAL_WIELD, extraDie, hasTalent, rangeBonus, SHIELD_SLAM, UNARMED_DAMAGE } from "./rules";
 import { signed } from "./sheet-view";
 import { hasTrait, PENETRATE_DR } from "./traits";
 
@@ -125,6 +125,17 @@ export const attackHands = (actor, item, type, ignoreBonus = false) => {
   };
 };
 
+/** Feats that use both of a turn's actions for one melee attack. Only one can be used at a time. */
+const BOTH_ACTIONS = ["vicious-swing", "brutish-shove", "intimidating-strike"];
+
+/** The ones this attacker can choose from. Vicious Swing needs a weapon with damage dice. */
+const bothActionsChoices = (actor, weapon, type) =>
+  type === "melee"
+    ? BOTH_ACTIONS.filter(
+        (feat) => hasTalent(actor?.items, feat) && (feat !== "vicious-swing" || extraDie(weapon?.damage)),
+      ).map((feat) => ({ value: feat, label: game.i18n.localize(`OSE.homebrew.choice.${feat}`) }))
+    : [];
+
 /**
  * Which checkboxes the attack window shows.
  *
@@ -142,6 +153,8 @@ export const attackChoices = (actor, weapon, type, { offhand, versatile, grip })
   lit: hasTrait(weapon, "Flammable") || !!offhand?.flammable,
   backstab: hasTalent(actor?.items, "back-stab"),
   assassination: hasTalent(actor?.items, "assassination"),
+  pointBlank: type === "missile" && hasTalent(actor?.items, "point-blank-shot"),
+  bothActions: bothActionsChoices(actor, weapon, type),
 });
 
 /**
@@ -150,7 +163,7 @@ export const attackChoices = (actor, weapon, type, { offhand, versatile, grip })
  * @param {HTMLFormElement | null} form - The window's form, if it was shown
  * @param {object | null} [offhand] - From attackHands
  * @param {number} [grip] - From attackHands
- * @returns {{ bonuses: number[], offhand: boolean, oneHand: boolean, lit: boolean, backstab: boolean, assassination: boolean }}
+ * @returns {{ bonuses: number[], offhand: boolean, oneHand: boolean, lit: boolean, backstab: boolean, assassination: boolean, close: boolean, bothActions: string }}
  */
 export const readChoices = (form, offhand = null, grip = 0) => {
   const ticked = (name) => !!form?.[name]?.checked;
@@ -170,6 +183,9 @@ export const readChoices = (form, offhand = null, grip = 0) => {
     lit: ticked("lit"),
     backstab,
     assassination,
+    close: ticked("rangeClose"),
+    // The feat picked under "Use both actions", or nothing
+    bothActions: form?.bothActions?.value ?? "",
   };
 };
 

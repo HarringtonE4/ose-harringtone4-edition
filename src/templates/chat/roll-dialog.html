@@ -21,7 +21,7 @@
         <label>{{localize "OSE.homebrew.choice.long"}}</label>
         <input type="checkbox" name="rangeLong" />
     </div>
-    <p class="hint">{{localize "OSE.homebrew.choice.rangeHint"}}</p>
+    <p class="hint">{{localize "OSE.homebrew.choice.rangeHint"}}{{#if choices.pointBlank}} {{localize "OSE.homebrew.choice.pointBlank"}}{{/if}}</p>
     {{/if}}
     {{#if choices.offhand}}
     <div class="form-group">
@@ -39,6 +39,17 @@
     {{/if}}
     {{#if choices.grip}}
     <p class="hint">{{localize "OSE.homebrew.choice.grip" attack=choices.grip}}</p>
+    {{/if}}
+    {{#if choices.bothActions}}
+    <div class="form-group">
+        <label>{{localize "OSE.homebrew.choice.bothActions"}}</label>
+        <select name="bothActions">
+            <option value="">{{localize "OSE.homebrew.choice.noFeat"}}</option>
+            {{#each choices.bothActions as |feat|}}
+            <option value="{{feat.value}}">{{feat.label}}</option>
+            {{/each}}
+        </select>
+    </div>
     {{/if}}
     {{#if choices.lit}}
     <div class="form-group">

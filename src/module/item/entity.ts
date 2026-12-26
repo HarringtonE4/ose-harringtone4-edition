@@ -5,6 +5,7 @@ import OSE from "../config";
 import OseDice from "../helpers-dice";
 import { getRollMode } from "../helpers-message-mode";
 import OseTags from "../helpers-tags";
+import { stopForIntimidate } from "../homebrew/fear";
 import { stopWithoutFocus } from "../homebrew/focus";
 import { spellManaCost } from "../homebrew/rules";
 import { stopWithoutShield } from "../homebrew/shield";
@@ -497,7 +498,7 @@ export default class OseItem extends Item {
       case "ability": {
         if (itemData.roll) {
           this.rollFormula();
-        } else {
+        } else if (!stopForIntimidate(this)) {
           this.show();
         }
         break;

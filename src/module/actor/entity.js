@@ -678,6 +678,8 @@ export default class OseActor extends Actor {
   // Homebrew: high is good. 2d6 + the morale score, 14 or higher and they keep fighting
   rollMorale(options = {}) {
     const rollParts = ["2d6", String(Number(this.system.details.morale) || 0)];
+    // Fear can make the check harder
+    if (options.bonus) rollParts.push(String(options.bonus));
 
     const data = {
       actor: this,
