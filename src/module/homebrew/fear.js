@@ -6,7 +6,7 @@
  * call for a morale check from monsters. It drops by 1 every 10 minutes of game time, and a rest ends it.
  */
 import OseDice from "../helpers-dice";
-import { exhausted, exhaustionLevel, FEAR, fade, fearStacks, hasTalent, STATUS_FADES } from "./rules";
+import { FEAR, fade, fearStacks, hasTalent, hindrances, STATUS_FADES } from "./rules";
 import { raiseLevel, setLevel } from "./stacks";
 
 const say = (key, data = {}) => game.i18n.format(`OSE.homebrew.fear.${key}`, data);
@@ -25,8 +25,8 @@ export const startFear = (effect) => {
   effect.updateSource({ flags: { [game.system.id]: { since: game.time.worldTime } } });
 };
 
-/** Everyone who could be frightened: the actors in the list, and tokens that are copies of their own. */
-const everyone = () => [
+/** Everyone who could have a status: the actors in the list, and tokens that are copies of their own. */
+export const everyone = () => [
   ...game.actors,
   ...game.scenes.contents.flatMap((scene) => scene.tokens.filter((t) => !t.actorLink && t.actor).map((t) => t.actor)),
 ];
@@ -130,15 +130,14 @@ export const stopForIntimidate = (item) => {
 
 /**
  * Roll a Will save against a number, and give Fear if it fails.
- * Characters add their Will bonus. Monsters roll a plain d20 (less 2 when exhausted), because their saves are a number to reach, not a bonus.
+ * Characters add their Will bonus. Monsters roll a plain d20 (less 2 when exhausted or sickened), because their saves are a number to reach, not a bonus.
  *
  * @param {Actor} actor - Whoever is being intimidated
  * @param {number} dc - The number to reach
  * @param {string} from - Who is intimidating them
  */
 export const resistFear = async (actor, dc, from) => {
-  const bonus =
-    actor.type === "character" ? actor.system.saveMods?.spell : -exhausted(exhaustionLevel(actor.appliedEffects)).saves;
+  const bonus = actor.type === "character" ? actor.system.saveMods?.spell : -hindrances(actor.appliedEffects).saves;
   const title = say("willTitle", { name: from });
   const roll = await OseDice.Roll({
     parts: ["1d20", ...(bonus ? [bonus] : [])],
@@ -148,6 +147,13 @@ export const resistFear = async (actor, dc, from) => {
     title,
   });
   if (roll && roll.total < dc) await giveFear(actor);
+};
+
+/** Who a button on an attack card is for: the target of the attack, or else the selected tokens. */
+export const cardTargets = (html) => {
+  const uuid = html.querySelector(".chat-target")?.dataset.id;
+  const actors = uuid ? [fromUuidSync(uuid)?.actor] : canvas.tokens.controlled.map((t) => t.actor);
+  return actors.filter(Boolean);
 };
 
 /** Make the buttons on attack and Intimidate cards work. (Foundry hook "renderChatMessageHTML") */
@@ -160,10 +166,9 @@ export const activateFearButtons = (_message, html) => {
 
       if (button.dataset.fearAction === "give") {
         if (!game.user.isGM) return ui.notifications.warn(say("onlyDm"));
-        const uuid = html.querySelector(".chat-target")?.dataset.id;
-        const actors = uuid ? [fromUuidSync(uuid)?.actor] : canvas.tokens.controlled.map((t) => t.actor);
-        if (!actors.some(Boolean)) return ui.notifications.warn(say("noTarget"));
-        for (const actor of actors.filter(Boolean)) await giveFear(actor);
+        const actors = cardTargets(html);
+        if (!actors.length) return ui.notifications.warn(say("noTarget"));
+        for (const actor of actors) await giveFear(actor);
         return;
       }
 

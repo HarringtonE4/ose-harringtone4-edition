@@ -7,6 +7,7 @@ import { combineWeapons, readChoices } from "./homebrew/attack";
 import { attackNotes, givesFear, reactionNotes } from "./homebrew/attack-notes";
 import { spendShot } from "./homebrew/reload";
 import {
+  againstConditions,
   assassinationEffect,
   attackOutcome,
   BACKSTAB,
@@ -227,18 +228,29 @@ const OseDice = {
     const defense = victim?.actor?.system?.def;
     const ranged = isRangedAttack(data.roll.type, data.item?.system);
     const def = Number(ranged ? (defense?.missile ?? defense?.value) : defense?.value) || 0;
-    const total = roll.total - def;
+    // The target's conditions: easier to hit up close when prone, harder when invisible, and always hit in melee when helpless
+    const { changes, helpless } = againstConditions(victim?.actor?.appliedEffects, ranged);
+    const total = changes.reduce((sum, { bonus }) => sum + bonus, roll.total - def);
     const natural = roll.dice?.[0]?.total;
     // Keen Weapon: a natural 19 that hits is a critical (a Graze isn't a hit)
     const hasKeen = natural === 19 && hasTalent(data.actor?.items, "keen-weapon");
     const isKeen = (sum) => hasKeen && attackOutcome(sum, natural) === "hit";
-    const outcomeOf = (sum) => (isKeen(sum) ? "crit" : attackOutcome(sum, natural));
+    const outcomeOf = (sum) => {
+      const rolled = isKeen(sum) ? "crit" : attackOutcome(sum, natural);
+      return helpless && rolled !== "crit" ? "hit" : rolled;
+    };
     const keen = isKeen(total);
     const outcome = outcomeOf(total);
     let maths = `${total}`;
-    if (def) maths = `${roll.total} ${def > 0 ? "−" : "+"} ${Math.abs(def)} DEF = ${total}`;
+    const parts = [
+      ...(def ? [{ n: -def, name: "DEF" }] : []),
+      ...changes.map(({ id, bonus }) => ({ n: bonus, name: game.i18n.localize(`OSE.homebrew.condition.${id}.name`) })),
+    ];
+    if (parts.length)
+      maths = `${roll.total} ${parts.map(({ n, name }) => `${n < 0 ? "−" : "+"} ${Math.abs(n)} ${name}`).join(" ")} = ${total}`;
     if (natural === 20) maths += `, ${game.i18n.localize("OSE.homebrew.attack.natural20")}`;
     if (keen) maths += `, ${game.i18n.localize("OSE.homebrew.attack.keen")}`;
+    if (helpless) maths += `, ${game.i18n.localize("OSE.homebrew.condition.alwaysHit")}`;
     if (!victim) maths += `, ${game.i18n.localize("OSE.homebrew.attack.noTarget")}`;
     return {
       outcome,

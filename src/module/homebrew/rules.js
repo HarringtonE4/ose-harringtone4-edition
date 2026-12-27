@@ -270,10 +270,119 @@ export const exhausted = (level) => {
   };
 };
 
+/** The most levels of Stunned someone can have: three whole turns. */
+export const MOST_STUNNED = 6;
+
+/**
+ * Homebrew conditions: the ones Eric picked for the game, by the id of their status.
+ * Left out means "doesn't change it". Stunned has levels, and is in stacks.js.
+ *
+ * - saves, def, attack: taken off saves, DEF and attack rolls
+ * - speed: "half" or "none"
+ * - cantAttack, cantAct: no attacks, or nothing at all (no attacks, spells or actions)
+ * - helpless: melee attacks against them always hit
+ * - fades: gone after 10 minutes, unless the status has its own time
+ * - actions: added to the actions on their turn
+ */
+export const CONDITIONS = {
+  blind: { def: 2, speed: "half", cantAttack: true, fades: true },
+  deaf: { fades: true },
+  invisible: {},
+  prone: { attack: 2, speed: "half" },
+  immobilized: { def: 2, speed: "none" },
+  // The same as Immobilized, so the two don't add up
+  grabbed: { def: 2, speed: "none" },
+  quickened: { actions: 1 },
+  slowed: { actions: -1 },
+  paralysis: { speed: "none", cantAttack: true, cantAct: true, helpless: true, fades: true },
+  petrified: { speed: "none", cantAttack: true, cantAct: true },
+  unconscious: { speed: "none", cantAttack: true, cantAct: true, helpless: true },
+  sickened: { attack: 2, saves: 2, fades: true },
+  bleeding: {},
+  burning: {},
+};
+
+/**
+ * Which of the conditions do these effects give?
+ *
+ * @param {Iterable<{ statuses?: Iterable<string> }> | undefined} effects - The effects that are switched on
+ * @returns {Set<string>}
+ */
+export const conditionsOf = (effects) =>
+  new Set([...(effects ?? [])].flatMap((e) => [...(e.statuses ?? [])]).filter((id) => Object.hasOwn(CONDITIONS, id)));
+
+/** The first condition that stops them from attacking ("cantAttack") or doing anything ("cantAct"), if any. */
+export const stoppedBy = (effects, what) => [...conditionsOf(effects)].find((id) => CONDITIONS[id][what]);
+
+/**
+ * Everything Fear, Exhaustion and the conditions do to someone's numbers, added up.
+ *
+ * @param {Iterable<{ statuses?: Iterable<string> }> | undefined} effects - The effects that are switched on
+ * @returns {{ saves: number, def: number, attack: number, slowed: boolean, weakened: boolean, speed: (n: number) => number, hp: (n: number) => number }}
+ *   What to take off saves, DEF and attack rolls, whether speed and maximum HP are lowered, and how to lower them
+ */
+export const hindrances = (effects) => {
+  const level = exhaustionLevel(effects);
+  const tired = exhausted(level);
+  const ids = conditionsOf(effects);
+  if (ids.has("immobilized")) ids.delete("grabbed");
+  const conditions = [...ids].map((id) => CONDITIONS[id]);
+  const sum = (key) => conditions.reduce((n, condition) => n + (condition[key] ?? 0), 0);
+  const stuck = conditions.some((c) => c.speed === "none");
+  const halves = conditions.filter((c) => c.speed === "half").length;
+  return {
+    saves: tired.saves + sum("saves"),
+    def: tired.def + FEAR[fearStacks(effects)].def + sum("def"),
+    attack: tired.attack + sum("attack"),
+    slowed: level >= EXHAUSTION.halfSpeed || stuck || halves > 0,
+    weakened: level >= EXHAUSTION.halfHp,
+    speed: (n) => (stuck ? 0 : Math.floor(tired.speed(n) / 2 ** halves)),
+    hp: tired.hp,
+  };
+};
+
+/** Added to attacks against someone prone, and to attacks against someone invisible. */
+export const PRONE_TARGET = { melee: 2, ranged: -2 };
+export const INVISIBLE_TARGET = -4;
+
+/**
+ * How the target's conditions change an attack.
+ *
+ * @param {Iterable<{ statuses?: Iterable<string> }> | undefined} effects - The target's effects that are switched on
+ * @param {boolean} ranged - Is it a ranged attack?
+ * @returns {{ changes: { id: string, bonus: number }[], helpless: string | undefined }}
+ *   What to add to the attack and why, and the condition that makes it hit whatever the roll, if any
+ */
+export const againstConditions = (effects, ranged) => {
+  const ids = conditionsOf(effects);
+  const changes = [];
+  if (ids.has("prone")) changes.push({ id: "prone", bonus: ranged ? PRONE_TARGET.ranged : PRONE_TARGET.melee });
+  if (ids.has("invisible")) changes.push({ id: "invisible", bonus: INVISIBLE_TARGET });
+  return { changes, helpless: ranged ? undefined : stoppedBy(effects, "helpless") };
+};
+
+/** Everyone gets this many actions on their turn. */
+export const ACTIONS = 2;
+
+/**
+ * How many actions does someone have this turn?
+ *
+ * @param {Iterable<{ statuses?: Iterable<string> }> | undefined} effects - The effects that are switched on
+ * @returns {{ actions: number, stunned: number }} - The actions left, and the levels of Stunned this turn uses up
+ */
+export const actionsThisTurn = (effects) => {
+  // They have no actions for Stunned to take, so it waits
+  if (stoppedBy(effects, "cantAct")) return { actions: 0, stunned: 0 };
+  const ids = conditionsOf(effects);
+  const all = [...ids].reduce((n, id) => n + (CONDITIONS[id].actions ?? 0), ACTIONS);
+  const stunned = Math.min(all, statusLevel(effects, "stunned"));
+  return { actions: all - stunned, stunned };
+};
+
 /** Skill Mastery: how much less a skill needs on the die. */
 export const SKILL_MASTERY = 2;
 
-/** How long it takes to lose 1 stack of Fear, in seconds: 10 minutes. */
+/** How long it takes to lose 1 stack of Fear, or a condition that fades, in seconds: 10 minutes. */
 export const STATUS_FADES = 600;
 
 /**

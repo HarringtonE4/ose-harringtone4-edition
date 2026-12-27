@@ -5,6 +5,7 @@ import OSE from "../config";
 import OseDice from "../helpers-dice";
 import { getRollMode } from "../helpers-message-mode";
 import OseTags from "../helpers-tags";
+import { endInvisible, remindBlind, stopByCondition } from "../homebrew/conditions";
 import { stopForIntimidate } from "../homebrew/fear";
 import { stopWithoutFocus } from "../homebrew/focus";
 import { spellManaCost } from "../homebrew/rules";
@@ -274,6 +275,8 @@ export default class OseItem extends Item {
     if (this.type !== "spell") throw new Error("Trying to spend a spell on an item that is not a spell.");
 
     const itemData = this.system;
+    // Homebrew: someone paralyzed can't cast
+    if (stopByCondition(this.actor, "cantAct")) return;
     // Homebrew: arcane casters read from a spell book, and divine casters need a holy symbol
     if (stopWhenLocked(this) || stopWithoutFocus(this)) return;
     // Modules can cancel the cast, or keep the spell memorised with consume: false.
@@ -299,6 +302,8 @@ export default class OseItem extends Item {
         return;
       }
       if (config.consume && cost > 0) await caster.update({ "system.mana.value": mana - cost });
+      await endInvisible(caster);
+      remindBlind(caster);
     }
 
     if (itemData.roll) {

@@ -5,7 +5,7 @@ Everything in Eric's homebrew Old-School Essentials system (Foundry VTT 14) that
 - **System name in Foundry:** Old-School Essentials: HarringtonE4 Edition (ID `ose-harringtone4`)
 - **Based on:** official OSE system 3.7.0 (NecroticGnome/ose-foundry-core)
 - **Repository:** https://github.com/HarringtonE4/ose-harringtone4-edition
-- **Last updated:** December 26, 2026
+- **Last updated:** December 27, 2026
 
 ---
 
@@ -158,7 +158,7 @@ In the "Feats" folder of the same compendium. Choose one with the button on the 
 | Shield Deflect | When an enemy critically misses you with a missile attack, use your reaction to deflect it into any creature next to you. It hits automatically for its normal damage | Reminder, with the damage |
 | Reactive Shield | When you're attacked, use your reaction to raise your shield. It counts against that attack, and stays up until the start of your next turn | Reminder |
 | Shield Grip | Use a weapon in both hands while holding a shield, with -2 to those attacks. Or carry something in the shield hand, without being able to attack with it | Yes |
-| Shield Slam | A melee attack with your shield: 1d4 damage, and on a Hit or Critical the target makes a Fort save or is stunned for its next turn. Can be part of a dual-wield attack (penalty of 4) | Yes, except the stun |
+| Shield Slam | A melee attack with your shield: 1d4 damage, and on a Hit or Critical the target makes a Fort save or is Stunned (2), which takes away its next 2 actions. Can be part of a dual-wield attack (penalty of 4) | Yes. If the save fails, the DM presses a button on the attack card |
 | Deadly Weapon | Attacks with one kind of weapon use a damage die one size bigger, up to a d12. The weapon is picked when the feat is added, and is in the feat's name | Yes |
 | Keen Weapon | A natural 19 that hits is a critical. (A Graze stays a Graze) | Yes |
 | Physical Training | Maximum HP is 2 higher. Once per character | Yes |
@@ -215,6 +215,37 @@ A status with 6 levels, and the levels add up. At level 3, someone has everythin
 - **Anything else is by hand,** such as a night without sleep or a forced march: right-click a token, open its status effects and find the Exhaustion icon. **Left click adds a level, and right click takes one off.** The icon shows the level.
 - **It doesn't wear off with time,** unlike Fear.
 - **At level 6** the game marks them dead and says so in the chat. There's no Save vs Death. Taking level 6 off again removes the dead mark.
+
+## Conditions
+
+Eric picked these from the Pathfinder 2 conditions on December 27, 2026. Persistent Damage became two: Bleeding and On Fire.
+
+| Condition | What it does | How it ends |
+|---|---|---|
+| Blinded | No attacks, half speed, -2 DEF, and no spells at a target you'd need to see | 10 minutes |
+| Deafened | Listening always fails, and you don't hear warnings | 10 minutes |
+| Invisible | An enemy picks a square to attack. A wrong guess misses, and a right guess gets -4 | Attacking or casting a spell |
+| Prone | Half speed and -2 on your attack rolls. Melee attacks against you get +2, ranged attacks get -2 | 1 action to stand |
+| Immobilized | Speed 0 and -2 DEF. You can still attack | Whatever holds you ends |
+| Grabbed | The same as Immobilized (the two don't add up) | 1 action and a Fort save |
+| Encumbered | The weight rule: carrying too much lowers your speed | Carrying less |
+| Quickened | 3 actions a turn instead of 2 | The DM removes it |
+| Slowed | 1 action a turn instead of 2 | The DM removes it |
+| Stunned (1 to 6) | Each level takes away 1 action. No reaction until it's over | Losing that many actions, or 10 minutes |
+| Paralyzed | Can't move or act. Melee attacks always hit | 10 minutes |
+| Petrified | A statue: can't move or act | Stone to Flesh |
+| Unconscious | Can't move or act. Melee attacks always hit | Any healing, for a character at 0 HP |
+| Sickened | -2 on attack rolls and saves, and no drinking potions | 1 action and a Fort save, or 10 minutes |
+| Bleeding | Lose 1 HP at the start of each turn | Any healing |
+| On Fire | 1d4 fire damage at the start of each turn. Armor doesn't reduce it | 1 action to put it out |
+| Dying | At 0 HP, and hasn't survived a Save vs Death yet | A successful save, or healing |
+
+- **The token's list only shows what this game uses:** Dead, Dying, Fear, Exhaustion, and the conditions above (Encumbered works by itself, from the weight). Foundry's other statuses, which had no rules, are gone from the list.
+- **The game does these by itself:** changes to DEF, saves, attack rolls and speed; stopping someone who can't attack or cast; ending Invisible, Bleeding and Stunned; and the damage from Bleeding and On Fire.
+- **A chat message** says what a condition does when someone gets it, except at 0 HP. At the start of a turn in a fight, another says how many actions they have and what they can spend one on.
+- **The players and DM do these:** counting actions, guessing the square of someone invisible, Fort saves to end a condition (the DM says the number), listening, potions, and picking spells while Blinded.
+- **"10 minutes"** passes with game time or the DM's button. If an effect has its own time, that's used instead. A night's rest ends these too.
+- **"Always hit"** means at least a Hit. The die is still rolled, because a Critical still counts.
 
 ## Ability score checks
 
@@ -573,6 +604,9 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - Halved numbers are rounded down. If someone has more HP than the new maximum, they lose the difference, and don't get it back when the Exhaustion ends.
 - Exhaustion's -2 counts for the Save vs Death as well, because it's on all saves.
 - Exhaustion works for monsters too.
+- Conditions add up with each other, and with Fear and Exhaustion. Being Prone and Blinded halves speed twice.
+- Someone who is Unconscious, Paralyzed or Petrified has no actions to lose, so Stunned waits until that's over.
+- Attacking a Petrified creature works like any other attack.
 - Any rest without food and water counts as a day without them.
 - A monster that fails its morale check is only named in the chat. The DM decides whether it runs, hides or gives up.
 - Fear that wears off drops by 1 for each full 10 minutes since it was last added, and any night's rest ends it.
@@ -629,13 +663,14 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - The Short Bow's file is still named `Bow_...yml`
 - Shield feats: `heldShield` and `gripPenalty` in `hands.js`, `slamWeapon` in `attack.js` (the shield stays armor and is treated as a weapon only for the attack), `reactionNotes` in `attack-notes.js`. Deadly Weapon: `deadly-weapon.js`. Feat and skill levels, the choosing windows, Spell Study and Skill Mastery (an effect on `system.tables.skills.<column>.current`): `feats.js`; `PHYSICAL_TRAINING`, `SKILL_MASTERY` and `MORALE_TARGET` in `rules.js`. A feat is any ability with "feat" in its Requirements. Keen Weapon: `digestAttackResult` in `helpers-dice.js`
 - Start of Round: `src/module/homebrew/round-start.js`. The entry is a combatant with no token or actor, marked with the `roundStart` flag (`isRoundStart` in `combatant.ts`). It's kept first in `_sortCombatants` and kept out of rolls in `rollInitiative`, both in `combat.ts`. The notes are the fight's `roundNotes` flag
-- Levels of a status (Fear and Exhaustion): `src/module/homebrew/stacks.js` (`activateLevelIcons` handles clicks in the token's list, on `renderTokenHUD`). One effect holds both the kind and the level, such as `fear` and `fear-2`. `toggleStatusEffect` in `entity.js` covers macros. See also `statusLevel` in `rules.js`
-- Exhaustion: `src/module/homebrew/exhaustion.js`; numbers in `EXHAUSTION` and `exhausted` in `rules.js`, used in both actor data models, `rollSave` and `rollAttack` in `entity.js`, `morale.js` and `fear.js`. A monster's own numbers are kept in `hp.natural` and `movement.natural`
+- Levels of a status (Fear, Exhaustion and Stunned): `src/module/homebrew/stacks.js` (`activateLevelIcons` handles clicks in the token's list, on `renderTokenHUD`). One effect holds both the kind and the level, such as `fear` and `fear-2`. `toggleStatusEffect` in `entity.js` covers macros. See also `statusLevel` in `rules.js`
+- Conditions: `src/module/homebrew/conditions.js` (the token's list, start of a turn, wearing off, Shield Slam's button). Numbers are `CONDITIONS` in `rules.js`; `hindrances` adds them up with Fear and Exhaustion for both actor data models, `rollSave` and `rollAttack` in `entity.js`, `morale.js` and `fear.js`. `againstConditions` changes attacks against someone, in `digestAttackResult` in `helpers-dice.js`. Their ids keep Foundry's own where there is one (`blind`, `paralysis`, `burning`)
+- Exhaustion: `src/module/homebrew/exhaustion.js`; numbers in `EXHAUSTION` and `exhausted` in `rules.js`, used through `hindrances`. A monster's own numbers are kept in `hp.natural` and `movement.natural`
 - Loyalty: `rollLoyalty` in `entity.js`. `retainer.loyalty` still exists in the data, unused
 - Morale: `src/module/homebrew/morale.js` (`moraleQuestion` and `rollGroupMorale` for the Start of Round window, `checkMorale` rolls); `rollMorale` in `entity.js` for one monster; `halfDown` in `rules.js`. `details.morale` still exists in the monster data, unused
 - Fear wearing off: `startFear`, `fadeFear` and `addTimeButton` in `fear.js`; `fade` and `STATUS_FADES` in `rules.js`. The start time is the effect's `since` flag
 - Reactive Shield: `raiseShieldNote` in `attack-notes.js`, from `outcomeIfRaised` in `digestAttackResult`
-- Fear: `src/module/homebrew/fear.js` (registered in `init` by `addLevelStatuses` in `stacks.js`; Foundry 14 keeps `CONFIG.statusEffects` as an object, not a list). Numbers are `FEAR` in `rules.js`. Characters' DEF includes it in `prepareDerivedData`; monsters keep the typed-in number in `def.natural`. Pictures in `assets/status`
+- Fear: `src/module/homebrew/fear.js` (registered in `init` by `addStatuses` in `conditions.js`; Foundry 14 keeps `CONFIG.statusEffects` as an object, not a list). Numbers are `FEAR` in `rules.js`. Characters' DEF includes it in `prepareDerivedData`; monsters keep the typed-in number in `def.natural`. Pictures in `assets/status`
 - Feats that use both actions: `BOTH_ACTIONS` in `attack.js`, `givesFear` and the notes in `attack-notes.js`, damage in `sendAttackRoll`
 - Automatic feats: the `feat` field on abilities (`armor-plate`, `armor-chain`, `armor-leather`, `deadly-critical`, `dual-wield`, `back-stab`, `assassination`, `small-creature`); `armorWeightSaved` and `criticalDice` in `rules.js`
 - Monster mana: `mana` in `data-model-monster.js`, inputs in `monster-attributes-tab.html`

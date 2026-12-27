@@ -1,0 +1,316 @@
+import { existsSync, readFileSync } from "node:fs";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import OseDataModelMonster from "../../actor/data-model-monster";
+import OseDice from "../../helpers-dice";
+import {
+  activateStunButton,
+  addStatuses,
+  endInvisible,
+  fadeConditions,
+  onConditionAdded,
+  onTurnStart,
+  startFading,
+  stopBleeding,
+  stopByCondition,
+} from "../conditions";
+import { actionsThisTurn, CONDITIONS, hindrances, statusLevel } from "../rules";
+import { setLevel } from "../stacks";
+
+// biome-ignore-start lint/suspicious/noExplicitAny: small stand-ins for Foundry documents
+type Any = any;
+
+const FLAG = "ose-test";
+const say = vi.fn();
+const warn = vi.fn();
+const lang = JSON.parse(readFileSync("src/lang/en.json", "utf8"));
+const originals = { game: (globalThis as Any).game, foundry: (globalThis as Any).foundry };
+const format = (key: string, data: Any = {}) =>
+  (lang[key] ?? `missing ${key}`).replace(/\{(\w+)\}/g, (_: string, name: string) => String(data[name]));
+const said = () => say.mock.calls.map(([message]) => message.content).join("\n");
+
+beforeEach(() => {
+  vi.stubGlobal("ui", { notifications: { warn, info: vi.fn() } });
+  vi.stubGlobal("game", {
+    ...originals.game,
+    i18n: { format, localize: format },
+    system: { id: FLAG },
+    user: { id: "me", isGM: true },
+    users: { activeGM: { isSelf: true } },
+    scenes: { contents: [] },
+    actors: [],
+    time: { worldTime: 100 },
+  });
+  vi.stubGlobal("foundry", { ...originals.foundry, utils: { escapeHTML: (s: string) => s } });
+  vi.stubGlobal("ChatMessage", { create: say, getSpeaker: () => ({}) });
+  vi.stubGlobal(
+    "Roll",
+    class {
+      total = 3;
+      evaluate = async () => this;
+    },
+  );
+});
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.clearAllMocks();
+});
+
+/** Someone with these statuses. */
+const creature = (...statuses: string[]): Any => {
+  const effects: Any[] = [];
+  let made = 0;
+  const actor: Any = {
+    documentName: "Actor",
+    type: "monster",
+    name: "Grik",
+    effects,
+    appliedEffects: effects,
+    system: { hp: { value: 5, max: 5 } },
+    update: vi.fn(async (changes: Any) => {
+      actor.system.hp.value = changes["system.hp.value"];
+    }),
+    applyDamage: vi.fn(),
+    createEmbeddedDocuments: async (_: string, [data]: Any[]) => {
+      made += 1;
+      effects.push({
+        ...data,
+        id: `e${made}`,
+        parent: actor,
+        getFlag: (scope: string, key: string) => data.flags?.[scope]?.[key],
+      });
+    },
+    deleteEmbeddedDocuments: async (_: string, ids: string[]) => {
+      for (const id of ids)
+        effects.splice(
+          effects.findIndex((e) => e.id === id),
+          1,
+        );
+    },
+  };
+  for (const status of statuses) actor.createEmbeddedDocuments("ActiveEffect", [{ statuses: [status] }]);
+  return actor;
+};
+const has = (actor: Any) => actor.effects.flatMap((e: Any) => [...e.statuses]);
+const turn = (actor: Any, options = {}, changed: Any = { turn: 1 }) =>
+  onTurnStart({ combatant: { actor, name: "Grik" } }, changed, options);
+
+describe("the list of statuses", () => {
+  const wanted = ["dead", "dying", "fear", "exhaustion", "stunned", ...Object.keys(CONDITIONS)];
+
+  it("only has the ones Eric picked, in Foundry 14 and before", () => {
+    const config = { ...(globalThis as Any).CONFIG, specialStatusEffects: { DEFEATED: "dead" } };
+    vi.stubGlobal("CONFIG", { ...config, statusEffects: { dead: {}, sleep: {}, fear: {}, bless: {} } });
+    addStatuses();
+    expect(Object.keys(CONFIG.statusEffects)).toEqual(wanted);
+    vi.stubGlobal("CONFIG", { ...config, statusEffects: [{ id: "sleep" }, { id: "dead" }, { id: "curse" }] });
+    addStatuses();
+    expect((CONFIG as Any).statusEffects.map((s: Any) => s.id)).toEqual(wanted);
+  });
+
+  it("has a name, an explanation and a picture for each", () => {
+    for (const id of Object.keys(CONDITIONS)) {
+      expect(lang[`OSE.homebrew.condition.${id}.name`], id).toBeTruthy();
+      expect(lang[`OSE.homebrew.condition.${id}.gained`], id).toBeTruthy();
+      expect(existsSync(`assets/status/${id}.png`), id).toBe(true);
+    }
+  });
+});
+
+describe("what conditions take away", () => {
+  const lost = (...statuses: string[]) => {
+    const { saves, def, attack, speed } = hindrances([{ statuses }]);
+    return { saves, def, attack, speed: speed(40) };
+  };
+
+  it("lowers saves, DEF, attack rolls and speed", () => {
+    expect(lost()).toEqual({ saves: 0, def: 0, attack: 0, speed: 40 });
+    expect(lost("blind")).toEqual({ saves: 0, def: 2, attack: 0, speed: 20 });
+    expect(lost("prone")).toEqual({ saves: 0, def: 0, attack: 2, speed: 20 });
+    expect(lost("sickened")).toEqual({ saves: 2, def: 0, attack: 2, speed: 40 });
+    expect(lost("immobilized", "grabbed")).toEqual({ saves: 0, def: 2, attack: 0, speed: 0 });
+    expect(lost("sleep", "constructor")).toEqual({ saves: 0, def: 0, attack: 0, speed: 40 });
+  });
+
+  it("adds up with Fear and Exhaustion", () => {
+    expect(lost("fear-1", "exhaustion-3", "blind", "sickened")).toEqual({ saves: 4, def: 6, attack: 4, speed: 10 });
+  });
+
+  it("lowers a monster's numbers without changing what the DM typed in", () => {
+    const parent = { items: [], appliedEffects: [{ statuses: ["blind"] }], _source: { system: {} } };
+    const model: Any = { parent, def: { value: 1 }, dr: { value: 0 }, hp: { max: 8 } };
+    // Only this part is needed here, so stop at the next thing it looks at
+    try {
+      OseDataModelMonster.prototype.prepareDerivedData.call(model);
+    } catch {}
+    expect(model.def).toEqual({ natural: 1, lost: 2, value: -1 });
+    expect(model.exhausted).toEqual({ hp: false, speed: true });
+    expect(model.hp.max).toBe(8);
+  });
+
+  it("stops attacks and spells", () => {
+    expect(stopByCondition(creature("blind"), "cantAttack")).toBe(true);
+    expect(warn).toHaveBeenLastCalledWith("Grik is Blinded, and can't attack.");
+    expect(stopByCondition(creature("blind"), "cantAct")).toBe(false);
+    expect(stopByCondition(creature("paralysis"), "cantAct")).toBe(true);
+    expect(stopByCondition(creature("grabbed"), "cantAttack")).toBe(false);
+    expect(stopByCondition(null, "cantAct")).toBe(false);
+  });
+});
+
+describe("attacks against someone with a condition", () => {
+  const attack = (total: number, type: string, ...statuses: string[]) => {
+    const actor = { system: { def: { value: 1 } }, appliedEffects: [{ statuses }] };
+    const roll = { total, dice: [{ total: total === 1 ? 1 : 10 }] };
+    return OseDice.digestAttackResult({ roll: { type, target: { actor } } } as Any, roll as Any);
+  };
+
+  it("are easier up close when they're prone, and harder from far away", () => {
+    expect(attack(12, "melee", "prone")).toMatchObject({ total: 13, outcome: "hit" });
+    expect(attack(12, "missile", "prone")).toMatchObject({ total: 9, outcome: "graze" });
+    expect(attack(12, "melee", "prone").details).toContain("12 − 1 DEF + 2 Prone = 13");
+  });
+
+  it("get -4 when they're invisible", () => {
+    expect(attack(15, "melee", "invisible")).toMatchObject({ total: 10, outcome: "graze" });
+  });
+
+  it("always hit up close when they're paralyzed or unconscious, and can still be a critical", () => {
+    for (const status of ["paralysis", "unconscious"]) {
+      expect(attack(1, "melee", status).outcome).toBe("hit");
+      expect(attack(25, "melee", status).outcome).toBe("crit");
+      expect(attack(1, "missile", status).outcome).toBe("critMiss");
+    }
+    expect(attack(1, "melee", "petrified").outcome).toBe("critMiss");
+  });
+});
+
+describe("the start of a turn", () => {
+  it("counts the actions", () => {
+    const actions = (...statuses: string[]) => actionsThisTurn([{ statuses }]);
+    expect(actions()).toEqual({ actions: 2, stunned: 0 });
+    expect(actions("quickened")).toEqual({ actions: 3, stunned: 0 });
+    expect(actions("slowed")).toEqual({ actions: 1, stunned: 0 });
+    expect(actions("quickened", "slowed")).toEqual({ actions: 2, stunned: 0 });
+    expect(actions("stunned-1")).toEqual({ actions: 1, stunned: 1 });
+    expect(actions("stunned-3")).toEqual({ actions: 0, stunned: 2 });
+    expect(actions("stunned-3", "unconscious")).toEqual({ actions: 0, stunned: 0 });
+  });
+
+  it("uses up Stunned over several turns", async () => {
+    const goblin = creature();
+    await setLevel(goblin, "stunned", 3);
+    await turn(goblin);
+    expect(said()).toContain("No actions this turn.");
+    expect(said()).toContain("Still Stunned (1), so no reaction.");
+    expect(statusLevel(goblin.effects, "stunned")).toBe(1);
+    await turn(goblin);
+    expect(said()).toContain("1 action this turn instead of 2.");
+    expect(said()).toContain("No longer Stunned.");
+    expect(goblin.effects).toHaveLength(0);
+  });
+
+  it("hurts someone bleeding or on fire", async () => {
+    const goblin = creature("bleeding", "burning");
+    await turn(goblin);
+    expect(goblin.system.hp.value).toBe(4);
+    expect(goblin.applyDamage).toHaveBeenCalledWith(3, 1, { damageType: "fire" });
+  });
+
+  it("doesn't hurt them again at 0 HP", async () => {
+    const goblin = creature("bleeding", "burning");
+    goblin.system.hp.value = 1;
+    await turn(goblin);
+    expect(goblin.system.hp.value).toBe(0);
+    await turn(goblin);
+    expect(goblin.update).toHaveBeenCalledTimes(1);
+    expect(goblin.applyDamage).not.toHaveBeenCalled();
+  });
+
+  it("does nothing when the DM goes back, when the order changes, for others, or on another computer", async () => {
+    const goblin = creature("bleeding");
+    await turn(goblin, { direction: -1 });
+    await turn(goblin, { turnEvents: false });
+    await turn(goblin, {}, { name: "Fight" });
+    await turn(creature());
+    await onTurnStart({ combatant: { actor: null } }, { turn: 0 });
+    (game as Any).users.activeGM.isSelf = false;
+    await turn(goblin);
+    expect(goblin.update).not.toHaveBeenCalled();
+    expect(say).not.toHaveBeenCalled();
+  });
+});
+
+describe("how conditions end", () => {
+  it("ends Invisible after an attack or a spell, and Bleeding after healing", async () => {
+    const goblin = creature("invisible", "bleeding", "prone");
+    await endInvisible(goblin);
+    expect(has(goblin)).toEqual(["bleeding", "prone"]);
+    await stopBleeding(goblin);
+    expect(has(goblin)).toEqual(["prone"]);
+    await stopBleeding(goblin);
+    expect(say).toHaveBeenCalledTimes(2);
+  });
+
+  it("ends some after 10 minutes, unless they have their own time", async () => {
+    const goblin = creature("prone", "grabbed");
+    const add = (statuses: string[], more = {}) =>
+      goblin.createEmbeddedDocuments("", [{ statuses, flags: { [FLAG]: { since: 0 } }, ...more }]);
+    await add(["blind"]);
+    await add(["stunned", "stunned-2"]);
+    await add(["paralysis"], { duration: { seconds: 3600 } });
+    (game as Any).actors = [goblin];
+    await fadeConditions(599);
+    expect(goblin.effects).toHaveLength(5);
+    await fadeConditions(600);
+    expect(has(goblin)).toEqual(["prone", "grabbed", "paralysis"]);
+    expect(said()).toContain("Grik is no longer Blinded.");
+    expect(said()).toContain("Grik is no longer Stunned.");
+  });
+
+  it("remembers when the ones that wear off started", () => {
+    const start = (...statuses: string[]) => {
+      const effect = { statuses, getFlag: () => undefined, updateSource: vi.fn() };
+      startFading(effect as Any);
+      return effect.updateSource;
+    };
+    expect(start("sickened")).toHaveBeenCalledWith({ flags: { [FLAG]: { since: 100 } } });
+    expect(start("prone")).not.toHaveBeenCalled();
+  });
+});
+
+describe("getting a condition", () => {
+  it("says what it does, but not at 0 HP or when a level goes down", async () => {
+    const goblin = creature();
+    const gain = (statuses: string[], options = {}) => onConditionAdded({ parent: goblin, statuses }, options, "me");
+    await gain(["prone"]);
+    expect(said()).toContain("Grik is Prone.");
+    await gain(["stunned", "stunned-2"]);
+    expect(said()).toContain("Grik is Stunned (2)");
+    expect(say).toHaveBeenCalledTimes(2);
+    await gain(["stunned", "stunned-1"], { oseLevelBefore: 2 });
+    await gain(["fear", "fear-1"]);
+    goblin.system.hp.value = 0;
+    await gain(["unconscious"]);
+    expect(say).toHaveBeenCalledTimes(2);
+  });
+
+  it("Shield Slam's button gives Stunned 2, but never lowers it", async () => {
+    const goblin = creature();
+    vi.stubGlobal("fromUuidSync", () => ({ actor: goblin }));
+    let press: Any;
+    const button = { addEventListener: (_: string, fn: Any) => (press = fn) };
+    activateStunButton(null, {
+      querySelector: (selector: string) => (selector === ".chat-target" ? { dataset: { id: "x" } } : button),
+    } as Any);
+    const event = { preventDefault: vi.fn(), stopPropagation: vi.fn() };
+    await press(event);
+    expect(statusLevel(goblin.effects, "stunned")).toBe(2);
+    await setLevel(goblin, "stunned", 4);
+    await press(event);
+    expect(statusLevel(goblin.effects, "stunned")).toBe(4);
+    (game as Any).user.isGM = false;
+    await press(event);
+    expect(warn).toHaveBeenCalled();
+  });
+});
+// biome-ignore-end lint/suspicious/noExplicitAny: small stand-ins for Foundry documents

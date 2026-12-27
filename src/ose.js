@@ -23,6 +23,14 @@ import handlebarsHelpers from "./module/helpers-handlebars";
 import * as macros from "./module/helpers-macros";
 import * as party from "./module/helpers-party";
 import * as treasure from "./module/helpers-treasure";
+import {
+  activateStunButton,
+  addStatuses,
+  fadeConditions,
+  onConditionAdded,
+  onTurnStart,
+  startFading,
+} from "./module/homebrew/conditions";
 import { onExhausted } from "./module/homebrew/exhaustion";
 import { activateFearButtons, addTimeButton, fadeFear, onFearAdded, startFear } from "./module/homebrew/fear";
 import { onFeatAdded } from "./module/homebrew/feats";
@@ -36,8 +44,8 @@ import {
   onUpdateItem,
   syncAllDeities,
 } from "./module/homebrew/spell-access";
-import { activateLevelIcons, addLevelStatuses } from "./module/homebrew/stacks";
-import { activateDeathSaveButtons, addDyingStatus } from "./module/homebrew/zero-hp";
+import { activateLevelIcons } from "./module/homebrew/stacks";
+import { activateDeathSaveButtons } from "./module/homebrew/zero-hp";
 import { ITEM_DATA_MODELS } from "./module/item/data-models";
 import OseItem from "./module/item/entity";
 import OseItemSheet from "./module/item/item-sheet";
@@ -104,9 +112,8 @@ Hooks.once("init", async () => {
   // Register APIs of Foundry VTT Modules we explicitly support that provide custom hooks
   registerFVTTModuleAPIs();
 
-  // Homebrew: Fear and Exhaustion have levels, and characters at 0 HP are dying
-  addLevelStatuses();
-  addDyingStatus();
+  // Homebrew: the token's list only has the statuses this game uses
+  addStatuses();
 
   CONFIG.Actor.documentClass = OseActor;
   CONFIG.Item.documentClass = OseItem;
@@ -209,9 +216,16 @@ Hooks.on("updateWorldTime", fadeFear);
 Hooks.on("getSceneControlButtons", addTimeButton);
 Hooks.on("createActiveEffect", onFearAdded);
 Hooks.on("createActiveEffect", onExhausted);
-// One icon each for Fear and Exhaustion: left click adds a level, right click takes one off
+// One icon each for Fear, Exhaustion and Stunned: left click adds a level, right click takes one off
 Hooks.on("renderTokenHUD", activateLevelIcons);
 Hooks.on("renderChatMessageHTML", activateFearButtons);
+
+// Homebrew: the conditions. They say what they do, wear off, and do their work at the start of a turn
+Hooks.on("preCreateActiveEffect", startFading);
+Hooks.on("updateWorldTime", fadeConditions);
+Hooks.on("createActiveEffect", onConditionAdded);
+Hooks.on("updateCombat", onTurnStart);
+Hooks.on("renderChatMessageHTML", activateStunButton);
 
 // Homebrew: every fight has a Start of Round entry, and its turn opens a window for the DM
 Hooks.on("createCombat", addRoundStart);

@@ -39,13 +39,13 @@ const creature = (...statuses: string[]): Any => {
 };
 
 describe("the list of statuses", () => {
-  it("has one icon each for Fear and Exhaustion, in Foundry 14 and before", () => {
+  it("has one icon each for Fear, Exhaustion and Stunned, in Foundry 14 and before", () => {
     vi.stubGlobal("CONFIG", { ...(globalThis as Any).CONFIG, statusEffects: { fear: {}, prone: { id: "prone" } } });
     addLevelStatuses();
-    expect(Object.keys(CONFIG.statusEffects)).toEqual(["fear", "prone", "exhaustion"]);
+    expect(Object.keys(CONFIG.statusEffects)).toEqual(["fear", "prone", "exhaustion", "stunned"]);
     (CONFIG as Any).statusEffects = [{ id: "fear" }, { id: "prone" }];
     addLevelStatuses();
-    expect((CONFIG.statusEffects as Any[]).map((s) => s.id)).toEqual(["prone", "fear", "exhaustion"]);
+    expect((CONFIG.statusEffects as Any[]).map((s) => s.id)).toEqual(["prone", "fear", "exhaustion", "stunned"]);
   });
 
   it("has a name and a picture for every level", () => {
@@ -53,6 +53,7 @@ describe("the list of statuses", () => {
     for (const [kind, most] of [
       ["fear", 3],
       ["exhaustion", 6],
+      ["stunned", 6],
     ] as const) {
       expect(lang[`OSE.homebrew.${kind}.name`]).toBeTruthy();
       expect(existsSync(`assets/status/${kind}.png`)).toBe(true);

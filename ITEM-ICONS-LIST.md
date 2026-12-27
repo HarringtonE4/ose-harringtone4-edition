@@ -2,7 +2,7 @@
 
 Every item that needs a picture, and which one it has. Claude updates this list as icons are chosen, added to the game, or new items are made.
 
-**Last updated:** December 26, 2026
+**Last updated:** December 27, 2026
 
 **Where the icons come from:** https://game-icons.net
 
@@ -186,6 +186,21 @@ Black drawings with no background, shown on the Gear tab. (Melee, Missile, Two-h
 | Fear (1, 2 and 3 stacks) | terror, with 1 to 3 dots added on a token | Lorc | Done |
 | Exhaustion (levels 1 to 6) | tired-eye, with 1 to 6 dots added on a token | Delapouite | Done |
 | Dying | half-dead | Delapouite | Done |
+| Blinded | sight-disabled | Skoll | Done |
+| Deafened | hearing-disabled | Skoll | Done |
+| Invisible | invisible | Delapouite | Done |
+| Prone | falling | Sbed | Done |
+| Immobilized | spider-web | Lorc | Done |
+| Grabbed | grab | Lorc | Done |
+| Quickened | sprint | Lorc | Done |
+| Slowed | snail | Lorc | Done |
+| Stunned (levels 1 to 6) | knocked-out-stars, with 1 to 6 dots added on a token | Delapouite | Done |
+| Paralyzed | frozen-body | Delapouite | Done |
+| Petrified | medusa-head | Cathelineau | Done |
+| Unconscious | coma | Lorc | Done |
+| Sickened | vomiting | Lorc | Done |
+| Bleeding | bleeding-wound | Lorc | Done |
+| On Fire | fire-silhouette | Lorc | Done |
 | Monsters without a picture of their own | imp-laugh, on a black disc | Lorc | Done |
 | Start of Round (in the combat tracker) | sunrise | Delapouite | Done |
 

@@ -21,6 +21,7 @@ import skipRollDialogCheck from "../helpers-behaviour";
 import OseDice from "../helpers-dice";
 import { archetypeScores } from "../homebrew/archetypes";
 import { attackChoices, attackHands, attackWeapon } from "../homebrew/attack";
+import { endInvisible, stopBleeding, stopByCondition } from "../homebrew/conditions";
 import { deadlyDice } from "../homebrew/deadly-weapon";
 import { addFocus } from "../homebrew/focus";
 import { heldIn, heldShield, weaponDamage } from "../homebrew/hands";
@@ -29,8 +30,7 @@ import { checkMorale } from "../homebrew/morale";
 import { stopIfEmpty } from "../homebrew/reload";
 import {
   DEATH_SAVE_TARGET,
-  exhausted,
-  exhaustionLevel,
+  hindrances,
   reduceDamage,
   SAVE_MODIFIERS,
   saveModifier,
@@ -137,7 +137,7 @@ export default class OseActor extends Actor {
   }
 
   /**
-   * Homebrew: Fear and Exhaustion have levels, so switching one on gives level 1, and switching it off removes it all.
+   * Homebrew: Fear, Exhaustion and Stunned have levels, so switching one on gives level 1, and switching it off removes it all.
    * The icons on a token don't use this (see activateLevelIcons in stacks.js).
    *
    * @override
@@ -215,7 +215,10 @@ export default class OseActor extends Actor {
     const hpBefore = this.system.hp?.value;
     const updated = await super.update(newData, options);
     const hp = foundry.utils.getProperty(foundry.utils.expandObject(newData), "system.hp.value");
-    if (hp !== undefined) await checkZeroHp(this, hpBefore, Number(hp), options.oseDamageType);
+    if (hp !== undefined) {
+      await checkZeroHp(this, hpBefore, Number(hp), options.oseDamageType);
+      if (Number(hp) > hpBefore) await stopBleeding(this);
+    }
     return updated;
   }
 
@@ -668,7 +671,7 @@ export default class OseActor extends Actor {
     const rollParts = ["1d20"];
     const actorData = this.system;
     const actorType = this.type;
-    const bonus = (Number(options.bonus) || 0) - exhausted(exhaustionLevel(this.appliedEffects)).saves;
+    const bonus = (Number(options.bonus) || 0) - hindrances(this.appliedEffects).saves;
 
     const data = {
       actor: this,
@@ -931,6 +934,8 @@ export default class OseActor extends Actor {
   }
 
   async targetAttack(data, type, options) {
+    // Homebrew: someone blinded or paralyzed can't attack
+    if (stopByCondition(this, "cantAttack")) return;
     // Homebrew: a character's empty crossbow has to be reloaded first
     const weapon = this.type === "character" && !data.roll.slam ? this.items.get(data.item?._id) : undefined;
     // Shield Grip: a weapon in the shield hand is only being carried
@@ -947,13 +952,15 @@ export default class OseActor extends Actor {
       for (const t of [...game.user.targets.values()]) {
         if (await isEmpty()) return;
         data.roll.target = t;
-        await this.rollAttack(data, {
+        const attacked = await this.rollAttack(data, {
           type,
           skipDialog: options.skipDialog,
         });
+        if (attacked) await endInvisible(this);
       }
     } else if (!(await isEmpty())) {
-      await this.rollAttack(data, { type, skipDialog: options.skipDialog });
+      const attacked = await this.rollAttack(data, { type, skipDialog: options.skipDialog });
+      if (attacked) await endInvisible(this);
     }
   }
 
@@ -1007,8 +1014,8 @@ export default class OseActor extends Actor {
     // attacker's attack bonus to the d20 (taken from THAC0 when THAC0 is in use).
     const attackBonus = ascending ? Number(data.thac0?.bba) : 19 - Number(data.thac0?.value);
     if (Number.isFinite(attackBonus) && attackBonus) rollParts.push(attackBonus);
-    const tired = exhausted(exhaustionLevel(this.appliedEffects)).attack;
-    if (tired) rollParts.push(-tired);
+    const penalty = hindrances(this.appliedEffects).attack;
+    if (penalty) rollParts.push(-penalty);
 
     // for each type of attack, add the Tweaks bonus only if it's non-zero
     // Homebrew: ability scores don't change attacks or damage

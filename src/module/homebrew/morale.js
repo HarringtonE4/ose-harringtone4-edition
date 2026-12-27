@@ -6,7 +6,7 @@
  * Players' characters never make morale checks.
  */
 import { getRollMode } from "../helpers-message-mode";
-import { exhausted, exhaustionLevel, halfDown } from "./rules";
+import { halfDown, hindrances } from "./rules";
 
 const say = (key, data = {}) => game.i18n.format(`OSE.homebrew.morale.${key}`, data);
 const safe = (text) => foundry.utils.escapeHTML(text);
@@ -22,8 +22,8 @@ export const checkMorale = async (monsters, bonus = 0) => {
   const rows = [];
   for (const { name, actor } of monsters) {
     const target = Number(actor.system.saves?.spell?.value) || 0;
-    // Exhaustion makes every save harder
-    const total = bonus - exhausted(exhaustionLevel(actor.appliedEffects)).saves;
+    // Exhaustion and being sickened make every save harder
+    const total = bonus - hindrances(actor.appliedEffects).saves;
     const roll = await new Roll(total ? `1d20 + ${total}` : "1d20").evaluate();
     rolls.push(roll);
     // Without a Will number there's nothing to compare with

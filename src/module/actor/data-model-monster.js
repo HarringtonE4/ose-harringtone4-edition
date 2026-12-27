@@ -1,7 +1,7 @@
 /**
  * @file The data model for Actors of type Monster
  */
-import { EXHAUSTION, exhausted, exhaustionLevel, FEAR, fearStacks } from "../homebrew/rules";
+import { hindrances } from "../homebrew/rules";
 // Encumbrance schemes
 import OseDataModelCharacterEncumbranceDisabled from "./data-model-classes/data-model-character-encumbrance-disabled";
 import OseDataModelCharacterMove from "./data-model-classes/data-model-character-move";
@@ -21,17 +21,16 @@ export default class OseDataModelMonster extends foundry.abstract.TypeDataModel 
     );
     Object.assign(this.dr, { natural, armor, value: natural + armor });
 
-    // Homebrew: Fear and Exhaustion take away from the monster's own (typed-in) DEF
-    const level = exhaustionLevel(this.parent.appliedEffects);
-    const tired = exhausted(level);
+    // Homebrew: Fear, Exhaustion and conditions take away from the monster's own (typed-in) DEF
+    const hindered = hindrances(this.parent.appliedEffects);
     const ownDef = this.def.natural ?? this.def.value ?? 0;
-    const lost = FEAR[fearStacks(this.parent.appliedEffects)].def + tired.def;
+    const lost = hindered.def;
     Object.assign(this.def, { natural: ownDef, lost, value: ownDef - lost });
 
-    // The sheet locks maximum HP and Move while Exhaustion lowers them, so the lower numbers are never saved
+    // The sheet locks maximum HP and Move while something lowers them, so the lower numbers are never saved
     const ownHp = this.hp.natural ?? this.hp.max;
-    Object.assign(this.hp, { natural: ownHp, max: tired.hp(ownHp) });
-    this.exhausted = { hp: level >= EXHAUSTION.halfHp, speed: level >= EXHAUSTION.halfSpeed };
+    Object.assign(this.hp, { natural: ownHp, max: hindered.hp(ownHp) });
+    this.exhausted = { hp: hindered.weakened, speed: hindered.slowed };
 
     // Homebrew: monsters have the six ability scores too
     this.scores = new OseDataModelCharacterScores(this.scores);
@@ -42,7 +41,7 @@ export default class OseDataModelMonster extends foundry.abstract.TypeDataModel 
     if (this.#spellList.length) this.spells.enabled = true;
     this.config.movementAuto = false;
     const ownMove = this.movement.natural ?? this.movement.base;
-    this.movement = new OseDataModelCharacterMove(this.encumbrance, false, tired.speed(ownMove));
+    this.movement = new OseDataModelCharacterMove(this.encumbrance, false, hindered.speed(ownMove));
     this.movement.natural = ownMove;
     // Homebrew: the Move number on the sheet is the only movement rate, so the written one always matches it
     this.details.movement = `${this.movement.base}′ (${Math.floor(this.movement.encounter)}′)`;

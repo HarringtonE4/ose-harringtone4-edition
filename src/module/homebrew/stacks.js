@@ -1,14 +1,14 @@
 /**
- * @file Homebrew: statuses with levels, Fear and Exhaustion.
+ * @file Homebrew: statuses with levels: Fear, Exhaustion and Stunned.
  *
  * Each one has a single icon in the token's list of statuses: a left click adds a level, and a right click takes one off.
  * Someone only ever has one effect of each kind. It has two statuses: the kind ("fear"), which makes the icon light up,
  * and the level ("fear-2"), which the rules read with statusLevel in rules.js.
  */
-import { EXHAUSTION, EXHAUSTION_KIND, FEAR, statusLevel } from "./rules";
+import { EXHAUSTION, EXHAUSTION_KIND, FEAR, MOST_STUNNED, statusLevel } from "./rules";
 
 /** The highest level of each kind. */
-const MOST = { fear: FEAR.length - 1, [EXHAUSTION_KIND]: EXHAUSTION.death };
+const MOST = { fear: FEAR.length - 1, [EXHAUSTION_KIND]: EXHAUSTION.death, stunned: MOST_STUNNED };
 
 const picture = (name) => `${CONFIG.OSE.assetsPath}/status/${name}.png`;
 const say = (kind, key, data = {}) => game.i18n.format(`OSE.homebrew.${kind}.${key}`, data);
@@ -29,6 +29,13 @@ export const addStatus = (status) => {
   if (Array.isArray(CONFIG.statusEffects))
     CONFIG.statusEffects = [...CONFIG.statusEffects.filter((s) => s.id !== status.id), status];
   else CONFIG.statusEffects[status.id] = status;
+};
+
+/** Take every status out of the token's list, except these. */
+export const keepStatuses = (ids) => {
+  if (Array.isArray(CONFIG.statusEffects))
+    CONFIG.statusEffects = CONFIG.statusEffects.filter((s) => ids.includes(s.id));
+  else for (const id of Object.keys(CONFIG.statusEffects)) if (!ids.includes(id)) delete CONFIG.statusEffects[id];
 };
 
 /** Put one icon for each kind in the token's list. Fear takes the place of Foundry's own, which has no rules. */
@@ -56,7 +63,7 @@ const replaceLevel = async (actor, kind, level, flags) => {
       statuses: [kind, `${kind}-${level}`],
       ...(flags && { flags }),
     };
-    // What happens next depends on whether they got better or worse (see onFearAdded and onExhausted)
+    // What happens next depends on whether they got better or worse (see onFearAdded, onExhausted and onConditionAdded)
     await actor.createEmbeddedDocuments("ActiveEffect", [effect], { oseLevelBefore: levelOf(actor, kind) });
   }
   if (old.length)
@@ -70,7 +77,7 @@ const replaceLevel = async (actor, kind, level, flags) => {
  * Set someone's level. 0 removes the status.
  *
  * @param {Actor} actor - Whose level to change
- * @param {string} kind - "fear" or "exhaustion"
+ * @param {string} kind - "fear", "exhaustion" or "stunned"
  * @param {number} level - The new level
  * @param {object} [flags] - Kept with the effect
  */

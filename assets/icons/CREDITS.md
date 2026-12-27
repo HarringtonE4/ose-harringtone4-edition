@@ -2,7 +2,7 @@
 
 These icons come from https://game-icons.net and are used under the Creative Commons Attribution 3.0 license (CC BY 3.0): https://creativecommons.org/licenses/by/3.0/
 
-Icons made by Lorc, Delapouite, Skoll, Carl Olsen, Willdabeast, Caro Asercion and DarkZaitzev. The only changes made were converting them to PNG pictures and renaming the files.
+Icons made by Lorc, Delapouite, Skoll, Carl Olsen, Willdabeast, Caro Asercion, DarkZaitzev, Sbed and Cathelineau. The only changes made were converting them to PNG pictures and renaming the files.
 
 | Picture (in the assets folder) | Original icon | Artist | Link |
 |---|---|---|---|
@@ -323,3 +323,24 @@ These are in `assets/traits`. The only changes were removing the black backgroun
 | status/fear-1.png (made smaller, with dots added) | terror | Lorc | https://game-icons.net/1x1/lorc/terror.html |
 | status/fear-2.png (made smaller, with dots added) | terror | Lorc | https://game-icons.net/1x1/lorc/terror.html |
 | status/fear-3.png (made smaller, with dots added) | terror | Lorc | https://game-icons.net/1x1/lorc/terror.html |
+| status/blind.png | sight-disabled | Skoll | https://game-icons.net/1x1/skoll/sight-disabled.html |
+| status/deaf.png | hearing-disabled | Skoll | https://game-icons.net/1x1/skoll/hearing-disabled.html |
+| status/invisible.png | invisible | Delapouite | https://game-icons.net/1x1/delapouite/invisible.html |
+| status/prone.png | falling | Sbed | https://game-icons.net/1x1/sbed/falling.html |
+| status/immobilized.png | spider-web | Lorc | https://game-icons.net/1x1/lorc/spider-web.html |
+| status/grabbed.png | grab | Lorc | https://game-icons.net/1x1/lorc/grab.html |
+| status/quickened.png | sprint | Lorc | https://game-icons.net/1x1/lorc/sprint.html |
+| status/slowed.png | snail | Lorc | https://game-icons.net/1x1/lorc/snail.html |
+| status/paralysis.png | frozen-body | Delapouite | https://game-icons.net/1x1/delapouite/frozen-body.html |
+| status/petrified.png | medusa-head | Cathelineau | https://game-icons.net/1x1/cathelineau/medusa-head.html |
+| status/unconscious.png | coma | Lorc | https://game-icons.net/1x1/lorc/coma.html |
+| status/sickened.png | vomiting | Lorc | https://game-icons.net/1x1/lorc/vomiting.html |
+| status/bleeding.png | bleeding-wound | Lorc | https://game-icons.net/1x1/lorc/bleeding-wound.html |
+| status/burning.png | fire-silhouette | Lorc | https://game-icons.net/1x1/lorc/fire-silhouette.html |
+| status/stunned.png | knocked-out-stars | Delapouite | https://game-icons.net/1x1/delapouite/knocked-out-stars.html |
+| status/stunned-1.png (made smaller, with dots added) | knocked-out-stars | Delapouite | https://game-icons.net/1x1/delapouite/knocked-out-stars.html |
+| status/stunned-2.png (made smaller, with dots added) | knocked-out-stars | Delapouite | https://game-icons.net/1x1/delapouite/knocked-out-stars.html |
+| status/stunned-3.png (made smaller, with dots added) | knocked-out-stars | Delapouite | https://game-icons.net/1x1/delapouite/knocked-out-stars.html |
+| status/stunned-4.png (made smaller, with dots added) | knocked-out-stars | Delapouite | https://game-icons.net/1x1/delapouite/knocked-out-stars.html |
+| status/stunned-5.png (made smaller, with dots added) | knocked-out-stars | Delapouite | https://game-icons.net/1x1/delapouite/knocked-out-stars.html |
+| status/stunned-6.png (made smaller, with dots added) | knocked-out-stars | Delapouite | https://game-icons.net/1x1/delapouite/knocked-out-stars.html |
