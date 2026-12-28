@@ -114,8 +114,8 @@ export default class OseActorSheet extends HandlebarsApplicationMixin(ActorSheet
         name: e.name,
         img: e.img,
         disabled: e.disabled,
-        // Homebrew: a status is only temporary if it goes away with time. Foundry 13 calls every status temporary
-        temporary: e.statuses?.size ? !!(length || stackUnit(kind)) : e.isTemporary,
+        // Homebrew: a status is only temporary if it loses a stack each round, or has a set time. Fear takes longer, so it's passive
+        temporary: e.statuses?.size ? !!length || stackUnit(kind) === "rounds" : e.isTemporary,
         permanent: dead || isPermanent(e),
         source: own ? null : (e.parent?.name ?? null),
         duration: durationText(e.duration ?? {}, (k) => game.i18n.localize(k)) || stackText(e),

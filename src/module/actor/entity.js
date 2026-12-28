@@ -137,7 +137,7 @@ export default class OseActor extends Actor {
   }
 
   /**
-   * Homebrew: Fear, Exhaustion and Stunned have levels, so switching one on gives level 1, and switching it off removes it all.
+   * Homebrew: most statuses have levels, so switching one on gives level 1, and switching it off removes it all.
    * The icons on a token don't use this (see activateLevelIcons in stacks.js).
    *
    * @override

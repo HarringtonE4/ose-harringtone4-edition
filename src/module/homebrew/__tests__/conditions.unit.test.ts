@@ -97,7 +97,7 @@ const endTurn = (actor: Any, round = 1) => onTurnEnd({ actor, combat: { id: "c" 
 
 describe("the list of statuses", () => {
   const stacking = Object.keys(CONDITIONS).filter((id) => id !== "unconscious");
-  const wanted = ["dead", "dying", "unconscious", "fear", "exhaustion", "stunned", ...stacking];
+  const wanted = ["dead", "dying", "unconscious", "fear", "exhaustion", ...stacking];
 
   it("only has the ones Eric picked, in Foundry 14 and before", () => {
     const config = { ...(globalThis as Any).CONFIG, specialStatusEffects: { DEFEATED: "dead" } };
@@ -189,26 +189,27 @@ describe("attacks against someone with a condition", () => {
 describe("the start of a turn", () => {
   it("counts the actions", () => {
     const actions = (...statuses: string[]) => actionsThisTurn([{ statuses }]);
-    expect(actions()).toEqual({ actions: 2, stunned: 0 });
-    expect(actions("quickened")).toEqual({ actions: 3, stunned: 0 });
-    expect(actions("slowed")).toEqual({ actions: 1, stunned: 0 });
-    expect(actions("quickened", "slowed")).toEqual({ actions: 2, stunned: 0 });
-    expect(actions("stunned-1")).toEqual({ actions: 1, stunned: 1 });
-    expect(actions("stunned-3")).toEqual({ actions: 0, stunned: 2 });
-    expect(actions("stunned-3", "unconscious")).toEqual({ actions: 0, stunned: 0 });
+    expect(actions()).toBe(2);
+    expect(actions("quickened")).toBe(3);
+    expect(actions("slowed")).toBe(1);
+    expect(actions("quickened", "slowed")).toBe(2);
+    expect(actions("stunned", "stunned-1")).toBe(0);
+    expect(actions("stunned", "quickened")).toBe(0);
   });
 
-  it("uses up Stunned over several turns", async () => {
+  it("takes the whole turn for each stack of Stunned", async () => {
     const goblin = creature();
-    await setLevel(goblin, "stunned", 3);
-    await turn(goblin);
-    expect(said()).toContain("No actions this turn.");
-    expect(said()).toContain("Still Stunned (1), so no reaction.");
-    expect(statusLevel(goblin.effects, "stunned")).toBe(1);
-    await turn(goblin);
-    expect(said()).toContain("1 action this turn instead of 2.");
-    expect(said()).toContain("No longer Stunned.");
-    expect(goblin.effects).toHaveLength(0);
+    await raiseLevel(goblin, "stunned", 2);
+    for (const left of [1, 0]) {
+      say.mockClear();
+      await turn(goblin);
+      expect(said()).toContain("No actions this turn.");
+      expect(stopByCondition(goblin, "cantAttack")).toBe(true);
+      expect(stopByCondition(goblin, "cantAct")).toBe(true);
+      await endTurn(goblin);
+      expect(statusLevel(goblin.effects, "stunned")).toBe(left);
+    }
+    expect(said()).toContain("Grik is no longer Stunned.");
   });
 
   it("hurts someone bleeding or on fire", async () => {
@@ -240,12 +241,13 @@ describe("the end of a turn", () => {
     const goblin = creature();
     await raiseLevel(goblin, "blind", 2);
     await raiseLevel(goblin, "bleeding");
-    for (const kind of ["prone", "grabbed", "invisible", "fear", "exhaustion", "stunned"])
+    for (const kind of ["prone", "grabbed", "invisible", "immobilized", "petrified", "fear", "exhaustion"])
       await raiseLevel(goblin, kind, 2);
     await endTurn(goblin);
     const levels = (...kinds: string[]) => kinds.map((kind) => statusLevel(goblin.effects, kind));
     expect(levels("blind", "bleeding")).toEqual([1, 0]);
-    expect(levels("prone", "grabbed", "invisible", "fear", "exhaustion", "stunned")).toEqual([2, 2, 2, 2, 2, 2]);
+    expect(levels("prone", "grabbed", "invisible", "immobilized", "petrified")).toEqual([2, 2, 2, 2, 2]);
+    expect(levels("fear", "exhaustion")).toEqual([2, 2]);
     expect(said()).toBe("<p>Grik is no longer Bleeding.</p>");
     await endTurn(goblin);
     expect(levels("blind")).toEqual([0]);
@@ -342,7 +344,7 @@ describe("getting a condition", () => {
     expect(say).toHaveBeenCalledTimes(2);
   });
 
-  it("Shield Slam's button adds 2 stacks of Stunned", async () => {
+  it("Shield Slam's button adds a stack of Stunned", async () => {
     const goblin = creature();
     vi.stubGlobal("fromUuidSync", () => ({ actor: goblin }));
     let press: Any;
@@ -352,9 +354,9 @@ describe("getting a condition", () => {
     } as Any);
     const event = { preventDefault: vi.fn(), stopPropagation: vi.fn() };
     await press(event);
-    expect(statusLevel(goblin.effects, "stunned")).toBe(2);
+    expect(statusLevel(goblin.effects, "stunned")).toBe(1);
     await press(event);
-    expect(statusLevel(goblin.effects, "stunned")).toBe(4);
+    expect(statusLevel(goblin.effects, "stunned")).toBe(2);
     (game as Any).user.isGM = false;
     await press(event);
     expect(warn).toHaveBeenCalled();

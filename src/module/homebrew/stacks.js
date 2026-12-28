@@ -6,7 +6,7 @@
  * Someone only ever has one effect of each kind. It has two statuses: the kind ("fear"), which makes the icon light up,
  * and the level ("fear-2"), which the rules read with statusLevel in rules.js.
  *
- * What a stack means depends on the kind (see stackUnit): a round, a lost action, 10 minutes, or only a number.
+ * What a stack means depends on the kind (see stackUnit): a round, 10 minutes, or only a number.
  */
 import { CONDITIONS, EXHAUSTION, EXHAUSTION_KIND, FEAR, MOST_STACKS, STATUS_FADES, statusLevel } from "./rules";
 
@@ -14,7 +14,6 @@ import { CONDITIONS, EXHAUSTION, EXHAUSTION_KIND, FEAR, MOST_STACKS, STATUS_FADE
 const MOST = {
   fear: FEAR.length - 1,
   [EXHAUSTION_KIND]: EXHAUSTION.death,
-  stunned: MOST_STACKS,
   ...Object.fromEntries(
     Object.entries(CONDITIONS)
       .filter(([, { stacks }]) => stacks !== false)
@@ -59,11 +58,10 @@ export const isPermanent = (effect) => !!effect.flags?.[game.system.id]?.permane
  * What a stack of this kind is, if it goes away on its own.
  *
  * @param {string | undefined} kind - From kindOf
- * @returns {"rounds" | "actions" | "tenMinutes" | null}
+ * @returns {"rounds" | "tenMinutes" | null}
  */
 export const stackUnit = (kind) => {
   if (kind === "fear") return "tenMinutes";
-  if (kind === "stunned") return "actions";
   return CONDITIONS[kind]?.rounds ? "rounds" : null;
 };
 

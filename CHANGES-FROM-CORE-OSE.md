@@ -158,7 +158,7 @@ In the "Feats" folder of the same compendium. Choose one with the button on the 
 | Shield Deflect | When an enemy critically misses you with a missile attack, use your reaction to deflect it into any creature next to you. It hits automatically for its normal damage | Reminder, with the damage |
 | Reactive Shield | When you're attacked, use your reaction to raise your shield. It counts against that attack, and stays up until the start of your next turn | Reminder |
 | Shield Grip | Use a weapon in both hands while holding a shield, with -2 to those attacks. Or carry something in the shield hand, without being able to attack with it | Yes |
-| Shield Slam | A melee attack with your shield: 1d4 damage, and on a Hit or Critical the target makes a Fort save or is Stunned (2), which takes away its next 2 actions. Can be part of a dual-wield attack (penalty of 4) | Yes. If the save fails, the DM presses a button on the attack card |
+| Shield Slam | A melee attack with your shield: 1d4 damage, and on a Hit or Critical the target makes a Fort save or gains 1 stack of Stunned, which takes away its next turn. Can be part of a dual-wield attack (penalty of 4) | Yes. If the save fails, the DM presses a button on the attack card |
 | Deadly Weapon | Attacks with one kind of weapon use a damage die one size bigger, up to a d12. The weapon is picked when the feat is added, and is in the feat's name | Yes |
 | Keen Weapon | A natural 19 that hits is a critical. (A Graze stays a Graze) | Yes |
 | Physical Training | Maximum HP is 2 higher. Once per character | Yes |
@@ -231,7 +231,7 @@ Eric picked these from the Pathfinder 2 conditions on December 27, 2026. Persist
 | Encumbered | The weight rule: carrying too much lowers your speed | Carrying less |
 | Quickened | 3 actions a turn instead of 2 | 1 stack a round |
 | Slowed | 1 action a turn instead of 2 | 1 stack a round |
-| Stunned | Each stack takes away 1 action. No reaction until it's over | 1 stack for each action lost |
+| Stunned | You lose your whole turn. No reaction until it's over | 1 stack a round |
 | Paralyzed | Can't move or act. Melee attacks always hit | 1 stack a round |
 | Petrified | A statue: can't move or act | Stone to Flesh |
 | Unconscious | Can't move or act. Melee attacks always hit | Any healing, for a character at 0 HP |
@@ -242,10 +242,10 @@ Eric picked these from the Pathfinder 2 conditions on December 27, 2026. Persist
 
 **Stacks.** Eric's rule (December 28, 2026): every status can be stacked, except Dead, Dying and Unconscious, so that an ability can give several rounds of one. More stacks last longer. They don't make it stronger.
 
-- **Go down by themselves:** Blinded, Deafened, Quickened, Slowed, Paralyzed, Sickened, Bleeding and On Fire lose 1 stack at the end of that person's turn. One they got during their own turn starts counting on their next one. Stunned loses 1 for each action it takes, and Fear 1 every 10 minutes.
-- **Stay until something ends them:** Invisible, Prone, Immobilized, Grabbed, Petrified and Exhaustion. Except for Exhaustion, their number of stacks is only shown, and does nothing yet.
+- **Go down by themselves:** Blinded, Deafened, Quickened, Slowed, Stunned, Paralyzed, Sickened, Bleeding and On Fire lose 1 stack at the end of that person's turn. One they got during their own turn starts counting on their next one. Fear loses 1 every 10 minutes.
+- **Stay until something ends them** (Eric, December 28)**:** Invisible, Prone, Immobilized, Grabbed, Petrified and Exhaustion. Except for Exhaustion, their number of stacks is only shown, and does nothing yet.
 - **The most** is 20 stacks, but 3 for Fear and 6 for Exhaustion.
-- **When 10 minutes pass, or after a night's rest,** everything that counts in rounds or actions is over.
+- **When 10 minutes pass, or after a night's rest,** everything that counts in rounds is over.
 
 - **The token's list only shows what this game uses:** Dead, Dying, Fear, Exhaustion, and the conditions above (Encumbered works by itself, from the weight). Foundry's other statuses, which had no rules, are gone from the list.
 - **The game does these by itself:** changes to DEF, saves, attack rolls and speed; stopping someone who can't attack or cast; ending Invisible, Bleeding and Stunned; and the damage from Bleeding and On Fire.
@@ -259,7 +259,7 @@ Eric picked these from the Pathfinder 2 conditions on December 27, 2026. Persist
 Characters and monsters have it. Eric asked for these on December 28, 2026.
 
 - **+ and - buttons** add or take off 1 stack, or 1 round (or minute) of an effect with a set time. At 0 it's gone.
-- **Temporary Effects** go away with time. **Passive Effects** stay until something ends them. **Permanent Effects** never go away on their own: Dead is always there, and it's the place for lasting wounds.
+- **Temporary Effects** are the statuses that lose a stack each round, and effects with a set time. **Passive Effects** are everything else, Fear included. **Permanent Effects** never go away on their own: Dead is always there, and it's the place for lasting wounds.
 - **The pin button** makes any effect permanent, or not any more. Time, healing and rest don't touch a permanent one. The trash button still removes it.
 - **The + beside a list's name** makes a new effect in that list. A new temporary one starts with 1 round.
 - **A token shows every status,** with the number of stacks on its picture.
@@ -622,9 +622,7 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - Exhaustion's -2 counts for the Save vs Death as well, because it's on all saves.
 - Exhaustion works for monsters too.
 - Conditions add up with each other, and with Fear and Exhaustion. Being Prone and Blinded halves speed twice.
-- Someone who is Unconscious, Paralyzed or Petrified has no actions to lose, so Stunned waits until that's over.
-- Which statuses count down in rounds, and which stay until something ends them. Only Prone and Exhaustion were named by Eric.
-- Shield Slam adds 2 stacks of Stunned to any the target already has.
+- Shield Slam gives 1 stack of Stunned, added to any the target already has. The feat always said "stunned for its next turn".
 - Attacking a Petrified creature works like any other attack.
 - Any rest without food and water counts as a day without them.
 - A monster that fails its morale check is only named in the chat. The DM decides whether it runs, hides or gives up.

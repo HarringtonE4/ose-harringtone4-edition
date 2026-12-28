@@ -277,7 +277,7 @@ export const MOST_STACKS = 20;
 
 /**
  * Homebrew conditions: the ones Eric picked for the game, by the id of their status.
- * Left out means "doesn't change it". Stunned isn't here, because its stacks are lost actions.
+ * Left out means "doesn't change it".
  *
  * - rounds: each stack is a round, so it goes down by 1 at the end of their turn. The others stay until something ends them
  * - stacks: false if they can't be stacked
@@ -297,6 +297,8 @@ export const CONDITIONS = {
   grabbed: { def: 2, speed: "none" },
   quickened: { rounds: true, actions: 1 },
   slowed: { rounds: true, actions: -1 },
+  // The whole turn is lost, and a stack with it
+  stunned: { rounds: true, cantAttack: true, cantAct: true },
   paralysis: { rounds: true, speed: "none", cantAttack: true, cantAct: true, helpless: true },
   petrified: { speed: "none", cantAttack: true, cantAct: true },
   unconscious: { stacks: false, speed: "none", cantAttack: true, cantAct: true, helpless: true },
@@ -371,16 +373,12 @@ export const ACTIONS = 2;
  * How many actions does someone have this turn?
  *
  * @param {Iterable<{ statuses?: Iterable<string> }> | undefined} effects - The effects that are switched on
- * @returns {{ actions: number, stunned: number }} - The actions left, and the levels of Stunned this turn uses up
+ * @returns {number}
  */
-export const actionsThisTurn = (effects) => {
-  // They have no actions for Stunned to take, so it waits
-  if (stoppedBy(effects, "cantAct")) return { actions: 0, stunned: 0 };
-  const ids = conditionsOf(effects);
-  const all = [...ids].reduce((n, id) => n + (CONDITIONS[id].actions ?? 0), ACTIONS);
-  const stunned = Math.min(all, statusLevel(effects, "stunned"));
-  return { actions: all - stunned, stunned };
-};
+export const actionsThisTurn = (effects) =>
+  stoppedBy(effects, "cantAct")
+    ? 0
+    : [...conditionsOf(effects)].reduce((n, id) => n + (CONDITIONS[id].actions ?? 0), ACTIONS);
 
 /** Skill Mastery: how much less a skill needs on the die. */
 export const SKILL_MASTERY = 2;

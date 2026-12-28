@@ -47,7 +47,7 @@ const creature = (...statuses: string[]): Any => {
 };
 
 describe("the list of statuses", () => {
-  const stacking = ["fear", "exhaustion", "stunned", ...Object.keys(CONDITIONS).filter((id) => id !== "unconscious")];
+  const stacking = ["fear", "exhaustion", ...Object.keys(CONDITIONS).filter((id) => id !== "unconscious")];
 
   it("has one icon for each that stacks, in Foundry 14 and before", () => {
     vi.stubGlobal("CONFIG", { ...(globalThis as Any).CONFIG, statusEffects: { dead: {}, fear: {} } });
@@ -107,7 +107,7 @@ describe("stacks on an effect", () => {
   it("says how long it lasts", () => {
     const text = (statuses: string[], flags = {}) => stackText({ statuses, flags } as Any);
     expect(text(["blind", "blind-3"])).toBe("rounds 3");
-    expect(text(["stunned", "stunned-2"])).toBe("actions 2");
+    expect(text(["stunned", "stunned-2"])).toBe("rounds 2");
     expect(text(["fear", "fear-2"])).toBe("tenMinutes 20");
     expect(text(["prone"])).toBe("stacks 1");
     expect(text(["blind"], { ose: { permanent: true } })).toBe("stacks 1");
