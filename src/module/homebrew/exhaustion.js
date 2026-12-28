@@ -2,7 +2,7 @@
  * @file Homebrew: Exhaustion, a status with 6 levels that add up. What each one does is in EXHAUSTION in rules.js.
  *
  * On a token's Exhaustion icon, a left click adds a level and a right click takes one off. A rest without food and water adds one, and a rest with both removes them all.
- * It doesn't wear off with time, unlike Fear.
+ * It doesn't wear off with time.
  */
 import { EXHAUSTION, EXHAUSTION_KIND, exhaustionLevel } from "./rules";
 import { isPermanent, raiseLevel, setLevel } from "./stacks";

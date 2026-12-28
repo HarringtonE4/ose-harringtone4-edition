@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { checkMorale, moraleQuestion, rollGroupMorale } from "../morale";
-import { fade, halfDown } from "../rules";
+import { halfDown } from "../rules";
 
 // biome-ignore-start lint/suspicious/noExplicitAny: small stand-ins for Foundry documents
 type Any = any;
@@ -129,11 +129,6 @@ describe("the question at the start of a round", () => {
 describe("the numbers", () => {
   it("half is reached at exactly half, and rounds up for odd groups", () => {
     expect([halfDown(0, 1), halfDown(1, 2), halfDown(1, 3), halfDown(2, 3)]).toEqual([false, true, false, true]);
-  });
-  it("a status loses 1 every 10 minutes and never goes below 0", () => {
-    expect(fade(3, 1300)).toEqual({ left: 1, spent: 1200 });
-    expect(fade(1, 6000)).toEqual({ left: 0, spent: 600 });
-    expect(fade(2, -600)).toEqual({ left: 2, spent: 0 });
   });
 });
 // biome-ignore-end lint/suspicious/noExplicitAny: small stand-ins for Foundry documents

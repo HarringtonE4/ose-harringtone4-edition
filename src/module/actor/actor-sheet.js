@@ -114,7 +114,7 @@ export default class OseActorSheet extends HandlebarsApplicationMixin(ActorSheet
         name: e.name,
         img: e.img,
         disabled: e.disabled,
-        // Homebrew: a status is only temporary if it loses a stack each round, or has a set time. Fear takes longer, so it's passive
+        // Homebrew: a status is only temporary if it loses a stack each round, or has a set time
         temporary: e.statuses?.size ? !!length || stackUnit(kind) === "rounds" : e.isTemporary,
         permanent: dead || isPermanent(e),
         source: own ? null : (e.parent?.name ?? null),

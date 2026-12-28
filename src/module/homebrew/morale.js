@@ -15,7 +15,7 @@ const safe = (text) => foundry.utils.escapeHTML(text);
  * Roll a Will save for each monster, and post them all on one chat card.
  *
  * @param {{ name: string, actor: Actor }[]} monsters - Who has to check
- * @param {number} [bonus] - Added to every roll. Three stacks of Fear make it -5
+ * @param {number} [bonus] - Added to every roll. Three or more stacks of Fear make it -5
  */
 export const checkMorale = async (monsters, bonus = 0) => {
   const rolls = [];

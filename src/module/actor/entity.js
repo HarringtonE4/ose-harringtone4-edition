@@ -36,7 +36,7 @@ import {
   saveModifier,
   UNARMED_DAMAGE,
 } from "../homebrew/rules";
-import { hasLevels, levelOf, setLevel } from "../homebrew/stacks";
+import { hasLevels, levelOf, setLevel, startLevel } from "../homebrew/stacks";
 import { checkZeroHp } from "../homebrew/zero-hp";
 import OseItem from "../item/entity";
 
@@ -137,7 +137,7 @@ export default class OseActor extends Actor {
   }
 
   /**
-   * Homebrew: most statuses have levels, so switching one on gives level 1, and switching it off removes it all.
+   * Homebrew: most statuses have levels, so switching one on gives the first one (or 5 of Fear), and switching it off removes it all.
    * The icons on a token don't use this (see activateLevelIcons in stacks.js).
    *
    * @override
@@ -146,7 +146,7 @@ export default class OseActor extends Actor {
     if (!hasLevels(statusId)) return super.toggleStatusEffect(statusId, options);
     const has = levelOf(this, statusId) > 0;
     const active = options.active ?? !has;
-    if (active !== has) await setLevel(this, statusId, active ? 1 : 0);
+    if (active !== has) await setLevel(this, statusId, active ? startLevel(statusId) : 0);
     return active;
   }
 

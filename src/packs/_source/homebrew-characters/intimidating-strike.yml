@@ -13,7 +13,7 @@ system:
   noTableLink: false
   exploration: ''
   blindroll: false
-  description: '<p>Use both of your actions to make one melee attack. On a Hit or a Critical, the target gains 1 stack of Fear.</p><p>Pick it under "Use both actions for" in the attack window. The attack card then has a button for the DM to give the Fear.</p>'
+  description: '<p>Use both of your actions to make one melee attack. On a Hit or a Critical, the target gains 5 stacks of Fear.</p><p>Pick it under "Use both actions for" in the attack window. The attack card then has a button for the DM to give the Fear.</p>'
   tags: []
   feat: intimidating-strike
 effects: []

@@ -331,17 +331,12 @@ These are in `assets/traits`. The only changes were removing the black backgroun
 | status/stunned.png | knocked-out-stars | Delapouite | https://game-icons.net/1x1/delapouite/knocked-out-stars.html |
 | status/blind-1.png to blind-20.png (made smaller, with a number added) | sight-disabled | Skoll | https://game-icons.net/1x1/skoll/sight-disabled.html |
 | status/deaf-1.png to deaf-20.png (made smaller, with a number added) | hearing-disabled | Skoll | https://game-icons.net/1x1/skoll/hearing-disabled.html |
-| status/invisible-1.png to invisible-20.png (made smaller, with a number added) | invisible | Delapouite | https://game-icons.net/1x1/delapouite/invisible.html |
-| status/prone-1.png to prone-20.png (made smaller, with a number added) | falling | Sbed | https://game-icons.net/1x1/sbed/falling.html |
-| status/immobilized-1.png to immobilized-20.png (made smaller, with a number added) | spider-web | Lorc | https://game-icons.net/1x1/lorc/spider-web.html |
-| status/grabbed-1.png to grabbed-20.png (made smaller, with a number added) | grab | Lorc | https://game-icons.net/1x1/lorc/grab.html |
 | status/quickened-1.png to quickened-20.png (made smaller, with a number added) | sprint | Lorc | https://game-icons.net/1x1/lorc/sprint.html |
 | status/slowed-1.png to slowed-20.png (made smaller, with a number added) | snail | Lorc | https://game-icons.net/1x1/lorc/snail.html |
 | status/paralysis-1.png to paralysis-20.png (made smaller, with a number added) | frozen-body | Delapouite | https://game-icons.net/1x1/delapouite/frozen-body.html |
-| status/petrified-1.png to petrified-20.png (made smaller, with a number added) | medusa-head | Cathelineau | https://game-icons.net/1x1/cathelineau/medusa-head.html |
 | status/sickened-1.png to sickened-20.png (made smaller, with a number added) | vomiting | Lorc | https://game-icons.net/1x1/lorc/vomiting.html |
 | status/bleeding-1.png to bleeding-20.png (made smaller, with a number added) | bleeding-wound | Lorc | https://game-icons.net/1x1/lorc/bleeding-wound.html |
 | status/burning-1.png to burning-20.png (made smaller, with a number added) | fire-silhouette | Lorc | https://game-icons.net/1x1/lorc/fire-silhouette.html |
 | status/stunned-1.png to stunned-20.png (made smaller, with a number added) | knocked-out-stars | Delapouite | https://game-icons.net/1x1/delapouite/knocked-out-stars.html |
-| status/fear-1.png to fear-3.png (made smaller, with a number added) | terror | Lorc | https://game-icons.net/1x1/lorc/terror.html |
+| status/fear-1.png to fear-20.png (made smaller, with a number added) | terror | Lorc | https://game-icons.net/1x1/lorc/terror.html |
 | status/exhaustion-1.png to exhaustion-6.png (made smaller, with a number added) | tired-eye | Delapouite | https://game-icons.net/1x1/delapouite/tired-eye.html |

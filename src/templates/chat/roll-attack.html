@@ -48,7 +48,7 @@
                 <button data-action="save" data-save="paralysis">
                     {{localize 'OSE.saves.paralysis.long'}} - {{localize "OSE.spells.Save"}}
                 </button>
-                <button type="button" data-condition-action="stun">{{localize 'OSE.homebrew.condition.stunned.give'}}</button>
+                <button type="button" data-give-condition="{{slam}}">{{localize (concat 'OSE.homebrew.condition.' slam '.give')}}</button>
             </div>
             {{/if}}
             {{#if fear}}

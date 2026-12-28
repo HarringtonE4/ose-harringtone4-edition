@@ -2,8 +2,9 @@ import { existsSync, readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import OseDataModelMonster from "../../actor/data-model-monster";
 import OseDice from "../../helpers-dice";
+import { slamGives } from "../attack-notes";
 import {
-  activateStunButton,
+  activateSlamButton,
   addStatuses,
   endInvisible,
   fadeConditions,
@@ -96,13 +97,16 @@ const turn = (actor: Any) => onTurnStart({ actor, name: "Grik" } as Any);
 const endTurn = (actor: Any, round = 1) => onTurnEnd({ actor, combat: { id: "c" } } as Any, { round, turn: 0 });
 
 describe("the list of statuses", () => {
-  const stacking = Object.keys(CONDITIONS).filter((id) => id !== "unconscious");
-  const wanted = ["dead", "dying", "unconscious", "fear", "exhaustion", ...stacking];
+  const ids = Object.keys(CONDITIONS);
+  const onOrOff = ids.filter((id) => CONDITIONS[id].stacks === false);
+  const stacking = ids.filter((id) => !onOrOff.includes(id));
+  const wanted = ["dead", "dying", ...onOrOff, "fear", "exhaustion", ...stacking];
 
   it("only has the ones Eric picked, in Foundry 14 and before", () => {
     const config = { ...(globalThis as Any).CONFIG, specialStatusEffects: { DEFEATED: "dead" } };
     vi.stubGlobal("CONFIG", { ...config, statusEffects: { dead: {}, sleep: {}, fear: {}, bless: {} } });
     addStatuses();
+    expect([...onOrOff].sort()).toEqual(["grabbed", "immobilized", "invisible", "petrified", "prone", "unconscious"]);
     expect(Object.keys(CONFIG.statusEffects)).toEqual(wanted);
     vi.stubGlobal("CONFIG", { ...config, statusEffects: [{ id: "sleep" }, { id: "dead" }, { id: "curse" }] });
     addStatuses();
@@ -241,13 +245,15 @@ describe("the end of a turn", () => {
     const goblin = creature();
     await raiseLevel(goblin, "blind", 2);
     await raiseLevel(goblin, "bleeding");
-    for (const kind of ["prone", "grabbed", "invisible", "immobilized", "petrified", "fear", "exhaustion"])
-      await raiseLevel(goblin, kind, 2);
+    for (const kind of ["prone", "grabbed", "invisible", "immobilized", "petrified"])
+      await goblin.createEmbeddedDocuments("ActiveEffect", [{ statuses: [kind] }]);
+    await raiseLevel(goblin, "exhaustion", 2);
+    await raiseLevel(goblin, "fear");
     await endTurn(goblin);
     const levels = (...kinds: string[]) => kinds.map((kind) => statusLevel(goblin.effects, kind));
     expect(levels("blind", "bleeding")).toEqual([1, 0]);
-    expect(levels("prone", "grabbed", "invisible", "immobilized", "petrified")).toEqual([2, 2, 2, 2, 2]);
-    expect(levels("fear", "exhaustion")).toEqual([2, 2]);
+    expect(levels("prone", "grabbed", "invisible", "immobilized", "petrified")).toEqual([1, 1, 1, 1, 1]);
+    expect(levels("fear", "exhaustion")).toEqual([4, 2]);
     expect(said()).toBe("<p>Grik is no longer Bleeding.</p>");
     await endTurn(goblin);
     expect(levels("blind")).toEqual([0]);
@@ -344,22 +350,35 @@ describe("getting a condition", () => {
     expect(say).toHaveBeenCalledTimes(2);
   });
 
-  it("Shield Slam's button adds a stack of Stunned", async () => {
+  it("Shield Slam's button gives Slowed after a Hit, and Stunned after a Critical", async () => {
+    const weapon: Any = { slam: true };
+    const gives = (outcome: string) => slamGives(weapon, { outcome });
+    expect(["miss", "graze", "hit", "crit"].map(gives)).toEqual(["", "", "slowed", "stunned"]);
+    expect(slamGives({} as Any, { outcome: "crit" })).toBe("");
     const goblin = creature();
     vi.stubGlobal("fromUuidSync", () => ({ actor: goblin }));
-    let press: Any;
-    const button = { addEventListener: (_: string, fn: Any) => (press = fn) };
-    activateStunButton(null, {
-      querySelector: (selector: string) => (selector === ".chat-target" ? { dataset: { id: "x" } } : button),
-    } as Any);
     const event = { preventDefault: vi.fn(), stopPropagation: vi.fn() };
-    await press(event);
-    expect(statusLevel(goblin.effects, "stunned")).toBe(1);
-    await press(event);
+    const press = async (giveCondition: string) => {
+      let click: Any;
+      const button = { dataset: { giveCondition }, addEventListener: (_: string, fn: Any) => (click = fn) };
+      activateSlamButton(null, {
+        querySelector: (selector: string) => (selector === ".chat-target" ? { dataset: { id: "x" } } : button),
+      } as Any);
+      await click(event);
+    };
+    await press("slowed");
+    expect(has(goblin)).toEqual(["slowed", "slowed-1"]);
+    await press("stunned");
+    await press("stunned");
     expect(statusLevel(goblin.effects, "stunned")).toBe(2);
     (game as Any).user.isGM = false;
-    await press(event);
+    await press("slowed");
     expect(warn).toHaveBeenCalled();
+    expect(statusLevel(goblin.effects, "slowed")).toBe(1);
+    for (const kind of ["slowed", "stunned"]) {
+      expect(lang[`OSE.homebrew.condition.${kind}.give`]).toBeTruthy();
+      expect(lang[`OSE.homebrew.note.slam.${kind}`]).toBeTruthy();
+    }
   });
 });
 // biome-ignore-end lint/suspicious/noExplicitAny: small stand-ins for Foundry documents

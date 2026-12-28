@@ -183,7 +183,7 @@ Black drawings with no background, shown on the Gear tab. (Melee, Missile, Two-h
 
 | Status | Icon name | Artist | Status |
 |---|---|---|---|
-| Fear (1, 2 and 3 stacks) | terror | Lorc | Done |
+| Fear | terror | Lorc | Done |
 | Exhaustion (levels 1 to 6) | tired-eye | Delapouite | Done |
 | Dying | half-dead | Delapouite | Done |
 | Blinded | sight-disabled | Skoll | Done |

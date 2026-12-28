@@ -4,7 +4,7 @@
 import OSE from "./config";
 import { getRollMode, getRollModes } from "./helpers-message-mode";
 import { combineWeapons, readChoices } from "./homebrew/attack";
-import { attackNotes, givesFear, reactionNotes } from "./homebrew/attack-notes";
+import { attackNotes, givesFear, reactionNotes, slamGives } from "./homebrew/attack-notes";
 import { spendShot } from "./homebrew/reload";
 import {
   againstConditions,
@@ -415,7 +415,7 @@ const OseDice = {
     // A deflected missile does its normal damage to someone else
     const normalDamage = [Math.max(0, dmgRoll.total), typeLabel(damageType)].filter((v) => v !== "").join(" ");
     templateData.reactions = reactionNotes(result, isRangedAttack(data.roll.type, data.item?.system), normalDamage);
-    templateData.slam = weapon.slam && ["hit", "crit"].includes(result.outcome);
+    templateData.slam = slamGives(weapon, result);
     templateData.fear = givesFear(choices, result);
     templateData.assassination = ["save", "unknown"].includes(assassination);
 

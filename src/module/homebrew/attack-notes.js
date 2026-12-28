@@ -46,6 +46,13 @@ export const reactionNotes = (result, ranged, damage = "") => {
     );
 };
 
+/**
+ * Shield Slam: what the target gets if its save fails.
+ *
+ * @returns {"slowed" | "stunned" | ""}
+ */
+export const slamGives = (weapon, { outcome }) => (weapon.slam && { hit: "slowed", crit: "stunned" }[outcome]) || "";
+
 /** Intimidating Strike: a Hit or a Critical frightens the target. */
 export const givesFear = (choices, result) =>
   choices.bothActions === "intimidating-strike" && ["hit", "crit"].includes(result.outcome);
@@ -65,7 +72,8 @@ export const attackNotes = (weapon, choices, result, total) => {
   if (weapon.cleave) notes.push(say("cleave", { total: String(total) }));
   if (weapon.disengage) notes.push(say("disengage"));
   if (weapon.flammable && choices.lit) notes.push(say("fire"));
-  if (weapon.slam && ["hit", "crit"].includes(result.outcome)) notes.push(say("slam"));
+  const slam = slamGives(weapon, result);
+  if (slam) notes.push(say(`slam.${slam}`));
   if (choices.bothActions === "vicious-swing") notes.push(say("viciousSwing"));
   if (choices.bothActions === "brutish-shove" && SHOVE[result.outcome])
     notes.push(say("shove", { feet: String(SHOVE[result.outcome]) }));

@@ -13,7 +13,7 @@ system:
   noTableLink: false
   exploration: ''
   blindroll: false
-  description: '<p>Use an action to frighten a creature. It makes a Will save, and has to roll your Strength score or higher. If it fails, it gains 1 stack of Fear.</p><p>Target the creature, then click this feat. The card has a button for the save, and a failure gives the Fear by itself.</p>'
+  description: '<p>Use an action to frighten a creature. It makes a Will save, and has to roll your Strength score or higher. If it fails, it gains 5 stacks of Fear.</p><p>Target the creature, then click this feat. The card has a button for the save, and a failure gives the Fear by itself.</p>'
   tags: []
   feat: intimidate
 effects: []

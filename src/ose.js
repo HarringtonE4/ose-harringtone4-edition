@@ -24,14 +24,14 @@ import * as macros from "./module/helpers-macros";
 import * as party from "./module/helpers-party";
 import * as treasure from "./module/helpers-treasure";
 import {
-  activateStunButton,
+  activateSlamButton,
   addStatuses,
   fadeConditions,
   onConditionAdded,
   startFading,
 } from "./module/homebrew/conditions";
 import { onExhausted } from "./module/homebrew/exhaustion";
-import { activateFearButtons, addTimeButton, fadeFear, onFearAdded, startFear } from "./module/homebrew/fear";
+import { activateFearButtons, addTimeButton, endFearOf, endUnseenFear, onFearAdded } from "./module/homebrew/fear";
 import { onFeatAdded } from "./module/homebrew/feats";
 import { tintMonster } from "./module/homebrew/monster-icon";
 import { addRoundStart, onRoundStart } from "./module/homebrew/round-start";
@@ -211,9 +211,14 @@ Hooks.on("updateActor", party.update);
 // Homebrew: the Save vs Death and wound chart buttons (the card is posted from OseActor.update)
 Hooks.on("renderChatMessageHTML", activateDeathSaveButtons);
 
-// Homebrew: Fear, its morale checks, how it wears off, and the buttons that cause it
-Hooks.on("preCreateActiveEffect", startFear);
-Hooks.on("updateWorldTime", fadeFear);
+// Homebrew: Fear, its morale checks, how it ends out of sight, and the buttons that cause it
+Hooks.on("canvasReady", endUnseenFear);
+Hooks.on("updateWall", endUnseenFear);
+Hooks.on("createWall", endUnseenFear);
+Hooks.on("updateToken", (_token, changed) => {
+  if (["x", "y", "elevation", "level"].some((key) => key in changed)) endUnseenFear();
+});
+Hooks.on("deleteToken", endFearOf);
 Hooks.on("getSceneControlButtons", addTimeButton);
 Hooks.on("createActiveEffect", onFearAdded);
 Hooks.on("createActiveEffect", onExhausted);
@@ -225,7 +230,7 @@ Hooks.on("renderChatMessageHTML", activateFearButtons);
 Hooks.on("preCreateActiveEffect", startFading);
 Hooks.on("updateWorldTime", fadeConditions);
 Hooks.on("createActiveEffect", onConditionAdded);
-Hooks.on("renderChatMessageHTML", activateStunButton);
+Hooks.on("renderChatMessageHTML", activateSlamButton);
 
 // Homebrew: every fight has a Start of Round entry, and its turn opens a window for the DM
 Hooks.on("createCombat", addRoundStart);

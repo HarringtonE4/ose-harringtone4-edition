@@ -17,6 +17,7 @@ import {
   lowerLevel,
   raiseLevel,
   stackUnit,
+  statusName,
 } from "./stacks";
 import { addDyingStatus } from "./zero-hp";
 
@@ -29,7 +30,7 @@ const post = (actor, lines) =>
     content: lines.map((line) => `<p>${safe(line)}</p>`).join(""),
   });
 
-/** Fill the token's list: Dead, Dying, Unconscious, and the ones that stack. Foundry's others have no rules here. */
+/** Fill the token's list: Dead, Dying, the ones that are on or off, and the ones that stack. Foundry's others have no rules here. */
 export const addStatuses = () => {
   keepStatuses([CONFIG.specialStatusEffects.DEFEATED]);
   addDyingStatus();
@@ -84,8 +85,12 @@ const hasOwnTime = ({ duration }) =>
 export const fadesAway = (effect) =>
   stackUnit(kindOf(effect)) === "rounds" && !isPermanent(effect) && !hasOwnTime(effect);
 
-/** What a condition is called, without the number of stacks. */
-const conditionName = (effect) => say(`${kindOf(effect)}.name`);
+/** The line that says someone's status is over. */
+const overLine = (name, effect) => {
+  const kind = kindOf(effect);
+  if (kind === "fear") return game.i18n.format("OSE.homebrew.fear.faded", { name });
+  return say("faded", { name, condition: statusName(kind) });
+};
 
 /** Which turn of which fight, written the way it's kept with a condition. */
 const turnId = (combat, { round, turn }) => `${combat.id}.${round}.${turn}`;
@@ -114,7 +119,7 @@ export const fadeConditions = async (now) => {
       "ActiveEffect",
       over.map((e) => e.id),
     );
-    for (const effect of over) lines.push(say("faded", { name: nameOf(actor), condition: conditionName(effect) }));
+    for (const effect of over) lines.push(overLine(nameOf(actor), effect));
   }
   if (lines.length) await ChatMessage.create({ content: lines.map((line) => `<p>${safe(line)}</p>`).join("") });
 };
@@ -182,23 +187,24 @@ export const onTurnEnd = async ({ actor, combat }, context) => {
     const kind = kindOf(effect);
     if (effect.disabled || !fadesAway(effect)) continue;
     if (effect.getFlag(game.system.id, "gained") === turnId(combat, context)) continue;
-    if (statusLevel([effect], kind) === 1) over.push(conditionName(effect));
+    if (statusLevel([effect], kind) === 1) over.push(effect);
     await lowerLevel(actor, kind);
   }
   const name = nameOf(actor);
-  const lines = over.map((condition) => say("faded", { name, condition }));
+  const lines = over.map((effect) => overLine(name, effect));
   if (lines.length) await post(actor, lines);
 };
 
-/** Make Shield Slam's Stunned button work. (Foundry hook "renderChatMessageHTML") */
-export const activateStunButton = (_message, html) => {
-  html.querySelector('[data-condition-action="stun"]')?.addEventListener("click", async (event) => {
+/** Make Shield Slam's button work: Slowed after a Hit, and Stunned after a Critical. (Foundry hook "renderChatMessageHTML") */
+export const activateSlamButton = (_message, html) => {
+  const button = html.querySelector("[data-give-condition]");
+  button?.addEventListener("click", async (event) => {
     // Stop the system's usual chat button handling from also reacting
     event.preventDefault();
     event.stopPropagation();
-    if (!game.user.isGM) return ui.notifications.warn(game.i18n.localize("OSE.homebrew.condition.stunned.onlyDm"));
+    if (!game.user.isGM) return ui.notifications.warn(game.i18n.localize("OSE.homebrew.condition.onlyDm"));
     const actors = cardTargets(html);
     if (!actors.length) return ui.notifications.warn(game.i18n.localize("OSE.homebrew.fear.noTarget"));
-    for (const actor of actors) await raiseLevel(actor, "stunned");
+    for (const actor of actors) await raiseLevel(actor, button.dataset.giveCondition);
   });
 };

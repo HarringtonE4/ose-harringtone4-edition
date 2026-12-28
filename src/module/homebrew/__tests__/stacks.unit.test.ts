@@ -47,7 +47,7 @@ const creature = (...statuses: string[]): Any => {
 };
 
 describe("the list of statuses", () => {
-  const stacking = ["fear", "exhaustion", ...Object.keys(CONDITIONS).filter((id) => id !== "unconscious")];
+  const stacking = ["fear", "exhaustion", ...Object.keys(CONDITIONS).filter((id) => CONDITIONS[id].stacks !== false)];
 
   it("has one icon for each that stacks, in Foundry 14 and before", () => {
     vi.stubGlobal("CONFIG", { ...(globalThis as Any).CONFIG, statusEffects: { dead: {}, fear: {} } });
@@ -63,7 +63,7 @@ describe("the list of statuses", () => {
     for (const status of (CONFIG.statusEffects as Any[]) ?? []) if (status.name) expect(lang[status.name]).toBeTruthy();
     for (const kind of stacking) {
       expect(existsSync(`assets/status/${kind}.png`), kind).toBe(true);
-      const most = { fear: 3, exhaustion: 6 }[kind] ?? MOST_STACKS;
+      const most = { exhaustion: 6 }[kind] ?? MOST_STACKS;
       for (let level = 1; level <= most; level++) {
         if (most < MOST_STACKS) expect(lang[`OSE.homebrew.${kind}.${level}`]).toBeTruthy();
         expect(existsSync(`assets/status/${kind}-${level}.png`), `${kind} ${level}`).toBe(true);
@@ -92,9 +92,9 @@ describe("stacks on an effect", () => {
   });
 
   it("counts one without a number as 1 stack", async () => {
-    const goblin = creature("prone");
-    await raiseLevel(goblin, "prone");
-    expect(goblin.effects.map((e: Any) => e.statuses)).toEqual([["prone", "prone-2"]]);
+    const goblin = creature("blind");
+    await raiseLevel(goblin, "blind");
+    expect(goblin.effects.map((e: Any) => e.statuses)).toEqual([["blind", "blind-2"]]);
   });
 
   it("keeps permanent when stacks are added, but starts the time again", async () => {
@@ -108,8 +108,8 @@ describe("stacks on an effect", () => {
     const text = (statuses: string[], flags = {}) => stackText({ statuses, flags } as Any);
     expect(text(["blind", "blind-3"])).toBe("rounds 3");
     expect(text(["stunned", "stunned-2"])).toBe("rounds 2");
-    expect(text(["fear", "fear-2"])).toBe("tenMinutes 20");
-    expect(text(["prone"])).toBe("stacks 1");
+    expect(text(["fear", "fear-2"])).toBe("rounds 2");
+    expect(text(["prone"])).toBe("");
     expect(text(["blind"], { ose: { permanent: true } })).toBe("stacks 1");
     expect(text(["dead"])).toBe("");
   });
@@ -173,11 +173,13 @@ describe("the icon on a token", () => {
     const goblin = creature();
     const { fear, exhaustion } = icons(goblin);
     await Promise.all([fear.press("click"), fear.press("click"), exhaustion.press("click"), fear.press("click")]);
-    expect([statusLevel(goblin.effects, "fear"), statusLevel(goblin.effects, "exhaustion")]).toEqual([3, 1]);
+    expect([statusLevel(goblin.effects, "fear"), statusLevel(goblin.effects, "exhaustion")]).toEqual([7, 1]);
+    await raiseLevel(goblin, "fear", 99);
+    expect(statusLevel(goblin.effects, "fear")).toBe(MOST_STACKS);
     await fear.press("click");
     expect(info).toHaveBeenCalledTimes(1);
     await Promise.all([fear.press("contextmenu"), fear.press("contextmenu")]);
-    expect(statusLevel(goblin.effects, "fear")).toBe(1);
+    expect(statusLevel(goblin.effects, "fear")).toBe(MOST_STACKS - 2);
     expect(goblin.effects).toHaveLength(2);
   });
 
@@ -191,17 +193,17 @@ describe("the icon on a token", () => {
 });
 
 describe("switching the status on or off some other way, such as with a macro", () => {
-  it("gives level 1, or removes every level", async () => {
+  it("gives the first stacks, or removes every level", async () => {
     vi.stubGlobal("Actor", class {});
     vi.stubGlobal("Item", class {});
     const { default: OseActor } = await import("../../actor/entity");
     const goblin = creature();
     const toggle = (options?: Any) => OseActor.prototype.toggleStatusEffect.call(goblin, "fear", options);
     expect(await toggle()).toBe(true);
-    expect(statusLevel(goblin.effects, "fear")).toBe(1);
+    expect(statusLevel(goblin.effects, "fear")).toBe(5);
     await raiseLevel(goblin, "fear");
     await toggle({ active: true });
-    expect(statusLevel(goblin.effects, "fear")).toBe(2);
+    expect(statusLevel(goblin.effects, "fear")).toBe(6);
     expect(await toggle({ active: false })).toBe(false);
     expect(goblin.effects).toHaveLength(0);
   });

@@ -158,7 +158,7 @@ In the "Feats" folder of the same compendium. Choose one with the button on the 
 | Shield Deflect | When an enemy critically misses you with a missile attack, use your reaction to deflect it into any creature next to you. It hits automatically for its normal damage | Reminder, with the damage |
 | Reactive Shield | When you're attacked, use your reaction to raise your shield. It counts against that attack, and stays up until the start of your next turn | Reminder |
 | Shield Grip | Use a weapon in both hands while holding a shield, with -2 to those attacks. Or carry something in the shield hand, without being able to attack with it | Yes |
-| Shield Slam | A melee attack with your shield: 1d4 damage, and on a Hit or Critical the target makes a Fort save or gains 1 stack of Stunned, which takes away its next turn. Can be part of a dual-wield attack (penalty of 4) | Yes. If the save fails, the DM presses a button on the attack card |
+| Shield Slam | A melee attack with your shield: 1d4 damage, and on a Hit or Critical the target makes a Fort save. If it fails, a Hit gives it 1 stack of Slowed, and a Critical gives 1 stack of Stunned instead. Can be part of a dual-wield attack (penalty of 4) | Yes. If the save fails, the DM presses a button on the attack card |
 | Deadly Weapon | Attacks with one kind of weapon use a damage die one size bigger, up to a d12. The weapon is picked when the feat is added, and is in the feat's name | Yes |
 | Keen Weapon | A natural 19 that hits is a critical. (A Graze stays a Graze) | Yes |
 | Physical Training | Maximum HP is 2 higher. Once per character | Yes |
@@ -166,8 +166,8 @@ In the "Feats" folder of the same compendium. Choose one with the button on the 
 | Mana Training | Maximum mana is 2 higher. Can be taken more than once. Only offered to characters whose class has spells, now or at a later level | Yes |
 | Vicious Swing | Use both actions for one melee attack, with an extra weapon die of damage on a Graze, Hit or Critical | Yes, with a button under Attack |
 | Brutish Shove | Use both actions for one melee attack. On a Hit, a target your size or smaller is pushed 5 feet, or 10 on a Critical | Reminder, with a button under Attack |
-| Intimidating Strike | Use both actions for one melee attack. On a Hit or Critical, the target gains 1 stack of Fear | Yes, with a button under Attack, and one on the chat card for the DM |
-| Intimidate | Use an action. The target makes a Will save, and has to roll your STR score or higher. On a failure it gains 1 stack of Fear | Yes, with a button under Attack. Target the creature first |
+| Intimidating Strike | Use both actions for one melee attack. On a Hit or Critical, the target gains 5 stacks of Fear | Yes, with a button under Attack, and one on the chat card for the DM |
+| Intimidate | Use an action. The target makes a Will save, and has to roll your STR score or higher. On a failure it gains 5 stacks of Fear | Yes, with a button under Attack. Target the creature first |
 | Point-Blank Shot | +1 damage with ranged weapons at close range | Yes, with the "Close range" checkbox |
 | Moving Reload | Move and reload as a single action | No |
 | Dodge | Use your reaction to move 5 feet in any direction. Not in plate | No |
@@ -181,20 +181,27 @@ In the "Feats" folder of the same compendium. Choose one with the button on the 
 
 ## Fear
 
-A status with 1, 2 or 3 stacks. Another stack is added each time something causes Fear.
+A status that starts at 5 stacks and wears off, 1 each round.
 
 | Stacks | DEF | Morale check (monsters only) |
 |---|---|---|
 | 1 | -2 | No |
 | 2 | -4 | Yes |
-| 3 | -6 | Yes, with -5 on the roll |
+| 3 or more | -6 | Yes, with -5 on the roll |
 
 - DEF can go below 0, which makes the target easier to hit than normal.
 - **Causes so far:** the Intimidating Strike and Intimidate feats.
-- **The DM can add or remove it by hand:** right-click a token, open its status effects and find the Fear icon. **Left click adds a stack, and right click takes one off.** The icon shows how many there are. It replaces Foundry's own Fear status, which had no rules.
-- **It drops by 1 stack every 10 minutes** of game time. A night's rest ends it completely.
-- **To let time pass,** the DM clicks the hourglass ("10 minutes pass") in the token tools beside the map. Moving Foundry's clock any other way works too. Everyone's Fear goes down, and the chat says who is calmer.
-- **Monsters roll their morale check by themselves** when they reach 2 or 3 stacks. Players' characters never make morale checks, so Fear only lowers their DEF.
+- **The DM can add or remove it by hand:** right-click a token, open its status effects and find the Fear icon. **The first left click gives 5 stacks. After that, left click adds a stack, and right click takes one off.** The icon shows how many there are. It replaces Foundry's own Fear status, which had no rules.
+- **It starts at 5 stacks** (Eric, December 28, 2026). Being frightened again puts it back up to 5.
+- **It loses 1 stack each round,** at the end of the frightened person's turn. A new Fear takes 6 DEF for three rounds, then 4, then 2, and then it's gone.
+- **It ends at once when they can't see what frightened them** (Eric, December 28, 2026).
+  - Only walls and closed doors count (whatever blocks sight on the map), and being on another floor of the map. Darkness and being Invisible don't.
+  - Seeing any part of the token is enough. If its token is removed from the map, the Fear ends too.
+  - The game checks when a token moves or a wall or door changes, on the map the DM has open. The chat says so when someone's Fear ends.
+  - Fear that the DM gives by hand has no source, so it only wears off.
+- **A night's rest, or 10 minutes of game time,** ends it completely.
+- **To let time pass,** the DM clicks the hourglass ("10 minutes pass") in the token tools beside the map. Moving Foundry's clock any other way works too. Fear and everything else that lasts for rounds ends, and the chat says for whom.
+- **Monsters roll their morale check by themselves** when their Fear gets worse. A new Fear starts at 5 stacks, so that's one check, with -5. They don't check again as it wears off. Players' characters never make morale checks, so Fear only lowers their DEF.
 - **Intimidate against a monster:** it rolls a plain 1d20, because monsters' saves are a number to reach, not a bonus. Characters add their Will bonus.
 
 ## Exhaustion
@@ -213,7 +220,7 @@ A status with 6 levels, and the levels add up. At level 3, someone has everythin
 - **The sheets change by themselves.** A monster's maximum HP and Move are locked while Exhaustion lowers them, and come back when it's gone.
 - **Resting without food and water** adds 1 level. **Resting with both** removes them all. The Rest button does this for characters.
 - **Anything else is by hand,** such as a night without sleep or a forced march: right-click a token, open its status effects and find the Exhaustion icon. **Left click adds a level, and right click takes one off.** The icon shows the level.
-- **It doesn't wear off with time,** unlike Fear.
+- **It doesn't wear off with time.**
 - **At level 6** the game marks them dead and says so in the chat. There's no Save vs Death. Taking level 6 off again removes the dead mark.
 
 ## Conditions
@@ -240,11 +247,11 @@ Eric picked these from the Pathfinder 2 conditions on December 27, 2026. Persist
 | On Fire | 1d4 fire damage at the start of each turn. Armor doesn't reduce it | 1 stack a round, or 1 action to put it out |
 | Dying | At 0 HP, and hasn't survived a Save vs Death yet | A successful save, or healing |
 
-**Stacks.** Eric's rule (December 28, 2026): every status can be stacked, except Dead, Dying and Unconscious, so that an ability can give several rounds of one. More stacks last longer. They don't make it stronger.
+**Stacks.** Eric's rule (December 28, 2026): statuses that last for rounds can be stacked, so that an ability can give several rounds of one. More stacks last longer. Only Fear and Exhaustion also get stronger with more.
 
-- **Go down by themselves:** Blinded, Deafened, Quickened, Slowed, Stunned, Paralyzed, Sickened, Bleeding and On Fire lose 1 stack at the end of that person's turn. One they got during their own turn starts counting on their next one. Fear loses 1 every 10 minutes.
-- **Stay until something ends them** (Eric, December 28)**:** Invisible, Prone, Immobilized, Grabbed, Petrified and Exhaustion. Except for Exhaustion, their number of stacks is only shown, and does nothing yet.
-- **The most** is 20 stacks, but 3 for Fear and 6 for Exhaustion.
+- **Go down by themselves:** Blinded, Deafened, Quickened, Slowed, Stunned, Paralyzed, Sickened, Bleeding, On Fire and Fear lose 1 stack at the end of that person's turn. One they got during their own turn starts counting on their next one.
+- **Simply on or off, until something ends them** (Eric, December 28)**:** Invisible, Prone, Immobilized, Grabbed, Petrified, Unconscious, Dying and Dead. Exhaustion stays too, but keeps its 6 levels.
+- **The most** is 20 stacks, and 6 levels of Exhaustion.
 - **When 10 minutes pass, or after a night's rest,** everything that counts in rounds is over.
 
 - **The token's list only shows what this game uses:** Dead, Dying, Fear, Exhaustion, and the conditions above (Encumbered works by itself, from the weight). Foundry's other statuses, which had no rules, are gone from the list.
@@ -259,7 +266,7 @@ Eric picked these from the Pathfinder 2 conditions on December 27, 2026. Persist
 Characters and monsters have it. Eric asked for these on December 28, 2026.
 
 - **+ and - buttons** add or take off 1 stack, or 1 round (or minute) of an effect with a set time. At 0 it's gone.
-- **Temporary Effects** are the statuses that lose a stack each round, and effects with a set time. **Passive Effects** are everything else, Fear included. **Permanent Effects** never go away on their own: Dead is always there, and it's the place for lasting wounds.
+- **Temporary Effects** are the statuses that lose a stack each round, and effects with a set time. **Passive Effects** are everything else, such as Prone and Exhaustion. **Permanent Effects** never go away on their own: Dead is always there, and it's the place for lasting wounds.
 - **The pin button** makes any effect permanent, or not any more. Time, healing and rest don't touch a permanent one. The trash button still removes it.
 - **The + beside a list's name** makes a new effect in that list. A new temporary one starts with 1 round.
 - **A token shows every status,** with the number of stacks on its picture.
@@ -622,11 +629,11 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - Exhaustion's -2 counts for the Save vs Death as well, because it's on all saves.
 - Exhaustion works for monsters too.
 - Conditions add up with each other, and with Fear and Exhaustion. Being Prone and Blinded halves speed twice.
-- Shield Slam gives 1 stack of Stunned, added to any the target already has. The feat always said "stunned for its next turn".
+- Shield Slam's stack is added to any the target already has. A Critical gives only Stunned, not Slowed as well.
 - Attacking a Petrified creature works like any other attack.
 - Any rest without food and water counts as a day without them.
 - A monster that fails its morale check is only named in the chat. The DM decides whether it runs, hides or gives up.
-- Fear that wears off drops by 1 for each full 10 minutes since it was last added, and any night's rest ends it.
+- More than 3 stacks of Fear are no stronger than 3. They only last longer. Someone frightened again goes back to 5 stacks, not up to 10, and whoever frightened them last is the one who counts.
 - Great Sword damage type set to Slashing.
 - A dual-wield attack uses the better of the two weapons' own bonuses on the attack roll.
 - An unarmed critical does 2 damage.
@@ -682,13 +689,13 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - Start of Round: `src/module/homebrew/round-start.js`. The entry is a combatant with no token or actor, marked with the `roundStart` flag (`isRoundStart` in `combatant.ts`). It's kept first in `_sortCombatants` and kept out of rolls in `rollInitiative`, both in `combat.ts`. The notes are the fight's `roundNotes` flag
 - Stacks of a status: `src/module/homebrew/stacks.js` (`stackUnit` says what a stack is, `raiseLevel` and `lowerLevel` add and remove them, the `permanent` flag stops everything automatic; `activateLevelIcons` handles clicks in the token's list, on `renderTokenHUD`). One effect holds both the kind and the level, such as `fear` and `fear-2`. `toggleStatusEffect` in `entity.js` covers macros. See also `statusLevel` in `rules.js`
 - Effects tab: `src/module/actor/actor-sheet.js`, `effects-list.ts` beside it, and `src/templates/actors/partials/actor-effects-tab.html`. Foundry 14 only draws an effect on a token if `showIcon` is 2 or it has a duration
-- Conditions: `src/module/homebrew/conditions.js` (the token's list, wearing off, Shield Slam's button; `onTurnStart` and `onTurnEnd` are called by `_onStartTurn` and `_onEndTurn` in `src/module/combat/combat.ts`). Numbers are `CONDITIONS` in `rules.js`; `hindrances` adds them up with Fear and Exhaustion for both actor data models, `rollSave` and `rollAttack` in `entity.js`, `morale.js` and `fear.js`. `againstConditions` changes attacks against someone, in `digestAttackResult` in `helpers-dice.js`. Their ids keep Foundry's own where there is one (`blind`, `paralysis`, `burning`)
+- Conditions: `src/module/homebrew/conditions.js` (the token's list, wearing off, Shield Slam's button, which gives what `slamGives` in `attack-notes.js` says; `onTurnStart` and `onTurnEnd` are called by `_onStartTurn` and `_onEndTurn` in `src/module/combat/combat.ts`). Numbers are `CONDITIONS` in `rules.js`; `hindrances` adds them up with Fear and Exhaustion for both actor data models, `rollSave` and `rollAttack` in `entity.js`, `morale.js` and `fear.js`. `againstConditions` changes attacks against someone, in `digestAttackResult` in `helpers-dice.js`. Their ids keep Foundry's own where there is one (`blind`, `paralysis`, `burning`)
 - Exhaustion: `src/module/homebrew/exhaustion.js`; numbers in `EXHAUSTION` and `exhausted` in `rules.js`, used through `hindrances`. A monster's own numbers are kept in `hp.natural` and `movement.natural`
 - Loyalty: `rollLoyalty` in `entity.js`. `retainer.loyalty` still exists in the data, unused
 - Morale: `src/module/homebrew/morale.js` (`moraleQuestion` and `rollGroupMorale` for the Start of Round window, `checkMorale` rolls); `rollMorale` in `entity.js` for one monster; `halfDown` in `rules.js`. `details.morale` still exists in the monster data, unused
-- Fear wearing off: `startFear`, `fadeFear` and `addTimeButton` in `fear.js`; `fade` and `STATUS_FADES` in `rules.js`. The start time is the effect's `since` flag
+- Fear and line of sight: `inSight`, `endUnseenFear` and `endFearOf` in `fear.js`. The effect's `source` flag is the uuid of the token that caused it, from the chat card's speaker. It wears off like the conditions (`fadesAway` in `conditions.js`)
 - Reactive Shield: `raiseShieldNote` in `attack-notes.js`, from `outcomeIfRaised` in `digestAttackResult`
-- Fear: `src/module/homebrew/fear.js` (registered in `init` by `addStatuses` in `conditions.js`; Foundry 14 keeps `CONFIG.statusEffects` as an object, not a list). Numbers are `FEAR` in `rules.js`. Characters' DEF includes it in `prepareDerivedData`; monsters keep the typed-in number in `def.natural`. Pictures in `assets/status`
+- Fear: `src/module/homebrew/fear.js` (registered in `init` by `addStatuses` in `conditions.js`; Foundry 14 keeps `CONFIG.statusEffects` as an object, not a list). Numbers are `FEAR` and `FEAR_START` in `rules.js`. Characters' DEF includes it in `prepareDerivedData`; monsters keep the typed-in number in `def.natural`. Pictures in `assets/status`
 - Feats that use both actions: `BOTH_ACTIONS` in `attack.js`, `givesFear` and the notes in `attack-notes.js`, damage in `sendAttackRoll`
 - Automatic feats: the `feat` field on abilities (`armor-plate`, `armor-chain`, `armor-leather`, `deadly-critical`, `dual-wield`, `back-stab`, `assassination`, `small-creature`); `armorWeightSaved` and `criticalDice` in `rules.js`
 - Monster mana: `mana` in `data-model-monster.js`, inputs in `monster-attributes-tab.html`

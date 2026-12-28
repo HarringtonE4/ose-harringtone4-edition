@@ -213,9 +213,15 @@ export const extraDie = (dice) => {
 
 /**
  * Fear, by number of stacks: how much DEF it takes away, and what it adds to the morale check (none if left out).
- * The last one is the most stacks someone can have.
+ * The last one also counts for more stacks than that.
  */
 export const FEAR = [{ def: 0 }, { def: 2 }, { def: 4, morale: 0 }, { def: 6, morale: -5 }];
+
+/** How many stacks of Fear someone starts with. */
+export const FEAR_START = 5;
+
+/** Which line of FEAR goes with this many stacks? */
+export const fearTier = (stacks) => Math.min(stacks, FEAR.length - 1);
 
 /**
  * The highest level of a status that these effects give. An effect says its level with a status such as "fear-2". Without a number, it's 1.
@@ -279,8 +285,8 @@ export const MOST_STACKS = 20;
  * Homebrew conditions: the ones Eric picked for the game, by the id of their status.
  * Left out means "doesn't change it".
  *
- * - rounds: each stack is a round, so it goes down by 1 at the end of their turn. The others stay until something ends them
- * - stacks: false if they can't be stacked
+ * - rounds: each stack is a round, so it goes down by 1 at the end of their turn
+ * - stacks: false if it's simply on or off, until something ends it
  * - saves, def, attack: taken off saves, DEF and attack rolls
  * - speed: "half" or "none"
  * - cantAttack, cantAct: no attacks, or nothing at all (no attacks, spells or actions)
@@ -290,17 +296,17 @@ export const MOST_STACKS = 20;
 export const CONDITIONS = {
   blind: { rounds: true, def: 2, speed: "half", cantAttack: true },
   deaf: { rounds: true },
-  invisible: {},
-  prone: { attack: 2, speed: "half" },
-  immobilized: { def: 2, speed: "none" },
+  invisible: { stacks: false },
+  prone: { stacks: false, attack: 2, speed: "half" },
+  immobilized: { stacks: false, def: 2, speed: "none" },
   // The same as Immobilized, so the two don't add up
-  grabbed: { def: 2, speed: "none" },
+  grabbed: { stacks: false, def: 2, speed: "none" },
   quickened: { rounds: true, actions: 1 },
   slowed: { rounds: true, actions: -1 },
   // The whole turn is lost, and a stack with it
   stunned: { rounds: true, cantAttack: true, cantAct: true },
   paralysis: { rounds: true, speed: "none", cantAttack: true, cantAct: true, helpless: true },
-  petrified: { speed: "none", cantAttack: true, cantAct: true },
+  petrified: { stacks: false, speed: "none", cantAttack: true, cantAct: true },
   unconscious: { stacks: false, speed: "none", cantAttack: true, cantAct: true, helpless: true },
   sickened: { rounds: true, attack: 2, saves: 2 },
   bleeding: { rounds: true },
@@ -337,7 +343,7 @@ export const hindrances = (effects) => {
   const halves = conditions.filter((c) => c.speed === "half").length;
   return {
     saves: tired.saves + sum("saves"),
-    def: tired.def + FEAR[fearStacks(effects)].def + sum("def"),
+    def: tired.def + FEAR[fearTier(fearStacks(effects))].def + sum("def"),
     attack: tired.attack + sum("attack"),
     slowed: level >= EXHAUSTION.halfSpeed || stuck || halves > 0,
     weakened: level >= EXHAUSTION.halfHp,
@@ -383,20 +389,8 @@ export const actionsThisTurn = (effects) =>
 /** Skill Mastery: how much less a skill needs on the die. */
 export const SKILL_MASTERY = 2;
 
-/** How long it takes to lose 1 stack of Fear, or a condition that lasts for rounds, in seconds: 10 minutes. */
+/** A status that lasts for rounds is over after this long, in seconds: 10 minutes. */
 export const STATUS_FADES = 600;
-
-/**
- * How much of a status is left after some time?
- *
- * @param {number} stacks - How many stacks there were
- * @param {number} seconds - How long ago that was
- * @returns {{ left: number, spent: number }} - The stacks left, and how many of the seconds that used up
- */
-export const fade = (stacks, seconds) => {
-  const lost = Math.min(stacks, Math.max(0, Math.floor(seconds / STATUS_FADES)));
-  return { left: stacks - lost, spent: lost * STATUS_FADES };
-};
 
 /**
  * Monsters check morale when half of their group is down.

@@ -1,48 +1,94 @@
 /**
- * @file Homebrew: Fear, a status with 1, 2 or 3 stacks, and what causes it.
+ * @file Homebrew: Fear, and what causes it.
  *
- * On a token's Fear icon, a left click adds a stack and a right click takes one off (see stacks.js).
- * What each does is in FEAR in rules.js: it lowers DEF, and 2 or more stacks
- * call for a morale check from monsters. It drops by 1 every 10 minutes of game time, and a rest ends it.
+ * It starts at 5 stacks and loses 1 each round, like the conditions. What the stacks do is in FEAR in rules.js: they
+ * lower DEF, and 2 or more call for a morale check from monsters.
+ * It also ends as soon as they can't see whoever frightened them. That's the token in the effect's "source" flag.
  */
 import OseDice from "../helpers-dice";
-import { FEAR, fade, fearStacks, hasTalent, hindrances, STATUS_FADES } from "./rules";
-import { everyone, isPermanent, raiseLevel, setLevel } from "./stacks";
+import { fadesAway } from "./conditions";
+import { FEAR, fearStacks, fearTier, hasTalent, hindrances, STATUS_FADES } from "./rules";
+import { everyone, isPermanent, restartLevel, setLevel } from "./stacks";
 
 const say = (key, data = {}) => game.i18n.format(`OSE.homebrew.fear.${key}`, data);
 const safe = (text) => foundry.utils.escapeHTML(text);
 
 /**
- * Add one stack of Fear, up to three.
+ * Frighten someone: they get 5 stacks of Fear, or go back up to 5.
  *
  * @param {Actor} actor - Whoever is frightened
+ * @param {string} [source] - The uuid of the token that frightened them. Without one, Fear only ends with time
  */
-export const giveFear = (actor) => raiseLevel(actor, "fear");
+export const giveFear = (actor, source) => restartLevel(actor, "fear", source ? { source } : {});
 
-/** Remember when Fear started, so it can wear off. (Foundry hook "preCreateActiveEffect") */
-export const startFear = (effect) => {
-  if (!fearStacks([effect]) || effect.getFlag(game.system.id, "since") !== undefined) return;
-  effect.updateSource({ flags: { [game.system.id]: { since: game.time.worldTime } } });
+/** The token that sent a chat message, if there was one. */
+const speakerToken = ({ speaker } = {}) =>
+  speaker?.scene && speaker.token ? `Scene.${speaker.scene}.Token.${speaker.token}` : undefined;
+
+const sourceOf = (effect) => effect.flags?.[game.system.id]?.source;
+const fearWithSource = (actor) => actor.effects.find((e) => fearStacks([e]) && !isPermanent(e) && sourceOf(e));
+
+// Moving fires several events at once, and each Fear should only end once
+const ending = new WeakSet();
+const endFear = async (actor, effect) => {
+  if (ending.has(effect)) return;
+  ending.add(effect);
+  await setLevel(actor, "fear", 0);
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: `<p>${safe(say("outOfSight", { name: actor.token?.name ?? actor.name }))}</p>`,
+  });
 };
 
 /**
- * When game time passes, Fear drops by 1 stack for every 10 minutes. (Foundry hook "updateWorldTime")
- * Only one GM's computer does it, so it happens once.
+ * Can one token see another, going by the walls? Seeing its middle or any of its corners is enough.
+ * Light, darkness and invisibility don't matter.
+ *
+ * @param {TokenDocument} from - Who is looking
+ * @param {TokenDocument} to - Who they're looking at
+ * @returns {boolean}
  */
-export const fadeFear = async (now) => {
-  if (!game.users.activeGM?.isSelf) return;
-  const lines = [];
-  for (const actor of everyone()) {
-    const effect = actor.effects.find((e) => fearStacks([e]) && !isPermanent(e));
-    if (!effect) continue;
-    const since = effect.getFlag(game.system.id, "since") ?? now;
-    const stacks = fearStacks([effect]);
-    const { left, spent } = fade(stacks, now - since);
-    if (left === stacks) continue;
-    await setLevel(actor, "fear", left, { [game.system.id]: { since: since + spent } });
-    lines.push(say(left ? "faded" : "gone", { name: actor.token?.name ?? actor.name, n: left }));
+export const inSight = (from, to) => {
+  // Foundry 14 can have several floors in a scene
+  if (from.level !== to.level) return false;
+  const level = from.parent.levels?.get(from.level);
+  const eye = from.getCenterPoint();
+  const middle = to.getCenterPoint();
+  // Not quite the edge, so that touching a wall doesn't count
+  const [w, h] = [to.width * canvas.grid.size * 0.4, to.height * canvas.grid.size * 0.4];
+  const points = [
+    [0, 0],
+    [-w, -h],
+    [w, -h],
+    [-w, h],
+    [w, h],
+  ].map(([x, y]) => ({ ...middle, x: middle.x + x, y: middle.y + y }));
+  const { sight } = CONFIG.Canvas.polygonBackends;
+  return points.some((p) => !sight.testCollision(eye, p, { type: "sight", mode: "any", ...(level && { level }) }));
+};
+
+/**
+ * End the Fear of everyone who can't see whoever frightened them any more. It looks at the scene the DM has open.
+ * Only one GM's computer does it. (Foundry hooks "updateToken", "updateWall", "createWall" and "canvasReady")
+ */
+export const endUnseenFear = async () => {
+  if (!game.users.activeGM?.isSelf || !canvas.ready) return;
+  const tokens = canvas.scene.tokens.filter((t) => t.actor);
+  for (const actor of new Set(tokens.map((t) => t.actor))) {
+    const effect = fearWithSource(actor);
+    const source = effect && fromUuidSync(sourceOf(effect));
+    if (source?.parent !== canvas.scene) continue;
+    if (!tokens.some((t) => t.actor === actor && inSight(t, source))) await endFear(actor, effect);
   }
-  if (lines.length) await ChatMessage.create({ content: lines.map((line) => `<p>${safe(line)}</p>`).join("") });
+};
+
+/** When a token is removed, nobody is afraid of it any more. (Foundry hook "deleteToken") */
+export const endFearOf = async (token) => {
+  if (!game.users.activeGM?.isSelf) return;
+  for (const actor of everyone()) {
+    const effect = fearWithSource(actor);
+    if (effect && sourceOf(effect) === token.uuid) await endFear(actor, effect);
+  }
 };
 
 /** A button for the DM beside the map, in the token tools: 10 minutes pass. (Foundry hook "getSceneControlButtons") */
@@ -70,12 +116,15 @@ export const onFearAdded = async (effect, options, userId) => {
   const actor = effect.parent;
   const stacks = fearStacks([effect]);
   if (!stacks || userId !== game.user.id || actor?.documentName !== "Actor") return;
-  // They're calming down, so there's nothing to check
-  if (options.oseLevelBefore > stacks) return;
+  // They're calming down, or no more frightened than they were
+  const before = options.oseLevelBefore ?? 0;
+  if (fearTier(before) >= fearTier(stacks)) return;
 
-  const { def, morale } = FEAR[stacks];
+  const { def, morale } = FEAR[fearTier(stacks)];
   const { name } = actor;
   const lines = [say("gained", { name, n: stacks, def })];
+  if (fadesAway(effect)) lines.push(game.i18n.localize("OSE.homebrew.condition.countsDown"));
+  if (sourceOf(effect) && !isPermanent(effect)) lines.push(say("endsUnseen"));
   // Players' characters never check morale
   const check = morale !== undefined && actor.type === "monster";
   if (check) lines.push(morale ? say("moralePenalty", { penalty: morale }) : say("morale"));
@@ -129,8 +178,9 @@ export const stopForIntimidate = (item) => {
  * @param {Actor} actor - Whoever is being intimidated
  * @param {number} dc - The number to reach
  * @param {string} from - Who is intimidating them
+ * @param {string} [source] - The uuid of their token
  */
-export const resistFear = async (actor, dc, from) => {
+export const resistFear = async (actor, dc, from, source) => {
   const bonus = actor.type === "character" ? actor.system.saveMods?.spell : -hindrances(actor.appliedEffects).saves;
   const title = say("willTitle", { name: from });
   const roll = await OseDice.Roll({
@@ -140,7 +190,7 @@ export const resistFear = async (actor, dc, from) => {
     flavor: title,
     title,
   });
-  if (roll && roll.total < dc) await giveFear(actor);
+  if (roll && roll.total < dc) await giveFear(actor, source);
 };
 
 /** Who a button on an attack card is for: the target of the attack, or else the selected tokens. */
@@ -151,7 +201,7 @@ export const cardTargets = (html) => {
 };
 
 /** Make the buttons on attack and Intimidate cards work. (Foundry hook "renderChatMessageHTML") */
-export const activateFearButtons = (_message, html) => {
+export const activateFearButtons = (message, html) => {
   for (const button of html.querySelectorAll("[data-fear-action]")) {
     button.addEventListener("click", async (event) => {
       // Stop the system's usual chat button handling from also reacting
@@ -162,14 +212,14 @@ export const activateFearButtons = (_message, html) => {
         if (!game.user.isGM) return ui.notifications.warn(say("onlyDm"));
         const actors = cardTargets(html);
         if (!actors.length) return ui.notifications.warn(say("noTarget"));
-        for (const actor of actors) await giveFear(actor);
+        for (const actor of actors) await giveFear(actor, speakerToken(message));
         return;
       }
 
       const { fearTarget, fearDc, fearFrom } = button.closest("[data-fear-target]").dataset;
       const actor = fromUuidSync(fearTarget)?.actor;
       if (!actor?.isOwner) return ui.notifications.warn(say("notYours"));
-      await resistFear(actor, Number(fearDc), fearFrom);
+      await resistFear(actor, Number(fearDc), fearFrom, speakerToken(message));
     });
   }
 };

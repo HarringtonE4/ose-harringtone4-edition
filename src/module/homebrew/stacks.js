@@ -1,18 +1,18 @@
 /**
- * @file Homebrew: statuses that stack. That's all of them, except Dead, Dying and Unconscious.
+ * @file Homebrew: statuses that stack: the ones that last for rounds, and Exhaustion. The others are simply on or off.
  *
  * Each one has a single icon in the token's list of statuses: a left click adds a stack, and a right click takes one off.
  * The + and - buttons on the Effects tab do the same.
  * Someone only ever has one effect of each kind. It has two statuses: the kind ("fear"), which makes the icon light up,
  * and the level ("fear-2"), which the rules read with statusLevel in rules.js.
  *
- * What a stack means depends on the kind (see stackUnit): a round, 10 minutes, or only a number.
+ * A stack is a round, except for Exhaustion, where it's a level.
  */
-import { CONDITIONS, EXHAUSTION, EXHAUSTION_KIND, FEAR, MOST_STACKS, STATUS_FADES, statusLevel } from "./rules";
+import { CONDITIONS, EXHAUSTION, EXHAUSTION_KIND, FEAR_START, MOST_STACKS, statusLevel } from "./rules";
 
 /** The most stacks of each kind. */
 const MOST = {
-  fear: FEAR.length - 1,
+  fear: MOST_STACKS,
   [EXHAUSTION_KIND]: EXHAUSTION.death,
   ...Object.fromEntries(
     Object.entries(CONDITIONS)
@@ -21,20 +21,25 @@ const MOST = {
   ),
 };
 
+/** How many stacks someone gets at first, if it isn't 1. */
+const START = { fear: FEAR_START };
+export const startLevel = (kind) => START[kind] ?? 1;
+
 /** CONST.ACTIVE_EFFECT_SHOW_ICON.ALWAYS. Without it, Foundry 14 leaves an effect without a set time off the token. */
 export const ALWAYS_SHOW = 2;
 
 const picture = (name) => `${CONFIG.OSE.assetsPath}/status/${name}.png`;
 const say = (key, data = {}) => game.i18n.format(`OSE.homebrew.${key}`, data);
 
+/** What a kind of status is called. */
+export const statusName = (kind) => say(nameKey(kind));
+
 /** Where a kind's name is in en.json. */
 const nameKey = (kind) => (kind in CONDITIONS ? `condition.${kind}.name` : `${kind}.name`);
 
-/** What an effect is called, such as "Fear (2 stacks)" or "Blinded (3)". */
+/** What an effect is called, such as "Exhaustion (level 2)" or "Blinded (3)". */
 const title = (kind, level) =>
-  kind === "fear" || kind === EXHAUSTION_KIND
-    ? say(`${kind}.${level}`)
-    : say("levels.name", { status: say(nameKey(kind)), n: level });
+  kind === EXHAUSTION_KIND ? say(`${kind}.${level}`) : say("levels.name", { status: say(nameKey(kind)), n: level });
 
 const effectsOf = (actor, kind) => actor.effects.filter((e) => statusLevel([e], kind));
 
@@ -58,12 +63,9 @@ export const isPermanent = (effect) => !!effect.flags?.[game.system.id]?.permane
  * What a stack of this kind is, if it goes away on its own.
  *
  * @param {string | undefined} kind - From kindOf
- * @returns {"rounds" | "tenMinutes" | null}
+ * @returns {"rounds" | null}
  */
-export const stackUnit = (kind) => {
-  if (kind === "fear") return "tenMinutes";
-  return CONDITIONS[kind]?.rounds ? "rounds" : null;
-};
+export const stackUnit = (kind) => (kind === "fear" || CONDITIONS[kind]?.rounds ? "rounds" : null);
 
 /** How long an effect's stacks last, for the Effects tab. Empty if it doesn't stack. */
 export const stackText = (effect) => {
@@ -71,7 +73,7 @@ export const stackText = (effect) => {
   if (!kind) return "";
   const n = statusLevel([effect], kind);
   const unit = isPermanent(effect) ? null : stackUnit(kind);
-  return say(`levels.${unit ?? "stacks"}`, { n: unit === "tenMinutes" ? (n * STATUS_FADES) / 60 : n });
+  return say(`levels.${unit ?? "stacks"}`, { n });
 };
 
 /** Put a status in the token's list, in place of any with the same id. */
@@ -126,7 +128,7 @@ const replaceLevel = async (actor, kind, level, flags) => {
     );
 };
 
-/** The flags to keep when stacks are added: everything but when it started, so the 10 minutes begin again. */
+/** The flags to keep when stacks are added: everything but when it started, so its time begins again. */
 const flagsWhenRaised = (effect) => {
   if (!effect?.flags) return undefined;
   const { since: _since, ...own } = effect.flags[game.system.id] ?? {};
@@ -153,12 +155,27 @@ export const setLevel = (actor, kind, level, flags) => inTurn(actor, () => repla
 export const raiseLevel = (actor, kind, by = 1) =>
   inTurn(actor, () => {
     const now = levelOf(actor, kind);
-    const level = Math.min(now + by, MOST[kind]);
+    const level = Math.min(now ? now + by : Math.max(by, startLevel(kind)), MOST[kind]);
     if (level > now) return replaceLevel(actor, kind, level, flagsWhenRaised(effectsOf(actor, kind)[0]));
-    const own = kind === "fear" || kind === EXHAUSTION_KIND;
+    const own = kind === EXHAUSTION_KIND;
     ui.notifications.info(
       say(own ? `${kind}.most` : "levels.most", { name: actor.name, n: MOST[kind], status: say(nameKey(kind)) }),
     );
+  });
+
+/**
+ * Give a status its first stacks, or put it back up to that many.
+ *
+ * @param {Actor} actor - Who gets it
+ * @param {string} kind - Such as "fear"
+ * @param {object} [own] - The system's flags to keep with it. They replace the ones it had
+ */
+export const restartLevel = (actor, kind, own = {}) =>
+  inTurn(actor, () => {
+    const [old] = effectsOf(actor, kind);
+    const permanent = !!old && isPermanent(old);
+    const flags = { [game.system.id]: { ...own, ...(permanent && { permanent }) } };
+    return replaceLevel(actor, kind, Math.max(levelOf(actor, kind), startLevel(kind)), flags);
   });
 
 /** Take stacks off. */
