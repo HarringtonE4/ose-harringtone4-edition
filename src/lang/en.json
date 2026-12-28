@@ -703,8 +703,6 @@
   "OSE.homebrew.panic.giveFear": "Failed: give Fear (DM)",
   "OSE.homebrew.panic.onlyDmFear": "Only the DM can give Fear.",
   "OSE.homebrew.panic.faded": "{name} is no longer panicking.",
-  "OSE.homebrew.panic.morale": "It makes a morale check now.",
-  "OSE.homebrew.panic.moralePenalty": "It makes a morale check now, with {penalty} on the roll.",
   "OSE.homebrew.panic.sheetHint": "{natural} of its own, and {lost} less from Panic, Exhaustion or conditions",
   "OSE.homebrew.panic.pickTarget": "Target the creature you want to intimidate first.",
   "OSE.homebrew.panic.intimidate": "{name} intimidates {target}",

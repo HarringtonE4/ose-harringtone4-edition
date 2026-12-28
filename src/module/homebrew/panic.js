@@ -1,8 +1,9 @@
 /**
  * @file Homebrew: Panic, and the feats that cause it: Intimidate and Intimidating Strike.
  *
- * What each stack does is in PANIC in rules.js: it lowers DEF, and the last one calls for a morale check from monsters.
- * Reaching the last stack also forces a Will save, and a failure gives Fear.
+ * What each stack does is in PANIC in rules.js: it lowers DEF, 
+ * Reaching the last stack forces a Will save, and a failure gives Fear. Panic never causes a morale check:
+ * the DM calls for those at the start of a round (see round-start.js).
  * It loses 1 stack each round, like the conditions. Fear is something else, and is one of the conditions.
  */
 import OseDice from "../helpers-dice";
@@ -14,7 +15,7 @@ const say = (key, data = {}) => game.i18n.format(`OSE.homebrew.panic.${key}`, da
 const safe = (text) => foundry.utils.escapeHTML(text);
 
 /**
- * When Panic is added, from a button or by clicking it on a token: say what it does, and make a monster's morale check. (Foundry hook "createActiveEffect")
+ * When Panic is added, from a button or by clicking it on a token: say what it does. (Foundry hook "createActiveEffect")
  */
 export const onPanicAdded = async (effect, options, userId) => {
   const actor = effect.parent;
@@ -23,20 +24,16 @@ export const onPanicAdded = async (effect, options, userId) => {
   // They're calming down, so there's nothing to check
   if (options.oseLevelBefore > stacks) return;
 
-  const { def, morale } = PANIC[stacks];
+  const { def } = PANIC[stacks];
   const { name } = actor;
   const lines = [say("gained", { name, n: stacks, def })];
   if (fadesAway(effect)) lines.push(game.i18n.localize("OSE.homebrew.condition.countsDown"));
-  // Players' characters never check morale
-  const check = morale !== undefined && actor.type === "monster";
-  if (check) lines.push(morale ? say("moralePenalty", { penalty: morale }) : say("morale"));
   // Panicking as badly as they can also means a Will save against Fear
   const mayFrighten = stacks === PANIC.length - 1 && (options.oseLevelBefore ?? 0) < stacks;
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
     content: `<p>${safe(lines.join(" "))}</p>`,
   });
-  if (check) await actor.rollMorale({ bonus: morale });
   // Not awaited: Fear waits its turn until this change of Panic is finished
   if (mayFrighten) saveAgainstFear(actor);
 };

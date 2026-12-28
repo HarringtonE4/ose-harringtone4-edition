@@ -70,7 +70,7 @@ describe("stacks of Panic", () => {
     expect(panicStacks(undefined)).toBe(0);
   });
 
-  it("go up one at a time to 3, with a morale check only at the third", async () => {
+  it("go up one at a time to 3, with no morale check", async () => {
     const goblin = creature();
     await giveStatus(goblin, "panic");
     expect(goblin.rollMorale).not.toHaveBeenCalled();
@@ -78,12 +78,12 @@ describe("stacks of Panic", () => {
     await giveStatus(goblin, "panic");
     expect(goblin.rollMorale).not.toHaveBeenCalled();
     await giveStatus(goblin, "panic");
-    expect(goblin.rollMorale).toHaveBeenLastCalledWith({ bonus: -5 });
+    expect(goblin.rollMorale).not.toHaveBeenCalled();
     await giveStatus(goblin, "panic");
     expect(info).toHaveBeenCalled();
     expect(goblin.effects.map((e: Any) => e.statuses)).toEqual([["panic", "panic-3"]]);
     expect(hindrances(goblin.effects).def).toBe(6);
-    expect(goblin.rollMorale).toHaveBeenCalledTimes(1);
+    expect(goblin.rollMorale).not.toHaveBeenCalled();
   });
 
   it("give a monster the same card as a character, instead of rolling by itself", async () => {
@@ -124,23 +124,6 @@ describe("stacks of Panic", () => {
     await press("fail");
     expect(statusLevel(mira.effects, "fear")).toBe(5);
     expect(statusLevel(mira.effects, "panic")).toBe(0);
-  });
-
-  it("don't call for morale when the DM lowers them", async () => {
-    const goblin = creature();
-    await setLevel(goblin, "panic", 3);
-    goblin.rollMorale.mockClear();
-    await lowerLevel(goblin, "panic");
-    expect(panicStacks(goblin.effects)).toBe(2);
-    expect(goblin.rollMorale).not.toHaveBeenCalled();
-  });
-
-  it("never make a player's character check morale", async () => {
-    const mira = creature("character");
-    await giveStatus(mira, "panic");
-    await giveStatus(mira, "panic");
-    expect(mira.rollMorale).not.toHaveBeenCalled();
-    expect(say.mock.lastCall?.[0].content).not.toContain("morale");
   });
 
   it("lower a monster's DEF without changing the number the DM typed in", () => {

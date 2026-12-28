@@ -196,17 +196,17 @@ In the "Feats" folder of the same compendium. Choose one with the button on the 
 
 What Fear used to be (Eric, December 28, 2026). Another stack is added each time something causes Panic, up to 3.
 
-| Stacks | DEF | Morale check (monsters only) |
-|---|---|---|
-| 1 | -2 | No |
-| 2 | -4 | No |
-| 3 | -6 | Yes, with -5 on the roll |
+| Stacks | DEF |
+|---|---|
+| 1 | -2 |
+| 2 | -4 |
+| 3 | -6 |
 
 - DEF can go below 0, which makes the target easier to hit than normal.
 - **Causes so far:** the Intimidating Strike and Intimidate feats.
 - **It loses 1 stack each round,** at the end of that person's turn, like the other statuses. A night's rest, or 10 minutes of game time, ends it.
 - **The DM can add or remove it by hand:** left click its icon in the token's list to add a stack, and right click to take one off.
-- **Monsters roll their morale check by themselves** when they reach 3 stacks (Eric, December 28, 2026). Players' characters never make morale checks, so Panic only lowers their DEF.
+- **Panic causes no morale check** (Eric, December 28, 2026). The DM calls for morale checks at the start of a round.
 - **Reaching 3 stacks of Panic forces a Will save** (Eric, December 28, 2026). On a failure, they get Fear, with its 5 stacks, and the Panic ends. Monsters and characters get the same chat card, with a button to roll and one for the DM to give the Fear.
 - **Intimidate against a monster:** it rolls a plain 1d20, because monsters' saves are a number to reach, not a bonus. Characters add their Will bonus.
 - **To let 10 minutes pass,** the DM clicks the hourglass in the token tools beside the map. Moving Foundry's clock any other way works too. Everything that lasts for rounds ends, and the chat says for whom.
@@ -314,7 +314,7 @@ Characters and monsters have it. Eric asked for these on December 28, 2026.
 ## Morale and loyalty
 
 - **A morale check is a Will save.** A monster rolls 1d20 and needs its own Will number or higher to keep fighting. There's no Morale number any more. (Core OSE: 2d6, equal or under the Morale number.)
-- **When:** when a group's leader is killed (if it has one), and when half of the group is down. Panic can cause a check too.
+- **When:** when a group's leader is killed (if it has one), and when half of the group is down.
 - **The Start of Round window asks the DM**, from round 2: "Do the monsters need to make a morale check?" The window says how many are down, and lists the monsters still standing. Untick any that don't need to check, then roll. One chat message shows who keeps fighting and who loses their nerve.
 - The window doesn't count friendly tokens or anyone a player controls. It doesn't know who the leader is, so the DM decides that part. Once the group has checked for being half down, it says so in later rounds.
 - **A monster with no Will number** on its sheet can't pass or fail, so the DM decides. Generate Saves fills it in.
