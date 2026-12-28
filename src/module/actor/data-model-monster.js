@@ -21,7 +21,7 @@ export default class OseDataModelMonster extends foundry.abstract.TypeDataModel 
     );
     Object.assign(this.dr, { natural, armor, value: natural + armor });
 
-    // Homebrew: Fear, Exhaustion and conditions take away from the monster's own (typed-in) DEF
+    // Homebrew: Panic, Exhaustion and conditions take away from the monster's own (typed-in) DEF
     const hindered = hindrances(this.parent.appliedEffects);
     const ownDef = this.def.natural ?? this.def.value ?? 0;
     const lost = hindered.def;

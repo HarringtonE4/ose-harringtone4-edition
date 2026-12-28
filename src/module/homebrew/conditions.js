@@ -4,18 +4,18 @@
  * Here: the token's list of statuses, what happens when someone's turn starts and ends, and how conditions end.
  * Their stacks are kept by stacks.js. Encumbered isn't a status, because the weight rule does it.
  */
-import { cardTargets } from "./fear";
+import { cardTargets } from "./panic";
 import { ACTIONS, actionsThisTurn, CONDITIONS, conditionsOf, STATUS_FADES, statusLevel, stoppedBy } from "./rules";
 import {
   addLevelStatuses,
   addStatus,
   everyone,
+  giveStatus,
   hasLevels,
   isPermanent,
   keepStatuses,
   kindOf,
   lowerLevel,
-  raiseLevel,
   stackUnit,
   statusName,
 } from "./stacks";
@@ -50,13 +50,16 @@ const endCondition = async (actor, id) => {
  * Warn if a condition stops someone from attacking or acting.
  *
  * @param {Actor | null} actor - Whoever wants to
- * @param {"cantAttack" | "cantAct"} what - What they want to do
+ * @param {"cantAttack" | "cantCast" | "cantAct"} what - What they want to do
  * @returns {boolean} - Are they stopped?
  */
 export const stopByCondition = (actor, what) => {
   const id = stoppedBy(actor?.appliedEffects, what);
   if (!id) return false;
-  ui.notifications.warn(say(what, { name: nameOf(actor), condition: say(`${id}.name`) }));
+  const name = nameOf(actor);
+  ui.notifications.warn(
+    id === "fear" ? say("fear.stopped", { name }) : say(what, { name, condition: say(`${id}.name`) }),
+  );
   return true;
 };
 
@@ -88,8 +91,8 @@ export const fadesAway = (effect) =>
 /** The line that says someone's status is over. */
 const overLine = (name, effect) => {
   const kind = kindOf(effect);
-  if (kind === "fear") return game.i18n.format("OSE.homebrew.fear.faded", { name });
-  return say("faded", { name, condition: statusName(kind) });
+  if (kind === "panic") return game.i18n.format("OSE.homebrew.panic.faded", { name });
+  return kind === "fear" ? say("fear.faded", { name }) : say("faded", { name, condition: statusName(kind) });
 };
 
 /** Which turn of which fight, written the way it's kept with a condition. */
@@ -104,6 +107,24 @@ export const startFading = (effect) => {
     ...(missing("gained") && { gained: game.combat?.started ? turnId(game.combat, game.combat) : "" }),
   };
   if (Object.keys(flags).length) effect.updateSource({ flags: { [game.system.id]: flags } });
+};
+
+/** A button for the DM beside the map, in the token tools: 10 minutes pass. (Foundry hook "getSceneControlButtons") */
+export const addTimeButton = (controls) => {
+  const tools = controls.tokens?.tools;
+  if (!tools) return;
+  tools.tenMinutes = {
+    name: "tenMinutes",
+    title: "OSE.homebrew.condition.tenMinutes",
+    icon: "fa-solid fa-hourglass-half",
+    order: Object.keys(tools).length,
+    button: true,
+    visible: game.user.isGM,
+    onChange: async () => {
+      await game.time.advance(STATUS_FADES);
+      ui.notifications.info(say("timePassed"));
+    },
+  };
 };
 
 /** When game time passes, end the conditions that are 10 minutes old. (Foundry hook "updateWorldTime") */
@@ -158,7 +179,8 @@ export const onTurnStart = async (combatant) => {
   if (actions === 0) lines.push(say("noActions"));
   else if (actions !== ACTIONS) lines.push(say(actions === 1 ? "oneAction" : "actions", { n: actions }));
   if (actions > 0)
-    for (const id of ["prone", "grabbed", "sickened", "burning"]) if (ids.has(id)) lines.push(say(`${id}.turn`));
+    for (const id of ["fear", "prone", "grabbed", "sickened", "burning"])
+      if (ids.has(id)) lines.push(say(`${id}.turn`));
 
   // The dead and dying don't bleed or burn any further
   const alive = () => actor.system.hp.value > 0;
@@ -195,8 +217,8 @@ export const onTurnEnd = async ({ actor, combat }, context) => {
   if (lines.length) await post(actor, lines);
 };
 
-/** Make Shield Slam's button work: Slowed after a Hit, and Stunned after a Critical. (Foundry hook "renderChatMessageHTML") */
-export const activateSlamButton = (_message, html) => {
+/** Make the DM's button that gives a condition work. Shield Slam and Turn Undead have one. (Foundry hook "renderChatMessageHTML") */
+export const activateGiveButton = (_message, html) => {
   const button = html.querySelector("[data-give-condition]");
   button?.addEventListener("click", async (event) => {
     // Stop the system's usual chat button handling from also reacting
@@ -204,7 +226,7 @@ export const activateSlamButton = (_message, html) => {
     event.stopPropagation();
     if (!game.user.isGM) return ui.notifications.warn(game.i18n.localize("OSE.homebrew.condition.onlyDm"));
     const actors = cardTargets(html);
-    if (!actors.length) return ui.notifications.warn(game.i18n.localize("OSE.homebrew.fear.noTarget"));
-    for (const actor of actors) await raiseLevel(actor, button.dataset.giveCondition);
+    if (!actors.length) return ui.notifications.warn(game.i18n.localize("OSE.homebrew.condition.noTarget"));
+    for (const actor of actors) await giveStatus(actor, button.dataset.giveCondition);
   });
 };

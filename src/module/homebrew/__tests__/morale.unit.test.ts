@@ -77,7 +77,7 @@ describe("a morale check", () => {
     expect(rows[2]).toContain("the DM decides");
   });
 
-  it("can have a penalty from Fear", async () => {
+  it("can have a penalty from Panic", async () => {
     dice = [10];
     await checkMorale([monster("Grik")], -5);
     expect(formulas).toEqual(["1d20 + -5"]);

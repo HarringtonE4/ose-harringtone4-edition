@@ -34,6 +34,7 @@ export const turnResult = (level, hitDice, roll) => {
 
 /**
  * What to look for on the die, worked out for this Cleric's level. Shown on the chat card.
+ * It has a button for the DM, which gives Fear to the selected tokens (see activateGiveButton).
  * Empty for anything that isn't Turn Undead, and for copies from before this rule (they roll 2d6).
  *
  * @param {Item} item - The ability being rolled
@@ -50,5 +51,5 @@ export const turnUndeadNote = (item) => {
     say("always", { hd: level }),
     ...TURN_TARGETS.map((target, i) => say(target === 20 ? "exactly" : "target", { target, hd: level + i })),
   ];
-  return `<ul>${lines.map((line) => `<li>${line}</li>`).join("")}</ul><p>${say("howMany", { dice: TURNED_HIT_DICE })}</p><p>${say("sight")}</p>`;
+  return `<ul>${lines.map((line) => `<li>${line}</li>`).join("")}</ul><p>${say("howMany", { dice: TURNED_HIT_DICE })}</p><p>${say("sight")}</p><div class="card-buttons"><button type="button" data-give-condition="fear">${say("give")}</button></div>`;
 };

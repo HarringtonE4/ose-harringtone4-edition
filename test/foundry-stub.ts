@@ -3,7 +3,7 @@
  *
  * Mirrors only what the item data models touch: the `TypeDataModel` base, the
  * schema field classes used by `defineSchema()`, `CONFIG.OSE`, and
- * `game.i18n.localize` and `game.i18n.format`. Anything beyond that is deliberately absent — a test
+ * `game.i18n.localize`, `format` and `has`. Anything beyond that is deliberately absent — a test
  * that needs more Foundry than this belongs in the Quench suite.
  */
 import en from "../src/lang/en.json";
@@ -157,6 +157,7 @@ Object.assign(globalThis, {
     },
     i18n: {
       localize: (key: string) => key,
+      has: (key: string) => key in strings,
       format: (key: string, data: Record<string, unknown> = {}) =>
         (strings[key] ?? key).replace(/\{(\w+)\}/g, (_match, name: string) => String(data[name] ?? "")),
     },

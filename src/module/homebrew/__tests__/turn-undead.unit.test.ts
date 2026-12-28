@@ -38,6 +38,7 @@ describe("turnUndeadNote", () => {
     expect(note(5)).toContain("20: also turns 7 Hit Dice");
     expect(note(1)).not.toContain("destroyed");
     expect(note(1)).toContain("line of sight");
+    expect(note(1)).toContain('data-give-condition="fear"');
   });
 
   it("leaves other abilities and old copies alone", () => {

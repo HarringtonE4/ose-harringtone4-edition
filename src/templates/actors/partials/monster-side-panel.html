@@ -33,10 +33,10 @@
     <svg viewBox="0 0 100 110" aria-hidden="true"><path d="M10 8H90V74L50 104L10 74Z"></path></svg>
     <div class="ink-shape-text">
       {{#if system.def.lost}}
-      {{! Fear, Exhaustion and conditions lower the big number, so the DM types the monster's own DEF in the small one }}
+      {{! Panic, Exhaustion and conditions lower the big number, so the DM types the monster's own DEF in the small one }}
       <span class="ink-big">{{system.def.value}}</span>
       <span>{{localize "OSE.homebrew.def.short"}}</span>
-      <label class="ink-minor" data-tooltip="{{localize 'OSE.homebrew.fear.sheetHint' natural=system.def.natural lost=system.def.lost}}">{{localize "OSE.homebrew.armor.natural"}} <input class="ink-fit" name="system.def.value" type="text" value="{{system.def.natural}}" data-dtype="Number" placeholder="0" /></label>
+      <label class="ink-minor" data-tooltip="{{localize 'OSE.homebrew.panic.sheetHint' natural=system.def.natural lost=system.def.lost}}">{{localize "OSE.homebrew.armor.natural"}} <input class="ink-fit" name="system.def.value" type="text" value="{{system.def.natural}}" data-dtype="Number" placeholder="0" /></label>
       {{else}}
       <input class="ink-big" name="system.def.value" type="text" value="{{system.def.value}}" data-dtype="Number" placeholder="0" aria-label="{{localize 'OSE.homebrew.def.short'}}" />
       <span>{{localize "OSE.homebrew.def.short"}}</span>

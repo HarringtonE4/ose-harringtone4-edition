@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import OseDataModelMonster from "../../actor/data-model-monster";
 import { gainExhaustion, onExhausted } from "../exhaustion";
 import { restCharacter } from "../rest";
-import { exhausted, exhaustionLevel, fearStacks } from "../rules";
+import { exhausted, exhaustionLevel, panicStacks } from "../rules";
 import { lowerLevel } from "../stacks";
 
 // biome-ignore-start lint/suspicious/noExplicitAny: small stand-ins for Foundry documents
@@ -83,8 +83,8 @@ describe("Exhaustion", () => {
       [2, 2, 2, 25, 7],
       [2, 2, 2, 0, 7],
     ]);
-    // It isn't mistaken for Fear
-    expect(fearStacks([{ statuses: ["exhaustion-3"] }])).toBe(0);
+    // It isn't mistaken for Panic
+    expect(panicStacks([{ statuses: ["exhaustion-3"] }])).toBe(0);
   });
 
   it("goes up one level at a time, lowers HP to the new maximum, and kills at level 6", async () => {

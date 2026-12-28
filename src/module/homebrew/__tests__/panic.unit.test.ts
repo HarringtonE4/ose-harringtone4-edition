@@ -2,19 +2,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import OseDataModelMonster from "../../actor/data-model-monster";
 import OseDice from "../../helpers-dice";
 import { attackChoices, readChoices } from "../attack";
-import { attackNotes, givesFear } from "../attack-notes";
-import {
-  activateFearButtons,
-  addTimeButton,
-  endFearOf,
-  endUnseenFear,
-  giveFear,
-  onFearAdded,
-  resistFear,
-  stopForIntimidate,
-} from "../fear";
-import { extraDie, FEAR, fearStacks, hindrances } from "../rules";
-import { lowerLevel, raiseLevel, setLevel } from "../stacks";
+import { attackNotes, givesPanic } from "../attack-notes";
+import { activatePanicButtons, onPanicAdded, resistPanic, stopForIntimidate } from "../panic";
+import { extraDie, hindrances, PANIC, panicStacks } from "../rules";
+import { giveStatus, lowerLevel, setLevel } from "../stacks";
 
 // biome-ignore-start lint/suspicious/noExplicitAny: small stand-ins for Foundry documents
 type Any = any;
@@ -57,7 +48,7 @@ const creature = (type = "monster", more = {}) => {
       made += 1;
       const effect = { ...data, id: `e${made}`, parent: actor };
       effects.push(effect);
-      await onFearAdded(effect, options, "me");
+      await onPanicAdded(effect, options, "me");
     },
     deleteEmbeddedDocuments: async (_kind: string, ids: string[]) => {
       for (const id of ids)
@@ -71,153 +62,54 @@ const creature = (type = "monster", more = {}) => {
   return actor;
 };
 
-describe("stacks of Fear", () => {
+describe("stacks of Panic", () => {
   it("take away 2, 4 and 6 DEF", () => {
-    expect(FEAR.map((f) => f.def)).toEqual([0, 2, 4, 6]);
-    expect(fearStacks([{ statuses: new Set(["prone"]) }, { statuses: new Set(["fear-2"]) }])).toBe(2);
-    expect(fearStacks(undefined)).toBe(0);
+    expect(PANIC.map((f) => f.def)).toEqual([0, 2, 4, 6]);
+    expect(panicStacks([{ statuses: new Set(["prone"]) }, { statuses: new Set(["panic-2"]) }])).toBe(2);
+    expect(panicStacks(undefined)).toBe(0);
   });
 
-  it("start at 5, with one morale check from monsters", async () => {
+  it("go up one at a time to 3, with a morale check from the second", async () => {
     const goblin = creature();
-    await giveFear(goblin);
-    expect(goblin.effects.map((e: Any) => e.statuses)).toEqual([["fear", "fear-5"]]);
-    expect(hindrances(goblin.effects).def).toBe(6);
+    await giveStatus(goblin, "panic");
+    expect(goblin.rollMorale).not.toHaveBeenCalled();
+    expect(hindrances(goblin.effects).def).toBe(2);
+    await giveStatus(goblin, "panic");
+    expect(goblin.rollMorale).toHaveBeenLastCalledWith({ bonus: 0 });
+    await giveStatus(goblin, "panic");
     expect(goblin.rollMorale).toHaveBeenLastCalledWith({ bonus: -5 });
-    await raiseLevel(goblin, "fear");
-    expect(fearStacks(goblin.effects)).toBe(6);
-    expect(goblin.rollMorale).toHaveBeenCalledTimes(1);
-  });
-
-  it("go back up to 5 when they're frightened again", async () => {
-    const goblin = creature();
-    await giveFear(goblin, "Scene.s.Token.a");
-    await lowerLevel(goblin, "fear", 3);
-    expect(goblin.effects[0].flags[FLAG].source).toBe("Scene.s.Token.a");
-    await giveFear(goblin, "Scene.s.Token.b");
-    expect(goblin.effects).toHaveLength(1);
-    expect(fearStacks(goblin.effects)).toBe(5);
-    expect(goblin.effects[0].flags[FLAG].source).toBe("Scene.s.Token.b");
-    expect(info).not.toHaveBeenCalled();
+    await giveStatus(goblin, "panic");
+    expect(info).toHaveBeenCalled();
+    expect(goblin.effects.map((e: Any) => e.statuses)).toEqual([["panic", "panic-3"]]);
+    expect(hindrances(goblin.effects).def).toBe(6);
+    expect(goblin.rollMorale).toHaveBeenCalledTimes(2);
   });
 
   it("don't call for morale when the DM lowers them", async () => {
     const goblin = creature();
-    await setLevel(goblin, "fear", 3);
+    await setLevel(goblin, "panic", 3);
     goblin.rollMorale.mockClear();
-    await lowerLevel(goblin, "fear");
-    expect(fearStacks(goblin.effects)).toBe(2);
+    await lowerLevel(goblin, "panic");
+    expect(panicStacks(goblin.effects)).toBe(2);
     expect(goblin.rollMorale).not.toHaveBeenCalled();
   });
 
   it("never make a player's character check morale", async () => {
     const mira = creature("character");
-    await giveFear(mira);
-    await giveFear(mira);
+    await giveStatus(mira, "panic");
+    await giveStatus(mira, "panic");
     expect(mira.rollMorale).not.toHaveBeenCalled();
     expect(say.mock.lastCall?.[0].content).not.toContain("morale");
   });
 
   it("lower a monster's DEF without changing the number the DM typed in", () => {
-    const parent = { items: [], appliedEffects: [{ statuses: new Set(["fear-2"]) }], _source: { system: {} } };
+    const parent = { items: [], appliedEffects: [{ statuses: new Set(["panic-2"]) }], _source: { system: {} } };
     const def: Any = { value: 1 };
     // Only the DEF part is needed here, so stop at the next thing it looks at
     try {
       OseDataModelMonster.prototype.prepareDerivedData.call({ parent, def, dr: { value: 0 } } as Any);
     } catch {}
     expect(def).toEqual({ natural: 1, lost: 4, value: -3 });
-  });
-});
-
-describe("line of sight", () => {
-  /** A fight with the frightened goblin, whoever frightened it, and a wall that may be between them. */
-  const scene = async (source?: string) => {
-    const goblin = creature();
-    const all: Any = { tokens: [], levels: new Map([["ground", { id: "ground" }]]) };
-    const token = (id: string, x: number, actor: Any): Any => {
-      const made = { uuid: `Scene.s.Token.${id}`, width: 1, height: 1, level: "ground", parent: all, actor, x };
-      all.tokens.push(Object.assign(made, { getCenterPoint: () => ({ x: made.x, y: 50, elevation: 0 }) }));
-      return made;
-    };
-    const tokens = { goblin: token("goblin", 50, goblin), mira: token("mira", 850, creature("character")) };
-    const testCollision = vi.fn((_from: Any, _to: Any, _config: Any) => false);
-    vi.stubGlobal("canvas", { ready: true, scene: all, grid: { size: 100 } });
-    vi.stubGlobal("CONFIG", { Canvas: { polygonBackends: { sight: { testCollision } } }, OSE: { assetsPath: "" } });
-    vi.stubGlobal("fromUuidSync", (uuid: string) => all.tokens.find((t: Any) => t.uuid === uuid) ?? null);
-    const users = { activeGM: { isSelf: true } };
-    Object.assign(game, { users, actors: [], scenes: { contents: [{ tokens: all.tokens }] } });
-    await giveFear(goblin, source);
-    say.mockClear();
-    return { goblin, tokens, testCollision, users, all, token };
-  };
-  const MIRA = "Scene.s.Token.mira";
-
-  it("keeps Fear while any part of them can be seen", async () => {
-    const { goblin, testCollision } = await scene(MIRA);
-    await endUnseenFear();
-    expect(testCollision.mock.lastCall?.[2]).toEqual({ type: "sight", mode: "any", level: { id: "ground" } });
-    // Only one corner shows
-    testCollision.mockImplementation((_from, to) => !(to.x === 890 && to.y === 90));
-    await endUnseenFear();
-    expect(fearStacks(goblin.effects)).toBe(5);
-  });
-
-  it("ends Fear once when a wall is between them", async () => {
-    const { goblin, testCollision } = await scene(MIRA);
-    testCollision.mockReturnValue(true);
-    await Promise.all([endUnseenFear(), endUnseenFear()]);
-    expect(goblin.effects).toHaveLength(0);
-    expect(say).toHaveBeenCalledTimes(1);
-  });
-
-  it("ends Fear on another floor, unless another of their tokens still sees", async () => {
-    const { goblin, tokens, token } = await scene(MIRA);
-    tokens.goblin.level = "cellar";
-    const twin = token("twin", 150, goblin);
-    await endUnseenFear();
-    expect(fearStacks(goblin.effects)).toBe(5);
-    twin.level = "cellar";
-    await endUnseenFear();
-    expect(goblin.effects).toHaveLength(0);
-  });
-
-  it("leaves Fear without a source, permanent Fear, and other scenes alone, and only one DM checks", async () => {
-    const byHand = await scene();
-    byHand.testCollision.mockReturnValue(true);
-    await endUnseenFear();
-    expect(fearStacks(byHand.goblin.effects)).toBe(5);
-
-    const { goblin, tokens, testCollision, users } = await scene(MIRA);
-    testCollision.mockReturnValue(true);
-    users.activeGM.isSelf = false;
-    await endUnseenFear();
-    users.activeGM.isSelf = true;
-    tokens.mira.parent = {};
-    await endUnseenFear();
-    tokens.mira.parent = tokens.goblin.parent;
-    goblin.effects[0].flags[FLAG].permanent = true;
-    await endUnseenFear();
-    expect(fearStacks(goblin.effects)).toBe(5);
-  });
-
-  it("ends Fear when whoever caused it is removed from the map", async () => {
-    const { goblin, tokens } = await scene(MIRA);
-    await endFearOf(tokens.goblin);
-    expect(fearStacks(goblin.effects)).toBe(5);
-    await endFearOf(tokens.mira);
-    expect(goblin.effects).toHaveLength(0);
-  });
-});
-
-describe("the DM's button beside the map", () => {
-  it("passes 10 minutes", async () => {
-    const advance = vi.fn();
-    (game as Any).time = { advance };
-    const controls: Any = { tokens: { tools: { select: {} } } };
-    addTimeButton(controls);
-    expect(controls.tokens.tools.tenMinutes).toMatchObject({ button: true, visible: true, order: 1 });
-    await controls.tokens.tools.tenMinutes.onChange();
-    expect(advance).toHaveBeenCalledWith(600);
   });
 });
 
@@ -238,36 +130,36 @@ describe("Intimidate", () => {
     (game.user as Any).targets = new Set([{ name: "Grik", actor: {}, document: { uuid: "Token.x" } }]);
     stopForIntimidate(feat(mira) as Any);
     const { content } = say.mock.lastCall?.[0] as Any;
-    expect(content).toContain('data-fear-dc="14"');
-    expect(content).toContain('data-fear-target="Token.x"');
+    expect(content).toContain('data-panic-dc="14"');
+    expect(content).toContain('data-panic-target="Token.x"');
   });
 
-  it("gives Fear only when the save is lower than STR", async () => {
+  it("gives Panic only when the save is lower than STR", async () => {
     const roll = vi.spyOn(OseDice, "Roll");
     const target = creature("character", { system: { saveMods: { spell: 3 } } });
     roll.mockResolvedValue({ total: 14 } as Any);
-    await resistFear(target, 14, "Mira");
+    await resistPanic(target, 14, "Mira");
     expect(roll.mock.calls[0]?.[0]).toMatchObject({
       parts: ["1d20", 3],
       data: { roll: { type: "above", target: 14 } },
     });
-    expect(fearStacks(target.effects)).toBe(0);
+    expect(panicStacks(target.effects)).toBe(0);
     roll.mockResolvedValue(false as Any);
-    await resistFear(target, 14, "Mira");
-    expect(fearStacks(target.effects)).toBe(0);
+    await resistPanic(target, 14, "Mira");
+    expect(panicStacks(target.effects)).toBe(0);
     roll.mockResolvedValue({ total: 13 } as Any);
-    await resistFear(target, 14, "Mira");
-    expect(fearStacks(target.effects)).toBe(5);
+    await resistPanic(target, 14, "Mira");
+    expect(panicStacks(target.effects)).toBe(1);
   });
 });
 
 describe("the button on an attack card", () => {
   const press = async (goblin: Any) => {
     let click: Any;
-    const button = { dataset: { fearAction: "give" }, addEventListener: (_: string, fn: Any) => (click = fn) };
+    const button = { dataset: { panicAction: "give" }, addEventListener: (_: string, fn: Any) => (click = fn) };
     const html = { querySelectorAll: () => [button], querySelector: () => ({ dataset: { id: "Token.x" } }) };
     vi.stubGlobal("fromUuidSync", () => ({ actor: goblin }));
-    activateFearButtons({ speaker: { scene: "s", token: "mira" } }, html as Any);
+    activatePanicButtons({}, html as Any);
     await click({ preventDefault: () => {}, stopPropagation: () => {} });
   };
 
@@ -275,11 +167,10 @@ describe("the button on an attack card", () => {
     const goblin = creature();
     (game.user as Any).isGM = false;
     await press(goblin);
-    expect(fearStacks(goblin.effects)).toBe(0);
+    expect(panicStacks(goblin.effects)).toBe(0);
     (game.user as Any).isGM = true;
     await press(goblin);
-    expect(fearStacks(goblin.effects)).toBe(5);
-    expect(goblin.effects[0].flags[FLAG].source).toBe("Scene.s.Token.mira");
+    expect(panicStacks(goblin.effects)).toBe(1);
   });
 });
 
@@ -315,8 +206,8 @@ describe("feats that use both actions", () => {
     expect(notes("brutish-shove", "graze")).toBe("");
     expect(notes("brutish-shove", "hit")).toContain("back 5 feet");
     expect(notes("brutish-shove", "crit")).toContain("back 10 feet");
-    const fear = (outcome: string) => givesFear({ bothActions: "intimidating-strike" } as Any, { outcome });
-    expect(["miss", "graze", "hit", "crit"].map(fear)).toEqual([false, false, true, true]);
+    const panic = (outcome: string) => givesPanic({ bothActions: "intimidating-strike" } as Any, { outcome });
+    expect(["miss", "graze", "hit", "crit"].map(panic)).toEqual([false, false, true, true]);
   });
 });
 
@@ -385,10 +276,10 @@ describe("damage on the attack card", () => {
     expect((await attack(15, "missile", close, [])).damage.total).toBe(8);
   });
 
-  it("Intimidating Strike puts the Fear button on the card", async () => {
+  it("Intimidating Strike puts the Panic button on the card", async () => {
     const strike = { bothActions: { value: "intimidating-strike" } };
-    expect((await attack(15, "melee", strike, ["Intimidating Strike"])).fear).toBe(true);
-    expect((await attack(8, "melee", strike, ["Intimidating Strike"])).fear).toBe(false);
+    expect((await attack(15, "melee", strike, ["Intimidating Strike"])).panic).toBe(true);
+    expect((await attack(8, "melee", strike, ["Intimidating Strike"])).panic).toBe(false);
   });
 });
 // biome-ignore-end lint/suspicious/noExplicitAny: small stand-ins for Foundry documents

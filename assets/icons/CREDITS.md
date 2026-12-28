@@ -340,3 +340,5 @@ These are in `assets/traits`. The only changes were removing the black backgroun
 | status/stunned-1.png to stunned-20.png (made smaller, with a number added) | knocked-out-stars | Delapouite | https://game-icons.net/1x1/delapouite/knocked-out-stars.html |
 | status/fear-1.png to fear-20.png (made smaller, with a number added) | terror | Lorc | https://game-icons.net/1x1/lorc/terror.html |
 | status/exhaustion-1.png to exhaustion-6.png (made smaller, with a number added) | tired-eye | Delapouite | https://game-icons.net/1x1/delapouite/tired-eye.html |
+| status/panic.png | screaming | Lorc | https://game-icons.net/1x1/lorc/screaming.html |
+| status/panic-1.png to panic-3.png (made smaller, with a number added) | screaming | Lorc | https://game-icons.net/1x1/lorc/screaming.html |

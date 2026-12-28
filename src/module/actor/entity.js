@@ -714,7 +714,7 @@ export default class OseActor extends Actor {
     });
   }
 
-  // Homebrew: a morale check is a Will save. The DM's pop-up rolls it for a whole group, and Fear for one monster
+  // Homebrew: a morale check is a Will save. The DM's pop-up rolls it for a whole group, and Panic for one monster
   rollMorale({ bonus = 0 } = {}) {
     return checkMorale([{ name: this.token?.name ?? this.name, actor: this }], bonus);
   }

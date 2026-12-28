@@ -212,22 +212,16 @@ export const extraDie = (dice) => {
 };
 
 /**
- * Fear, by number of stacks: how much DEF it takes away, and what it adds to the morale check (none if left out).
- * The last one also counts for more stacks than that.
+ * Panic, by number of stacks: how much DEF it takes away, and what it adds to the morale check (none if left out).
+ * The last one is the most stacks someone can have.
  */
-export const FEAR = [{ def: 0 }, { def: 2 }, { def: 4, morale: 0 }, { def: 6, morale: -5 }];
-
-/** How many stacks of Fear someone starts with. */
-export const FEAR_START = 5;
-
-/** Which line of FEAR goes with this many stacks? */
-export const fearTier = (stacks) => Math.min(stacks, FEAR.length - 1);
+export const PANIC = [{ def: 0 }, { def: 2 }, { def: 4, morale: 0 }, { def: 6, morale: -5 }];
 
 /**
- * The highest level of a status that these effects give. An effect says its level with a status such as "fear-2". Without a number, it's 1.
+ * The highest level of a status that these effects give. An effect says its level with a status such as "blind-2". Without a number, it's 1.
  *
  * @param {Iterable<{ statuses?: Iterable<string> }> | undefined} effects - The effects that are switched on
- * @param {string} kind - What the status starts with, such as "fear"
+ * @param {string} kind - What the status starts with, such as "blind"
  * @returns {number}
  */
 export const statusLevel = (effects, kind) =>
@@ -241,12 +235,12 @@ export const statusLevel = (effects, kind) =>
   );
 
 /**
- * How many stacks of Fear do these effects give? An effect says it with a status such as "fear-2".
+ * How many stacks of Panic do these effects give?
  *
  * @param {Iterable<{ statuses?: Iterable<string> }> | undefined} effects - The effects that are switched on
  * @returns {number}
  */
-export const fearStacks = (effects) => statusLevel(effects, "fear");
+export const panicStacks = (effects) => Math.min(statusLevel(effects, "panic"), PANIC.length - 1);
 
 /** What Exhaustion's statuses start with, such as "exhaustion-2". */
 export const EXHAUSTION_KIND = "exhaustion";
@@ -289,13 +283,16 @@ export const MOST_STACKS = 20;
  * - stacks: false if it's simply on or off, until something ends it
  * - saves, def, attack: taken off saves, DEF and attack rolls
  * - speed: "half" or "none"
- * - cantAttack, cantAct: no attacks, or nothing at all (no attacks, spells or actions)
+ * - start: how many stacks they get at first, if it isn't 1. Getting it again only puts it back up to this many
+ * - cantAttack, cantCast, cantAct: no attacks, no spells, or nothing at all
  * - helpless: melee attacks against them always hit
  * - actions: added to the actions on their turn
  */
 export const CONDITIONS = {
   blind: { rounds: true, def: 2, speed: "half", cantAttack: true },
   deaf: { rounds: true },
+  // They can only move away from what frightened them, and it ends out of its sight. The players keep track of both
+  fear: { rounds: true, start: 5, cantAttack: true, cantCast: true },
   invisible: { stacks: false },
   prone: { stacks: false, attack: 2, speed: "half" },
   immobilized: { stacks: false, def: 2, speed: "none" },
@@ -322,11 +319,11 @@ export const CONDITIONS = {
 export const conditionsOf = (effects) =>
   new Set([...(effects ?? [])].flatMap((e) => [...(e.statuses ?? [])]).filter((id) => Object.hasOwn(CONDITIONS, id)));
 
-/** The first condition that stops them from attacking ("cantAttack") or doing anything ("cantAct"), if any. */
+/** The first condition that stops them from attacking ("cantAttack"), casting spells ("cantCast") or doing anything ("cantAct"), if any. */
 export const stoppedBy = (effects, what) => [...conditionsOf(effects)].find((id) => CONDITIONS[id][what]);
 
 /**
- * Everything Fear, Exhaustion and the conditions do to someone's numbers, added up.
+ * Everything Panic, Exhaustion and the conditions do to someone's numbers, added up.
  *
  * @param {Iterable<{ statuses?: Iterable<string> }> | undefined} effects - The effects that are switched on
  * @returns {{ saves: number, def: number, attack: number, slowed: boolean, weakened: boolean, speed: (n: number) => number, hp: (n: number) => number }}
@@ -343,7 +340,7 @@ export const hindrances = (effects) => {
   const halves = conditions.filter((c) => c.speed === "half").length;
   return {
     saves: tired.saves + sum("saves"),
-    def: tired.def + FEAR[fearTier(fearStacks(effects))].def + sum("def"),
+    def: tired.def + PANIC[panicStacks(effects)].def + sum("def"),
     attack: tired.attack + sum("attack"),
     slowed: level >= EXHAUSTION.halfSpeed || stuck || halves > 0,
     weakened: level >= EXHAUSTION.halfHp,

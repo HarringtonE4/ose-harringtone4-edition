@@ -132,7 +132,7 @@ export default class OseDataModelCharacter extends foundry.abstract.TypeDataMode
     const shield = getItemsOfActorOfType(this.parent, "armor").some(
       (a) => a.system.equipped && a.system.type === "shield",
     );
-    // Fear, Exhaustion and conditions take DEF away, and can make it negative
+    // Panic, Exhaustion and conditions take DEF away, and can make it negative
     const value = shieldDefense(shield, this.shieldRaised) - hindered.def;
     this.def = {
       value,

@@ -15,6 +15,8 @@ export interface EffectRow {
   duration: string;
   // Shown for information; changed through its source, not here.
   fixed?: boolean;
+  // Homebrew: a reminder of what a status does.
+  note?: string;
   // Homebrew: has + and - buttons, for its stacks or its time.
   adjustable?: boolean;
   // Homebrew: can be made permanent, or not permanent any more.

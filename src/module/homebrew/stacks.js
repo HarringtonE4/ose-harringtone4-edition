@@ -8,11 +8,11 @@
  *
  * A stack is a round, except for Exhaustion, where it's a level.
  */
-import { CONDITIONS, EXHAUSTION, EXHAUSTION_KIND, FEAR_START, MOST_STACKS, statusLevel } from "./rules";
+import { CONDITIONS, EXHAUSTION, EXHAUSTION_KIND, MOST_STACKS, PANIC, statusLevel } from "./rules";
 
 /** The most stacks of each kind. */
 const MOST = {
-  fear: MOST_STACKS,
+  panic: PANIC.length - 1,
   [EXHAUSTION_KIND]: EXHAUSTION.death,
   ...Object.fromEntries(
     Object.entries(CONDITIONS)
@@ -22,8 +22,7 @@ const MOST = {
 };
 
 /** How many stacks someone gets at first, if it isn't 1. */
-const START = { fear: FEAR_START };
-export const startLevel = (kind) => START[kind] ?? 1;
+export const startLevel = (kind) => CONDITIONS[kind]?.start ?? 1;
 
 /** CONST.ACTIVE_EFFECT_SHOW_ICON.ALWAYS. Without it, Foundry 14 leaves an effect without a set time off the token. */
 export const ALWAYS_SHOW = 2;
@@ -36,6 +35,12 @@ export const statusName = (kind) => say(nameKey(kind));
 
 /** Where a kind's name is in en.json. */
 const nameKey = (kind) => (kind in CONDITIONS ? `condition.${kind}.name` : `${kind}.name`);
+
+/** A reminder of what a status does, for the few that have one. It's on the effect, and on the Effects tab. */
+export const statusNote = (kind) => {
+  const key = nameKey(kind).replace(/name$/, "note");
+  return game.i18n.has(`OSE.homebrew.${key}`) ? say(key) : "";
+};
 
 /** What an effect is called, such as "Exhaustion (level 2)" or "Blinded (3)". */
 const title = (kind, level) =>
@@ -65,7 +70,7 @@ export const isPermanent = (effect) => !!effect.flags?.[game.system.id]?.permane
  * @param {string | undefined} kind - From kindOf
  * @returns {"rounds" | null}
  */
-export const stackUnit = (kind) => (kind === "fear" || CONDITIONS[kind]?.rounds ? "rounds" : null);
+export const stackUnit = (kind) => (kind === "panic" || CONDITIONS[kind]?.rounds ? "rounds" : null);
 
 /** How long an effect's stacks last, for the Effects tab. Empty if it doesn't stack. */
 export const stackText = (effect) => {
@@ -115,10 +120,11 @@ const replaceLevel = async (actor, kind, level, flags) => {
       name: title(kind, level),
       img: picture(`${kind}-${level}`),
       statuses: [kind, `${kind}-${level}`],
+      description: statusNote(kind),
       showIcon: ALWAYS_SHOW,
       ...(flags && { flags }),
     };
-    // What happens next depends on whether they got better or worse (see onFearAdded, onExhausted and onConditionAdded)
+    // What happens next depends on whether they got better or worse (see onPanicAdded, onExhausted and onConditionAdded)
     await actor.createEmbeddedDocuments("ActiveEffect", [effect], { oseLevelBefore: levelOf(actor, kind) });
   }
   if (old.length)
@@ -164,19 +170,19 @@ export const raiseLevel = (actor, kind, by = 1) =>
   });
 
 /**
- * Give a status its first stacks, or put it back up to that many.
+ * Give a status once, the way an ability does: 1 more stack. One that starts with several goes back up to that many.
  *
  * @param {Actor} actor - Who gets it
- * @param {string} kind - Such as "fear"
- * @param {object} [own] - The system's flags to keep with it. They replace the ones it had
+ * @param {string} kind - Such as "fear" or "stunned"
  */
-export const restartLevel = (actor, kind, own = {}) =>
-  inTurn(actor, () => {
+export const giveStatus = (actor, kind) => {
+  if (startLevel(kind) === 1) return raiseLevel(actor, kind);
+  return inTurn(actor, () => {
     const [old] = effectsOf(actor, kind);
-    const permanent = !!old && isPermanent(old);
-    const flags = { [game.system.id]: { ...own, ...(permanent && { permanent }) } };
+    const flags = old && isPermanent(old) ? { [game.system.id]: { permanent: true } } : undefined;
     return replaceLevel(actor, kind, Math.max(levelOf(actor, kind), startLevel(kind)), flags);
   });
+};
 
 /** Take stacks off. */
 export const lowerLevel = (actor, kind, by = 1) =>
@@ -191,7 +197,9 @@ const showLevel = (icon, actor, kind) => {
   const level = levelOf(actor, kind);
   icon.classList.toggle("active", level > 0);
   icon.src = picture(level ? `${kind}-${level}` : kind);
-  const text = `${level ? title(kind, level) : say(nameKey(kind))}. ${say("levels.clicks")}`;
+  const text = [`${level ? title(kind, level) : statusName(kind)}.`, statusNote(kind), say("levels.clicks")]
+    .filter(Boolean)
+    .join(" ");
   delete icon.dataset.tooltipText;
   icon.dataset.tooltip = text;
   icon.setAttribute("aria-label", text);

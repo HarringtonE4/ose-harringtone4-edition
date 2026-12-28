@@ -6,11 +6,20 @@ import { withoutOverrides } from "../effects/form-overrides";
 import skipRollDialogCheck from "../helpers-behaviour";
 import { attackHands, slamWeapon } from "../homebrew/attack";
 import { deadlyDice } from "../homebrew/deadly-weapon";
-import { stopForIntimidate } from "../homebrew/fear";
 import { heldWeapons } from "../homebrew/hands";
+import { stopForIntimidate } from "../homebrew/panic";
 import { baseRateFromEncounter, encounterRate } from "../homebrew/rules";
 import { signed, weaponNumbers } from "../homebrew/sheet-view";
-import { ALWAYS_SHOW, isPermanent, kindOf, lowerLevel, raiseLevel, stackText, stackUnit } from "../homebrew/stacks";
+import {
+  ALWAYS_SHOW,
+  isPermanent,
+  kindOf,
+  lowerLevel,
+  raiseLevel,
+  stackText,
+  stackUnit,
+  statusNote,
+} from "../homebrew/stacks";
 import { weaponTraits } from "../homebrew/traits";
 import { displayItemInChat } from "../sheet/chat-helpers";
 import { bindInventoryContextMenu } from "../sheet/context-menu";
@@ -118,6 +127,8 @@ export default class OseActorSheet extends HandlebarsApplicationMixin(ActorSheet
         temporary: e.statuses?.size ? !!length || stackUnit(kind) === "rounds" : e.isTemporary,
         permanent: dead || isPermanent(e),
         source: own ? null : (e.parent?.name ?? null),
+        // What the status does, for the ones the players keep track of
+        note: kind ? statusNote(kind) : "",
         duration: durationText(e.duration ?? {}, (k) => game.i18n.localize(k)) || stackText(e),
         adjustable: own && !!(kind || length),
         pinnable: own && !dead,

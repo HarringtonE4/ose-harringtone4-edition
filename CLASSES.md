@@ -166,7 +166,7 @@ A warrior of the faith who turns away the undead and casts divine spells.
 | 2 above your level | 20 |
 | 3 or more above your level | Can't work |
 
-Then roll 1d12. That many Hit Dice of undead are affected, weakest first, and always at least one creature. Turned undead leave if they can, and won't harm or touch you. You can only turn undead that you can see, and it ends for any that get out of your line of sight.
+Then roll 1d12. That many Hit Dice of undead are affected, weakest first, and always at least one creature. Turned undead gain 5 stacks of Fear: all they can do is move away from you, and they lose 1 stack each round. You can only turn undead that you can see, and the Fear ends for any that get out of your line of sight.
 
 ---
 

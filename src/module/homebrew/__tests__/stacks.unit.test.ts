@@ -47,13 +47,13 @@ const creature = (...statuses: string[]): Any => {
 };
 
 describe("the list of statuses", () => {
-  const stacking = ["fear", "exhaustion", ...Object.keys(CONDITIONS).filter((id) => CONDITIONS[id].stacks !== false)];
+  const stacking = ["panic", "exhaustion", ...Object.keys(CONDITIONS).filter((id) => CONDITIONS[id].stacks !== false)];
 
   it("has one icon for each that stacks, in Foundry 14 and before", () => {
-    vi.stubGlobal("CONFIG", { ...(globalThis as Any).CONFIG, statusEffects: { dead: {}, fear: {} } });
+    vi.stubGlobal("CONFIG", { ...(globalThis as Any).CONFIG, statusEffects: { dead: {}, panic: {} } });
     addLevelStatuses();
     expect(Object.keys(CONFIG.statusEffects)).toEqual(["dead", ...stacking]);
-    (CONFIG as Any).statusEffects = [{ id: "fear" }, { id: "dead" }];
+    (CONFIG as Any).statusEffects = [{ id: "panic" }, { id: "dead" }];
     addLevelStatuses();
     expect((CONFIG.statusEffects as Any[]).map((s) => s.id)).toEqual(["dead", ...stacking]);
   });
@@ -63,9 +63,9 @@ describe("the list of statuses", () => {
     for (const status of (CONFIG.statusEffects as Any[]) ?? []) if (status.name) expect(lang[status.name]).toBeTruthy();
     for (const kind of stacking) {
       expect(existsSync(`assets/status/${kind}.png`), kind).toBe(true);
-      const most = { exhaustion: 6 }[kind] ?? MOST_STACKS;
+      const most = { panic: 3, exhaustion: 6 }[kind] ?? MOST_STACKS;
       for (let level = 1; level <= most; level++) {
-        if (most < MOST_STACKS) expect(lang[`OSE.homebrew.${kind}.${level}`]).toBeTruthy();
+        if (kind === "exhaustion") expect(lang[`OSE.homebrew.${kind}.${level}`]).toBeTruthy();
         expect(existsSync(`assets/status/${kind}-${level}.png`), `${kind} ${level}`).toBe(true);
       }
     }
@@ -77,7 +77,11 @@ describe("stacks on an effect", () => {
     const words: Any = { "OSE.homebrew.condition.bleeding.name": "Bleeding" };
     const format = (key: string, data: Any = {}) =>
       words[key] ?? `${key.split(".").at(-1)} ${data.status ?? ""}${data.n ?? ""}`;
-    vi.stubGlobal("game", { ...(globalThis as Any).game, system: { id: "ose" }, i18n: { format, localize: format } });
+    vi.stubGlobal("game", {
+      ...(globalThis as Any).game,
+      system: { id: "ose" },
+      i18n: { format, localize: format, has: () => false },
+    });
   });
 
   it("always shows on the token, with its number", async () => {

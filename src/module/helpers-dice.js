@@ -4,7 +4,7 @@
 import OSE from "./config";
 import { getRollMode, getRollModes } from "./helpers-message-mode";
 import { combineWeapons, readChoices } from "./homebrew/attack";
-import { attackNotes, givesFear, reactionNotes, slamGives } from "./homebrew/attack-notes";
+import { attackNotes, givesPanic, reactionNotes, slamGives } from "./homebrew/attack-notes";
 import { spendShot } from "./homebrew/reload";
 import {
   againstConditions,
@@ -416,7 +416,7 @@ const OseDice = {
     const normalDamage = [Math.max(0, dmgRoll.total), typeLabel(damageType)].filter((v) => v !== "").join(" ");
     templateData.reactions = reactionNotes(result, isRangedAttack(data.roll.type, data.item?.system), normalDamage);
     templateData.slam = slamGives(weapon, result);
-    templateData.fear = givesFear(choices, result);
+    templateData.panic = givesPanic(choices, result);
     templateData.assassination = ["save", "unknown"].includes(assassination);
 
     templateData.rollOSE = await roll.render();

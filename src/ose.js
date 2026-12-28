@@ -24,16 +24,17 @@ import * as macros from "./module/helpers-macros";
 import * as party from "./module/helpers-party";
 import * as treasure from "./module/helpers-treasure";
 import {
-  activateSlamButton,
+  activateGiveButton,
   addStatuses,
+  addTimeButton,
   fadeConditions,
   onConditionAdded,
   startFading,
 } from "./module/homebrew/conditions";
 import { onExhausted } from "./module/homebrew/exhaustion";
-import { activateFearButtons, addTimeButton, endFearOf, endUnseenFear, onFearAdded } from "./module/homebrew/fear";
 import { onFeatAdded } from "./module/homebrew/feats";
 import { tintMonster } from "./module/homebrew/monster-icon";
+import { activatePanicButtons, onPanicAdded } from "./module/homebrew/panic";
 import { addRoundStart, onRoundStart } from "./module/homebrew/round-start";
 import { lowerAllShields, lowerShieldOnTurn } from "./module/homebrew/shield";
 import {
@@ -211,26 +212,19 @@ Hooks.on("updateActor", party.update);
 // Homebrew: the Save vs Death and wound chart buttons (the card is posted from OseActor.update)
 Hooks.on("renderChatMessageHTML", activateDeathSaveButtons);
 
-// Homebrew: Fear, its morale checks, how it ends out of sight, and the buttons that cause it
-Hooks.on("canvasReady", endUnseenFear);
-Hooks.on("updateWall", endUnseenFear);
-Hooks.on("createWall", endUnseenFear);
-Hooks.on("updateToken", (_token, changed) => {
-  if (["x", "y", "elevation", "level"].some((key) => key in changed)) endUnseenFear();
-});
-Hooks.on("deleteToken", endFearOf);
-Hooks.on("getSceneControlButtons", addTimeButton);
-Hooks.on("createActiveEffect", onFearAdded);
+// Homebrew: Panic, its morale checks, and the buttons that cause it
+Hooks.on("createActiveEffect", onPanicAdded);
 Hooks.on("createActiveEffect", onExhausted);
 // One icon for each status: left click adds a stack, right click takes one off
 Hooks.on("renderTokenHUD", activateLevelIcons);
-Hooks.on("renderChatMessageHTML", activateFearButtons);
+Hooks.on("renderChatMessageHTML", activatePanicButtons);
 
 // Homebrew: the conditions. They say what they do, and wear off with time. Their turn events are in OSECombat
 Hooks.on("preCreateActiveEffect", startFading);
 Hooks.on("updateWorldTime", fadeConditions);
+Hooks.on("getSceneControlButtons", addTimeButton);
 Hooks.on("createActiveEffect", onConditionAdded);
-Hooks.on("renderChatMessageHTML", activateSlamButton);
+Hooks.on("renderChatMessageHTML", activateGiveButton);
 
 // Homebrew: every fight has a Start of Round entry, and its turn opens a window for the DM
 Hooks.on("createCombat", addRoundStart);

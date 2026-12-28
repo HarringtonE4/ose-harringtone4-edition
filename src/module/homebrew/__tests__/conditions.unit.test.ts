@@ -4,8 +4,9 @@ import OseDataModelMonster from "../../actor/data-model-monster";
 import OseDice from "../../helpers-dice";
 import { slamGives } from "../attack-notes";
 import {
-  activateSlamButton,
+  activateGiveButton,
   addStatuses,
+  addTimeButton,
   endInvisible,
   fadeConditions,
   onConditionAdded,
@@ -16,7 +17,7 @@ import {
   stopByCondition,
 } from "../conditions";
 import { actionsThisTurn, CONDITIONS, hindrances, statusLevel } from "../rules";
-import { lowerLevel, raiseLevel, setLevel } from "../stacks";
+import { giveStatus, lowerLevel, raiseLevel, setLevel } from "../stacks";
 
 // biome-ignore-start lint/suspicious/noExplicitAny: small stand-ins for Foundry documents
 type Any = any;
@@ -34,7 +35,7 @@ beforeEach(() => {
   vi.stubGlobal("ui", { notifications: { warn, info: vi.fn() } });
   vi.stubGlobal("game", {
     ...originals.game,
-    i18n: { format, localize: format },
+    i18n: { format, localize: format, has: (key: string) => key in lang },
     system: { id: FLAG },
     user: { id: "me", isGM: true },
     users: { activeGM: { isSelf: true } },
@@ -100,7 +101,7 @@ describe("the list of statuses", () => {
   const ids = Object.keys(CONDITIONS);
   const onOrOff = ids.filter((id) => CONDITIONS[id].stacks === false);
   const stacking = ids.filter((id) => !onOrOff.includes(id));
-  const wanted = ["dead", "dying", ...onOrOff, "fear", "exhaustion", ...stacking];
+  const wanted = ["dead", "dying", ...onOrOff, "panic", "exhaustion", ...stacking];
 
   it("only has the ones Eric picked, in Foundry 14 and before", () => {
     const config = { ...(globalThis as Any).CONFIG, specialStatusEffects: { DEFEATED: "dead" } };
@@ -137,8 +138,8 @@ describe("what conditions take away", () => {
     expect(lost("sleep", "constructor")).toEqual({ saves: 0, def: 0, attack: 0, speed: 40 });
   });
 
-  it("adds up with Fear and Exhaustion", () => {
-    expect(lost("fear-1", "exhaustion-3", "blind", "sickened")).toEqual({ saves: 4, def: 6, attack: 4, speed: 10 });
+  it("adds up with Panic and Exhaustion", () => {
+    expect(lost("panic-1", "exhaustion-3", "blind", "sickened")).toEqual({ saves: 4, def: 6, attack: 4, speed: 10 });
   });
 
   it("lowers a monster's numbers without changing what the DM typed in", () => {
@@ -160,6 +161,15 @@ describe("what conditions take away", () => {
     expect(stopByCondition(creature("paralysis"), "cantAct")).toBe(true);
     expect(stopByCondition(creature("grabbed"), "cantAttack")).toBe(false);
     expect(stopByCondition(null, "cantAct")).toBe(false);
+  });
+
+  it("only lets someone with Fear move", () => {
+    const goblin = creature("fear");
+    expect(stopByCondition(goblin, "cantAttack")).toBe(true);
+    expect(warn).toHaveBeenLastCalledWith("Grik has Fear, and can only move away from what frightened them.");
+    expect(stopByCondition(goblin, "cantCast")).toBe(true);
+    expect(actionsThisTurn(goblin.appliedEffects)).toBe(2);
+    expect(lost("fear", "fear-5")).toEqual({ saves: 0, def: 0, attack: 0, speed: 40 });
   });
 });
 
@@ -334,6 +344,45 @@ describe("how conditions end", () => {
   });
 });
 
+describe("Fear", () => {
+  it("starts at 5, has a note, and loses 1 each round", async () => {
+    const goblin = creature();
+    await giveStatus(goblin, "fear");
+    expect(statusLevel(goblin.effects, "fear")).toBe(5);
+    expect(goblin.effects[0].description).toContain("line of sight");
+    await turn(goblin);
+    expect(said()).toContain("only move away");
+    await endTurn(goblin);
+    expect(statusLevel(goblin.effects, "fear")).toBe(4);
+    // Frightened again
+    await giveStatus(goblin, "fear");
+    expect(goblin.effects).toHaveLength(1);
+    expect(statusLevel(goblin.effects, "fear")).toBe(5);
+    for (let i = 0; i < 5; i++) await endTurn(goblin);
+    expect(goblin.effects).toHaveLength(0);
+    expect(said()).toContain("Grik is no longer afraid.");
+  });
+
+  it("stays permanent when they're frightened again", async () => {
+    const goblin = creature();
+    await setLevel(goblin, "fear", 2, { [FLAG]: { permanent: true } });
+    await giveStatus(goblin, "fear");
+    expect(goblin.effects[0].flags).toEqual({ [FLAG]: { permanent: true } });
+  });
+});
+
+describe("the DM's button beside the map", () => {
+  it("passes 10 minutes", async () => {
+    const advance = vi.fn();
+    (game as Any).time = { advance };
+    const controls: Any = { tokens: { tools: { select: {} } } };
+    addTimeButton(controls);
+    expect(controls.tokens.tools.tenMinutes).toMatchObject({ button: true, visible: true, order: 1 });
+    await controls.tokens.tools.tenMinutes.onChange();
+    expect(advance).toHaveBeenCalledWith(600);
+  });
+});
+
 describe("getting a condition", () => {
   it("says what it does, but not at 0 HP or when a level goes down", async () => {
     const goblin = creature();
@@ -344,7 +393,7 @@ describe("getting a condition", () => {
     expect(said()).toContain("Grik is Stunned.");
     expect(say).toHaveBeenCalledTimes(2);
     await gain(["stunned", "stunned-1"], { oseLevelBefore: 2 });
-    await gain(["fear", "fear-1"]);
+    await gain(["panic", "panic-1"]);
     goblin.system.hp.value = 0;
     await gain(["unconscious"]);
     expect(say).toHaveBeenCalledTimes(2);
@@ -361,7 +410,7 @@ describe("getting a condition", () => {
     const press = async (giveCondition: string) => {
       let click: Any;
       const button = { dataset: { giveCondition }, addEventListener: (_: string, fn: Any) => (click = fn) };
-      activateSlamButton(null, {
+      activateGiveButton(null, {
         querySelector: (selector: string) => (selector === ".chat-target" ? { dataset: { id: "x" } } : button),
       } as Any);
       await click(event);

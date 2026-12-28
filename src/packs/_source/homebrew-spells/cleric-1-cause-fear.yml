@@ -6,7 +6,7 @@ system:
   lvl: 1
   class: Cleric
   castAs: ''
-  duration: 2 turns
+  duration: 5 rounds
   range: 120 feet
   roll: ''
   save: spell
@@ -14,7 +14,7 @@ system:
   cantrip: false
   memorized: 0
   cast: 0
-  description: <p>On a failed Will save, the target runs away for the duration.</p><p><em>The reversed form of Remove Fear. Anyone who knows Remove Fear can cast this too.</em></p>
+  description: <p>On a failed Will save, the target gains 5 stacks of Fear. All it can do is move away from you. It loses 1 stack each round, and the Fear ends if it gets out of your line of sight.</p><p><em>The reversed form of Remove Fear. Anyone who knows Remove Fear can cast this too.</em></p>
   tags: []
 effects: []
 folder: JPrT0MZjXfpburC2

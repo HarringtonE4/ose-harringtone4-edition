@@ -54,7 +54,7 @@ export const reactionNotes = (result, ranged, damage = "") => {
 export const slamGives = (weapon, { outcome }) => (weapon.slam && { hit: "slowed", crit: "stunned" }[outcome]) || "";
 
 /** Intimidating Strike: a Hit or a Critical frightens the target. */
-export const givesFear = (choices, result) =>
+export const givesPanic = (choices, result) =>
   choices.bothActions === "intimidating-strike" && ["hit", "crit"].includes(result.outcome);
 
 /**
@@ -77,7 +77,7 @@ export const attackNotes = (weapon, choices, result, total) => {
   if (choices.bothActions === "vicious-swing") notes.push(say("viciousSwing"));
   if (choices.bothActions === "brutish-shove" && SHOVE[result.outcome])
     notes.push(say("shove", { feet: String(SHOVE[result.outcome]) }));
-  if (givesFear(choices, result)) notes.push(say("fear"));
+  if (givesPanic(choices, result)) notes.push(say("panic"));
   if (choices.assassination) notes.push(say(`assassination.${choices.assassination}`));
   return notes;
 };
