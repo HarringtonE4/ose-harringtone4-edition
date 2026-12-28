@@ -689,7 +689,6 @@
   "OSE.homebrew.note.viciousSwing": "Vicious Swing: one extra damage die. This uses both of your actions.",
   "OSE.homebrew.note.shove": "Brutish Shove: a target your size or smaller is pushed back {feet} feet. This uses both of your actions.",
   "OSE.homebrew.note.panic": "Intimidating Strike: the target gains 1 stack of Panic. This uses both of your actions.",
-  "OSE.homebrew.levels.clicks": "Left click: add 1. Right click: take 1 off.",
   "OSE.homebrew.levels.name": "{status} ({n})",
   "OSE.homebrew.levels.most": "{name} already has {n} stacks of {status}, the most there can be.",
   "OSE.homebrew.levels.rounds": "Rounds: {n}",

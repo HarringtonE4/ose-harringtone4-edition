@@ -192,14 +192,13 @@ export const lowerLevel = (actor, kind, by = 1) =>
     if (effect) return replaceLevel(actor, kind, Math.max(0, statusLevel([effect], kind) - by), { ...effect.flags });
   });
 
-/** Show the level on the icon, and what the clicks do when pointing at it. */
+/** Show the level on the icon, and the status's name when pointing at it. */
 const showLevel = (icon, actor, kind) => {
   const level = levelOf(actor, kind);
   icon.classList.toggle("active", level > 0);
   icon.src = picture(level ? `${kind}-${level}` : kind);
-  const text = [`${level ? title(kind, level) : statusName(kind)}.`, statusNote(kind), say("levels.clicks")]
-    .filter(Boolean)
-    .join(" ");
+  // Just the name, like Foundry's own statuses. The number on the icon shows the level
+  const text = statusName(kind);
   delete icon.dataset.tooltipText;
   icon.dataset.tooltip = text;
   icon.setAttribute("aria-label", text);

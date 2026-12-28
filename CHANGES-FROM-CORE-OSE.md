@@ -187,7 +187,7 @@ In the "Feats" folder of the same compendium. Choose one with the button on the 
 
 - **Causes so far:** Turn Undead, and the Cause Fear spell. Both cards have a button that gives Fear to the selected token.
 - **The game stops attacks and spells,** and says why. Everything else, such as moving the right way and not using a reaction, is up to the players.
-- **The note** shows on the Effects tab, on the Fear icon in the token's list, and in the chat when someone gets Fear and at the start of each of their turns in a fight.
+- **The note** shows on the Effects tab, and in the chat when someone gets Fear and at the start of each of their turns in a fight.
 - **To remove it,** use the trash button on the Effects tab.
 - **The DM can add it by hand:** right-click a token, open its status effects and find the Fear icon. The first left click gives 5 stacks. After that, left click adds a stack, and right click takes one off.
 - A night's rest, or 10 minutes of game time, ends it too.
@@ -261,6 +261,7 @@ Eric picked these from the Pathfinder 2 conditions on December 27, 2026. Persist
 - **The most** is 20 stacks, but 3 for Panic, and 6 levels of Exhaustion.
 - **When 10 minutes pass, or after a night's rest,** everything that counts in rounds is over.
 
+- **Pointing at an icon in the token's list shows only the status's name** (Eric, December 28, 2026).
 - **The token's list only shows what this game uses:** Dead, Dying, Fear, Panic, Exhaustion, and the conditions above (Encumbered works by itself, from the weight). Foundry's other statuses, which had no rules, are gone from the list.
 - **The game does these by itself:** changes to DEF, saves, attack rolls and speed; stopping someone who can't attack or cast; ending Invisible, Bleeding and Stunned; and the damage from Bleeding and On Fire.
 - **A chat message** says what a condition does when someone gets it, except at 0 HP. At the start of a turn in a fight, another says how many actions they have and what they can spend one on.
