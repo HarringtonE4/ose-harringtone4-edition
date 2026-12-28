@@ -699,6 +699,7 @@
   "OSE.homebrew.panic.give": "Give 1 stack of Panic (DM)",
   "OSE.homebrew.panic.onlyDm": "Only the DM can give Panic.",
   "OSE.homebrew.panic.gained": "{name} has Panic ({n}): {def} less DEF.",
+  "OSE.homebrew.panic.causesFear": "At 3 stacks, they also get Fear.",
   "OSE.homebrew.panic.faded": "{name} is no longer panicking.",
   "OSE.homebrew.panic.morale": "It makes a morale check now.",
   "OSE.homebrew.panic.moralePenalty": "It makes a morale check now, with {penalty} on the roll.",

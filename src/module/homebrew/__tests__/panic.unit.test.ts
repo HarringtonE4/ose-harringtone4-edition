@@ -4,7 +4,7 @@ import OseDice from "../../helpers-dice";
 import { attackChoices, readChoices } from "../attack";
 import { attackNotes, givesPanic } from "../attack-notes";
 import { activatePanicButtons, onPanicAdded, resistPanic, stopForIntimidate } from "../panic";
-import { extraDie, hindrances, PANIC, panicStacks } from "../rules";
+import { extraDie, hindrances, PANIC, panicStacks, statusLevel } from "../rules";
 import { giveStatus, lowerLevel, setLevel } from "../stacks";
 
 // biome-ignore-start lint/suspicious/noExplicitAny: small stand-ins for Foundry documents
@@ -76,11 +76,16 @@ describe("stacks of Panic", () => {
     expect(hindrances(goblin.effects).def).toBe(2);
     await giveStatus(goblin, "panic");
     expect(goblin.rollMorale).toHaveBeenLastCalledWith({ bonus: 0 });
+    expect(statusLevel(goblin.effects, "fear")).toBe(0);
     await giveStatus(goblin, "panic");
     expect(goblin.rollMorale).toHaveBeenLastCalledWith({ bonus: -5 });
+    await vi.waitFor(() => expect(statusLevel(goblin.effects, "fear")).toBe(5));
     await giveStatus(goblin, "panic");
     expect(info).toHaveBeenCalled();
-    expect(goblin.effects.map((e: Any) => e.statuses)).toEqual([["panic", "panic-3"]]);
+    expect(goblin.effects.map((e: Any) => e.statuses)).toEqual([
+      ["panic", "panic-3"],
+      ["fear", "fear-5"],
+    ]);
     expect(hindrances(goblin.effects).def).toBe(6);
     expect(goblin.rollMorale).toHaveBeenCalledTimes(2);
   });
@@ -92,6 +97,15 @@ describe("stacks of Panic", () => {
     await lowerLevel(goblin, "panic");
     expect(panicStacks(goblin.effects)).toBe(2);
     expect(goblin.rollMorale).not.toHaveBeenCalled();
+  });
+
+  it("give a player's character Fear at 3 too, but not again when they drop back", async () => {
+    const mira = creature("character");
+    await setLevel(mira, "panic", 3);
+    await vi.waitFor(() => expect(statusLevel(mira.effects, "fear")).toBe(5));
+    await setLevel(mira, "fear", 0);
+    await lowerLevel(mira, "panic");
+    expect(statusLevel(mira.effects, "fear")).toBe(0);
   });
 
   it("never make a player's character check morale", async () => {

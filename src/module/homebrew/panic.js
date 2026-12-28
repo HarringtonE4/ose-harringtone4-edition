@@ -2,6 +2,7 @@
  * @file Homebrew: Panic, and the feats that cause it: Intimidate and Intimidating Strike.
  *
  * What each stack does is in PANIC in rules.js: it lowers DEF, and 2 or more call for a morale check from monsters.
+ * Reaching the last stack also gives Fear.
  * It loses 1 stack each round, like the conditions. Fear is something else, and is one of the conditions.
  */
 import OseDice from "../helpers-dice";
@@ -29,10 +30,15 @@ export const onPanicAdded = async (effect, options, userId) => {
   // Players' characters never check morale
   const check = morale !== undefined && actor.type === "monster";
   if (check) lines.push(morale ? say("moralePenalty", { penalty: morale }) : say("morale"));
+  // Panicking as badly as they can also frightens them
+  const frightens = stacks === PANIC.length - 1 && (options.oseLevelBefore ?? 0) < stacks;
+  if (frightens) lines.push(say("causesFear"));
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
     content: `<p>${safe(lines.join(" "))}</p>`,
   });
+  // Not awaited: Fear waits its turn until this change of Panic is finished
+  if (frightens) giveStatus(actor, "fear");
   if (check) await actor.rollMorale({ bonus: morale });
 };
 

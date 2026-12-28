@@ -207,6 +207,7 @@ What Fear used to be (Eric, December 28, 2026). Another stack is added each time
 - **It loses 1 stack each round,** at the end of that person's turn, like the other statuses. A night's rest, or 10 minutes of game time, ends it.
 - **The DM can add or remove it by hand:** left click its icon in the token's list to add a stack, and right click to take one off.
 - **Monsters roll their morale check by themselves** when they reach 2 or 3 stacks. Players' characters never make morale checks, so Panic only lowers their DEF.
+- **Reaching 3 stacks of Panic also gives Fear** (Eric, December 28, 2026), with its 5 stacks. That goes for characters and monsters. It happens once, on the way up to 3.
 - **Intimidate against a monster:** it rolls a plain 1d20, because monsters' saves are a number to reach, not a bonus. Characters add their Will bonus.
 - **To let 10 minutes pass,** the DM clicks the hourglass in the token tools beside the map. Moving Foundry's clock any other way works too. Everything that lasts for rounds ends, and the chat says for whom.
 
