@@ -53,6 +53,9 @@ export const reactionNotes = (result, ranged, damage = "") => {
  */
 export const slamGives = (weapon, { outcome }) => (weapon.slam && { hit: "slowed", crit: "stunned" }[outcome]) || "";
 
+/** Shield Slam: a Critical gives this without any save. */
+export const slamAlwaysGives = (weapon, { outcome }) => (weapon.slam && outcome === "crit" ? "slowed" : "");
+
 /** Intimidating Strike: a Hit or a Critical frightens the target. */
 export const givesPanic = (choices, result) =>
   choices.bothActions === "intimidating-strike" && ["hit", "crit"].includes(result.outcome);

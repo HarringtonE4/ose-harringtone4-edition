@@ -217,16 +217,28 @@ export const onTurnEnd = async ({ actor, combat }, context) => {
   if (lines.length) await post(actor, lines);
 };
 
-/** Make the DM's button that gives a condition work. Shield Slam and Turn Undead have one. (Foundry hook "renderChatMessageHTML") */
+/** Make the DM's buttons that give a condition work. (Foundry hook "renderChatMessageHTML") */
 export const activateGiveButton = (_message, html) => {
-  const button = html.querySelector("[data-give-condition]");
-  button?.addEventListener("click", async (event) => {
-    // Stop the system's usual chat button handling from also reacting
-    event.preventDefault();
-    event.stopPropagation();
-    if (!game.user.isGM) return ui.notifications.warn(game.i18n.localize("OSE.homebrew.condition.onlyDm"));
-    const actors = cardTargets(html);
-    if (!actors.length) return ui.notifications.warn(game.i18n.localize("OSE.homebrew.condition.noTarget"));
-    for (const actor of actors) await giveStatus(actor, button.dataset.giveCondition);
-  });
+  for (const button of html.querySelectorAll("[data-give-condition]"))
+    button.addEventListener("click", async (event) => {
+      // Stop the system's usual chat button handling from also reacting
+      event.preventDefault();
+      event.stopPropagation();
+      if (!game.user.isGM) return ui.notifications.warn(game.i18n.localize("OSE.homebrew.condition.onlyDm"));
+      const actors = cardTargets(html);
+      if (!actors.length) return ui.notifications.warn(game.i18n.localize("OSE.homebrew.condition.noTarget"));
+      for (const actor of actors) await giveStatus(actor, button.dataset.giveCondition);
+    });
+};
+
+/**
+ * A Shield Slam Critical slows its target with no save. A player can't change a monster, so the DM's game does it.
+ * (Foundry hook "createChatMessage")
+ */
+export const giveAutoCondition = async (message) => {
+  if (!game.users.activeGM?.isSelf) return;
+  if (!/data-auto-condition="slowed"/.test(message.content ?? "")) return;
+  const uuid = message.content.match(/class="chat-target" data-id="([^"]+)"/)?.[1];
+  const actor = uuid ? fromUuidSync(uuid)?.actor : null;
+  if (actor) await giveStatus(actor, "slowed");
 };

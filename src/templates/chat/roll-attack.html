@@ -43,6 +43,16 @@
             {{#each notes as |note|}}
             <div class="roll-result ose-attack-note">{{note}}</div>
             {{/each}}
+            {{#if slamAuto}}
+            {{#if result.victim}}
+            {{!-- The DM's game gives this by itself (see giveAutoCondition) --}}
+            <div data-auto-condition="{{slamAuto}}"></div>
+            {{else}}
+            <div class="card-buttons">
+                <button type="button" data-give-condition="{{slamAuto}}">{{localize (concat 'OSE.homebrew.condition.' slamAuto '.giveAlways')}}</button>
+            </div>
+            {{/if}}
+            {{/if}}
             {{#if slam}}
             <div class="card-buttons">
                 <button data-action="save" data-save="paralysis">

@@ -228,7 +228,9 @@ export default class OseActorSheetCharacter extends OseActorSheet {
         status: `${say}.${kind}${item ? (equipped ? "Ready" : "Away") : "None"}`,
         button: item ? `${say}.${kind}${equipped ? "Off" : "On"}` : "",
         action: "toggleEquipped",
-        active: equipped,
+        // Says plainly whether it's in use, so the button isn't mistaken for the state
+        state: item ? `${say}.${kind}${equipped ? "Held" : "NotHeld"}` : "",
+        on: equipped,
       });
     }
     return rows;

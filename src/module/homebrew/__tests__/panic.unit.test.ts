@@ -3,7 +3,7 @@ import OseDataModelMonster from "../../actor/data-model-monster";
 import OseDice from "../../helpers-dice";
 import { attackChoices, readChoices } from "../attack";
 import { attackNotes, givesPanic } from "../attack-notes";
-import { activatePanicButtons, onPanicAdded, resistPanic, saveAgainstFear, stopForIntimidate } from "../panic";
+import { activatePanicButtons, onPanicAdded, resistPanic, stopForIntimidate } from "../panic";
 import { extraDie, hindrances, PANIC, panicStacks, statusLevel } from "../rules";
 import { giveStatus, lowerLevel, setLevel } from "../stacks";
 
@@ -86,31 +86,12 @@ describe("stacks of Panic", () => {
     expect(goblin.rollMorale).toHaveBeenCalledTimes(2);
   });
 
-  const withRoll = (total: number) => {
-    vi.stubGlobal(
-      "Roll",
-      class {
-        total = total;
-        async evaluate() {
-          return this;
-        }
-      },
-    );
-    vi.stubGlobal("CONFIG", { ...(globalThis as Any).CONFIG, sounds: {} });
-  };
-  const monster = () => creature("monster", { system: { saves: { spell: { value: 15 } } } });
-
-  it("make a monster save against Fear at 3, and frighten it only if it fails", async () => {
-    withRoll(15);
-    const brave = monster();
-    await saveAgainstFear(brave);
-    expect(statusLevel(brave.effects, "fear")).toBe(0);
-    expect(say.mock.lastCall?.[0].content).toContain("hold off");
-
-    withRoll(14);
-    const goblin = monster();
+  it("give a monster the same card as a character, instead of rolling by itself", async () => {
+    const goblin = creature("monster", { uuid: "Actor.grik" });
     await setLevel(goblin, "panic", 3);
-    await vi.waitFor(() => expect(statusLevel(goblin.effects, "fear")).toBe(5));
+    await vi.waitFor(() => expect(say.mock.lastCall?.[0].content).toContain('data-panic-action="save"'));
+    expect(say.mock.lastCall?.[0].content).toContain('data-panic-action="fail"');
+    expect(statusLevel(goblin.effects, "fear")).toBe(0);
     // Going back down doesn't call for another save
     say.mockClear();
     await lowerLevel(goblin, "panic");
@@ -142,6 +123,7 @@ describe("stacks of Panic", () => {
     (game.user as Any).isGM = true;
     await press("fail");
     expect(statusLevel(mira.effects, "fear")).toBe(5);
+    expect(statusLevel(mira.effects, "panic")).toBe(0);
   });
 
   it("don't call for morale when the DM lowers them", async () => {

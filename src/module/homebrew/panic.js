@@ -6,10 +6,9 @@
  * It loses 1 stack each round, like the conditions. Fear is something else, and is one of the conditions.
  */
 import OseDice from "../helpers-dice";
-import { getRollMode } from "../helpers-message-mode";
 import { fadesAway } from "./conditions";
 import { hasTalent, hindrances, PANIC, panicStacks } from "./rules";
-import { giveStatus } from "./stacks";
+import { giveStatus, isPermanent, kindOf, setLevel } from "./stacks";
 
 const say = (key, data = {}) => game.i18n.format(`OSE.homebrew.panic.${key}`, data);
 const safe = (text) => foundry.utils.escapeHTML(text);
@@ -43,47 +42,25 @@ export const onPanicAdded = async (effect, options, userId) => {
 };
 
 /**
- * The Will save against Fear. A monster has a Will number to reach, so its save rolls by itself.
- * A character's has no set number, so a card asks for the roll, and the DM gives the Fear if it fails.
+ * The Will save against Fear: a card with a button to roll it, and one for the DM to give the Fear if it fails.
  *
  * @param {Actor} actor - Whoever reached the last stack of Panic
  */
 export const saveAgainstFear = async (actor) => {
   const name = actor.token?.name ?? actor.name;
-  const speaker = ChatMessage.getSpeaker({ actor });
-  const target = actor.type === "monster" ? Number(actor.system.saves?.spell?.value) || 0 : 0;
-
-  if (!target) {
-    await ChatMessage.create({
-      speaker,
-      content: `
-      <div class="ose chat-card" data-panic-target="${actor.uuid}">
-        <div class="ose chat-block">
-          <div class="card-content"><p>${safe(say("fearSave", { name }))}</p></div>
-          <div class="card-buttons">
-            <button type="button" data-panic-action="save">${say("rollWill")}</button>
-            <button type="button" data-panic-action="fail">${say("giveFear")}</button>
-          </div>
-        </div>
-      </div>`,
-    });
-    return;
-  }
-
-  // Exhaustion and being sickened make every save harder
-  const penalty = hindrances(actor.appliedEffects).saves;
-  const roll = await new Roll(penalty ? `1d20 - ${penalty}` : "1d20").evaluate();
-  const holds = roll.total >= target;
-  const mode = getRollMode();
   await ChatMessage.create({
-    speaker,
-    content: `<p>${safe(say(holds ? "fearHolds" : "fearFails", { name, total: roll.total, target }))}</p>`,
-    rolls: [roll],
-    sound: CONFIG.sounds.dice,
-    ...(["gmroll", "blindroll"].includes(mode) && { whisper: ChatMessage.getWhisperRecipients("GM") }),
-    ...(mode === "selfroll" && { whisper: [game.user.id] }),
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: `
+    <div class="ose chat-card" data-panic-target="${actor.uuid}">
+      <div class="ose chat-block">
+        <div class="card-content"><p>${safe(say("fearSave", { name }))}</p></div>
+        <div class="card-buttons">
+          <button type="button" data-panic-action="save">${say("rollWill")}</button>
+          <button type="button" data-panic-action="fail">${say("giveFear")}</button>
+        </div>
+      </div>
+    </div>`,
   });
-  if (!holds) await giveStatus(actor, "fear");
 };
 
 /**
@@ -173,7 +150,10 @@ export const activatePanicButtons = (_message, html) => {
 
       if (button.dataset.panicAction === "fail") {
         if (!game.user.isGM) return ui.notifications.warn(say("onlyDmFear"));
-        if (actor) await giveStatus(actor, "fear");
+        if (!actor) return;
+        await giveStatus(actor, "fear");
+        // The Panic has turned into Fear, so it's over (unless the DM made it permanent)
+        if (!actor.effects.some((e) => kindOf(e) === "panic" && isPermanent(e))) await setLevel(actor, "panic", 0);
         return;
       }
 

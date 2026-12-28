@@ -32,6 +32,14 @@
                 'OSE.items.BlindRoll'}}){{/if}}</button>
             {{/if}}
 
+            {{#if heal}}
+            <button type="button" data-heal="{{heal}}">{{localize "OSE.homebrew.heal.upTo" n=heal}}</button>
+            {{/if}}
+
+            {{#if giveFear}}
+            <button type="button" data-give-condition="fear">{{localize "OSE.homebrew.condition.fear.give"}}</button>
+            {{/if}}
+
             {{#if data.save}}
             <button data-action="save" data-save="{{data.save}}">
                 {{lookup config.saves_long data.save}} - {{localize "OSE.spells.Save"}}

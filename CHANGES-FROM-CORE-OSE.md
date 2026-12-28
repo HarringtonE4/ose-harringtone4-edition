@@ -158,7 +158,7 @@ In the "Feats" folder of the same compendium. Choose one with the button on the 
 | Shield Deflect | When an enemy critically misses you with a missile attack, use your reaction to deflect it into any creature next to you. It hits automatically for its normal damage | Reminder, with the damage |
 | Reactive Shield | When you're attacked, use your reaction to raise your shield. It counts against that attack, and stays up until the start of your next turn | Reminder |
 | Shield Grip | Use a weapon in both hands while holding a shield, with -2 to those attacks. Or carry something in the shield hand, without being able to attack with it | Yes |
-| Shield Slam | A melee attack with your shield: 1d4 damage, and on a Hit or Critical the target makes a Fort save. If it fails, a Hit gives it 1 stack of Slowed, and a Critical gives 1 stack of Stunned instead. Can be part of a dual-wield attack (penalty of 4) | Yes. If the save fails, the DM presses a button on the attack card |
+| Shield Slam | A melee attack with your shield: 1d4 damage, and on a Hit or Critical the target makes a Fort save. A Hit gives it 1 stack of Slowed if it fails. A Critical always gives 1 stack of Slowed, and 1 stack of Stunned too if it fails. Can be part of a dual-wield attack (penalty of 4) | Yes. If the save fails, the DM presses a button on the attack card |
 | Deadly Weapon | Attacks with one kind of weapon use a damage die one size bigger, up to a d12. The weapon is picked when the feat is added, and is in the feat's name | Yes |
 | Keen Weapon | A natural 19 that hits is a critical. (A Graze stays a Graze) | Yes |
 | Physical Training | Maximum HP is 2 higher. Once per character | Yes |
@@ -185,7 +185,7 @@ In the "Feats" folder of the same compendium. Choose one with the button on the 
 - **It ends when you break line of sight with what frightened you.** The players keep track of this and remove it themselves. The game only reminds them, with a note.
 - **It starts at 5 stacks and loses 1 each round,** at the end of the frightened person's turn. Being frightened again puts it back up to 5.
 
-- **Causes so far:** Turn Undead, and the Cause Fear spell.
+- **Causes so far:** Turn Undead, and the Cause Fear spell. Both cards have a button that gives Fear to the selected token.
 - **The game stops attacks and spells,** and says why. Everything else, such as moving the right way and not using a reaction, is up to the players.
 - **The note** shows on the Effects tab, on the Fear icon in the token's list, and in the chat when someone gets Fear and at the start of each of their turns in a fight.
 - **To remove it,** use the trash button on the Effects tab.
@@ -207,7 +207,7 @@ What Fear used to be (Eric, December 28, 2026). Another stack is added each time
 - **It loses 1 stack each round,** at the end of that person's turn, like the other statuses. A night's rest, or 10 minutes of game time, ends it.
 - **The DM can add or remove it by hand:** left click its icon in the token's list to add a stack, and right click to take one off.
 - **Monsters roll their morale check by themselves** when they reach 2 or 3 stacks. Players' characters never make morale checks, so Panic only lowers their DEF.
-- **Reaching 3 stacks of Panic forces a Will save** (Eric, December 28, 2026). On a failure, they get Fear, with its 5 stacks. A monster's save rolls by itself against its Will number. A character gets a chat card to roll with, and the DM presses a button if it fails. It happens once, on the way up to 3.
+- **Reaching 3 stacks of Panic forces a Will save** (Eric, December 28, 2026). On a failure, they get Fear, with its 5 stacks, and the Panic ends. Monsters and characters get the same chat card, with a button to roll and one for the DM to give the Fear.
 - **Intimidate against a monster:** it rolls a plain 1d20, because monsters' saves are a number to reach, not a bonus. Characters add their Will bonus.
 - **To let 10 minutes pass,** the DM clicks the hourglass in the token tools beside the map. Moving Foundry's clock any other way works too. Everything that lasts for rounds ends, and the chat says for whom.
 
@@ -299,6 +299,8 @@ Characters and monsters have it. Eric asked for these on December 28, 2026.
 - **The messages in chat match:** white worn paper, black title bars, square corners and the same lettering. Secret messages are grey. A success is a black strip and a failure a white one.
 - **Shapes:** HP is a heart, mana a drop, DR a shield, DEF a pennant, a monster's Hit Dice a die, and ability scores are diamonds. The mana drop only shows for spellcasters.
 - **Clicking:** click a diamond or a save to roll it. Click the number inside a diamond to change it.
+- **Healing:** the cards for Cure Light Wounds, Cure Serious Wounds and Lay on Hands have a button that heals the targeted token (or the selected one). Lay on Hands heals up to the Paladin's Charisma score. A player can only heal characters they control; the DM can heal anyone.
+- **Spell book and holy symbol:** their rows on the Combat tab have a badge that says "In hand" or "Not held" ("Worn" or "Not worn").
 - **Combat tab (characters):** one **Attack** button, the weapons being held, rows for a shield (Raise Shield), spell book and holy symbol, and every spell with its mana cost. Click a spell to cast it; right-click a row for more choices.
 - **Gear tab:** weapon traits are small pictures. Point at one to read what it does.
 - **Combat tab (monsters):** click the picture, attack or damage to roll; click the name to read the description. The coloured strips (which attacks go together) are the only colour on the sheet.
@@ -638,7 +640,7 @@ Eric confirmed on December 28, 2026: the transcribing cost, Saint Ygg's list, Tu
 - Exhaustion's -2 counts for the Save vs Death as well, because it's on all saves.
 - Exhaustion works for monsters too.
 - Conditions add up with each other, and with Panic and Exhaustion. Being Prone and Blinded halves speed twice.
-- Shield Slam's stack is added to any the target already has. A Critical gives only Stunned, not Slowed as well.
+- Shield Slam's stack is added to any the target already has. A Critical with a failed save gives both Slowed and Stunned.
 - Attacking a Petrified creature works like any other attack.
 - Any rest without food and water counts as a day without them.
 - A monster that fails its morale check is only named in the chat. The DM decides whether it runs, hides or gives up.

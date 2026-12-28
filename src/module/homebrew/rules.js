@@ -514,6 +514,7 @@ const ATTACK_TALENTS = {
   "shield-deflect": /^shield deflect\b/i,
   "shield-grip": /^shield grip\b/i,
   "shield-slam": /^shield slam\b/i,
+  "lay-on-hands": /^lay on hands\b/i,
   "deadly-weapon": /^deadly weapon\b/i,
   "reactive-shield": /^reactive shield\b/i,
   "keen-weapon": /^keen weapon\b/i,

@@ -28,11 +28,13 @@ import {
   addStatuses,
   addTimeButton,
   fadeConditions,
+  giveAutoCondition,
   onConditionAdded,
   startFading,
 } from "./module/homebrew/conditions";
 import { onExhausted } from "./module/homebrew/exhaustion";
 import { onFeatAdded } from "./module/homebrew/feats";
+import { activateHealButton } from "./module/homebrew/heal";
 import { tintMonster } from "./module/homebrew/monster-icon";
 import { activatePanicButtons, onPanicAdded } from "./module/homebrew/panic";
 import { addRoundStart, onRoundStart } from "./module/homebrew/round-start";
@@ -225,6 +227,10 @@ Hooks.on("updateWorldTime", fadeConditions);
 Hooks.on("getSceneControlButtons", addTimeButton);
 Hooks.on("createActiveEffect", onConditionAdded);
 Hooks.on("renderChatMessageHTML", activateGiveButton);
+Hooks.on("createChatMessage", giveAutoCondition);
+
+// Homebrew: the button that heals the targeted token
+Hooks.on("renderChatMessageHTML", activateHealButton);
 
 // Homebrew: every fight has a Start of Round entry, and its turn opens a window for the DM
 Hooks.on("createCombat", addRoundStart);

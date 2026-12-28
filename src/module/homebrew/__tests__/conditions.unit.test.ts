@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import OseDataModelMonster from "../../actor/data-model-monster";
 import OseDice from "../../helpers-dice";
-import { slamGives } from "../attack-notes";
+import { slamAlwaysGives, slamGives } from "../attack-notes";
 import {
   activateGiveButton,
   addStatuses,
@@ -404,6 +404,7 @@ describe("getting a condition", () => {
     const gives = (outcome: string) => slamGives(weapon, { outcome });
     expect(["miss", "graze", "hit", "crit"].map(gives)).toEqual(["", "", "slowed", "stunned"]);
     expect(slamGives({} as Any, { outcome: "crit" })).toBe("");
+    expect(["hit", "crit"].map((outcome) => slamAlwaysGives(weapon, { outcome }))).toEqual(["", "slowed"]);
     const goblin = creature();
     vi.stubGlobal("fromUuidSync", () => ({ actor: goblin }));
     const event = { preventDefault: vi.fn(), stopPropagation: vi.fn() };
@@ -411,6 +412,7 @@ describe("getting a condition", () => {
       let click: Any;
       const button = { dataset: { giveCondition }, addEventListener: (_: string, fn: Any) => (click = fn) };
       activateGiveButton(null, {
+        querySelectorAll: () => [button],
         querySelector: (selector: string) => (selector === ".chat-target" ? { dataset: { id: "x" } } : button),
       } as Any);
       await click(event);

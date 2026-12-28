@@ -7,6 +7,7 @@ import { getRollMode } from "../helpers-message-mode";
 import OseTags from "../helpers-tags";
 import { endInvisible, remindBlind, stopByCondition } from "../homebrew/conditions";
 import { stopWithoutFocus } from "../homebrew/focus";
+import { healsByRoll, layOnHandsAmount } from "../homebrew/heal";
 import { stopForIntimidate } from "../homebrew/panic";
 import { spellManaCost } from "../homebrew/rules";
 import { stopWithoutShield } from "../homebrew/shield";
@@ -257,6 +258,9 @@ export default class OseItem extends Item {
     // Homebrew: Turn Undead shows what the d20 needs at this Cleric's level
     const turning = turnUndeadNote(this);
     if (turning) rollData.description = turning;
+
+    // Homebrew: a healing spell's card has a button that heals the target
+    rollData.heal = healsByRoll(this);
 
     // Roll and return
     return OseDice.Roll({
@@ -539,6 +543,9 @@ export default class OseItem extends Item {
       isSpell: itemType === "spell",
       hasSave: (this as unknown as Record<string, unknown>).hasSave,
       config: CONFIG.OSE,
+      // Homebrew: buttons for Lay on Hands and Cause Fear
+      heal: layOnHandsAmount(this),
+      giveFear: itemType === "spell" && /^cause fear\b/i.test(this.name ?? ""),
     };
     const chatItemData = templateData.data as AnyItemSystem;
     if (itemType === "weapon") templateData.traits = traitsHtml(chatItemData);
