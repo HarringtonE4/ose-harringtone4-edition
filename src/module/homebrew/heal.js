@@ -17,13 +17,14 @@ export const layOnHandsAmount = (item) =>
     : 0;
 
 /** Make the button work. (Foundry hook "renderChatMessageHTML") */
-export const activateHealButton = (message, html) => {
+export const activateHealButton = (_message, html) => {
   const button = html.querySelector("[data-heal]");
   button?.addEventListener("click", async (event) => {
     // Stop the system's usual chat button handling from also reacting
     event.preventDefault();
     event.stopPropagation();
-    const amount = button.dataset.heal === "roll" ? message.rolls?.[0]?.total : Number(button.dataset.heal);
+    // The card writes the number on the button, because these chat messages don't keep their dice
+    const amount = Number(button.dataset.heal);
     if (!(amount > 0)) return;
     // Targeted tokens, or else the selected ones
     const targets = [...game.user.targets];

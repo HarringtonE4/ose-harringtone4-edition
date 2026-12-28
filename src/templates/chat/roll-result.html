@@ -19,7 +19,7 @@
             {{#if rollOSE}}<div>{{{rollOSE}}}</div>{{/if}}
             {{#if data.heal}}
             <div class="card-buttons">
-                <button type="button" data-heal="roll">{{localize "OSE.homebrew.heal.button"}}</button>
+                <button type="button" data-heal="{{result.total}}">{{localize "OSE.homebrew.heal.button"}}</button>
             </div>
             {{/if}}
             {{#if data.save}}
