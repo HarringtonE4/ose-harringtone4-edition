@@ -1,8 +1,23 @@
 name: Release Creation
 
+# Publishes a new version of the game.
+#
+# The usual way: change the number in the VERSION file and push to main.
+# If that number has no release yet, it is checked, built and published.
+# If it already has one, everything is checked and built but nothing is published.
+#
+# The old way still works too: publishing a release by hand on the website.
 on:
+  push:
+    branches: [main]
+    paths: [VERSION, .github/workflows/release.yml]
   release:
     types: [published]
+
+# Only one publish at a time
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 permissions:
   contents: write # upload release assets
@@ -21,9 +36,45 @@ jobs:
           node-version: 22
           cache: 'npm'
 
+      # Work out which version this is, and whether it still needs publishing
+      - name: Read the version number
+        id: version
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "release" ]; then
+            version="$RELEASE_TAG"
+            publish=true
+          else
+            version="$(tr -d '[:space:]' < VERSION)"
+            if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "::error::The VERSION file must hold a number like 1.2.3, not '$version'"
+              exit 1
+            fi
+            released="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.draft | not) | .tag_name')"
+            if grep -qxF "$version" <<< "$released"; then
+              publish=false
+              echo "::notice::Version $version is already published, so nothing new will be published"
+            else
+              newest="$(printf '%s\n%s\n' "$released" "$version" | sort -V | tail -n 1)"
+              if [ "$newest" != "$version" ]; then
+                echo "::error::Version $version is older than $newest, so Foundry would not see it as an update"
+                exit 1
+              fi
+              publish=true
+            fi
+          fi
+          echo "number=$version" >> "$GITHUB_OUTPUT"
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+
       # Get dev dependencies for the package, including Gulp and Rollup
       - name: Install dev dependencies
         run: npm ci #--cache .npm --prefer-offline --ignore-scripts
+
+      # A version that fails its checks is never published
+      - name: Run the automatic checks
+        run: npm test
 
       # Create a build using Gulp build script
       - name: Run Gulp build script
@@ -39,10 +90,10 @@ jobs:
         env:
           id: ose-harringtone4
           title: "Old-School Essentials: HarringtonE4 Edition"
-          version: ${{github.event.release.tag_name}}
+          version: ${{ steps.version.outputs.number }}
           url: https://github.com/${{github.repository}}
           manifest: https://github.com/${{github.repository}}/releases/latest/download/system.json
-          download: https://github.com/${{github.repository}}/releases/download/${{github.event.release.tag_name}}/system.zip
+          download: https://github.com/${{github.repository}}/releases/download/${{ steps.version.outputs.number }}/system.zip
 
       # Swap the official system names for our own name, so this game never
       # clashes with the official Old-School Essentials if both are installed
@@ -57,8 +108,18 @@ jobs:
         # Remember to update the below line when there's a change in repository files/directories
         run: zip -r ./system.zip system.json template.json dist/ assets/ LICENSE.OGL LICENSE.GPL LICENSE.OTHER.OSE_THIRD_PARTY_V1_5 NOTICE AUTHORS
 
-      # Create a release for this specific version
+      # Pushed version: make the release and attach the files in one go
+      - name: Publish the new release
+        if: github.event_name == 'push' && steps.version.outputs.publish == 'true'
+        run: |
+          gh release create "$VERSION" system.json system.zip --target "$GITHUB_SHA" --title "$VERSION" --generate-notes --latest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.version.outputs.number }}
+
+      # Release made by hand on the website: add the files to it
       - name: Update Release with Files
+        if: github.event_name == 'release'
         id: create_version_release
         uses: ncipollo/release-action@v1
         with:
