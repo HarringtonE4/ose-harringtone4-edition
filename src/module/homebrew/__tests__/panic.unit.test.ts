@@ -70,20 +70,20 @@ describe("stacks of Panic", () => {
     expect(panicStacks(undefined)).toBe(0);
   });
 
-  it("go up one at a time to 3, with a morale check from the second", async () => {
+  it("go up one at a time to 3, with a morale check only at the third", async () => {
     const goblin = creature();
     await giveStatus(goblin, "panic");
     expect(goblin.rollMorale).not.toHaveBeenCalled();
     expect(hindrances(goblin.effects).def).toBe(2);
     await giveStatus(goblin, "panic");
-    expect(goblin.rollMorale).toHaveBeenLastCalledWith({ bonus: 0 });
+    expect(goblin.rollMorale).not.toHaveBeenCalled();
     await giveStatus(goblin, "panic");
     expect(goblin.rollMorale).toHaveBeenLastCalledWith({ bonus: -5 });
     await giveStatus(goblin, "panic");
     expect(info).toHaveBeenCalled();
     expect(goblin.effects.map((e: Any) => e.statuses)).toEqual([["panic", "panic-3"]]);
     expect(hindrances(goblin.effects).def).toBe(6);
-    expect(goblin.rollMorale).toHaveBeenCalledTimes(2);
+    expect(goblin.rollMorale).toHaveBeenCalledTimes(1);
   });
 
   it("give a monster the same card as a character, instead of rolling by itself", async () => {

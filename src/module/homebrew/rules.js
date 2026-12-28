@@ -215,7 +215,7 @@ export const extraDie = (dice) => {
  * Panic, by number of stacks: how much DEF it takes away, and what it adds to the morale check (none if left out).
  * The last one is the most stacks someone can have.
  */
-export const PANIC = [{ def: 0 }, { def: 2 }, { def: 4, morale: 0 }, { def: 6, morale: -5 }];
+export const PANIC = [{ def: 0 }, { def: 2 }, { def: 4 }, { def: 6, morale: -5 }];
 
 /**
  * The highest level of a status that these effects give. An effect says its level with a status such as "blind-2". Without a number, it's 1.

@@ -1,7 +1,7 @@
 /**
  * @file Homebrew: Panic, and the feats that cause it: Intimidate and Intimidating Strike.
  *
- * What each stack does is in PANIC in rules.js: it lowers DEF, and 2 or more call for a morale check from monsters.
+ * What each stack does is in PANIC in rules.js: it lowers DEF, and the last one calls for a morale check from monsters.
  * Reaching the last stack also forces a Will save, and a failure gives Fear.
  * It loses 1 stack each round, like the conditions. Fear is something else, and is one of the conditions.
  */

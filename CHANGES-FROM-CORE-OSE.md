@@ -199,14 +199,14 @@ What Fear used to be (Eric, December 28, 2026). Another stack is added each time
 | Stacks | DEF | Morale check (monsters only) |
 |---|---|---|
 | 1 | -2 | No |
-| 2 | -4 | Yes |
+| 2 | -4 | No |
 | 3 | -6 | Yes, with -5 on the roll |
 
 - DEF can go below 0, which makes the target easier to hit than normal.
 - **Causes so far:** the Intimidating Strike and Intimidate feats.
 - **It loses 1 stack each round,** at the end of that person's turn, like the other statuses. A night's rest, or 10 minutes of game time, ends it.
 - **The DM can add or remove it by hand:** left click its icon in the token's list to add a stack, and right click to take one off.
-- **Monsters roll their morale check by themselves** when they reach 2 or 3 stacks. Players' characters never make morale checks, so Panic only lowers their DEF.
+- **Monsters roll their morale check by themselves** when they reach 3 stacks (Eric, December 28, 2026). Players' characters never make morale checks, so Panic only lowers their DEF.
 - **Reaching 3 stacks of Panic forces a Will save** (Eric, December 28, 2026). On a failure, they get Fear, with its 5 stacks, and the Panic ends. Monsters and characters get the same chat card, with a button to roll and one for the DM to give the Fear.
 - **Intimidate against a monster:** it rolls a plain 1d20, because monsters' saves are a number to reach, not a bonus. Characters add their Will bonus.
 - **To let 10 minutes pass,** the DM clicks the hourglass in the token tools beside the map. Moving Foundry's clock any other way works too. Everything that lasts for rounds ends, and the chat says for whom.
