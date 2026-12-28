@@ -2,10 +2,11 @@
  * @file Homebrew: Panic, and the feats that cause it: Intimidate and Intimidating Strike.
  *
  * What each stack does is in PANIC in rules.js: it lowers DEF, and 2 or more call for a morale check from monsters.
- * Reaching the last stack also gives Fear.
+ * Reaching the last stack also forces a Will save, and a failure gives Fear.
  * It loses 1 stack each round, like the conditions. Fear is something else, and is one of the conditions.
  */
 import OseDice from "../helpers-dice";
+import { getRollMode } from "../helpers-message-mode";
 import { fadesAway } from "./conditions";
 import { hasTalent, hindrances, PANIC, panicStacks } from "./rules";
 import { giveStatus } from "./stacks";
@@ -30,16 +31,59 @@ export const onPanicAdded = async (effect, options, userId) => {
   // Players' characters never check morale
   const check = morale !== undefined && actor.type === "monster";
   if (check) lines.push(morale ? say("moralePenalty", { penalty: morale }) : say("morale"));
-  // Panicking as badly as they can also frightens them
-  const frightens = stacks === PANIC.length - 1 && (options.oseLevelBefore ?? 0) < stacks;
-  if (frightens) lines.push(say("causesFear"));
+  // Panicking as badly as they can also means a Will save against Fear
+  const mayFrighten = stacks === PANIC.length - 1 && (options.oseLevelBefore ?? 0) < stacks;
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
     content: `<p>${safe(lines.join(" "))}</p>`,
   });
-  // Not awaited: Fear waits its turn until this change of Panic is finished
-  if (frightens) giveStatus(actor, "fear");
   if (check) await actor.rollMorale({ bonus: morale });
+  // Not awaited: Fear waits its turn until this change of Panic is finished
+  if (mayFrighten) saveAgainstFear(actor);
+};
+
+/**
+ * The Will save against Fear. A monster has a Will number to reach, so its save rolls by itself.
+ * A character's has no set number, so a card asks for the roll, and the DM gives the Fear if it fails.
+ *
+ * @param {Actor} actor - Whoever reached the last stack of Panic
+ */
+export const saveAgainstFear = async (actor) => {
+  const name = actor.token?.name ?? actor.name;
+  const speaker = ChatMessage.getSpeaker({ actor });
+  const target = actor.type === "monster" ? Number(actor.system.saves?.spell?.value) || 0 : 0;
+
+  if (!target) {
+    await ChatMessage.create({
+      speaker,
+      content: `
+      <div class="ose chat-card" data-panic-target="${actor.uuid}">
+        <div class="ose chat-block">
+          <div class="card-content"><p>${safe(say("fearSave", { name }))}</p></div>
+          <div class="card-buttons">
+            <button type="button" data-panic-action="save">${say("rollWill")}</button>
+            <button type="button" data-panic-action="fail">${say("giveFear")}</button>
+          </div>
+        </div>
+      </div>`,
+    });
+    return;
+  }
+
+  // Exhaustion and being sickened make every save harder
+  const penalty = hindrances(actor.appliedEffects).saves;
+  const roll = await new Roll(penalty ? `1d20 - ${penalty}` : "1d20").evaluate();
+  const holds = roll.total >= target;
+  const mode = getRollMode();
+  await ChatMessage.create({
+    speaker,
+    content: `<p>${safe(say(holds ? "fearHolds" : "fearFails", { name, total: roll.total, target }))}</p>`,
+    rolls: [roll],
+    sound: CONFIG.sounds.dice,
+    ...(["gmroll", "blindroll"].includes(mode) && { whisper: ChatMessage.getWhisperRecipients("GM") }),
+    ...(mode === "selfroll" && { whisper: [game.user.id] }),
+  });
+  if (!holds) await giveStatus(actor, "fear");
 };
 
 /**
@@ -123,8 +167,18 @@ export const activatePanicButtons = (_message, html) => {
       }
 
       const { panicTarget, panicDc, panicFrom } = button.closest("[data-panic-target]").dataset;
-      const actor = fromUuidSync(panicTarget)?.actor;
+      // The card names a token, or the actor itself
+      const found = fromUuidSync(panicTarget);
+      const actor = found?.documentName === "Actor" ? found : found?.actor;
+
+      if (button.dataset.panicAction === "fail") {
+        if (!game.user.isGM) return ui.notifications.warn(say("onlyDmFear"));
+        if (actor) await giveStatus(actor, "fear");
+        return;
+      }
+
       if (!actor?.isOwner) return ui.notifications.warn(say("notYours"));
+      if (button.dataset.panicAction === "save") return actor.rollSave("spell");
       await resistPanic(actor, Number(panicDc), panicFrom);
     });
   }

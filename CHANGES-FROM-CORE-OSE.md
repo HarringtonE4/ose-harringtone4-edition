@@ -207,7 +207,7 @@ What Fear used to be (Eric, December 28, 2026). Another stack is added each time
 - **It loses 1 stack each round,** at the end of that person's turn, like the other statuses. A night's rest, or 10 minutes of game time, ends it.
 - **The DM can add or remove it by hand:** left click its icon in the token's list to add a stack, and right click to take one off.
 - **Monsters roll their morale check by themselves** when they reach 2 or 3 stacks. Players' characters never make morale checks, so Panic only lowers their DEF.
-- **Reaching 3 stacks of Panic also gives Fear** (Eric, December 28, 2026), with its 5 stacks. That goes for characters and monsters. It happens once, on the way up to 3.
+- **Reaching 3 stacks of Panic forces a Will save** (Eric, December 28, 2026). On a failure, they get Fear, with its 5 stacks. A monster's save rolls by itself against its Will number. A character gets a chat card to roll with, and the DM presses a button if it fails. It happens once, on the way up to 3.
 - **Intimidate against a monster:** it rolls a plain 1d20, because monsters' saves are a number to reach, not a bonus. Characters add their Will bonus.
 - **To let 10 minutes pass,** the DM clicks the hourglass in the token tools beside the map. Moving Foundry's clock any other way works too. Everything that lasts for rounds ends, and the chat says for whom.
 
@@ -484,7 +484,7 @@ Characters and monsters have it. Eric asked for these on December 28, 2026.
 - **Spells live in the spell book, not the character.** Give the book away, or lose it, and its spells go too. Anyone can carry a book, but only an arcane caster can read it, while holding it, and only up to the tier they've unlocked. Spells that can't be cast right now are greyed out, and pointing at one says why.
 - **Cantrips** come with the class, so they aren't in any book. The caster still has to hold a spell book to cast them.
 - **Starting out:** one spell of the player's choice at no cost, besides the cantrips. Every other spell has to be found, or transcribed by another caster for gold, a quest or a favor.
-- **Transcribing:** drag a spell onto the character. It costs **100 gold and 1 day per tier** (Claude's suggestion). The game takes the gold, or "No cost" skips it. The days aren't tracked. A tier that isn't unlocked yet can't be written in.
+- **Transcribing:** drag a spell onto the character. It costs **100 gold and 1 day per tier** (confirmed by Eric, December 28, 2026). The game takes the gold, or "No cost" skips it. The days aren't tracked. A tier that isn't unlocked yet can't be written in.
 - **Making a book to find as treasure:** drag spells into a Spell Book's own window in the Items list, then give the book to a character or monster.
 - Any item with "Spell Book" in its name works, so books can have names like "Rival's Spell Book".
 
@@ -622,6 +622,8 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - The full list, including what still needs an icon, is in [ITEM-ICONS-LIST.md](ITEM-ICONS-LIST.md). The artists are credited in `assets/icons/CREDITS.md`.
 
 ## Choices Claude made that Eric may want to revisit
+
+Eric confirmed on December 28, 2026: the transcribing cost, Saint Ygg's list, Turn Undead's numbers, the melee feats, the Thief skill levels, maximum mana, and Physical Training and Mana Training. The same goes for how stacks wear off, Fear, Panic, Shield Slam's Fort save, Dying and the morale question.
 
 - Vicious Swing, Brutish Shove and Intimidating Strike work with melee attacks only, and only one can be used at a time.
 - Vicious Swing's extra die is rolled twice on a Critical, like the weapon's other dice, and is halved with the rest on a Graze. With two weapons, it's one of the main weapon's dice.

@@ -3,7 +3,7 @@ import OseDataModelMonster from "../../actor/data-model-monster";
 import OseDice from "../../helpers-dice";
 import { attackChoices, readChoices } from "../attack";
 import { attackNotes, givesPanic } from "../attack-notes";
-import { activatePanicButtons, onPanicAdded, resistPanic, stopForIntimidate } from "../panic";
+import { activatePanicButtons, onPanicAdded, resistPanic, saveAgainstFear, stopForIntimidate } from "../panic";
 import { extraDie, hindrances, PANIC, panicStacks, statusLevel } from "../rules";
 import { giveStatus, lowerLevel, setLevel } from "../stacks";
 
@@ -41,6 +41,7 @@ const creature = (type = "monster", more = {}) => {
     documentName: "Actor",
     type,
     name: "Grik",
+    system: {},
     effects,
     isOwner: true,
     rollMorale: vi.fn(),
@@ -76,18 +77,71 @@ describe("stacks of Panic", () => {
     expect(hindrances(goblin.effects).def).toBe(2);
     await giveStatus(goblin, "panic");
     expect(goblin.rollMorale).toHaveBeenLastCalledWith({ bonus: 0 });
-    expect(statusLevel(goblin.effects, "fear")).toBe(0);
     await giveStatus(goblin, "panic");
     expect(goblin.rollMorale).toHaveBeenLastCalledWith({ bonus: -5 });
-    await vi.waitFor(() => expect(statusLevel(goblin.effects, "fear")).toBe(5));
     await giveStatus(goblin, "panic");
     expect(info).toHaveBeenCalled();
-    expect(goblin.effects.map((e: Any) => e.statuses)).toEqual([
-      ["panic", "panic-3"],
-      ["fear", "fear-5"],
-    ]);
+    expect(goblin.effects.map((e: Any) => e.statuses)).toEqual([["panic", "panic-3"]]);
     expect(hindrances(goblin.effects).def).toBe(6);
     expect(goblin.rollMorale).toHaveBeenCalledTimes(2);
+  });
+
+  const withRoll = (total: number) => {
+    vi.stubGlobal(
+      "Roll",
+      class {
+        total = total;
+        async evaluate() {
+          return this;
+        }
+      },
+    );
+    vi.stubGlobal("CONFIG", { ...(globalThis as Any).CONFIG, sounds: {} });
+  };
+  const monster = () => creature("monster", { system: { saves: { spell: { value: 15 } } } });
+
+  it("make a monster save against Fear at 3, and frighten it only if it fails", async () => {
+    withRoll(15);
+    const brave = monster();
+    await saveAgainstFear(brave);
+    expect(statusLevel(brave.effects, "fear")).toBe(0);
+    expect(say.mock.lastCall?.[0].content).toContain("hold off");
+
+    withRoll(14);
+    const goblin = monster();
+    await setLevel(goblin, "panic", 3);
+    await vi.waitFor(() => expect(statusLevel(goblin.effects, "fear")).toBe(5));
+    // Going back down doesn't call for another save
+    say.mockClear();
+    await lowerLevel(goblin, "panic");
+    expect(say).not.toHaveBeenCalled();
+  });
+
+  it("give a character a card to save with, and the DM a button for a failure", async () => {
+    const mira = creature("character", { uuid: "Actor.mira", documentName: "Actor", rollSave: vi.fn() });
+    await setLevel(mira, "panic", 3);
+    await vi.waitFor(() => expect(say.mock.lastCall?.[0].content).toContain('data-panic-target="Actor.mira"'));
+    expect(statusLevel(mira.effects, "fear")).toBe(0);
+
+    vi.stubGlobal("fromUuidSync", () => mira);
+    const press = async (panicAction: string) => {
+      let click: Any;
+      const button = {
+        dataset: { panicAction },
+        addEventListener: (_: string, fn: Any) => (click = fn),
+        closest: () => ({ dataset: { panicTarget: "Actor.mira" } }),
+      };
+      activatePanicButtons({}, { querySelectorAll: () => [button] } as Any);
+      await click({ preventDefault: () => {}, stopPropagation: () => {} });
+    };
+    await press("save");
+    expect(mira.rollSave).toHaveBeenCalledWith("spell");
+    (game.user as Any).isGM = false;
+    await press("fail");
+    expect(statusLevel(mira.effects, "fear")).toBe(0);
+    (game.user as Any).isGM = true;
+    await press("fail");
+    expect(statusLevel(mira.effects, "fear")).toBe(5);
   });
 
   it("don't call for morale when the DM lowers them", async () => {
@@ -97,15 +151,6 @@ describe("stacks of Panic", () => {
     await lowerLevel(goblin, "panic");
     expect(panicStacks(goblin.effects)).toBe(2);
     expect(goblin.rollMorale).not.toHaveBeenCalled();
-  });
-
-  it("give a player's character Fear at 3 too, but not again when they drop back", async () => {
-    const mira = creature("character");
-    await setLevel(mira, "panic", 3);
-    await vi.waitFor(() => expect(statusLevel(mira.effects, "fear")).toBe(5));
-    await setLevel(mira, "fear", 0);
-    await lowerLevel(mira, "panic");
-    expect(statusLevel(mira.effects, "fear")).toBe(0);
   });
 
   it("never make a player's character check morale", async () => {

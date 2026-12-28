@@ -2,7 +2,7 @@
 
 Ideas and fixes Eric has decided to save for later. Claude adds to this list as they come up and moves an item to [CHANGES-FROM-CORE-OSE.md](CHANGES-FROM-CORE-OSE.md) once it's built.
 
-**Last updated:** December 26, 2026
+**Last updated:** December 28, 2026
 
 ---
 
@@ -25,7 +25,6 @@ Ideas and fixes Eric has decided to save for later. Claude adds to this list as 
 - **Racial ability score bonuses.** An earlier idea: elves get a bonus to DEX. Not added yet. The race window has a Modifiers tab for this.
 - **Sorcerer (human-only class).** A spellcaster with more dangerous ways of casting, with ideas from Dungeon Crawl Classics: a d20 roll to cast, stronger spells on high rolls, backfires or corruption on low ones, hurting yourself to boost a roll. To decide: which parts, and whether it still uses mana.
 - **More monster archetypes** besides Soldier and Caster.
-- **Turn Undead** is a Cleric class ability now, and is also on the divine cantrip list below. Decide which one to keep.
 - **Actions, reactions and exploring.** Eric's rules are in the "Actions and Reactions" and "Exploration Actions" pages of the Claude project. The game doesn't count actions yet. Eric's ideas saved for later:
   - **A belt item** that holds a few quick items, so they can be used without searching the backpack first.
   - **A feat to keep a held spell:** when damage would make a caster lose it, they make a Will save instead.
@@ -37,7 +36,7 @@ Ideas and fixes Eric has decided to save for later. Claude adds to this list as 
 - **Paladin:** should feel like a Fighter, not quite as good except against undead and demons, with a few more thematic abilities and auras (60 feet and line of sight). Eric likes the version in the Class Level Plan. Not built yet.
 - **Occult magic** has no class or spells yet. (The other three lists are built.) The full cantrip lists:
   - Arcane: Read/Write Arcane Magic, Read Languages, Light, Detect Magic
-  - Divine: Read/Write Divine Magic, Turn Undead, Remove Fear, Detect Evil
+  - Divine: Read/Write Divine Magic, Remove Fear, Detect Evil (Turn Undead is only a Cleric ability: Eric, December 28)
   - Primal: Read/Write Primal Magic, Animal Friendship, Talk to Animals, Fog Cloud
   - Occult: Read/Write Occult Magic, Hypnotism, Illusion, Detect Illusion
 - **Magic items that change maximum mana, saves or movement speed.** The characters are ready for it. Item windows still need a place to add an effect like "+2 maximum mana", "+1 Death save" or "+10 Move".
