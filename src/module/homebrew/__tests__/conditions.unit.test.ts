@@ -8,13 +8,14 @@ import {
   endInvisible,
   fadeConditions,
   onConditionAdded,
+  onTurnEnd,
   onTurnStart,
   startFading,
   stopBleeding,
   stopByCondition,
 } from "../conditions";
 import { actionsThisTurn, CONDITIONS, hindrances, statusLevel } from "../rules";
-import { setLevel } from "../stacks";
+import { lowerLevel, raiseLevel, setLevel } from "../stacks";
 
 // biome-ignore-start lint/suspicious/noExplicitAny: small stand-ins for Foundry documents
 type Any = any;
@@ -91,11 +92,12 @@ const creature = (...statuses: string[]): Any => {
   return actor;
 };
 const has = (actor: Any) => actor.effects.flatMap((e: Any) => [...e.statuses]);
-const turn = (actor: Any, options = {}, changed: Any = { turn: 1 }) =>
-  onTurnStart({ combatant: { actor, name: "Grik" } }, changed, options);
+const turn = (actor: Any) => onTurnStart({ actor, name: "Grik" } as Any);
+const endTurn = (actor: Any, round = 1) => onTurnEnd({ actor, combat: { id: "c" } } as Any, { round, turn: 0 });
 
 describe("the list of statuses", () => {
-  const wanted = ["dead", "dying", "fear", "exhaustion", "stunned", ...Object.keys(CONDITIONS)];
+  const stacking = Object.keys(CONDITIONS).filter((id) => id !== "unconscious");
+  const wanted = ["dead", "dying", "unconscious", "fear", "exhaustion", "stunned", ...stacking];
 
   it("only has the ones Eric picked, in Foundry 14 and before", () => {
     const config = { ...(globalThis as Any).CONFIG, specialStatusEffects: { DEFEATED: "dead" } };
@@ -226,17 +228,44 @@ describe("the start of a turn", () => {
     expect(goblin.applyDamage).not.toHaveBeenCalled();
   });
 
-  it("does nothing when the DM goes back, when the order changes, for others, or on another computer", async () => {
-    const goblin = creature("bleeding");
-    await turn(goblin, { direction: -1 });
-    await turn(goblin, { turnEvents: false });
-    await turn(goblin, {}, { name: "Fight" });
+  it("says nothing for people without conditions, and for the Start of Round entry", async () => {
     await turn(creature());
-    await onTurnStart({ combatant: { actor: null } }, { turn: 0 });
-    (game as Any).users.activeGM.isSelf = false;
-    await turn(goblin);
-    expect(goblin.update).not.toHaveBeenCalled();
+    await onTurnStart({ actor: null } as Any);
     expect(say).not.toHaveBeenCalled();
+  });
+});
+
+describe("the end of a turn", () => {
+  it("takes 1 round off what lasts for rounds, and leaves the rest", async () => {
+    const goblin = creature();
+    await raiseLevel(goblin, "blind", 2);
+    await raiseLevel(goblin, "bleeding");
+    for (const kind of ["prone", "grabbed", "invisible", "fear", "exhaustion", "stunned"])
+      await raiseLevel(goblin, kind, 2);
+    await endTurn(goblin);
+    const levels = (...kinds: string[]) => kinds.map((kind) => statusLevel(goblin.effects, kind));
+    expect(levels("blind", "bleeding")).toEqual([1, 0]);
+    expect(levels("prone", "grabbed", "invisible", "fear", "exhaustion", "stunned")).toEqual([2, 2, 2, 2, 2, 2]);
+    expect(said()).toBe("<p>Grik is no longer Bleeding.</p>");
+    await endTurn(goblin);
+    expect(levels("blind")).toEqual([0]);
+  });
+
+  it("waits when they only got it during this turn", async () => {
+    const goblin = creature();
+    await setLevel(goblin, "quickened", 1, { [FLAG]: { gained: "c.1.0" } });
+    await endTurn(goblin, 1);
+    expect(statusLevel(goblin.effects, "quickened")).toBe(1);
+    await endTurn(goblin, 2);
+    expect(goblin.effects).toHaveLength(0);
+  });
+
+  it("leaves permanent ones, and ones with their own time", async () => {
+    const goblin = creature();
+    await setLevel(goblin, "blind", 1, { [FLAG]: { permanent: true } });
+    await goblin.createEmbeddedDocuments("", [{ statuses: ["deaf"], duration: { value: 3 } }]);
+    await endTurn(goblin);
+    expect(has(goblin)).toEqual(["blind", "blind-1", "deaf"]);
   });
 });
 
@@ -249,6 +278,24 @@ describe("how conditions end", () => {
     expect(has(goblin)).toEqual(["prone"]);
     await stopBleeding(goblin);
     expect(say).toHaveBeenCalledTimes(2);
+  });
+
+  it("never ends what's permanent", async () => {
+    const goblin = creature();
+    const flags = { [FLAG]: { permanent: true, since: 0 } };
+    for (const kind of ["invisible", "bleeding", "stunned"]) await setLevel(goblin, kind, 1, flags);
+    (game as Any).actors = [goblin];
+    await endInvisible(goblin);
+    await stopBleeding(goblin);
+    await fadeConditions(9000);
+    await turn(goblin);
+    expect(goblin.effects).toHaveLength(3);
+    // More stacks of it are permanent too, and the DM can still take them off
+    await raiseLevel(goblin, "bleeding");
+    await stopBleeding(goblin);
+    expect(statusLevel(goblin.effects, "bleeding")).toBe(2);
+    await lowerLevel(goblin, "bleeding", 2);
+    expect(goblin.effects).toHaveLength(2);
   });
 
   it("ends some after 10 minutes, unless they have their own time", async () => {
@@ -268,12 +315,13 @@ describe("how conditions end", () => {
   });
 
   it("remembers when the ones that wear off started", () => {
+    (game as Any).combat = { id: "c", started: true, round: 2, turn: 3 };
     const start = (...statuses: string[]) => {
       const effect = { statuses, getFlag: () => undefined, updateSource: vi.fn() };
       startFading(effect as Any);
       return effect.updateSource;
     };
-    expect(start("sickened")).toHaveBeenCalledWith({ flags: { [FLAG]: { since: 100 } } });
+    expect(start("sickened")).toHaveBeenCalledWith({ flags: { [FLAG]: { since: 100, gained: "c.2.3" } } });
     expect(start("prone")).not.toHaveBeenCalled();
   });
 });
@@ -285,7 +333,7 @@ describe("getting a condition", () => {
     await gain(["prone"]);
     expect(said()).toContain("Grik is Prone.");
     await gain(["stunned", "stunned-2"]);
-    expect(said()).toContain("Grik is Stunned (2)");
+    expect(said()).toContain("Grik is Stunned.");
     expect(say).toHaveBeenCalledTimes(2);
     await gain(["stunned", "stunned-1"], { oseLevelBefore: 2 });
     await gain(["fear", "fear-1"]);
@@ -294,7 +342,7 @@ describe("getting a condition", () => {
     expect(say).toHaveBeenCalledTimes(2);
   });
 
-  it("Shield Slam's button gives Stunned 2, but never lowers it", async () => {
+  it("Shield Slam's button adds 2 stacks of Stunned", async () => {
     const goblin = creature();
     vi.stubGlobal("fromUuidSync", () => ({ actor: goblin }));
     let press: Any;
@@ -305,7 +353,6 @@ describe("getting a condition", () => {
     const event = { preventDefault: vi.fn(), stopPropagation: vi.fn() };
     await press(event);
     expect(statusLevel(goblin.effects, "stunned")).toBe(2);
-    await setLevel(goblin, "stunned", 4);
     await press(event);
     expect(statusLevel(goblin.effects, "stunned")).toBe(4);
     (game as Any).user.isGM = false;

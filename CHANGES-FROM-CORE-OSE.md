@@ -5,7 +5,7 @@ Everything in Eric's homebrew Old-School Essentials system (Foundry VTT 14) that
 - **System name in Foundry:** Old-School Essentials: HarringtonE4 Edition (ID `ose-harringtone4`)
 - **Based on:** official OSE system 3.7.0 (NecroticGnome/ose-foundry-core)
 - **Repository:** https://github.com/HarringtonE4/ose-harringtone4-edition
-- **Last updated:** December 27, 2026
+- **Last updated:** December 28, 2026
 
 ---
 
@@ -222,30 +222,47 @@ Eric picked these from the Pathfinder 2 conditions on December 27, 2026. Persist
 
 | Condition | What it does | How it ends |
 |---|---|---|
-| Blinded | No attacks, half speed, -2 DEF, and no spells at a target you'd need to see | 10 minutes |
-| Deafened | Listening always fails, and you don't hear warnings | 10 minutes |
+| Blinded | No attacks, half speed, -2 DEF, and no spells at a target you'd need to see | 1 stack a round |
+| Deafened | Listening always fails, and you don't hear warnings | 1 stack a round |
 | Invisible | An enemy picks a square to attack. A wrong guess misses, and a right guess gets -4 | Attacking or casting a spell |
 | Prone | Half speed and -2 on your attack rolls. Melee attacks against you get +2, ranged attacks get -2 | 1 action to stand |
 | Immobilized | Speed 0 and -2 DEF. You can still attack | Whatever holds you ends |
 | Grabbed | The same as Immobilized (the two don't add up) | 1 action and a Fort save |
 | Encumbered | The weight rule: carrying too much lowers your speed | Carrying less |
-| Quickened | 3 actions a turn instead of 2 | The DM removes it |
-| Slowed | 1 action a turn instead of 2 | The DM removes it |
-| Stunned (1 to 6) | Each level takes away 1 action. No reaction until it's over | Losing that many actions, or 10 minutes |
-| Paralyzed | Can't move or act. Melee attacks always hit | 10 minutes |
+| Quickened | 3 actions a turn instead of 2 | 1 stack a round |
+| Slowed | 1 action a turn instead of 2 | 1 stack a round |
+| Stunned | Each stack takes away 1 action. No reaction until it's over | 1 stack for each action lost |
+| Paralyzed | Can't move or act. Melee attacks always hit | 1 stack a round |
 | Petrified | A statue: can't move or act | Stone to Flesh |
 | Unconscious | Can't move or act. Melee attacks always hit | Any healing, for a character at 0 HP |
-| Sickened | -2 on attack rolls and saves, and no drinking potions | 1 action and a Fort save, or 10 minutes |
-| Bleeding | Lose 1 HP at the start of each turn | Any healing |
-| On Fire | 1d4 fire damage at the start of each turn. Armor doesn't reduce it | 1 action to put it out |
+| Sickened | -2 on attack rolls and saves, and no drinking potions | 1 stack a round, or 1 action and a Fort save |
+| Bleeding | Lose 1 HP at the start of each turn | 1 stack a round, or any healing |
+| On Fire | 1d4 fire damage at the start of each turn. Armor doesn't reduce it | 1 stack a round, or 1 action to put it out |
 | Dying | At 0 HP, and hasn't survived a Save vs Death yet | A successful save, or healing |
+
+**Stacks.** Eric's rule (December 28, 2026): every status can be stacked, except Dead, Dying and Unconscious, so that an ability can give several rounds of one. More stacks last longer. They don't make it stronger.
+
+- **Go down by themselves:** Blinded, Deafened, Quickened, Slowed, Paralyzed, Sickened, Bleeding and On Fire lose 1 stack at the end of that person's turn. One they got during their own turn starts counting on their next one. Stunned loses 1 for each action it takes, and Fear 1 every 10 minutes.
+- **Stay until something ends them:** Invisible, Prone, Immobilized, Grabbed, Petrified and Exhaustion. Except for Exhaustion, their number of stacks is only shown, and does nothing yet.
+- **The most** is 20 stacks, but 3 for Fear and 6 for Exhaustion.
+- **When 10 minutes pass, or after a night's rest,** everything that counts in rounds or actions is over.
 
 - **The token's list only shows what this game uses:** Dead, Dying, Fear, Exhaustion, and the conditions above (Encumbered works by itself, from the weight). Foundry's other statuses, which had no rules, are gone from the list.
 - **The game does these by itself:** changes to DEF, saves, attack rolls and speed; stopping someone who can't attack or cast; ending Invisible, Bleeding and Stunned; and the damage from Bleeding and On Fire.
 - **A chat message** says what a condition does when someone gets it, except at 0 HP. At the start of a turn in a fight, another says how many actions they have and what they can spend one on.
 - **The players and DM do these:** counting actions, guessing the square of someone invisible, Fort saves to end a condition (the DM says the number), listening, potions, and picking spells while Blinded.
-- **"10 minutes"** passes with game time or the DM's button. If an effect has its own time, that's used instead. A night's rest ends these too.
+- **If an effect has its own time,** that's used instead of its stacks.
 - **"Always hit"** means at least a Hit. The die is still rolled, because a Critical still counts.
+
+## Effects tab
+
+Characters and monsters have it. Eric asked for these on December 28, 2026.
+
+- **+ and - buttons** add or take off 1 stack, or 1 round (or minute) of an effect with a set time. At 0 it's gone.
+- **Temporary Effects** go away with time. **Passive Effects** stay until something ends them. **Permanent Effects** never go away on their own: Dead is always there, and it's the place for lasting wounds.
+- **The pin button** makes any effect permanent, or not any more. Time, healing and rest don't touch a permanent one. The trash button still removes it.
+- **The + beside a list's name** makes a new effect in that list. A new temporary one starts with 1 round.
+- **A token shows every status,** with the number of stacks on its picture.
 
 ## Ability score checks
 
@@ -606,6 +623,8 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - Exhaustion works for monsters too.
 - Conditions add up with each other, and with Fear and Exhaustion. Being Prone and Blinded halves speed twice.
 - Someone who is Unconscious, Paralyzed or Petrified has no actions to lose, so Stunned waits until that's over.
+- Which statuses count down in rounds, and which stay until something ends them. Only Prone and Exhaustion were named by Eric.
+- Shield Slam adds 2 stacks of Stunned to any the target already has.
 - Attacking a Petrified creature works like any other attack.
 - Any rest without food and water counts as a day without them.
 - A monster that fails its morale check is only named in the chat. The DM decides whether it runs, hides or gives up.
@@ -663,8 +682,9 @@ Also includes Leather Armor, Chain Mail, Plate Mail, Leather / Chain / Plate Hel
 - The Short Bow's file is still named `Bow_...yml`
 - Shield feats: `heldShield` and `gripPenalty` in `hands.js`, `slamWeapon` in `attack.js` (the shield stays armor and is treated as a weapon only for the attack), `reactionNotes` in `attack-notes.js`. Deadly Weapon: `deadly-weapon.js`. Feat and skill levels, the choosing windows, Spell Study and Skill Mastery (an effect on `system.tables.skills.<column>.current`): `feats.js`; `PHYSICAL_TRAINING`, `SKILL_MASTERY` and `MORALE_TARGET` in `rules.js`. A feat is any ability with "feat" in its Requirements. Keen Weapon: `digestAttackResult` in `helpers-dice.js`
 - Start of Round: `src/module/homebrew/round-start.js`. The entry is a combatant with no token or actor, marked with the `roundStart` flag (`isRoundStart` in `combatant.ts`). It's kept first in `_sortCombatants` and kept out of rolls in `rollInitiative`, both in `combat.ts`. The notes are the fight's `roundNotes` flag
-- Levels of a status (Fear, Exhaustion and Stunned): `src/module/homebrew/stacks.js` (`activateLevelIcons` handles clicks in the token's list, on `renderTokenHUD`). One effect holds both the kind and the level, such as `fear` and `fear-2`. `toggleStatusEffect` in `entity.js` covers macros. See also `statusLevel` in `rules.js`
-- Conditions: `src/module/homebrew/conditions.js` (the token's list, start of a turn, wearing off, Shield Slam's button). Numbers are `CONDITIONS` in `rules.js`; `hindrances` adds them up with Fear and Exhaustion for both actor data models, `rollSave` and `rollAttack` in `entity.js`, `morale.js` and `fear.js`. `againstConditions` changes attacks against someone, in `digestAttackResult` in `helpers-dice.js`. Their ids keep Foundry's own where there is one (`blind`, `paralysis`, `burning`)
+- Stacks of a status: `src/module/homebrew/stacks.js` (`stackUnit` says what a stack is, `raiseLevel` and `lowerLevel` add and remove them, the `permanent` flag stops everything automatic; `activateLevelIcons` handles clicks in the token's list, on `renderTokenHUD`). One effect holds both the kind and the level, such as `fear` and `fear-2`. `toggleStatusEffect` in `entity.js` covers macros. See also `statusLevel` in `rules.js`
+- Effects tab: `src/module/actor/actor-sheet.js`, `effects-list.ts` beside it, and `src/templates/actors/partials/actor-effects-tab.html`. Foundry 14 only draws an effect on a token if `showIcon` is 2 or it has a duration
+- Conditions: `src/module/homebrew/conditions.js` (the token's list, wearing off, Shield Slam's button; `onTurnStart` and `onTurnEnd` are called by `_onStartTurn` and `_onEndTurn` in `src/module/combat/combat.ts`). Numbers are `CONDITIONS` in `rules.js`; `hindrances` adds them up with Fear and Exhaustion for both actor data models, `rollSave` and `rollAttack` in `entity.js`, `morale.js` and `fear.js`. `againstConditions` changes attacks against someone, in `digestAttackResult` in `helpers-dice.js`. Their ids keep Foundry's own where there is one (`blind`, `paralysis`, `burning`)
 - Exhaustion: `src/module/homebrew/exhaustion.js`; numbers in `EXHAUSTION` and `exhausted` in `rules.js`, used through `hindrances`. A monster's own numbers are kept in `hp.natural` and `movement.natural`
 - Loyalty: `rollLoyalty` in `entity.js`. `retainer.loyalty` still exists in the data, unused
 - Morale: `src/module/homebrew/morale.js` (`moraleQuestion` and `rollGroupMorale` for the Start of Round window, `checkMorale` rolls); `rollMorale` in `entity.js` for one monster; `halfDown` in `rules.js`. `details.morale` still exists in the monster data, unused

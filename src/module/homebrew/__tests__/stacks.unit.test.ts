@@ -1,7 +1,15 @@
 import { existsSync, readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { statusLevel } from "../rules";
-import { activateLevelIcons, addLevelStatuses, lowerLevel, raiseLevel } from "../stacks";
+import { CONDITIONS, MOST_STACKS, statusLevel } from "../rules";
+import {
+  activateLevelIcons,
+  addLevelStatuses,
+  lowerLevel,
+  raiseLevel,
+  setLevel,
+  showOldStatuses,
+  stackText,
+} from "../stacks";
 
 // biome-ignore-start lint/suspicious/noExplicitAny: small stand-ins for Foundry documents
 type Any = any;
@@ -39,29 +47,81 @@ const creature = (...statuses: string[]): Any => {
 };
 
 describe("the list of statuses", () => {
-  it("has one icon each for Fear, Exhaustion and Stunned, in Foundry 14 and before", () => {
-    vi.stubGlobal("CONFIG", { ...(globalThis as Any).CONFIG, statusEffects: { fear: {}, prone: { id: "prone" } } });
+  const stacking = ["fear", "exhaustion", "stunned", ...Object.keys(CONDITIONS).filter((id) => id !== "unconscious")];
+
+  it("has one icon for each that stacks, in Foundry 14 and before", () => {
+    vi.stubGlobal("CONFIG", { ...(globalThis as Any).CONFIG, statusEffects: { dead: {}, fear: {} } });
     addLevelStatuses();
-    expect(Object.keys(CONFIG.statusEffects)).toEqual(["fear", "prone", "exhaustion", "stunned"]);
-    (CONFIG as Any).statusEffects = [{ id: "fear" }, { id: "prone" }];
+    expect(Object.keys(CONFIG.statusEffects)).toEqual(["dead", ...stacking]);
+    (CONFIG as Any).statusEffects = [{ id: "fear" }, { id: "dead" }];
     addLevelStatuses();
-    expect((CONFIG.statusEffects as Any[]).map((s) => s.id)).toEqual(["prone", "fear", "exhaustion", "stunned"]);
+    expect((CONFIG.statusEffects as Any[]).map((s) => s.id)).toEqual(["dead", ...stacking]);
   });
 
-  it("has a name and a picture for every level", () => {
+  it("has a name and a picture for every number of stacks", () => {
     const lang = JSON.parse(readFileSync("src/lang/en.json", "utf8"));
-    for (const [kind, most] of [
-      ["fear", 3],
-      ["exhaustion", 6],
-      ["stunned", 6],
-    ] as const) {
-      expect(lang[`OSE.homebrew.${kind}.name`]).toBeTruthy();
-      expect(existsSync(`assets/status/${kind}.png`)).toBe(true);
+    for (const status of (CONFIG.statusEffects as Any[]) ?? []) if (status.name) expect(lang[status.name]).toBeTruthy();
+    for (const kind of stacking) {
+      expect(existsSync(`assets/status/${kind}.png`), kind).toBe(true);
+      const most = { fear: 3, exhaustion: 6 }[kind] ?? MOST_STACKS;
       for (let level = 1; level <= most; level++) {
-        expect(lang[`OSE.homebrew.${kind}.${level}`]).toBeTruthy();
-        expect(existsSync(`assets/status/${kind}-${level}.png`)).toBe(true);
+        if (most < MOST_STACKS) expect(lang[`OSE.homebrew.${kind}.${level}`]).toBeTruthy();
+        expect(existsSync(`assets/status/${kind}-${level}.png`), `${kind} ${level}`).toBe(true);
       }
     }
+  });
+});
+
+describe("stacks on an effect", () => {
+  beforeEach(() => {
+    const words: Any = { "OSE.homebrew.condition.bleeding.name": "Bleeding" };
+    const format = (key: string, data: Any = {}) =>
+      words[key] ?? `${key.split(".").at(-1)} ${data.status ?? ""}${data.n ?? ""}`;
+    vi.stubGlobal("game", { ...(globalThis as Any).game, system: { id: "ose" }, i18n: { format, localize: format } });
+  });
+
+  it("always shows on the token, with its number", async () => {
+    const goblin = creature();
+    await raiseLevel(goblin, "bleeding", 3);
+    expect(goblin.effects[0]).toMatchObject({ showIcon: 2, statuses: ["bleeding", "bleeding-3"] });
+    expect(goblin.effects[0].img).toContain("bleeding-3.png");
+    await raiseLevel(goblin, "bleeding", 99);
+    expect(statusLevel(goblin.effects, "bleeding")).toBe(MOST_STACKS);
+    await lowerLevel(goblin, "bleeding", 99);
+    expect(goblin.effects).toHaveLength(0);
+  });
+
+  it("counts one without a number as 1 stack", async () => {
+    const goblin = creature("prone");
+    await raiseLevel(goblin, "prone");
+    expect(goblin.effects.map((e: Any) => e.statuses)).toEqual([["prone", "prone-2"]]);
+  });
+
+  it("keeps permanent when stacks are added, but starts the time again", async () => {
+    const goblin = creature();
+    await setLevel(goblin, "fear", 1, { ose: { permanent: true, since: 5 } });
+    await raiseLevel(goblin, "fear");
+    expect(goblin.effects[0].flags).toEqual({ ose: { permanent: true } });
+  });
+
+  it("says how long it lasts", () => {
+    const text = (statuses: string[], flags = {}) => stackText({ statuses, flags } as Any);
+    expect(text(["blind", "blind-3"])).toBe("rounds 3");
+    expect(text(["stunned", "stunned-2"])).toBe("actions 2");
+    expect(text(["fear", "fear-2"])).toBe("tenMinutes 20");
+    expect(text(["prone"])).toBe("stacks 1");
+    expect(text(["blind"], { ose: { permanent: true } })).toBe("stacks 1");
+    expect(text(["dead"])).toBe("");
+  });
+
+  it("fixes statuses that Foundry 14 left off the token", async () => {
+    const actor = (...effects: Any[]) => ({ effects, updateEmbeddedDocuments: vi.fn() });
+    const old = actor({ id: "a", statuses: ["fear-1"], showIcon: 1 }, { id: "b", statuses: ["dead"], showIcon: 1 });
+    const fine = actor({ id: "c", statuses: ["prone"], showIcon: 2 }, { id: "d", statuses: ["prone"] });
+    Object.assign(game, { users: { activeGM: { isSelf: true } }, actors: [old, fine], scenes: { contents: [] } });
+    await showOldStatuses();
+    expect(old.updateEmbeddedDocuments).toHaveBeenCalledWith("ActiveEffect", [{ _id: "a", showIcon: 2 }]);
+    expect(fine.updateEmbeddedDocuments).not.toHaveBeenCalled();
   });
 });
 

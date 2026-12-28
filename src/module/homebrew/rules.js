@@ -218,7 +218,7 @@ export const extraDie = (dice) => {
 export const FEAR = [{ def: 0 }, { def: 2 }, { def: 4, morale: 0 }, { def: 6, morale: -5 }];
 
 /**
- * The highest level of a status that these effects give. An effect says its level with a status such as "fear-2".
+ * The highest level of a status that these effects give. An effect says its level with a status such as "fear-2". Without a number, it's 1.
  *
  * @param {Iterable<{ statuses?: Iterable<string> }> | undefined} effects - The effects that are switched on
  * @param {string} kind - What the status starts with, such as "fear"
@@ -229,7 +229,9 @@ export const statusLevel = (effects, kind) =>
     0,
     ...[...(effects ?? [])]
       .flatMap((e) => [...(e.statuses ?? [])])
-      .map((status) => (status.startsWith(`${kind}-`) && Number(status.slice(kind.length + 1))) || 0),
+      .map((status) =>
+        status === kind ? 1 : (status.startsWith(`${kind}-`) && Number(status.slice(kind.length + 1))) || 0,
+      ),
   );
 
 /**
@@ -270,36 +272,37 @@ export const exhausted = (level) => {
   };
 };
 
-/** The most levels of Stunned someone can have: three whole turns. */
-export const MOST_STUNNED = 6;
+/** The most stacks of a condition someone can have. There's a picture for each number in assets/status. */
+export const MOST_STACKS = 20;
 
 /**
  * Homebrew conditions: the ones Eric picked for the game, by the id of their status.
- * Left out means "doesn't change it". Stunned has levels, and is in stacks.js.
+ * Left out means "doesn't change it". Stunned isn't here, because its stacks are lost actions.
  *
+ * - rounds: each stack is a round, so it goes down by 1 at the end of their turn. The others stay until something ends them
+ * - stacks: false if they can't be stacked
  * - saves, def, attack: taken off saves, DEF and attack rolls
  * - speed: "half" or "none"
  * - cantAttack, cantAct: no attacks, or nothing at all (no attacks, spells or actions)
  * - helpless: melee attacks against them always hit
- * - fades: gone after 10 minutes, unless the status has its own time
  * - actions: added to the actions on their turn
  */
 export const CONDITIONS = {
-  blind: { def: 2, speed: "half", cantAttack: true, fades: true },
-  deaf: { fades: true },
+  blind: { rounds: true, def: 2, speed: "half", cantAttack: true },
+  deaf: { rounds: true },
   invisible: {},
   prone: { attack: 2, speed: "half" },
   immobilized: { def: 2, speed: "none" },
   // The same as Immobilized, so the two don't add up
   grabbed: { def: 2, speed: "none" },
-  quickened: { actions: 1 },
-  slowed: { actions: -1 },
-  paralysis: { speed: "none", cantAttack: true, cantAct: true, helpless: true, fades: true },
+  quickened: { rounds: true, actions: 1 },
+  slowed: { rounds: true, actions: -1 },
+  paralysis: { rounds: true, speed: "none", cantAttack: true, cantAct: true, helpless: true },
   petrified: { speed: "none", cantAttack: true, cantAct: true },
-  unconscious: { speed: "none", cantAttack: true, cantAct: true, helpless: true },
-  sickened: { attack: 2, saves: 2, fades: true },
-  bleeding: {},
-  burning: {},
+  unconscious: { stacks: false, speed: "none", cantAttack: true, cantAct: true, helpless: true },
+  sickened: { rounds: true, attack: 2, saves: 2 },
+  bleeding: { rounds: true },
+  burning: { rounds: true },
 };
 
 /**
@@ -382,7 +385,7 @@ export const actionsThisTurn = (effects) => {
 /** Skill Mastery: how much less a skill needs on the die. */
 export const SKILL_MASTERY = 2;
 
-/** How long it takes to lose 1 stack of Fear, or a condition that fades, in seconds: 10 minutes. */
+/** How long it takes to lose 1 stack of Fear, or a condition that lasts for rounds, in seconds: 10 minutes. */
 export const STATUS_FADES = 600;
 
 /**

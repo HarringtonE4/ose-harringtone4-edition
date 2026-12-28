@@ -10,6 +10,7 @@ import { stopForIntimidate } from "../homebrew/fear";
 import { heldWeapons } from "../homebrew/hands";
 import { baseRateFromEncounter, encounterRate } from "../homebrew/rules";
 import { signed, weaponNumbers } from "../homebrew/sheet-view";
+import { ALWAYS_SHOW, isPermanent, kindOf, lowerLevel, raiseLevel, stackText, stackUnit } from "../homebrew/stacks";
 import { weaponTraits } from "../homebrew/traits";
 import { displayItemInChat } from "../sheet/chat-helpers";
 import { bindInventoryContextMenu } from "../sheet/context-menu";
@@ -34,7 +35,7 @@ import {
   useConsumable,
 } from "../sheet/inventory-actions";
 import { toggleContainedItems, toggleItemCategory, toggleItemSummary } from "../sheet/listeners";
-import { durationText, groupEffects } from "./effects-list";
+import { durationText, groupEffects, lengthKey } from "./effects-list";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -79,6 +80,8 @@ export default class OseActorSheet extends HandlebarsApplicationMixin(ActorSheet
       editEffect: OseActorSheet._onEditEffect,
       toggleEffect: OseActorSheet._onToggleEffect,
       deleteEffect: OseActorSheet._onDeleteEffect,
+      changeEffect: OseActorSheet._onChangeEffect,
+      pinEffect: OseActorSheet._onPinEffect,
     },
   };
 
@@ -101,15 +104,25 @@ export default class OseActorSheet extends HandlebarsApplicationMixin(ActorSheet
   }
 
   #effectGroups() {
-    const rows = [...this.actor.allApplicableEffects()].map((e) => ({
-      uuid: e.uuid,
-      name: e.name,
-      img: e.img,
-      disabled: e.disabled,
-      temporary: e.isTemporary,
-      source: e.parent === this.actor ? null : (e.parent?.name ?? null),
-      duration: durationText(e.duration ?? {}, (k) => game.i18n.localize(k)),
-    }));
+    const rows = [...this.actor.allApplicableEffects()].map((e) => {
+      const own = e.parent === this.actor;
+      const kind = kindOf(e);
+      const length = lengthKey(e._source?.duration ?? {});
+      const dead = !!e.statuses?.has(CONFIG.specialStatusEffects.DEFEATED);
+      return {
+        uuid: e.uuid,
+        name: e.name,
+        img: e.img,
+        disabled: e.disabled,
+        // Homebrew: a status is only temporary if it goes away with time. Foundry 13 calls every status temporary
+        temporary: e.statuses?.size ? !!(length || stackUnit(kind)) : e.isTemporary,
+        permanent: dead || isPermanent(e),
+        source: own ? null : (e.parent?.name ?? null),
+        duration: durationText(e.duration ?? {}, (k) => game.i18n.localize(k)) || stackText(e),
+        adjustable: own && !!(kind || length),
+        pinnable: own && !dead,
+      };
+    });
     // Include any class's prime requisite XP adjustment.
     for (const cls of this.actor.system.classes ?? []) {
       const bonus = this.actor.system.classXpBonus(cls);
@@ -125,7 +138,11 @@ export default class OseActorSheet extends HandlebarsApplicationMixin(ActorSheet
         fixed: true,
       });
     }
-    return groupEffects(rows).map((g) => ({ ...g, label: `OSE.effects.${g.key}` }));
+    return groupEffects(rows).map((g) => ({
+      ...g,
+      label: `OSE.effects.${g.key}`,
+      create: g.key !== "inactive",
+    }));
   }
 
   _getTabsConfig(group) {
@@ -394,10 +411,20 @@ export default class OseActorSheet extends HandlebarsApplicationMixin(ActorSheet
     if (this.isEditable && item) return this._promptRemoveItemFromActor(item);
   }
 
-  static async _onCreateEffect() {
+  static async _onCreateEffect(_event, target) {
     if (!this.isEditable) return;
+    // Homebrew: an effect goes in the list whose + was clicked. A temporary one starts with 1 round. They all show on the token
+    const { group } = target.dataset;
+    const permanent = group === "permanent";
+    const oneRound = game.release?.generation >= 14 ? { value: 1, units: "rounds" } : { rounds: 1 };
     const [effect] = await this.actor.createEmbeddedDocuments("ActiveEffect", [
-      { name: game.i18n.localize("OSE.effects.New"), img: "icons/svg/aura.svg" },
+      {
+        name: game.i18n.localize("OSE.effects.New"),
+        img: "icons/svg/aura.svg",
+        showIcon: ALWAYS_SHOW,
+        ...(group === "temporary" && { duration: oneRound }),
+        ...(permanent && { flags: { [game.system.id]: { permanent } } }),
+      },
     ]);
     effect?.sheet.render(true);
   }
@@ -409,6 +436,28 @@ export default class OseActorSheet extends HandlebarsApplicationMixin(ActorSheet
   static _onToggleEffect(_event, target) {
     const effect = fromUuidSync(target.closest("[data-effect-uuid]")?.dataset.effectUuid);
     if (this.isEditable && effect) return effect.update({ disabled: !effect.disabled });
+  }
+
+  // Homebrew: the + and - of an effect add or take off a stack, or 1 round (or minute, or whatever it's counted in)
+  static async _onChangeEffect(_event, target) {
+    const effect = fromUuidSync(target.closest("[data-effect-uuid]")?.dataset.effectUuid);
+    if (!this.isEditable || effect?.parent !== this.actor) return;
+    const by = Number(target.dataset.by);
+    const { duration } = effect._source;
+    const length = lengthKey(duration ?? {});
+    if (length) {
+      const left = duration[length] + by;
+      return left > 0 ? effect.update({ [`duration.${length}`]: left }) : effect.delete();
+    }
+    const kind = kindOf(effect);
+    if (kind) return by > 0 ? raiseLevel(this.actor, kind) : lowerLevel(this.actor, kind);
+  }
+
+  // Homebrew: move an effect to the permanent list, or back
+  static _onPinEffect(_event, target) {
+    const effect = fromUuidSync(target.closest("[data-effect-uuid]")?.dataset.effectUuid);
+    if (!this.isEditable || effect?.parent !== this.actor) return;
+    return effect.update({ [`flags.${game.system.id}.permanent`]: !isPermanent(effect) });
   }
 
   static async _onDeleteEffect(_event, target) {

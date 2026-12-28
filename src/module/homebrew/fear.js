@@ -7,7 +7,7 @@
  */
 import OseDice from "../helpers-dice";
 import { FEAR, fade, fearStacks, hasTalent, hindrances, STATUS_FADES } from "./rules";
-import { raiseLevel, setLevel } from "./stacks";
+import { everyone, isPermanent, raiseLevel, setLevel } from "./stacks";
 
 const say = (key, data = {}) => game.i18n.format(`OSE.homebrew.fear.${key}`, data);
 const safe = (text) => foundry.utils.escapeHTML(text);
@@ -25,12 +25,6 @@ export const startFear = (effect) => {
   effect.updateSource({ flags: { [game.system.id]: { since: game.time.worldTime } } });
 };
 
-/** Everyone who could have a status: the actors in the list, and tokens that are copies of their own. */
-export const everyone = () => [
-  ...game.actors,
-  ...game.scenes.contents.flatMap((scene) => scene.tokens.filter((t) => !t.actorLink && t.actor).map((t) => t.actor)),
-];
-
 /**
  * When game time passes, Fear drops by 1 stack for every 10 minutes. (Foundry hook "updateWorldTime")
  * Only one GM's computer does it, so it happens once.
@@ -39,7 +33,7 @@ export const fadeFear = async (now) => {
   if (!game.users.activeGM?.isSelf) return;
   const lines = [];
   for (const actor of everyone()) {
-    const effect = actor.effects.find((e) => fearStacks([e]));
+    const effect = actor.effects.find((e) => fearStacks([e]) && !isPermanent(e));
     if (!effect) continue;
     const since = effect.getFlag(game.system.id, "since") ?? now;
     const stacks = fearStacks([effect]);

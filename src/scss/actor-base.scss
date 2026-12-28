@@ -823,6 +823,27 @@
       white-space: nowrap;
       text-overflow: ellipsis;
     }
+    .field-long:not(.effect-source) {
+      width: 150px;
+    }
+    .effect-duration {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow: visible;
+    }
+    .effect-length {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .effect-step {
+      flex: none;
+      padding: 2px;
+    }
+    .effect-pin:not(.pinned) {
+      opacity: 0.35;
+    }
     .inactive .item-name {
       opacity: 0.6;
     }

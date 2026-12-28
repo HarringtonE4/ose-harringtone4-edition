@@ -5,7 +5,7 @@
  * It doesn't wear off with time, unlike Fear.
  */
 import { EXHAUSTION, EXHAUSTION_KIND, exhaustionLevel } from "./rules";
-import { raiseLevel, setLevel } from "./stacks";
+import { isPermanent, raiseLevel, setLevel } from "./stacks";
 
 const say = (key, data = {}) => game.i18n.format(`OSE.homebrew.exhaustion.${key}`, data);
 
@@ -18,7 +18,7 @@ export const gainExhaustion = (actor) => raiseLevel(actor, EXHAUSTION_KIND);
  * @returns {Promise<boolean>} - Were they exhausted?
  */
 export const endExhaustion = async (actor) => {
-  const tired = actor.effects.some((e) => exhaustionLevel([e]));
+  const tired = actor.effects.some((e) => exhaustionLevel([e]) && !isPermanent(e));
   if (tired) await setLevel(actor, EXHAUSTION_KIND, 0);
   return tired;
 };

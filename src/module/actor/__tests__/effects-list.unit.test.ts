@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { durationText, type EffectRow, groupEffects } from "../effects-list";
+import { durationText, type EffectRow, groupEffects, lengthKey } from "../effects-list";
 
 const row = (over: Partial<EffectRow>): EffectRow => ({
   uuid: "u",
@@ -13,18 +13,21 @@ const row = (over: Partial<EffectRow>): EffectRow => ({
 });
 
 describe("groupEffects", () => {
-  it("splits into temporary, passive and inactive, keeping every group", () => {
+  it("splits into temporary, passive, permanent and inactive, keeping every group", () => {
     const groups = groupEffects([
       row({ uuid: "t", temporary: true }),
       row({ uuid: "p" }),
       row({ uuid: "d", disabled: true, temporary: true }),
+      row({ uuid: "w", permanent: true }),
+      row({ uuid: "x", permanent: true, temporary: true }),
     ]);
     expect(groups.map((g) => [g.key, g.effects.map((e) => e.uuid)])).toEqual([
       ["temporary", ["t"]],
       ["passive", ["p"]],
+      ["permanent", ["w", "x"]],
       ["inactive", ["d"]],
     ]);
-    expect(groupEffects([]).map((g) => g.effects.length)).toEqual([0, 0, 0]);
+    expect(groupEffects([]).map((g) => g.effects.length)).toEqual([0, 0, 0, 0]);
   });
 
   it("sorts by name within a group", () => {
@@ -53,4 +56,14 @@ describe("durationText", () => {
     [{ label: "None" }, ""],
     [{}, ""],
   ])("%o → %o", (duration, expected) => expect(durationText(duration, t)).toBe(expected));
+});
+
+describe("lengthKey", () => {
+  it.each([
+    [{ value: 3, units: "rounds" }, "value"], // v14
+    [{ value: null }, undefined],
+    [{ seconds: null, rounds: 2, turns: null }, "rounds"], // v13
+    [{ seconds: 60 }, "seconds"],
+    [{}, undefined],
+  ])("%o → %s", (duration, expected) => expect(lengthKey(duration)).toBe(expected));
 });

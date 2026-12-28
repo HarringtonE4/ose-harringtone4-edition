@@ -1,12 +1,24 @@
 /**
  * @file Homebrew: the conditions Eric picked for the game, such as Blinded and Prone. What each does is in CONDITIONS in rules.js.
  *
- * Here: the token's list of statuses, what happens at the start of someone's turn, and how conditions end.
- * Stunned is here too, but its levels are kept by stacks.js. Encumbered isn't a status, because the weight rule does it.
+ * Here: the token's list of statuses, what happens when someone's turn starts and ends, and how conditions end.
+ * Their stacks are kept by stacks.js. Encumbered isn't a status, because the weight rule does it.
  */
-import { cardTargets, everyone } from "./fear";
+import { cardTargets } from "./fear";
 import { ACTIONS, actionsThisTurn, CONDITIONS, conditionsOf, STATUS_FADES, statusLevel, stoppedBy } from "./rules";
-import { addLevelStatuses, addStatus, keepStatuses, levelOf, setLevel } from "./stacks";
+import {
+  addLevelStatuses,
+  addStatus,
+  everyone,
+  hasLevels,
+  isPermanent,
+  keepStatuses,
+  kindOf,
+  levelOf,
+  lowerLevel,
+  raiseLevel,
+  stackUnit,
+} from "./stacks";
 import { addDyingStatus } from "./zero-hp";
 
 const say = (key, data = {}) => game.i18n.format(`OSE.homebrew.condition.${key}`, data);
@@ -18,21 +30,21 @@ const post = (actor, lines) =>
     content: lines.map((line) => `<p>${safe(line)}</p>`).join(""),
   });
 
-/** What Shield Slam gives: a whole turn. */
+/** How many stacks of Stunned Shield Slam gives: a whole turn. */
 const SLAM_STUN = ACTIONS;
 
-/** Fill the token's list: Dead, Dying, the ones with levels, and the conditions. Foundry's others have no rules here. */
+/** Fill the token's list: Dead, Dying, Unconscious, and the ones that stack. Foundry's others have no rules here. */
 export const addStatuses = () => {
   keepStatuses([CONFIG.specialStatusEffects.DEFEATED]);
   addDyingStatus();
-  addLevelStatuses();
-  for (const id of Object.keys(CONDITIONS))
+  for (const id of Object.keys(CONDITIONS).filter((c) => !hasLevels(c)))
     addStatus({ id, name: `OSE.homebrew.condition.${id}.name`, img: `${CONFIG.OSE.assetsPath}/status/${id}.png` });
+  addLevelStatuses();
 };
 
-/** Remove a condition, if they have it. */
+/** Remove every stack of a condition, if they have it and it isn't permanent. */
 const endCondition = async (actor, id) => {
-  const ids = actor.effects.filter((e) => !e.disabled && conditionsOf([e]).has(id)).map((e) => e.id);
+  const ids = actor.effects.filter((e) => !e.disabled && !isPermanent(e) && conditionsOf([e]).has(id)).map((e) => e.id);
   if (ids.length) await actor.deleteEmbeddedDocuments("ActiveEffect", ids);
   return ids.length > 0;
 };
@@ -68,23 +80,32 @@ export const stopBleeding = async (actor) => {
   if (await endCondition(actor, "bleeding")) await post(actor, [say("bleedingOver", { name: nameOf(actor) })]);
 };
 
-/** The conditions of one effect that end after 10 minutes. */
-const fading = (effect) => [
-  ...[...conditionsOf([effect])].filter((id) => CONDITIONS[id].fades).map((id) => say(`${id}.name`)),
-  ...(statusLevel([effect], "stunned") ? [game.i18n.localize("OSE.homebrew.stunned.name")] : []),
-];
-
 /** Does this effect set its own time? Foundry 13 and 14 write that down differently. */
 const hasOwnTime = ({ duration }) =>
   [duration?.value, duration?.seconds, duration?.rounds, duration?.turns].some((n) => Number.isFinite(n) && n > 0);
 
-/** Does this effect end after 10 minutes? */
-export const fadesAway = (effect) => !hasOwnTime(effect) && fading(effect).length > 0;
+/** Do this effect's stacks go down in a fight, as rounds or lost actions? Then it's also over after 10 minutes. */
+export const fadesAway = (effect) =>
+  ["rounds", "actions"].includes(stackUnit(kindOf(effect))) && !isPermanent(effect) && !hasOwnTime(effect);
 
-/** Remember when a condition started, so it can wear off. (Foundry hook "preCreateActiveEffect") */
+/** What an effect that fades is called, without the number of stacks. */
+const conditionName = (effect) => {
+  const kind = kindOf(effect);
+  return kind === "stunned" ? game.i18n.localize("OSE.homebrew.stunned.name") : say(`${kind}.name`);
+};
+
+/** Which turn of which fight, written the way it's kept with a condition. */
+const turnId = (combat, { round, turn }) => `${combat.id}.${round}.${turn}`;
+
+/** Remember when a condition started, and in which turn, so it can wear off. (Foundry hook "preCreateActiveEffect") */
 export const startFading = (effect) => {
-  if (!fadesAway(effect) || effect.getFlag(game.system.id, "since") !== undefined) return;
-  effect.updateSource({ flags: { [game.system.id]: { since: game.time.worldTime } } });
+  if (!fadesAway(effect)) return;
+  const missing = (key) => effect.getFlag(game.system.id, key) === undefined;
+  const flags = {
+    ...(missing("since") && { since: game.time.worldTime }),
+    ...(missing("gained") && { gained: game.combat?.started ? turnId(game.combat, game.combat) : "" }),
+  };
+  if (Object.keys(flags).length) effect.updateSource({ flags: { [game.system.id]: flags } });
 };
 
 /** When game time passes, end the conditions that are 10 minutes old. (Foundry hook "updateWorldTime") */
@@ -100,46 +121,49 @@ export const fadeConditions = async (now) => {
       "ActiveEffect",
       over.map((e) => e.id),
     );
-    for (const condition of over.flatMap(fading)) lines.push(say("faded", { name: nameOf(actor), condition }));
+    for (const effect of over) lines.push(say("faded", { name: nameOf(actor), condition: conditionName(effect) }));
   }
   if (lines.length) await ChatMessage.create({ content: lines.map((line) => `<p>${safe(line)}</p>`).join("") });
 };
 
-/** When someone gets a condition, say what it does. (Foundry hook "createActiveEffect") */
+/** When someone gets a condition they didn't have, say what it does. (Foundry hook "createActiveEffect") */
 export const onConditionAdded = async (effect, options, userId) => {
   const actor = effect.parent;
   if (userId !== game.user.id || actor?.documentName !== "Actor") return;
+  // Only the number of stacks changed
+  if (options.oseLevelBefore) return;
   // At 0 HP the Save vs Death card already explains it
   const { hp } = actor.system;
   if (hp?.max > 0 && hp.value <= 0) return;
   const name = nameOf(actor);
-  const lines = [...conditionsOf([effect])].map((id) => say(`${id}.gained`, { name }));
-  const stunned = statusLevel([effect], "stunned");
-  if (stunned > (options.oseLevelBefore ?? 0))
-    lines.push(game.i18n.format("OSE.homebrew.stunned.gained", { name, n: stunned }));
+  const lines = [...conditionsOf([effect])].map((id) => {
+    const text = say(`${id}.gained`, { name });
+    return CONDITIONS[id].rounds && fadesAway(effect) ? `${text} ${say("countsDown")}` : text;
+  });
+  if (statusLevel([effect], "stunned")) lines.push(game.i18n.format("OSE.homebrew.stunned.gained", { name }));
   if (lines.length) await post(actor, lines);
 };
 
 /**
  * When a turn starts: Bleeding and On Fire hurt, Stunned takes its actions, and a chat message says what's left.
- * Only one GM's computer does it, so it happens once. (Foundry hook "updateCombat")
+ *
+ * @param {Combatant} combatant - Whose turn it is
  */
-export const onTurnStart = async (combat, changed, options = {}) => {
-  if (!game.users.activeGM?.isSelf || !("turn" in changed || "round" in changed)) return;
-  // The DM went back a turn, or the order changed while someone was already taking theirs
-  if (options.direction < 0 || options.turnEvents === false) return;
-  const actor = combat.combatant?.actor;
-  if (!actor || combat.combatant.isDefeated) return;
+export const onTurnStart = async (combatant) => {
+  const { actor } = combatant;
+  if (!actor || combatant.isDefeated) return;
 
   const effects = [...(actor.appliedEffects ?? [])];
   const ids = conditionsOf(effects);
   const { actions, stunned } = actionsThisTurn(effects);
+  // A permanent stun takes its actions every turn
+  const stunLasts = effects.some((e) => kindOf(e) === "stunned" && isPermanent(e));
   const lines = [];
 
   if (actions === 0) lines.push(say("noActions"));
   else if (actions !== ACTIONS) lines.push(say(actions === 1 ? "oneAction" : "actions", { n: actions }));
   if (stunned) {
-    const left = levelOf(actor, "stunned") - stunned;
+    const left = levelOf(actor, "stunned") - (stunLasts ? 0 : stunned);
     lines.push(left > 0 ? say("stunnedLeft", { n: left }) : say("stunnedOver"));
   }
   if (actions > 0)
@@ -153,10 +177,32 @@ export const onTurnStart = async (combat, changed, options = {}) => {
   if (fire) lines.push(say("burned", { n: fire }));
 
   // Say it first, so that a Save vs Death card comes after the reason for it
-  if (lines.length) await post(actor, [say("turn", { name: combat.combatant.name ?? nameOf(actor) }), ...lines]);
-  if (stunned) await setLevel(actor, "stunned", Math.max(0, levelOf(actor, "stunned") - stunned));
+  if (lines.length) await post(actor, [say("turn", { name: combatant.name ?? nameOf(actor) }), ...lines]);
+  if (stunned && !stunLasts) await lowerLevel(actor, "stunned", stunned);
   if (bleeds) await actor.update({ "system.hp.value": actor.system.hp.value - 1 });
   if (fire && alive()) await actor.applyDamage(fire, 1, { damageType: "fire" });
+};
+
+/**
+ * When a turn ends, conditions that last for rounds go down by 1.
+ * One they only got during this same turn waits, or a stack of Quickened would be over before it did anything.
+ *
+ * @param {Combatant} combatant - Whose turn it was
+ * @param {{ round: number, turn: number }} context - Which turn it was
+ */
+export const onTurnEnd = async ({ actor, combat }, context) => {
+  if (!actor) return;
+  const over = [];
+  for (const effect of [...actor.effects]) {
+    const kind = kindOf(effect);
+    if (effect.disabled || stackUnit(kind) !== "rounds" || !fadesAway(effect)) continue;
+    if (effect.getFlag(game.system.id, "gained") === turnId(combat, context)) continue;
+    if (statusLevel([effect], kind) === 1) over.push(conditionName(effect));
+    await lowerLevel(actor, kind);
+  }
+  const name = nameOf(actor);
+  const lines = over.map((condition) => say("faded", { name, condition }));
+  if (lines.length) await post(actor, lines);
 };
 
 /** Make Shield Slam's Stunned button work. (Foundry hook "renderChatMessageHTML") */
@@ -168,6 +214,6 @@ export const activateStunButton = (_message, html) => {
     if (!game.user.isGM) return ui.notifications.warn(game.i18n.localize("OSE.homebrew.stunned.onlyDm"));
     const actors = cardTargets(html);
     if (!actors.length) return ui.notifications.warn(game.i18n.localize("OSE.homebrew.fear.noTarget"));
-    for (const actor of actors) if (levelOf(actor, "stunned") < SLAM_STUN) await setLevel(actor, "stunned", SLAM_STUN);
+    for (const actor of actors) await raiseLevel(actor, "stunned", SLAM_STUN);
   });
 };

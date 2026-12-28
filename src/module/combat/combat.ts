@@ -2,6 +2,7 @@
  * @file System-level modifications to the way combat works
  */
 import { OSE } from "../config";
+import { onTurnEnd, onTurnStart } from "../homebrew/conditions";
 import OSECombatGroupSelector from "./combat-set-groups";
 import type { OSECombatant } from "./combatant";
 
@@ -338,6 +339,26 @@ export class OSECombat extends foundry.documents.Combat {
       Object.assign(this.previous, previous);
     }
     return super._manageTurnEvents();
+  }
+
+  /**
+   * Homebrew: conditions do their work when a turn starts. Foundry only calls this for one GM, and not when going back.
+   *
+   * @override
+   */
+  async _onStartTurn(combatant: OSECombatant, context: Combat.TurnEventContext) {
+    await super._onStartTurn(combatant, context);
+    await onTurnStart(combatant);
+  }
+
+  /**
+   * Homebrew: conditions that last for rounds go down by 1 when a turn ends.
+   *
+   * @override
+   */
+  async _onEndTurn(combatant: OSECombatant, context: Combat.TurnEventContext) {
+    await super._onEndTurn(combatant, context);
+    await onTurnEnd(combatant, context);
   }
 
   /**

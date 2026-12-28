@@ -28,7 +28,6 @@ import {
   addStatuses,
   fadeConditions,
   onConditionAdded,
-  onTurnStart,
   startFading,
 } from "./module/homebrew/conditions";
 import { onExhausted } from "./module/homebrew/exhaustion";
@@ -44,7 +43,7 @@ import {
   onUpdateItem,
   syncAllDeities,
 } from "./module/homebrew/spell-access";
-import { activateLevelIcons } from "./module/homebrew/stacks";
+import { activateLevelIcons, showOldStatuses } from "./module/homebrew/stacks";
 import { activateDeathSaveButtons } from "./module/homebrew/zero-hp";
 import { ITEM_DATA_MODELS } from "./module/item/data-models";
 import OseItem from "./module/item/entity";
@@ -183,6 +182,8 @@ Hooks.once("ready", async () => {
   // Homebrew: keep Clerics' spells in step when a deity's list changes
   syncAllDeities();
   await promptClassMigration();
+  // Homebrew: statuses from before 0.17.0 that Foundry left off the token
+  await showOldStatuses();
 });
 
 // Party sheet control
@@ -216,15 +217,14 @@ Hooks.on("updateWorldTime", fadeFear);
 Hooks.on("getSceneControlButtons", addTimeButton);
 Hooks.on("createActiveEffect", onFearAdded);
 Hooks.on("createActiveEffect", onExhausted);
-// One icon each for Fear, Exhaustion and Stunned: left click adds a level, right click takes one off
+// One icon for each status: left click adds a stack, right click takes one off
 Hooks.on("renderTokenHUD", activateLevelIcons);
 Hooks.on("renderChatMessageHTML", activateFearButtons);
 
-// Homebrew: the conditions. They say what they do, wear off, and do their work at the start of a turn
+// Homebrew: the conditions. They say what they do, and wear off with time. Their turn events are in OSECombat
 Hooks.on("preCreateActiveEffect", startFading);
 Hooks.on("updateWorldTime", fadeConditions);
 Hooks.on("createActiveEffect", onConditionAdded);
-Hooks.on("updateCombat", onTurnStart);
 Hooks.on("renderChatMessageHTML", activateStunButton);
 
 // Homebrew: every fight has a Start of Round entry, and its turn opens a window for the DM
